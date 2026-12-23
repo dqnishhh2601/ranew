@@ -1,0 +1,23 @@
+import { ReportForm } from "@/components/ReportForm";
+import { PageTitle } from "@/components/ui";
+import { toLocalInput } from "@/lib/time";
+import { aiEnabled } from "@/server/ai/worker";
+import { withUser } from "@/server/db";
+import { listCats, listZones } from "@/server/domain/cats";
+import { requireMember, sessionToken } from "@/web/session";
+
+export const metadata = { title: "Report a concern" };
+
+export default async function ReportPage({ searchParams }: { searchParams: Promise<{ cat?: string }> }) {
+  const viewer = await requireMember();
+  const sp = await searchParams;
+  const now = new Date();
+  const { cats, zones } = await withUser(await sessionToken(), async (tx) => ({ cats: await listCats(tx, now), zones: await listZones(tx) }));
+  return (
+    <>
+      <PageTitle title="Report a concern">Tell this neighbourhood&apos;s moderators something privately.</PageTitle>
+      <ReportForm cats={cats.map((c) => ({ id: c.id, name: c.name }))} zones={zones} initialCatId={cats.some((c) => c.id === sp.cat) ? sp.cat! : null}
+        nowLocal={toLocalInput(now, viewer.membership.timeZone)} timeZoneLabel={viewer.membership.timeZone} aiEnabled={aiEnabled()} />
+    </>
+  );
+}

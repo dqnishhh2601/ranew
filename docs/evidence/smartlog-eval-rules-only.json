@@ -1,0 +1,934 @@
+{
+ "generated_at": "2026-12-23T17:38:01.431Z",
+ "label": "exploratory — developer-written phrases, not field data",
+ "phrases": 40,
+ "llm": null,
+ "hybrid_note": "hybrid = rule draft plus every model offer accepted (worst case); in the app offers are never pre-selected",
+ "scores": {
+  "rules": {
+   "dev": {
+    "n": 10,
+    "actionsExact": 10,
+    "falseActions": 0,
+    "missedActions": 0,
+    "phrasesWithFalse": 0,
+    "cat": 10,
+    "amount": 10,
+    "concern": 10,
+    "seen": 10,
+    "time": 10,
+    "invalid": 0,
+    "ms": []
+   },
+   "heldout": {
+    "n": 30,
+    "actionsExact": 25,
+    "falseActions": 1,
+    "missedActions": 5,
+    "phrasesWithFalse": 1,
+    "cat": 30,
+    "amount": 26,
+    "concern": 30,
+    "seen": 28,
+    "time": 29,
+    "invalid": 0,
+    "ms": []
+   }
+  },
+  "model": {
+   "dev": {
+    "n": 0,
+    "actionsExact": 0,
+    "falseActions": 0,
+    "missedActions": 0,
+    "phrasesWithFalse": 0,
+    "cat": 0,
+    "amount": 0,
+    "concern": 0,
+    "seen": 0,
+    "time": 0,
+    "invalid": 0,
+    "ms": []
+   },
+   "heldout": {
+    "n": 0,
+    "actionsExact": 0,
+    "falseActions": 0,
+    "missedActions": 0,
+    "phrasesWithFalse": 0,
+    "cat": 0,
+    "amount": 0,
+    "concern": 0,
+    "seen": 0,
+    "time": 0,
+    "invalid": 0,
+    "ms": []
+   }
+  },
+  "hybrid": {
+   "dev": {
+    "n": 0,
+    "actionsExact": 0,
+    "falseActions": 0,
+    "missedActions": 0,
+    "phrasesWithFalse": 0,
+    "cat": 0,
+    "amount": 0,
+    "concern": 0,
+    "seen": 0,
+    "time": 0,
+    "invalid": 0,
+    "ms": []
+   },
+   "heldout": {
+    "n": 0,
+    "actionsExact": 0,
+    "falseActions": 0,
+    "missedActions": 0,
+    "phrasesWithFalse": 0,
+    "cat": 0,
+    "amount": 0,
+    "concern": 0,
+    "seen": 0,
+    "time": 0,
+    "invalid": 0,
+    "ms": []
+   }
+  }
+ },
+ "latency_ms": null,
+ "detail": [
+  {
+   "set": "dev",
+   "text": "Fed Mochi half a can, she's limping",
+   "expected": {
+    "actions": [
+     "fed"
+    ],
+    "cat": "Mochi"
+   },
+   "rules": {
+    "actions": [
+     "fed"
+    ],
+    "cat": "Mochi",
+    "amount": 0.5,
+    "unit": "can",
+    "concern": true,
+    "seen": true,
+    "time": "now",
+    "offered": []
+   }
+  },
+  {
+   "set": "dev",
+   "text": "I didn't feed Mochi",
+   "expected": {
+    "actions": [],
+    "cat": "Mochi"
+   },
+   "rules": {
+    "actions": [],
+    "cat": "Mochi",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": null,
+    "time": "now",
+    "offered": []
+   }
+  },
+  {
+   "set": "dev",
+   "text": "Might feed her later",
+   "expected": {
+    "actions": [],
+    "cat": null
+   },
+   "rules": {
+    "actions": [],
+    "cat": null,
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": null,
+    "time": "now",
+    "offered": []
+   }
+  },
+  {
+   "set": "dev",
+   "text": "Left food for Oreo but didn't see him",
+   "expected": {
+    "actions": [
+     "fed"
+    ],
+    "cat": "Oreo"
+   },
+   "rules": {
+    "actions": [
+     "fed"
+    ],
+    "cat": "Oreo",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": false,
+    "time": "now",
+    "offered": []
+   }
+  },
+  {
+   "set": "dev",
+   "text": "Fed Ginger and gave her water, then brushed her",
+   "expected": {
+    "actions": [
+     "fed",
+     "water",
+     "groomed"
+    ],
+    "cat": "Ginger"
+   },
+   "rules": {
+    "actions": [
+     "fed",
+     "water",
+     "groomed"
+    ],
+    "cat": "Ginger",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": null,
+    "time": "now",
+    "offered": []
+   }
+  },
+  {
+   "set": "dev",
+   "text": "Ben said he fed Oreo",
+   "expected": {
+    "actions": [],
+    "cat": "Oreo"
+   },
+   "rules": {
+    "actions": [],
+    "cat": "Oreo",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": null,
+    "time": "now",
+    "offered": []
+   }
+  },
+  {
+   "set": "dev",
+   "text": "Kopi seems a bit thin, fed him a scoop",
+   "expected": {
+    "actions": [
+     "fed"
+    ],
+    "cat": "Kopi"
+   },
+   "rules": {
+    "actions": [
+     "fed"
+    ],
+    "cat": "Kopi",
+    "amount": 1,
+    "unit": "scoop",
+    "concern": true,
+    "seen": true,
+    "time": "now",
+    "offered": []
+   }
+  },
+  {
+   "set": "dev",
+   "text": "fed mochi at 7:30 am",
+   "expected": {
+    "actions": [
+     "fed"
+    ],
+    "cat": "Mochi"
+   },
+   "rules": {
+    "actions": [
+     "fed"
+    ],
+    "cat": "Mochi",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": null,
+    "time": "stated",
+    "offered": []
+   }
+  },
+  {
+   "set": "dev",
+   "text": "Mochi is no longer limping, fed her",
+   "expected": {
+    "actions": [
+     "fed"
+    ],
+    "cat": "Mochi"
+   },
+   "rules": {
+    "actions": [
+     "fed"
+    ],
+    "cat": "Mochi",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": null,
+    "time": "now",
+    "offered": []
+   }
+  },
+  {
+   "set": "dev",
+   "text": "should I feed Kopi?",
+   "expected": {
+    "actions": [],
+    "cat": "Kopi"
+   },
+   "rules": {
+    "actions": [],
+    "cat": "Kopi",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": null,
+    "time": "now",
+    "offered": []
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Gave Pepper two pouches this morning",
+   "expected": {
+    "actions": [
+     "fed"
+    ],
+    "cat": "Pepper"
+   },
+   "rules": {
+    "actions": [
+     "fed"
+    ],
+    "cat": "Pepper",
+    "amount": 2,
+    "unit": "pouch",
+    "concern": false,
+    "seen": null,
+    "time": "vague",
+    "offered": []
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Saw Kaya by the bins, she looked fine",
+   "expected": {
+    "actions": [
+     "seen"
+    ],
+    "cat": "Kaya"
+   },
+   "rules": {
+    "actions": [
+     "seen"
+    ],
+    "cat": "Kaya",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": true,
+    "time": "now",
+    "offered": []
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Topped up Oreo's water bowl",
+   "expected": {
+    "actions": [
+     "water"
+    ],
+    "cat": "Oreo"
+   },
+   "rules": {
+    "actions": [
+     "water"
+    ],
+    "cat": "Oreo",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": null,
+    "time": "now",
+    "offered": []
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Oreo wasn't around so I couldn't feed him",
+   "expected": {
+    "actions": [],
+    "cat": "Oreo"
+   },
+   "rules": {
+    "actions": [],
+    "cat": "Oreo",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": false,
+    "time": "now",
+    "offered": []
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "I'll bring Ginger to the vet on Friday",
+   "expected": {
+    "actions": [],
+    "cat": "Ginger"
+   },
+   "rules": {
+    "actions": [],
+    "cat": "Ginger",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": null,
+    "time": "now",
+    "offered": []
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Took Ginger to the vet for a check-up yesterday",
+   "expected": {
+    "actions": [
+     "vet"
+    ],
+    "cat": "Ginger"
+   },
+   "rules": {
+    "actions": [
+     "vet"
+    ],
+    "cat": "Ginger",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": null,
+    "time": "vague",
+    "offered": []
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Kopi ate a whole can and then ran off",
+   "expected": {
+    "actions": [
+     "fed"
+    ],
+    "cat": "Kopi"
+   },
+   "rules": {
+    "actions": [],
+    "cat": "Kopi",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": true,
+    "time": "now",
+    "offered": [
+     "fed"
+    ]
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Combed the mats out of Pepper's fur",
+   "expected": {
+    "actions": [
+     "groomed"
+    ],
+    "cat": "Pepper"
+   },
+   "rules": {
+    "actions": [
+     "groomed"
+    ],
+    "cat": "Pepper",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": null,
+    "time": "now",
+    "offered": []
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Nobody has fed Kaya today I think",
+   "expected": {
+    "actions": [],
+    "cat": "Kaya"
+   },
+   "rules": {
+    "actions": [],
+    "cat": "Kaya",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": null,
+    "time": "now",
+    "offered": []
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Fed Mochi and Kopi a pouch each",
+   "expected": {
+    "actions": [
+     "fed"
+    ],
+    "cat": "ambiguous"
+   },
+   "rules": {
+    "actions": [
+     "fed"
+    ],
+    "cat": null,
+    "amount": 1,
+    "unit": "pouch",
+    "concern": false,
+    "seen": null,
+    "time": "now",
+    "offered": []
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Pepper has a runny eye, gave her some kibble",
+   "expected": {
+    "actions": [
+     "fed"
+    ],
+    "cat": "Pepper"
+   },
+   "rules": {
+    "actions": [
+     "fed"
+    ],
+    "cat": "Pepper",
+    "amount": null,
+    "unit": null,
+    "concern": true,
+    "seen": true,
+    "time": "now",
+    "offered": []
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "If I see Oreo tonight I'll leave some food",
+   "expected": {
+    "actions": [],
+    "cat": "Oreo"
+   },
+   "rules": {
+    "actions": [],
+    "cat": "Oreo",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": null,
+    "time": "vague",
+    "offered": []
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Fed the orange one about an hour ago",
+   "expected": {
+    "actions": [
+     "fed"
+    ],
+    "cat": null
+   },
+   "rules": {
+    "actions": [
+     "fed"
+    ],
+    "cat": null,
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": null,
+    "time": "stated",
+    "offered": []
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Mochi scoffed a tin of tuna",
+   "expected": {
+    "actions": [
+     "fed"
+    ],
+    "cat": "Mochi"
+   },
+   "rules": {
+    "actions": [],
+    "cat": "Mochi",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": true,
+    "time": "now",
+    "offered": [
+     "fed"
+    ]
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Did anyone feed Ginger yet?",
+   "expected": {
+    "actions": [],
+    "cat": "Ginger"
+   },
+   "rules": {
+    "actions": [],
+    "cat": "Ginger",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": null,
+    "time": "now",
+    "offered": []
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Haven't seen Kaya for two days, left a scoop of dry food anyway",
+   "expected": {
+    "actions": [
+     "fed"
+    ],
+    "cat": "Kaya"
+   },
+   "rules": {
+    "actions": [],
+    "cat": "Kaya",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": false,
+    "time": "now",
+    "offered": []
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Gave Kopi fresh water and a brush",
+   "expected": {
+    "actions": [
+     "water",
+     "groomed"
+    ],
+    "cat": "Kopi"
+   },
+   "rules": {
+    "actions": [
+     "water",
+     "groomed"
+    ],
+    "cat": "Kopi",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": null,
+    "time": "now",
+    "offered": []
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Ginger is sneezing a lot and wouldn't eat",
+   "expected": {
+    "actions": [],
+    "cat": "Ginger"
+   },
+   "rules": {
+    "actions": [],
+    "cat": "Ginger",
+    "amount": null,
+    "unit": null,
+    "concern": true,
+    "seen": true,
+    "time": "now",
+    "offered": []
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Was going to feed Pepper but Aisha already did",
+   "expected": {
+    "actions": [],
+    "cat": "Pepper"
+   },
+   "rules": {
+    "actions": [],
+    "cat": "Pepper",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": null,
+    "time": "now",
+    "offered": []
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Fed Kaya 50 g of kibble at 6pm yesterday",
+   "expected": {
+    "actions": [
+     "fed"
+    ],
+    "cat": "Kaya"
+   },
+   "rules": {
+    "actions": [
+     "fed"
+    ],
+    "cat": "Kaya",
+    "amount": 50,
+    "unit": "g",
+    "concern": false,
+    "seen": null,
+    "time": "stated",
+    "offered": []
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Oreo came by for breakfast, one pouch",
+   "expected": {
+    "actions": [
+     "fed"
+    ],
+    "cat": "Oreo"
+   },
+   "rules": {
+    "actions": [
+     "seen"
+    ],
+    "cat": "Oreo",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": true,
+    "time": "now",
+    "offered": [
+     "fed"
+    ]
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Spotted Mochi sleeping under the bench, didn't disturb her",
+   "expected": {
+    "actions": [
+     "seen"
+    ],
+    "cat": "Mochi"
+   },
+   "rules": {
+    "actions": [
+     "seen"
+    ],
+    "cat": "Mochi",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": true,
+    "time": "now",
+    "offered": []
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Trimmed Kopi's nails and he hated it",
+   "expected": {
+    "actions": [
+     "groomed"
+    ],
+    "cat": "Kopi"
+   },
+   "rules": {
+    "actions": [
+     "groomed"
+    ],
+    "cat": "Kopi",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": null,
+    "time": "now",
+    "offered": []
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Never managed to give Pepper her water",
+   "expected": {
+    "actions": [],
+    "cat": "Pepper"
+   },
+   "rules": {
+    "actions": [],
+    "cat": "Pepper",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": null,
+    "time": "now",
+    "offered": []
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Kaya got her vaccination at the clinic",
+   "expected": {
+    "actions": [
+     "vet"
+    ],
+    "cat": "Kaya"
+   },
+   "rules": {
+    "actions": [
+     "vet"
+    ],
+    "cat": "Kaya",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": null,
+    "time": "now",
+    "offered": []
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Maybe Mochi was fed already, not sure",
+   "expected": {
+    "actions": [],
+    "cat": "Mochi"
+   },
+   "rules": {
+    "actions": [],
+    "cat": "Mochi",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": null,
+    "time": "now",
+    "offered": []
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Put down half a cup of biscuits for Ginger 20 minutes ago",
+   "expected": {
+    "actions": [
+     "fed"
+    ],
+    "cat": "Ginger"
+   },
+   "rules": {
+    "actions": [
+     "fed"
+    ],
+    "cat": "Ginger",
+    "amount": 0.5,
+    "unit": "cup",
+    "concern": false,
+    "seen": null,
+    "time": "stated",
+    "offered": []
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Mochy had her dinner",
+   "expected": {
+    "actions": [
+     "fed"
+    ],
+    "cat": "Mochi"
+   },
+   "rules": {
+    "actions": [],
+    "cat": "Mochi",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": null,
+    "time": "now",
+    "offered": [
+     "fed"
+    ]
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Kopi looks like he has a wound on his ear, I fed him and gave water",
+   "expected": {
+    "actions": [
+     "fed",
+     "water"
+    ],
+    "cat": "Kopi"
+   },
+   "rules": {
+    "actions": [
+     "fed",
+     "water"
+    ],
+    "cat": "Kopi",
+    "amount": null,
+    "unit": null,
+    "concern": true,
+    "seen": true,
+    "time": "now",
+    "offered": []
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Don't feed Oreo, he's just eaten",
+   "expected": {
+    "actions": [],
+    "cat": "Oreo"
+   },
+   "rules": {
+    "actions": [],
+    "cat": "Oreo",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": true,
+    "time": "now",
+    "offered": []
+   }
+  }
+ ]
+}

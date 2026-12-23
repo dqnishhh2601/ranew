@@ -1,26 +1,118 @@
 @import "tailwindcss";
+@import "@fontsource-variable/fraunces/wght.css";
+@import "@fontsource-variable/figtree/wght.css";
+
+/* Ranew — a warm neighbourhood field guide.
+   Cream surfaces, apricot accents, dark cocoa type, a deeper orange for primary actions and a
+   restrained sage for "all fine". Every text/background pair below meets WCAG AA (see docs/evidence/accessibility.md). */
+@theme {
+  --color-cream-50: #fffaf2;
+  --color-cream-100: #fbf2e3;
+  --color-cream-200: #f3e5cd;
+  --color-cream-300: #e7d3b3;
+  --color-apricot-100: #fde6cf;
+  --color-apricot-200: #fbd0a8;
+  --color-apricot-300: #f6b47c;
+  --color-apricot-400: #ee9755;
+  --color-ember-600: #b8480f; /* primary action: white text 5.5:1 */
+  --color-ember-700: #983a0b;
+  --color-ember-800: #7a2e08;
+  --color-cocoa-500: #7a5a48; /* secondary text on cream 5.6:1 */
+  --color-cocoa-700: #55392b;
+  --color-cocoa-900: #33211a; /* body text on cream 14:1 */
+  --color-sage-100: #e3ecdf;
+  --color-sage-200: #cbdbc6;
+  --color-sage-700: #3d5a40; /* on sage-100 6.0:1 */
+  --color-dusk-100: #e9e4ee;
+  --color-dusk-700: #4a4168; /* "not seen": on dusk-100 7.4:1 */
+  --color-alert-100: #fbe3dc;
+  --color-alert-700: #9a2a1b; /* on alert-100 6.3:1 */
+
+  --font-display: "Fraunces Variable", ui-serif, Georgia, serif;
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --radius-card: 1.25rem;
+  --shadow-card: 0 1px 0 rgb(51 33 26 / 0.04), 0 6px 18px -10px rgb(51 33 26 / 0.25);
+}
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--color-cream-50);
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-bottom: 9rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--color-cocoa-900);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  /* faint paper grain: two soft radial washes, no images */
+  background:
+    radial-gradient(1200px 500px at 110% -10%, rgb(251 208 168 / 0.28), transparent 60%),
+    radial-gradient(900px 420px at -20% 0%, rgb(227 236 223 / 0.5), transparent 55%),
+    var(--color-cream-50);
+  background-attachment: fixed;
+  min-height: 100dvh;
 }
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 48;
+  letter-spacing: -0.01em;
+}
+
+/* Visible focus everywhere, including on cream and on photos. */
+:focus-visible {
+  outline: 3px solid var(--color-ember-600);
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+}
+
+/* Form text is never below 16px, so iOS does not zoom the page on focus. */
+input, select, textarea, button {
+  font: inherit;
+}
+input, select, textarea {
+  font-size: 1rem;
+}
+
+.safe-bottom {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+.safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+
+/* A dotted "field guide" rule used under section headings. */
+.rule-dots {
+  background-image: radial-gradient(var(--color-cream-300) 1.2px, transparent 1.3px);
+  background-size: 8px 8px;
+  background-repeat: repeat-x;
+  background-position: left center;
+  height: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.rise { animation: rise 0.28s ease-out both; }
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+.pulse-soft { animation: pulse-soft 1.4s ease-in-out infinite; }

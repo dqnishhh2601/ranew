@@ -8,7 +8,7 @@ type SnapRow = {
   id: string; name: string; aliases: string[]; coat: string | null; markings: string | null; zone_id: string | null;
   zone_name: string | null; sterilised: Sterilised; portrait_photo_id: string | null; version: number;
   last_fed_at: Date | null; last_water_at: Date | null; last_groomed_at: Date | null; last_haircut_at: Date | null;
-  last_seen_at: Date | null; last_vet_at: Date | null; open_follow_ups: number;
+  last_seen_at: Date | null; last_vet_at: Date | null; open_follow_ups: number; last_fed_by: string | null;
   age_estimate_years: number | null; age_as_of: Date | string | null; personality_facts: string[]; bio: string | null;
   bio_fact_refs: string[] | null; created_by: string; state: "active" | "merged";
 };
@@ -20,7 +20,7 @@ const SNAPSHOT_SQL = `
          c.portrait_photo_id, c.version, c.age_estimate_years, c.age_as_of, c.personality_facts, c.bio,
          c.bio_fact_refs, c.created_by, c.state,
          l.last_fed_at, l.last_water_at, l.last_groomed_at, l.last_haircut_at, l.last_seen_at, l.last_vet_at,
-         coalesce(f.n, 0)::int as open_follow_ups
+         coalesce(f.n, 0)::int as open_follow_ups, lf.last_fed_by
     from public.cats c
     left join public.zones z on z.id = c.zone_id
     left join lateral (
@@ -34,6 +34,12 @@ const SNAPSHOT_SQL = `
        where cl.cat_id = c.id and cl.voided_at is null and cl.occurred_at <= $1
     ) l on true
     left join lateral (
+      select p.display_name as last_fed_by
+        from public.care_logs cl left join public.profiles p on p.user_id = cl.author_id
+       where cl.cat_id = c.id and cl.event_type = 'fed' and cl.voided_at is null and cl.occurred_at <= $1
+       order by cl.occurred_at desc limit 1
+    ) lf on true
+    left join lateral (
       select count(*) as n from public.follow_ups fu where fu.cat_id = c.id and fu.state <> 'resolved'
     ) f on true`;
 
@@ -43,7 +49,7 @@ function toSnapshot(r: SnapRow): CatSnapshot {
     sterilised: r.sterilised, portraitPhotoId: r.portrait_photo_id, version: r.version,
     lastFedAt: iso(r.last_fed_at), lastWaterAt: iso(r.last_water_at), lastGroomedAt: iso(r.last_groomed_at),
     lastHaircutAt: iso(r.last_haircut_at), lastSeenAt: iso(r.last_seen_at), lastVetAt: iso(r.last_vet_at),
-    openFollowUps: r.open_follow_ups,
+    openFollowUps: r.open_follow_ups, lastFedBy: r.last_fed_by,
   };
 }
 

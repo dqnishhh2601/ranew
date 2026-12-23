@@ -79,7 +79,7 @@ export function summarise(statuses: CatStatus[]): StatusSummary {
 export const STATUS_LABEL: Record<Status, string> = { ok: "OK", needs_care: "Needs care", not_seen: "Not seen" };
 
 /** Honest, non-alarming wording for each reason. */
-export function reasonText(reason: Reason, s: CatStatus, notSeenHours: number): string {
+export function reasonText(reason: Reason, s: CatStatus, notSeenHours = 72): string {
   if (reason === "follow_up_open") return "Open follow-up";
   if (reason === "no_feed_today") return "No feeding logged today";
   if (s.daysSinceSeen === null) return "No sighting recorded";

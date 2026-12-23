@@ -223,7 +223,10 @@ export async function seedDemo(database: string, opts: SeedOptions = {}): Promis
     if (opts.withPhotos !== false && existsSync(manifestPath)) {
       type M = { file: string; group: string; demo_name?: string; role?: string };
       const manifest = JSON.parse(readFileSync(manifestPath, "utf8")) as M[];
-      const refs = manifest.filter((m) => m.group === "known" && m.demo_name && (m.role ?? "reference") === "reference");
+      const rolesPath = path.join(ROOT, "assets", "cats", "roles.json");
+      const held = new Set<string>(existsSync(rolesPath) ? (JSON.parse(readFileSync(rolesPath, "utf8")) as { query: string[] }).query : []);
+      // only reference photos are seeded; held-out query photos stay out of the gallery so the demo and the evaluation are honest
+      const refs = manifest.filter((m) => m.group === "known" && m.demo_name && !held.has(m.file) && (m.role ?? "reference") === "reference");
       const owners = ["aisha", "mei", "chitra"];
       const perCat: Record<string, number> = {};
       for (const m of refs) {

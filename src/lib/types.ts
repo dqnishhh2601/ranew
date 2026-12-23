@@ -52,6 +52,7 @@ export interface CatSnapshot {
   lastSeenAt: string | null;
   lastVetAt: string | null;
   openFollowUps: number;
+  lastFedBy: string | null;
 }
 
 export interface CatDetail extends CatSnapshot {

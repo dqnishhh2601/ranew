@@ -17,8 +17,9 @@ async function main() {
     let embed = null;
     if (!process.argv.includes("--no-embed")) {
       try {
-        const { embedImage } = await import("../worker/models");
-        embed = async (jpeg: Buffer) => embedImage(jpeg);
+        // same pipeline the app uses at query time: detect the cat, crop, embed
+        const { analyseImage } = await import("../worker/models");
+        embed = async (jpeg: Buffer) => (await analyseImage(jpeg)).embedding;
       } catch (e) {
         console.warn(`[seed] image encoder unavailable (${(e as Error).message}); photos will be seeded without embeddings`);
       }

@@ -1,7 +1,7 @@
 // Every image that enters Ranew passes through here before storage, inference or thumbnailing:
 // real type detection (not the filename or declared MIME), size and pixel limits, safe decode,
 // orientation applied, then a fresh JPEG re-encode that carries no EXIF/GPS/XMP/ICC from the original.
-import sharp from "sharp";
+import sharp, { type Metadata } from "sharp";
 import { AppError } from "@/lib/errors";
 
 export const MAX_UPLOAD_BYTES = 8 * 1024 * 1024;
@@ -18,7 +18,7 @@ export interface SanitisedImage {
 export async function sanitiseImage(input: Buffer, opts: { maxEdge?: number; thumbEdge?: number } = {}): Promise<SanitisedImage> {
   if (!input.length) throw new AppError("invalid", "That file is empty.");
   if (input.length > MAX_UPLOAD_BYTES) throw new AppError("invalid", "That photo is larger than 8 MB. Try a smaller one.");
-  let meta: sharp.Metadata;
+  let meta: Metadata;
   try {
     meta = await sharp(input, { limitInputPixels: MAX_PIXELS, failOn: "error" }).metadata();
   } catch {
