@@ -1,0 +1,124 @@
+// Local PostgreSQL for development and tests, with no Docker: runs the real server binaries that the
+// `embedded-postgres` npm package ships for this platform, with the data directory in .data/pg.
+import { spawn, spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, openSync, symlinkSync, writeFileSync, rmSync, readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import net from "node:net";
+import os from "node:os";
+import path from "node:path";
+import pg from "pg";
+import { ROOT, need, withDatabase } from "./env";
+
+const require = createRequire(import.meta.url);
+
+function nativeDir(): string {
+  const platform = process.platform === "win32" ? "windows" : process.platform;
+  const pkg = `@embedded-postgres/${platform}-${process.arch}`;
+  const candidates = [path.join(ROOT, "node_modules", ...pkg.split("/"), "native")];
+  try {
+    candidates.push(path.join(path.dirname(require.resolve(pkg)), "..", "native"), path.join(path.dirname(require.resolve(pkg)), "native"));
+  } catch {
+    /* not resolvable as a module; the direct path above is the normal case */
+  }
+  const found = candidates.find((d) => existsSync(path.join(d, "bin")));
+  if (!found) {
+    throw new Error(`No bundled PostgreSQL for ${platform}-${process.arch} (${pkg}). Point DATABASE_URL_* at your own PostgreSQL 16+.`);
+  }
+  return found;
+}
+
+/**
+ * Windows PostgreSQL tools fail when their own path nears MAX_PATH (260). When the project lives in a
+ * deep folder we reach the binaries through a short directory junction in %TEMP%.
+ */
+function short(target: string, label: string): string {
+  if (process.platform !== "win32" || target.length < 110) return target;
+  const id = createHash("sha1").update(target).digest("hex").slice(0, 10);
+  const link = path.join(os.tmpdir(), `ranew-${label}-${id}`);
+  if (!existsSync(link)) symlinkSync(target, link, "junction");
+  return link;
+}
+
+function portOpen(port: number): Promise<boolean> {
+  return new Promise((resolve) => {
+    const s = net.connect({ host: "127.0.0.1", port });
+    s.once("connect", () => {
+      s.destroy();
+      resolve(true);
+    });
+    s.once("error", () => resolve(false));
+    s.setTimeout(1500, () => {
+      s.destroy();
+      resolve(false);
+    });
+  });
+}
+
+export type LocalPg = { started: boolean; stop: () => Promise<void> };
+
+export async function startLocalPostgres(): Promise<LocalPg> {
+  const port = Number(need("LOCAL_PG_PORT"));
+  if (await portOpen(port)) return { started: false, stop: async () => {} };
+
+  const dataReal = path.join(ROOT, ".data", "pg");
+  mkdirSync(path.join(ROOT, ".data"), { recursive: true });
+  const bin = path.join(short(nativeDir(), "pgbin"), "bin");
+  const exe = (name: string) => path.join(bin, process.platform === "win32" ? `${name}.exe` : name);
+
+  if (!existsSync(path.join(dataReal, "PG_VERSION"))) {
+    mkdirSync(dataReal, { recursive: true });
+    const pwFile = path.join(os.tmpdir(), `ranew-pw-${process.pid}`);
+    writeFileSync(pwFile, need("LOCAL_PG_SUPERUSER_PASSWORD"), { mode: 0o600 });
+    const init = spawnSync(
+      exe("initdb"),
+      ["-D", dataReal, "-U", "postgres", `--pwfile=${pwFile}`, "-A", "scram-sha-256", "-E", "UTF8",
+       "--locale-provider=builtin", "--builtin-locale=C.UTF-8", "--locale=C"],
+      { encoding: "utf8" },
+    );
+    rmSync(pwFile, { force: true });
+    if (init.status !== 0) throw new Error(`initdb failed: ${init.stderr || init.stdout}`);
+  }
+  const data = dataReal; // PostgreSQL refuses a junction as its data directory, so this stays the real path
+  const logFd = openSync(path.join(ROOT, ".data", "postgres.log"), "a");
+  const child = spawn(
+    exe("postgres"),
+    ["-D", data, "-p", String(port), "-c", "listen_addresses=127.0.0.1", "-c", "max_connections=80",
+     "-c", "timezone=UTC", "-c", "log_min_messages=warning"],
+    { stdio: ["ignore", logFd, logFd], detached: false, windowsHide: true },
+  );
+  child.on("error", (e) => console.error("[postgres]", e.message));
+
+  const deadline = Date.now() + 30_000;
+  while (!(await portOpen(port))) {
+    if (child.exitCode !== null) {
+      const tail = readFileSync(path.join(ROOT, ".data", "postgres.log"), "utf8").split("\n").slice(-8).join("\n");
+      throw new Error(`PostgreSQL exited during start-up:\n${tail}`);
+    }
+    if (Date.now() > deadline) throw new Error("PostgreSQL did not start within 30 s");
+    await new Promise((r) => setTimeout(r, 200));
+  }
+
+  // The port opens slightly before the server accepts queries.
+  for (;;) {
+    const c = new pg.Client({ connectionString: withDatabase(need("DATABASE_URL_ADMIN"), "postgres") });
+    try {
+      await c.connect();
+      await c.query("select 1");
+      await c.end();
+      break;
+    } catch (e) {
+      await c.end().catch(() => {});
+      if (Date.now() > deadline) throw new Error(`PostgreSQL is not accepting connections: ${(e as Error).message}`);
+      await new Promise((r) => setTimeout(r, 250));
+    }
+  }
+
+  let stopped = false;
+  const stop = async () => {
+    if (stopped) return;
+    stopped = true;
+    spawnSync(exe("pg_ctl"), ["stop", "-D", data, "-m", "fast", "-w"], { encoding: "utf8" });
+  };
+  return { started: true, stop };
+}

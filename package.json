@@ -1,0 +1,55 @@
+{
+  "name": "ranew",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Ranew — neighbours caring for community cats together.",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "tsx scripts/dev.ts",
+    "build": "next build",
+    "start": "tsx scripts/start.ts",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "db:start": "tsx scripts/db.ts start",
+    "db:migrate": "tsx scripts/db.ts migrate",
+    "db:seed": "tsx scripts/seed.ts",
+    "db:reset": "tsx scripts/db.ts reset",
+    "demo:reset": "tsx scripts/seed.ts --reset",
+    "worker": "tsx worker/server.ts",
+    "models:pull": "tsx worker/pull.ts",
+    "test": "vitest run",
+    "test:unit": "vitest run tests/unit",
+    "test:db": "vitest run tests/db",
+    "test:e2e": "playwright test",
+    "eval:identify": "tsx eval/identify.ts",
+    "eval:smartlog": "tsx eval/smartlog.ts",
+    "admin": "tsx scripts/admin.ts"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "4.3.2",
+    "embedded-postgres": "18.7.0-beta.19",
+    "next": "16.5.3",
+    "pg": "8.23.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sharp": "0.35.6",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "24.19.5",
+    "@types/pg": "8.23.1",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "eslint": "10.17.0",
+    "eslint-config-next": "16.5.3",
+    "tailwindcss": "4.3.3",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}
