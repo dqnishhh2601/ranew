@@ -4,14 +4,14 @@ import { Card, LinkButton, Notice, PageTitle, SectionTitle } from "@/components/
 import { formatWhen } from "@/lib/time";
 import { withUser } from "@/server/db";
 import { getReport } from "@/server/domain/reports";
-import { requireMember, sessionToken } from "@/web/session";
+import { requireCaretaker, sessionToken } from "@/web/session";
 
 export const metadata = { title: "Your report" };
 const UUID = /^[0-9a-f-]{36}$/i;
 
 /** The reporter's private receipt. Moderator notes and status reasons are never loaded here. */
 export default async function MyReportPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ sent?: string }> }) {
-  const viewer = await requireMember();
+  const viewer = await requireCaretaker("report");
   const { id } = await params;
   const sp = await searchParams;
   if (!UUID.test(id)) notFound();

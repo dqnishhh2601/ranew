@@ -5,7 +5,7 @@ import { EVENT_TYPES, FOLLOW_UP_CATEGORIES, UNITS } from "@/lib/types";
 import { fromLocalInput } from "@/lib/time";
 import { actOnFollowUp, openFollowUp } from "@/server/domain/followups";
 import { correctLog, logCare, restoreLog, voidLog } from "@/server/domain/logs";
-import { asUser } from "@/web/session";
+import { asReader, asUser, GUEST_BLOCKED } from "@/web/session";
 
 const uuid = z.uuid();
 const actionSchema = z.object({
@@ -26,6 +26,8 @@ const submissionSchema = z.object({
   followUp: z.object({ category: z.enum(FOLLOW_UP_CATEGORIES), note: z.string().max(200).nullish() }).nullish(),
   /** The form was showing "fed recently by a neighbour" when Save was pressed. Counted only if the server agrees. */
   repeatWarningShown: z.boolean().default(false),
+  /** Broad area for a direct sighting (an approved zone of this neighbourhood). */
+  zoneId: uuid.nullish(),
 });
 export type CareSubmissionInput = z.input<typeof submissionSchema>;
 
@@ -36,15 +38,16 @@ function parse<T>(schema: z.ZodType<T>, input: unknown): T {
 }
 
 /** Save a care log (one row per action, all or nothing). Safe to retry with the same requestId. */
-export async function logCareAction(input: CareSubmissionInput): Promise<ActionResult<{ logIds: string[]; followUpId: string | null }>> {
+export async function logCareAction(input: CareSubmissionInput): Promise<ActionResult<{ logIds: string[]; followUpId: string | null; logs: { id: string; version: number; eventType: string }[]; practice: boolean }>> {
   try {
     const s = parse(submissionSchema, input);
-    const data = await asUser(async (tx, viewer) => {
+    const data = await asReader(async (tx, viewer) => {
       const ok = await tx.one<{ ok: boolean }>("select api.rate_check('log_care', 40, 600) as ok");
       if (!ok?.ok) throw new AppError("rate_limited", "That's a lot of logs in a few minutes. Take a breath and try again shortly.");
       const now = new Date();
       const occurredAt = s.localTime ? fromLocalInput(s.localTime, viewer.membership.timeZone) : now;
       if (!occurredAt) throw new AppError("invalid", "That time isn't valid.");
+      if (viewer.isGuest && s.followUp) throw new AppError("forbidden", GUEST_BLOCKED);
       // Before writing: did another neighbour feed this cat in the last three hours? (a count for the impact plan, no content)
       const repeat = s.repeatWarningShown && s.actions.some((x) => x.type === "fed")
         ? await tx.one<{ yes: boolean; retry: boolean }>(
@@ -61,7 +64,7 @@ export async function logCareAction(input: CareSubmissionInput): Promise<ActionR
         const existing = await tx.one<{ id: string }>("select id from public.follow_ups where origin_log_id = any($1) limit 1", [rows.map((r) => r.id)]);
         followUpId = existing?.id ?? (await openFollowUp(tx, { catId: s.catId, category: s.followUp.category, note: s.followUp.note, originLogId: rows[0].id }));
       }
-      return { logIds: rows.map((r) => r.id), followUpId };
+      return { logIds: rows.map((r) => r.id), followUpId, logs: rows.map((r) => ({ id: r.id, version: r.version, eventType: r.eventType })), practice: viewer.isGuest };
     });
     return { ok: true, data };
   } catch (e) {
@@ -84,7 +87,7 @@ const correctionSchema = z.object({
 export async function correctLogAction(input: z.input<typeof correctionSchema>): Promise<ActionResult> {
   try {
     const s = parse(correctionSchema, input);
-    await asUser(async (tx, viewer) => {
+    await asReader(async (tx, viewer) => {
       const occurredAt = fromLocalInput(s.localTime, viewer.membership.timeZone);
       if (!occurredAt) throw new AppError("invalid", "That time isn't valid.");
       await correctLog(tx, s.id, s.version, { amount: s.amount, unit: s.unit, note: s.note, detail: s.detail, occurredAt, directlySeen: s.directlySeen }, s.reason);
@@ -98,7 +101,7 @@ export async function correctLogAction(input: z.input<typeof correctionSchema>):
 export async function voidLogAction(id: string, version: number, reason: string): Promise<ActionResult> {
   try {
     parse(uuid, id);
-    await asUser((tx) => voidLog(tx, id, version, reason));
+    await asReader((tx) => voidLog(tx, id, version, reason));
     return { ok: true, data: undefined };
   } catch (e) {
     return fail(e);
@@ -108,7 +111,7 @@ export async function voidLogAction(id: string, version: number, reason: string)
 export async function restoreLogAction(id: string, version: number): Promise<ActionResult> {
   try {
     parse(uuid, id);
-    await asUser((tx) => restoreLog(tx, id, version));
+    await asReader((tx) => restoreLog(tx, id, version));
     return { ok: true, data: undefined };
   } catch (e) {
     return fail(e);

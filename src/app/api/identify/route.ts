@@ -3,7 +3,7 @@ import { AppError } from "@/lib/errors";
 import { identify } from "@/server/ai/identify";
 import { MAX_UPLOAD_BYTES } from "@/server/images";
 import { assertSameOrigin, errorResponse, json } from "@/web/api";
-import { sessionToken } from "@/web/session";
+import { asUser, sessionToken } from "@/web/session";
 
 export const dynamic = "force-dynamic";
 const box = z.object({ x: z.number().min(0).max(1), y: z.number().min(0).max(1), w: z.number().min(0.02).max(1), h: z.number().min(0.02).max(1) });
@@ -24,6 +24,7 @@ export async function POST(req: Request) {
       if (!p.success) throw new AppError("invalid", "That selection isn't valid.");
       pick = p.data;
     }
+    await asUser(async () => undefined); // caretakers only: guests use the prepared examples and never upload
     return json(await identify(await sessionToken(), Buffer.from(await file.arrayBuffer()), pick, form?.get("force") === "1"));
   } catch (e) {
     return errorResponse(e);

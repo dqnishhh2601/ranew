@@ -1,11 +1,11 @@
 import { VerificationRequest } from "@/components/VerificationRequest";
 import { Card, Notice, PageTitle } from "@/components/ui";
-import { requireMember } from "@/web/session";
+import { requireCaretaker } from "@/web/session";
 
 export const metadata = { title: "Caretaker verification" };
 
 export default async function VerificationPage() {
-  const viewer = await requireMember();
+  const viewer = await requireCaretaker("account");
   const v = viewer.membership.verification;
   return (
     <>

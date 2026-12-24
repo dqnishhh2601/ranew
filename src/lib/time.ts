@@ -79,6 +79,16 @@ export function formatWhen(instant: Date, now: Date, tz: string): string {
   return p.y === localParts(now, tz).y ? `${base}, ${clock(p)}` : `${base} ${p.y}, ${clock(p)}`;
 }
 
+/** "today, 8:12 am" · "yesterday, 6:30 pm" · "4 days ago" · "21 Dec" — the tail of a "Last seen …" line. An old record stays visibly old. */
+export function formatSince(instant: Date, now: Date, tz: string): string {
+  const p = localParts(instant, tz);
+  const diff = dayDiff(instant, now, tz);
+  if (diff <= 0) return `today, ${clock(p)}`;
+  if (diff === 1) return `yesterday, ${clock(p)}`;
+  if (diff < 14) return `${Math.max(2, Math.floor((now.getTime() - instant.getTime()) / 86_400_000))} days ago`;
+  return p.y === localParts(now, tz).y ? `${p.d} ${MONTHS[p.m - 1]}` : `${p.d} ${MONTHS[p.m - 1]} ${p.y}`;
+}
+
 /** "just now" · "12 min ago" · "3 h ago" · "4 days ago" */
 export function formatAgo(instant: Date, now: Date): string {
   const mins = Math.max(0, Math.floor((now.getTime() - instant.getTime()) / 60_000));

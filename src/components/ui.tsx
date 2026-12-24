@@ -5,12 +5,12 @@ import { AlertTriangle, CheckCircle2, Info, WifiOff } from "lucide-react";
 
 type Tone = "primary" | "secondary" | "quiet" | "danger";
 const TONE: Record<Tone, string> = {
-  primary: "bg-ember-600 text-white hover:bg-ember-700 active:bg-ember-800 shadow-card",
-  secondary: "bg-cream-100 text-cocoa-900 ring-1 ring-inset ring-cream-300 hover:bg-cream-200",
-  quiet: "bg-transparent text-ember-700 underline-offset-4 hover:underline",
-  danger: "bg-alert-100 text-alert-700 ring-1 ring-inset ring-alert-700/25 hover:bg-alert-700 hover:text-white",
+  primary: "bg-terracotta text-white hover:bg-terracotta-deep active:bg-terracotta-deep",
+  secondary: "bg-paper text-ink border border-line hover:bg-cream-100 active:bg-cream-200",
+  quiet: "bg-transparent text-terracotta underline underline-offset-4",
+  danger: "bg-paper text-urgent border border-urgent hover:bg-alert-100",
 };
-const BTN = "inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl px-5 text-base font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-55 select-none";
+const BTN = "inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 text-base font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60 select-none";
 
 export function cx(...parts: (string | false | null | undefined)[]): string {
   return parts.filter(Boolean).join(" ");
@@ -25,17 +25,14 @@ export function LinkButton({ tone = "primary", className, ...props }: ComponentP
 }
 
 export function Card({ className, children, as: As = "div" }: { className?: string; children: ReactNode; as?: "div" | "section" | "article" | "li" }) {
-  return <As className={cx("rounded-[var(--radius-card)] bg-white/80 p-4 shadow-card ring-1 ring-cream-200 backdrop-blur-[2px]", className)}>{children}</As>;
+  return <As className={cx("rounded-[var(--radius-card)] border border-hairline bg-white p-4", className)}>{children}</As>;
 }
 
 export function SectionTitle({ children, action, id }: { children: ReactNode; action?: ReactNode; id?: string }) {
   return (
-    <div className="mb-3 mt-7 first:mt-0">
-      <div className="flex items-end justify-between gap-3">
-        <h2 id={id} className="text-xl font-semibold text-cocoa-900">{children}</h2>
-        {action}
-      </div>
-      <div className="rule-dots mt-1" aria-hidden="true" />
+    <div className="mb-3 mt-8 flex items-end justify-between gap-3 border-b border-hairline pb-2 first:mt-0">
+      <h2 id={id} className="text-xl font-semibold text-ink">{children}</h2>
+      {action}
     </div>
   );
 }
@@ -43,8 +40,8 @@ export function SectionTitle({ children, action, id }: { children: ReactNode; ac
 export function PageTitle({ eyebrow, title, children }: { eyebrow?: ReactNode; title: ReactNode; children?: ReactNode }) {
   return (
     <header className="mb-5">
-      {eyebrow ? <p className="text-sm font-semibold uppercase tracking-wider text-cocoa-500">{eyebrow}</p> : null}
-      <h1 className="text-[1.9rem] font-semibold leading-tight text-cocoa-900 [overflow-wrap:anywhere]">{title}</h1>
+      {eyebrow ? <p className="text-sm text-muted">{eyebrow}</p> : null}
+      <h1 className="text-[1.75rem] font-bold leading-tight text-ink [overflow-wrap:anywhere]">{title}</h1>
       {children ? <div className="mt-1 text-cocoa-700">{children}</div> : null}
     </header>
   );
@@ -52,18 +49,18 @@ export function PageTitle({ eyebrow, title, children }: { eyebrow?: ReactNode; t
 
 type NoticeTone = "info" | "success" | "warning" | "error" | "offline";
 const NOTICE: Record<NoticeTone, [string, typeof Info]> = {
-  info: ["bg-cream-100 text-cocoa-900 ring-cream-300", Info],
-  success: ["bg-sage-100 text-sage-700 ring-sage-200", CheckCircle2],
-  warning: ["bg-apricot-100 text-ember-800 ring-apricot-300", AlertTriangle],
-  error: ["bg-alert-100 text-alert-700 ring-alert-700/25", AlertTriangle],
-  offline: ["bg-dusk-100 text-dusk-700 ring-dusk-700/20", WifiOff],
+  info: ["bg-cream-100 text-ink ring-hairline", Info],
+  success: ["bg-sage-100 text-ink ring-sage-200", CheckCircle2],
+  warning: ["bg-apricot-100 text-ink ring-apricot-300", AlertTriangle],
+  error: ["bg-alert-100 text-ink ring-urgent/40", AlertTriangle],
+  offline: ["bg-dusk-100 text-ink ring-dusk-700/30", WifiOff],
 };
 
 /** Status message. Errors and warnings interrupt (role=alert); the rest are polite. */
 export function Notice({ tone = "info", title, children, className }: { tone?: NoticeTone; title?: ReactNode; children?: ReactNode; className?: string }) {
   const [cls, Icon] = NOTICE[tone];
   return (
-    <div role={tone === "error" || tone === "warning" ? "alert" : "status"} className={cx("flex gap-3 rounded-2xl p-3.5 ring-1 ring-inset", cls, className)}>
+    <div role={tone === "error" || tone === "warning" ? "alert" : "status"} className={cx("flex gap-3 rounded-xl p-3.5 ring-1 ring-inset", cls, className)}>
       <Icon className="mt-0.5 size-5 shrink-0" aria-hidden="true" />
       <div className="min-w-0 text-[0.95rem] leading-snug">
         {title ? <p className="font-semibold">{title}</p> : null}
@@ -85,7 +82,7 @@ export function Field({ label, hint, error, htmlFor, children }: { label: ReactN
 }
 
 export const inputClass =
-  "block min-h-12 w-full rounded-2xl border-0 bg-white px-4 py-3 text-base text-cocoa-900 ring-1 ring-inset ring-cream-300 placeholder:text-cocoa-500/70 focus:ring-2 focus:ring-ember-600";
+  "block min-h-12 w-full rounded-xl border border-line bg-white px-4 py-3 text-base text-ink placeholder:text-muted focus:border-ink";
 
 export function Input(props: ComponentProps<"input">) {
   return <input {...props} className={cx(inputClass, props.className)} />;
@@ -100,9 +97,9 @@ export function Select(props: ComponentProps<"select">) {
 
 export function EmptyState({ title, children, action, art }: { title: string; children?: ReactNode; action?: ReactNode; art?: ReactNode }) {
   return (
-    <div className="flex flex-col items-center rounded-[var(--radius-card)] border-2 border-dashed border-cream-300 bg-cream-100/60 px-6 py-10 text-center">
-      {art ?? <CatMark className="size-16 text-apricot-300" />}
-      <p className="mt-3 font-display text-lg font-semibold text-cocoa-900">{title}</p>
+    <div className="flex flex-col items-center rounded-[var(--radius-card)] bg-cream-100 px-6 py-10 text-center">
+      {art ?? <CatMark className="size-14 text-line" />}
+      <p className="mt-3 font-display text-lg font-semibold text-ink">{title}</p>
       {children ? <p className="mt-1 max-w-xs text-cocoa-700">{children}</p> : null}
       {action ? <div className="mt-4">{action}</div> : null}
     </div>

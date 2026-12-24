@@ -16,12 +16,12 @@ export function SignInForm() {
     <form action={action} className="space-y-4" noValidate>
       <Feedback state={state} />
       <Field label="Email" htmlFor="email">
-        <Input id="email" name="email" type="email" autoComplete="email" inputMode="email" required defaultValue={state?.values?.email} />
+        <Input id="email" name="email" type="email" autoComplete="email" inputMode="email" spellCheck={false} required defaultValue={state?.values?.email} />
       </Field>
       <Field label="Password" htmlFor="password">
         <Input id="password" name="password" type="password" autoComplete="current-password" required />
       </Field>
-      <Button type="submit" disabled={pending} className="w-full">{pending ? "Signing in…" : "Sign in"}</Button>
+      <Button type="submit" disabled={pending} className="w-full">{pending ? "Logging in…" : "Log in"}</Button>
       <p className="flex justify-between text-sm">
         <Link href="/sign-up" className="font-semibold text-ember-700 underline underline-offset-4">Create an account</Link>
         <Link href="/recover" className="font-semibold text-ember-700 underline underline-offset-4">Forgot password?</Link>
@@ -45,7 +45,7 @@ export function SignUpForm() {
         <Input id="password" name="password" type="password" autoComplete="new-password" required minLength={10} aria-describedby="password-hint" />
       </Field>
       <Button type="submit" disabled={pending} className="w-full">{pending ? "Creating…" : "Create account"}</Button>
-      <p className="text-sm">Already have one? <Link href="/sign-in" className="font-semibold text-ember-700 underline underline-offset-4">Sign in</Link></p>
+      <p className="text-sm">Already have one? <Link href="/sign-in?login=1" className="font-semibold text-ember-700 underline underline-offset-4">Log in</Link></p>
     </form>
   );
 }
@@ -59,7 +59,7 @@ export function RecoverForm() {
         <Input id="email" name="email" type="email" autoComplete="email" inputMode="email" required />
       </Field>
       <Button type="submit" disabled={pending} className="w-full">{pending ? "Sending…" : "Send reset link"}</Button>
-      <p className="text-sm"><Link href="/sign-in" className="font-semibold text-ember-700 underline underline-offset-4">Back to sign in</Link></p>
+      <p className="text-sm"><Link href="/sign-in?login=1" className="font-semibold text-ember-700 underline underline-offset-4">Back to log in</Link></p>
     </form>
   );
 }
@@ -86,7 +86,7 @@ export function JoinForm({ demoCode }: { demoCode: string | null }) {
       <Field label="Invite code" htmlFor="code" hint="Ask a neighbour who already uses Ranew, or your neighbourhood coordinator.">
         <Input id="code" name="code" autoCapitalize="characters" autoComplete="off" required defaultValue={state?.values?.code ?? ""} aria-describedby="code-hint" />
       </Field>
-      {demoCode ? <p className="text-sm text-cocoa-700">Trying the demo? Use the code <code className="rounded bg-cream-200 px-1.5 py-0.5 font-semibold">{demoCode}</code> to join the fictional Willow Court.</p> : null}
+      {demoCode ? <p className="text-sm text-cocoa-700">Trying the demo? Use the code <code className="rounded bg-cream-200 px-1.5 py-0.5 font-semibold">{demoCode}</code> to join the fictional Yishun demo.</p> : null}
       <Button type="submit" disabled={pending} className="w-full">{pending ? "Joining…" : "Join neighbourhood"}</Button>
     </form>
   );

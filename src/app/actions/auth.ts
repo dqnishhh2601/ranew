@@ -1,7 +1,7 @@
 "use server";
 import { redirect } from "next/navigation";
 import { fail, type ActionResult } from "@/lib/errors";
-import { demoSignIn, requestRecovery, resetPassword, signIn, signOut, signUp } from "@/server/auth";
+import { demoSignIn, guestSignIn, requestRecovery, resetPassword, signIn, signOut, signUp } from "@/server/auth";
 import { withUser } from "@/server/db";
 import { clearSessionCookie, sessionToken, setSessionCookie } from "@/web/session";
 
@@ -37,6 +37,27 @@ export async function demoSignInAction(fd: FormData): Promise<void> {
   const s = await demoSignIn(str(fd, "persona"));
   await setSessionCookie(s.token, s.expiresAt);
   redirect("/");
+}
+
+/** "Continue as guest": one tap, no form. Any earlier session on this device is ended first. */
+export async function guestAction(): Promise<void> {
+  const old = await sessionToken();
+  if (old) await signOut(old);
+  let failed = false;
+  try {
+    const s = await guestSignIn();
+    await setSessionCookie(s.token, s.expiresAt);
+  } catch {
+    failed = true;
+  }
+  redirect(failed ? "/sign-in?guest=unavailable" : "/");
+}
+
+/** A guest who wants to do something real: end the guest session and go to the caretaker log-in. */
+export async function leaveGuestAction(): Promise<void> {
+  await signOut(await sessionToken());
+  await clearSessionCookie();
+  redirect("/sign-in?login=1");
 }
 
 export async function signOutAction(): Promise<void> {

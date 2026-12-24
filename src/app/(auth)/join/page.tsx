@@ -15,7 +15,7 @@ export default async function JoinPage() {
       <PageTitle title={`Hello, ${viewer.displayName}`}>
         Ranew is organised by neighbourhood. Everything you see and add stays inside the one you join.
       </PageTitle>
-      <Card><JoinForm demoCode={demoEnabled() ? "WILLOW-DEMO" : null} /></Card>
+      <Card><JoinForm demoCode={demoEnabled() ? "YISHUN-DEMO" : null} /></Card>
       <form action={signOutAction} className="mt-6"><Button tone="quiet" type="submit">Sign out</Button></form>
     </>
   );

@@ -2,12 +2,12 @@ import { CatForm } from "@/components/CatForm";
 import { PageTitle } from "@/components/ui";
 import { withUser } from "@/server/db";
 import { listZones } from "@/server/domain/cats";
-import { requireMember, sessionToken } from "@/web/session";
+import { requireCaretaker, sessionToken } from "@/web/session";
 
 export const metadata = { title: "Add a cat" };
 
 export default async function NewCatPage() {
-  await requireMember();
+  await requireCaretaker("cat");
   const zones = await withUser(await sessionToken(), listZones);
   return (
     <>

@@ -73,6 +73,8 @@ export interface CareSubmission {
   note?: string | null;
   directlySeen: boolean;
   source?: "manual" | "smart_text" | "smart_voice";
+  /** Broad area of a direct sighting. Ignored unless the cat was actually seen: food left behind never carries a place. */
+  zoneId?: string | null;
 }
 
 const MAX_BACKDATE_DAYS = 30;
@@ -100,10 +102,11 @@ export async function logCare(tx: Tx, s: CareSubmission, now: Date = new Date())
   for (const a of s.actions) {
     await tx.exec(
       `insert into public.care_logs (neighbourhood_id, cat_id, author_id, client_request_id, event_type, detail, amount, unit,
-                                     note, occurred_at, directly_seen, source)
-       values (app.nid(), $1, app.uid(), $2, $3, $4, $5, $6, $7, $8, $9, $10)
+                                     note, occurred_at, directly_seen, source, zone_id)
+       values (app.nid(), $1, app.uid(), $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
        on conflict (author_id, client_request_id, event_type) do nothing`,
-      [s.catId, s.requestId, a.type, a.detail ?? null, a.amount ?? null, a.unit ?? null, note, s.occurredAt, seen, s.source ?? "manual"],
+      [s.catId, s.requestId, a.type, a.detail ?? null, a.amount ?? null, a.unit ?? null, note, s.occurredAt, seen, s.source ?? "manual",
+       seen ? s.zoneId ?? null : null],
     );
   }
   const rows = await tx.rows<LogRow>(

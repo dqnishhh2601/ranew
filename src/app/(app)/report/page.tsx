@@ -4,12 +4,12 @@ import { toLocalInput } from "@/lib/time";
 import { aiEnabled } from "@/server/ai/worker";
 import { withUser } from "@/server/db";
 import { listCats, listZones } from "@/server/domain/cats";
-import { requireMember, sessionToken } from "@/web/session";
+import { requireCaretaker, sessionToken } from "@/web/session";
 
 export const metadata = { title: "Report a concern" };
 
 export default async function ReportPage({ searchParams }: { searchParams: Promise<{ cat?: string }> }) {
-  const viewer = await requireMember();
+  const viewer = await requireCaretaker("report");
   const sp = await searchParams;
   const now = new Date();
   const { cats, zones } = await withUser(await sessionToken(), async (tx) => ({ cats: await listCats(tx, now), zones: await listZones(tx) }));

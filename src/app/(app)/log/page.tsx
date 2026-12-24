@@ -6,12 +6,12 @@ import { formatAgo, toLocalInput } from "@/lib/time";
 import { withUser } from "@/server/db";
 import { listCats } from "@/server/domain/cats";
 import { recentActivity } from "@/server/domain/logs";
-import { requireMember, sessionToken } from "@/web/session";
+import { requireCaretaker, sessionToken } from "@/web/session";
 
 export const metadata = { title: "Smart log" };
 
 export default async function SmartLogPage() {
-  const viewer = await requireMember();
+  const viewer = await requireCaretaker("log");
   const now = new Date();
   const { cats, recent } = await withUser(await sessionToken(), async (tx) => ({ cats: await listCats(tx, now), recent: await recentActivity(tx, now, 60) }));
   const recentByCat: Record<string, RecentLine[]> = {};

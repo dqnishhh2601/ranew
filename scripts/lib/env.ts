@@ -41,6 +41,7 @@ export function ensureEnvFiles(): boolean {
       `WORKER_SECRET=${secret()}`,
       "AI_PROVIDER=local",
       "DEMO_MODE=1",
+      "DEMO_PERSONA_LOGIN=1",
       "SESSION_TTL_HOURS=12",
       "APP_URL=http://localhost:3000",
       "COOKIE_SECURE=0",

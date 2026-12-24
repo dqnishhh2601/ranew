@@ -3,7 +3,7 @@ import { useState } from "react";
 import { CatMark, cx } from "./ui";
 
 /** Private photo served through the authenticated media route; falls back to an illustration if it cannot load. */
-export function CatPortrait({ photoId, name, className, size = "thumb", alt }: { photoId: string | null; name: string; className?: string; size?: "thumb" | "full"; alt?: string }) {
+export function CatPortrait({ photoId, name, className, size = "thumb", alt, eager }: { photoId: string | null; name: string; className?: string; size?: "thumb" | "full"; alt?: string; eager?: boolean }) {
   const [broken, setBroken] = useState(false);
   if (!photoId || broken) {
     return (
@@ -15,7 +15,7 @@ export function CatPortrait({ photoId, name, className, size = "thumb", alt }: {
   }
   return (
     // eslint-disable-next-line @next/next/no-img-element -- private, access-checked route; the image optimiser must not cache it
-    <img src={`/api/media/${photoId}${size === "thumb" ? "?s=thumb" : ""}`} alt={alt ?? `Photo of ${name}`} loading="lazy" decoding="async"
+    <img src={`/api/media/${photoId}${size === "thumb" ? "?s=thumb" : ""}`} alt={alt ?? `Photo of ${name}`} loading={eager ? "eager" : "lazy"} decoding="async"
       onError={() => setBroken(true)} className={cx("bg-cream-200 object-cover", className)} />
   );
 }

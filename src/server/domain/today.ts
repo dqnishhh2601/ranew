@@ -1,5 +1,5 @@
 // Everything Home needs, from one status engine and one snapshot query.
-import { attentionRank, computeStatus, summarise, type CatStatus, type StatusSummary } from "@/lib/status";
+import { attentionRank, computeStatus, summarise, type CatStatus, type StatusConfig, type StatusSummary } from "@/lib/status";
 import type { CareLogItem, CatSnapshot, FollowUpItem } from "@/lib/types";
 import type { Tx } from "../db";
 import { listCats } from "./cats";
@@ -19,7 +19,7 @@ export interface Today {
   revision: number;
 }
 
-export function withStatus(cats: CatSnapshot[], now: Date, cfg: { timeZone: string; notSeenHours: number }): CatWithStatus[] {
+export function withStatus(cats: CatSnapshot[], now: Date, cfg: StatusConfig): CatWithStatus[] {
   return cats.map((c) => ({
     ...c,
     status: computeStatus(
@@ -30,7 +30,7 @@ export function withStatus(cats: CatSnapshot[], now: Date, cfg: { timeZone: stri
   }));
 }
 
-export async function loadToday(tx: Tx, now: Date, cfg: { timeZone: string; notSeenHours: number }): Promise<Today> {
+export async function loadToday(tx: Tx, now: Date, cfg: StatusConfig): Promise<Today> {
   const cats = withStatus(await listCats(tx, now), now, cfg);
   const attention = cats
     .filter((c) => c.status.reasons.length)

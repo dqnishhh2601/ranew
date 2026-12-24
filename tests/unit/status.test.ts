@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { computeStatus, reasonText, summarise, type CatFacts } from "@/lib/status";
+import { computeStatus, headline, needsHelpLine, reasonText, summarise, type CatFacts } from "@/lib/status";
 import { fromLocalInput, localDateKey, startOfLocalDay, toLocalInput, zonedToUtc, formatWhen } from "@/lib/time";
 
 const SG = { timeZone: "Asia/Singapore", notSeenHours: 72 };
@@ -43,25 +43,51 @@ describe("status engine", () => {
     const s = computeStatus(facts({ lastFedAt: sg(2026, 12, 23, 23, 59), lastSeenAt: sg(2026, 12, 24, 9) }), now, SG);
     expect(s.status).toBe("needs_care");
     expect(s.reasons).toEqual(["no_feed_today"]);
-    expect(reasonText("no_feed_today", s, 72)).toBe("No feeding logged today");
+    expect(reasonText("no_feed_today", s, 72)).toBe("No feed logged today");
+    expect(s.needsHelp).toBe(true);
   });
 
   it("recomputes at midnight: a 23:59 feed stops counting one minute into the next day", () => {
     const fed = sg(2026, 12, 24, 23, 59);
     expect(computeStatus(facts({ lastFedAt: fed, lastSeenAt: fed }), sg(2026, 12, 24, 23, 59), SG).fedToday).toBe(true);
-    expect(computeStatus(facts({ lastFedAt: fed, lastSeenAt: fed }), sg(2026, 12, 25, 0, 1), SG).reasons).toEqual(["no_feed_today"]);
+    const next = computeStatus(facts({ lastFedAt: fed, lastSeenAt: fed }), sg(2026, 12, 25, 0, 1), SG);
+    expect(next.fedToday).toBe(false);
+    // one minute into the new day it is a fact, not yet a prompt
+    expect(next).toMatchObject({ reasons: [], notes: ["no_feed_today"], needsHelp: false });
+    expect(computeStatus(facts({ lastFedAt: fed, lastSeenAt: fed }), sg(2026, 12, 25, 12, 0), SG).reasons).toEqual(["no_feed_today"]);
   });
 
   it("shows Not seen after the configured window, and says so honestly when there is no history", () => {
     const overdue = computeStatus(facts({ lastFedAt: sg(2026, 12, 24, 9), lastSeenAt: sg(2026, 12, 20, 12) }), now, SG);
     expect(overdue.status).toBe("not_seen");
-    expect(reasonText("not_seen", overdue, 72)).toBe("Not seen for 4 days");
+    expect(reasonText("not_seen", overdue, 72)).toBe("Last seen 4 days ago");
     const never = computeStatus(facts({ lastFedAt: sg(2026, 12, 24, 9) }), now, SG);
     expect(never.status).toBe("not_seen");
     expect(never.daysSinceSeen).toBeNull();
-    expect(reasonText("not_seen", never, 72)).toBe("No sighting recorded");
+    expect(reasonText("not_seen", never, 72)).toBe("No sighting yet");
     const within = computeStatus(facts({ lastFedAt: sg(2026, 12, 24, 9), lastSeenAt: sg(2026, 12, 21, 15) }), now, SG);
     expect(within.status).toBe("ok");
+  });
+
+  it("keeps a missing feed record informational until the configured local check hour", () => {
+    const f = facts({ lastFedAt: sg(2026, 12, 23, 18), lastSeenAt: sg(2026, 12, 24, 8) });
+    const morning = computeStatus(f, sg(2026, 12, 24, 11, 59), SG);
+    expect(morning).toMatchObject({ needsHelp: false, reasons: [], notes: ["no_feed_today"], status: "ok" });
+    expect(headline(morning)).toBe("No feed logged today");
+    const noon = computeStatus(f, sg(2026, 12, 24, 12, 0), SG);
+    expect(noon).toMatchObject({ needsHelp: true, reasons: ["no_feed_today"], notes: [] });
+    // the hour is configuration, read in the neighbourhood's own zone
+    expect(computeStatus(f, sg(2026, 12, 24, 9, 0), { ...SG, feedCheckHour: 8 }).needsHelp).toBe(true);
+    expect(computeStatus(f, sg(2026, 12, 24, 15, 0), { ...SG, feedCheckHour: 18 }).needsHelp).toBe(false);
+    // an overdue sighting or an open check is a prompt at any hour
+    expect(computeStatus(facts({ lastFedAt: sg(2026, 12, 24, 7), lastSeenAt: sg(2026, 12, 20, 7) }), sg(2026, 12, 24, 8), SG).reasons).toEqual(["not_seen"]);
+    expect(computeStatus({ ...f, openFollowUps: 1 }, sg(2026, 12, 24, 8), SG)).toMatchObject({ reasons: ["follow_up_open"], notes: ["no_feed_today"] });
+  });
+
+  it("writes the collapsed line from the real count", () => {
+    expect(needsHelpLine(0)).toBe("No cats need a check right now");
+    expect(needsHelpLine(1)).toBe("1 cat needs a check");
+    expect(needsHelpLine(2)).toBe("2 cats need a check");
   });
 
   it("respects a different configured window", () => {

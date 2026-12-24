@@ -53,6 +53,16 @@ export interface CatSnapshot {
   lastVetAt: string | null;
   openFollowUps: number;
   lastFedBy: string | null;
+  /** Broad area of the latest valid direct sighting that carried one — the only thing the map is drawn from. */
+  seenZoneId: string | null;
+  seenZoneName: string | null;
+  seenZoneSlug: string | null;
+  seenZoneAt: string | null;
+  /** False when the area or the cat is hidden from the map, or no dated sighting with an area exists. */
+  onMap: boolean;
+  mapHidden: boolean;
+  /** How the avatar should be framed inside a wider picture: 0..1 across and down. */
+  portraitFocus: { x: number; y: number } | null;
 }
 
 export interface CatDetail extends CatSnapshot {

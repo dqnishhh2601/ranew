@@ -15,12 +15,13 @@ export async function GET(req: NextRequest, ctx: { params: Promise<{ id: string 
   if (!UUID.test(id)) return notFound();
   const token = await sessionToken();
   if (!token) return new NextResponse(null, { status: 401, headers: { "Cache-Control": "no-store" } });
-  const thumb = req.nextUrl.searchParams.get("s") === "thumb";
+  const size = req.nextUrl.searchParams.get("s");
   const row = await withUser(token, (tx) =>
-    tx.one<{ object_key: string; thumb_key: string }>("select object_key, thumb_key from public.photos where id = $1 and visibility <> 'removed'", [id]),
+    tx.one<{ object_key: string; thumb_key: string; medium_key: string | null }>(
+      "select object_key, thumb_key, medium_key from public.photos where id = $1 and visibility <> 'removed'", [id]),
   );
   if (!row) return notFound(); // not yours to see, or not there: indistinguishable on purpose
-  const data = await getObject(thumb ? row.thumb_key : row.object_key);
+  const data = await getObject(size === "thumb" ? row.thumb_key : size === "medium" ? row.medium_key ?? row.object_key : row.object_key);
   if (!data) return notFound();
   const etag = `"${createHash("sha1").update(data).digest("base64url")}"`;
   const headers = {

@@ -37,13 +37,14 @@ export async function POST(req: Request) {
       throw new AppError("invalid", "A person may be visible in this photo, so it can't be shared. Crop them out or choose another photo.");
     }
     const id = randomUUID();
-    const objectKey = newKey("p"), thumbKey = newKey("t");
+    const objectKey = newKey("p"), thumbKey = newKey("t"), mediumKey = newKey("m");
     await putObject(objectKey, img.full);
     await putObject(thumbKey, img.thumb);
+    await putObject(mediumKey, img.medium);
     try {
       await asUser(async (tx) => {
         await createPhoto(tx, {
-          id, catId: catId.data, purpose: "feed", visibility: "private", isReference: false, objectKey, thumbKey,
+          id, catId: catId.data, purpose: "feed", visibility: "private", isReference: false, objectKey, thumbKey, mediumKey,
           width: img.width, height: img.height, bytes: img.full.length, reviewedByOwner: false, expiresAt: new Date(Date.now() + 60 * 60_000),
         });
         // only a photo with exactly one detected cat can later serve as a matching reference
@@ -52,6 +53,7 @@ export async function POST(req: Request) {
     } catch (e) {
       await deleteObject(objectKey);
       await deleteObject(thumbKey);
+      await deleteObject(mediumKey);
       throw e;
     }
     return json({

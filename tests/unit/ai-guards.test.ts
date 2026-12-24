@@ -57,7 +57,7 @@ afterAll(async () => {
 const CATS = [{ id: "c1", name: "Mochi", aliases: [] as string[] }, { id: "c2", name: "Oreo", aliases: [] }];
 const NOW = { y: 2026, m: 12, d: 20, h: 12, min: 0 };
 const rules = (text: string) => parseSmartLog(text, CATS, NOW);
-const status = (over: Partial<CatStatus>): CatStatus => ({ status: "needs_care", reasons: ["no_feed_today"], daysSinceSeen: 0, fedToday: false, ...over });
+const status = (over: Partial<CatStatus>): CatStatus => ({ status: "needs_care", needsHelp: true, reasons: ["no_feed_today"], notes: [], daysSinceSeen: 0, fedToday: false, ...over });
 const cat = (id: string, name: string, s: Partial<CatStatus>) => ({ id, name, status: status(s) }) as unknown as CatWithStatus;
 const TODAY_CATS = [cat("a", "Mochi", {}), cat("b", "Oreo", { status: "not_seen", reasons: ["not_seen"], daysSinceSeen: 4 }), cat("c", "Kopi", { reasons: ["follow_up_open"] })];
 const today = { cats: TODAY_CATS, attention: [TODAY_CATS[2], TODAY_CATS[1], TODAY_CATS[0]], revision: 7 };

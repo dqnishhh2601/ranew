@@ -1,74 +1,96 @@
 @import "tailwindcss";
-@import "@fontsource-variable/fraunces/wght.css";
-@import "@fontsource-variable/figtree/wght.css";
+@import "@fontsource-variable/bricolage-grotesque/wght.css";
 
-/* Ranew — a warm neighbourhood field guide.
-   Cream surfaces, apricot accents, dark cocoa type, a deeper orange for primary actions and a
-   restrained sage for "all fine". Every text/background pair below meets WCAG AA (see docs/evidence/accessibility.md). */
+/* Ranew • Yishun. Warm paper, ink type, one terracotta action per view, red only where a cat needs a check.
+   Park green and water belong to the map. Measured contrast for every pair is in docs/design/critique-before.md
+   and docs/evidence/accessibility.md. The older token names (cream, cocoa, ember…) are kept as aliases onto
+   the same palette so every screen shares one set of colours. */
+/* Side-by-side layout: desktop, and phones held sideways (where a stacked layout would leave no room for the map). */
+@custom-variant wide {
+  @media (min-width: 64rem) { @slot; }
+  @media (orientation: landscape) and (max-height: 540px) and (min-width: 560px) { @slot; }
+}
+/* Short portrait screens: drop secondary chrome while a sheet is open. */
+@custom-variant short {
+  @media (max-height: 660px) and (orientation: portrait) { @slot; }
+}
+
 @theme {
+  --color-paper: #fffaf2;
+  --color-ink: #302720;
+  --color-terracotta: #a43f20;      /* primary action; white text 6.3:1 */
+  --color-terracotta-deep: #8a3319; /* pressed */
+  --color-apricot: #ffd4ae;         /* selection tint, always with ink text */
+  --color-park: #c8ddbb;
+  --color-water: #bbdde4;
+  --color-urgent: #b42318;          /* needs-help badge (white on it 6.6:1) and error text */
+  --color-muted: #665347;           /* secondary text: 7.0:1 on paper */
+  --color-line: #877262;            /* control borders: 4.4:1 on paper, 3.1:1 or better on every tint */
+  --color-hairline: #e6d9c5;        /* list separators (decorative) */
+
   --color-cream-50: #fffaf2;
-  --color-cream-100: #fbf2e3;
-  --color-cream-200: #f3e5cd;
-  --color-cream-300: #e7d3b3;
-  --color-apricot-100: #fde6cf;
-  --color-apricot-200: #fbd0a8;
-  --color-apricot-300: #f6b47c;
-  --color-apricot-400: #ee9755;
-  --color-ember-600: #b8480f; /* primary action: white text 5.5:1 */
-  --color-ember-700: #983a0b;
-  --color-ember-800: #7a2e08;
-  --color-cocoa-500: #7a5a48; /* secondary text on cream 5.6:1 */
-  --color-cocoa-700: #55392b;
-  --color-cocoa-900: #33211a; /* body text on cream 14:1 */
-  --color-sage-100: #e3ecdf;
-  --color-sage-200: #cbdbc6;
-  --color-sage-700: #3d5a40; /* on sage-100 6.0:1 */
-  --color-dusk-100: #e9e4ee;
-  --color-dusk-700: #4a4168; /* "not seen": on dusk-100 7.4:1 */
-  --color-alert-100: #fbe3dc;
-  --color-alert-700: #9a2a1b; /* on alert-100 6.3:1 */
+  --color-cream-100: #f8efe0;
+  --color-cream-200: #efe2cc;
+  --color-cream-300: #e6d9c5;
+  --color-apricot-100: #ffe8d2;
+  --color-apricot-200: #ffd4ae;
+  --color-apricot-300: #f4b787;
+  --color-apricot-400: #c97a45;
+  --color-ember-600: #a43f20;
+  --color-ember-700: #8a3319;
+  --color-ember-800: #6f2812;
+  --color-cocoa-500: #665347;
+  --color-cocoa-700: #4a3b31;
+  --color-cocoa-900: #302720;
+  --color-sage-100: #e4eedd;
+  --color-sage-200: #c8ddbb;
+  --color-sage-700: #35542f;
+  --color-dusk-100: #ddeef2;
+  --color-dusk-700: #2c4f59;
+  --color-alert-100: #fce4e0;
+  --color-alert-700: #b42318;
 
-  --font-display: "Fraunces Variable", ui-serif, Georgia, serif;
-  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
 
-  --radius-card: 1.25rem;
-  --shadow-card: 0 1px 0 rgb(51 33 26 / 0.04), 0 6px 18px -10px rgb(51 33 26 / 0.25);
+  --radius-card: 1rem;
+  /* Elevation is reserved for things that float over the map: the sheet and the map controls. */
+  --shadow-card: 0 0 0 1px rgb(48 39 32 / 0.06);
+  --shadow-float: 0 1px 2px rgb(48 39 32 / 0.16), 0 8px 24px -8px rgb(48 39 32 / 0.28);
 }
 
 :root {
   color-scheme: light;
+  /* One shared height for whatever is fixed to the bottom of the screen, so nothing hides behind it. */
+  --nav-h: calc(4rem + env(safe-area-inset-bottom));
 }
 
 html {
-  background: var(--color-cream-50);
+  background: var(--color-paper);
   -webkit-text-size-adjust: 100%;
   scroll-padding-bottom: 9rem;
 }
 
 body {
-  color: var(--color-cocoa-900);
+  color: var(--color-ink);
   font-family: var(--font-sans);
   font-size: 1rem;
   line-height: 1.5;
-  /* faint paper grain: two soft radial washes, no images */
-  background:
-    radial-gradient(1200px 500px at 110% -10%, rgb(251 208 168 / 0.28), transparent 60%),
-    radial-gradient(900px 420px at -20% 0%, rgb(227 236 223 / 0.5), transparent 55%),
-    var(--color-cream-50);
-  background-attachment: fixed;
+  background: var(--color-paper);
   min-height: 100dvh;
 }
 
 h1, h2, h3, .font-display {
   font-family: var(--font-display);
-  font-variation-settings: "opsz" 48;
-  letter-spacing: -0.01em;
+  font-variation-settings: "opsz" 24, "wdth" 92;
+  letter-spacing: -0.012em;
 }
 
-/* Visible focus everywhere, including on cream and on photos. */
+/* Focus: an ink ring with a paper gap, so it reads on paper, tints, photos and the terracotta button alike. */
 :focus-visible {
-  outline: 3px solid var(--color-ember-600);
+  outline: 3px solid var(--color-ink);
   outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--color-paper);
   border-radius: 0.5rem;
 }
 
@@ -87,14 +109,7 @@ input, select, textarea {
   padding-top: env(safe-area-inset-top);
 }
 
-/* A dotted "field guide" rule used under section headings. */
-.rule-dots {
-  background-image: radial-gradient(var(--color-cream-300) 1.2px, transparent 1.3px);
-  background-size: 8px 8px;
-  background-repeat: repeat-x;
-  background-position: left center;
-  height: 8px;
-}
+.tabular { font-variant-numeric: tabular-nums; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

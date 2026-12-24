@@ -11,9 +11,10 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const viewer = await requireMember();
   const rev = (await withUser(await sessionToken(), revision)) ?? 0;
   return (
-    <div className="mx-auto flex w-full max-w-6xl">
+    <div className="flex w-full">
       <Nav neighbourhood={viewer.membership.neighbourhoodName} />
-      <main id="main" tabIndex={-1} className="outline-none safe-top mx-auto w-full min-w-0 max-w-2xl px-4 pb-36 pt-5 sm:px-6 lg:pb-16 lg:pt-8">
+      {/* Ordinary pages are a padded reading column. A page that marks its root data-bleed (the map) takes the whole area. */}
+      <main id="main" tabIndex={-1} className="outline-none mx-auto w-full min-w-0 max-w-2xl px-4 pb-28 pt-[calc(1.25rem+env(safe-area-inset-top))] has-[[data-bleed]]:max-w-none has-[[data-bleed]]:p-0 sm:px-6 lg:pb-16 lg:pt-8">
         {children}
       </main>
       <LiveRefresh initialRevision={rev} initialDay={localDateKey(new Date(), viewer.membership.timeZone)} />

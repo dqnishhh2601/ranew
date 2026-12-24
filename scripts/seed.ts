@@ -38,7 +38,8 @@ async function main() {
         console.warn(`[seed] image encoder unavailable (${(e as Error).message}); photos will be seeded without embeddings`);
       }
     }
-    await seedDemo(database, { embed, log: (m) => console.log(`[seed] ${m}`) });
+    const hour = process.env.DEMO_FEED_CHECK_HOUR;
+    await seedDemo(database, { embed, feedCheckHour: hour ? Number(hour) : undefined, log: (m) => console.log(`[seed] ${m}`) });
     if (dirty && cacheFile) writeFileSync(cacheFile, JSON.stringify(cache));
   } finally {
     await local?.stop();

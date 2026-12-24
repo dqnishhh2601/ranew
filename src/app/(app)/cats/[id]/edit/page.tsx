@@ -3,12 +3,12 @@ import { CatForm } from "@/components/CatForm";
 import { Notice, PageTitle } from "@/components/ui";
 import { withUser } from "@/server/db";
 import { getCat, listZones } from "@/server/domain/cats";
-import { requireMember, sessionToken } from "@/web/session";
+import { requireCaretaker, sessionToken } from "@/web/session";
 
 export const metadata = { title: "Edit cat" };
 
 export default async function EditCatPage({ params }: { params: Promise<{ id: string }> }) {
-  const viewer = await requireMember();
+  const viewer = await requireCaretaker("cat");
   const { id } = await params;
   const data = await withUser(await sessionToken(), async (tx) => ({ cat: await getCat(tx, id, new Date()).catch(() => null), zones: await listZones(tx) }));
   if (!data.cat || data.cat.state !== "active") notFound();

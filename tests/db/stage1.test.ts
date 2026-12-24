@@ -11,7 +11,7 @@ import { catHistory, correctLog, logCare, logRevisions, recentActivity, recentSi
 import { seedDemo } from "../../scripts/lib/seed-demo";
 import { closeAdmin, expectCode, uuid } from "../helpers";
 
-const CFG = { timeZone: "Asia/Singapore", notSeenHours: 72 };
+const CFG = { timeZone: "Asia/Singapore", notSeenHours: 72, feedCheckHour: 0 };
 let cats: Record<string, string>;
 let nid: string;
 const t: Record<string, string> = {};
@@ -28,7 +28,7 @@ async function statuses(token: string, now = new Date()) {
 }
 
 beforeAll(async () => {
-  const seeded = await seedDemo("ranew_test", { withPhotos: false });
+  const seeded = await seedDemo(process.env.RANEW_TEST_DB ?? "ranew_test", { withPhotos: false });
   cats = seeded.cats;
   nid = seeded.neighbourhoodId;
   for (const p of ["aisha", "ben", "chitra", "devi", "mei", "omar"]) t[p] = (await demoSignIn(p)).token;

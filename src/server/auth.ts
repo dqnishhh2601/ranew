@@ -90,9 +90,32 @@ export function demoEnabled(): boolean {
   return process.env.DEMO_MODE === "1";
 }
 
+/**
+ * One-tap sign-in as a named demo persona (including moderators). This is a testing aid for the team and the
+ * automated tests, reachable only at /demo-accounts and only when DEMO_PERSONA_LOGIN=1. It is off by default,
+ * so a public demo never offers a button that grants privileges: visitors use the guest session instead.
+ */
+export function personaLoginEnabled(): boolean {
+  return demoEnabled() && process.env.DEMO_PERSONA_LOGIN === "1";
+}
+
+/**
+ * Guest: a server-issued, expiring identity confined by the database to the fictional Yishun data, with a
+ * private sandbox for practice logs. Nothing a guest does is visible to anyone else or ever becomes a real record.
+ */
+export async function guestSignIn(): Promise<Session> {
+  if (!demoEnabled()) throw new AppError("forbidden", "Guest access is switched off here.");
+  const token = newToken();
+  const ttl = Math.min(48, Math.max(1, Number(process.env.GUEST_TTL_HOURS ?? 6)));
+  const maxLive = Math.max(1, Number(process.env.GUEST_MAX_LIVE ?? 300));
+  const row = await withAuth((tx) => tx.one<{ exp: Date | null }>("select auth.create_guest($1, $2, $3) as exp", [sha256(token), ttl, maxLive]));
+  if (!row?.exp) throw new AppError("unavailable", "The demo is busy or not loaded right now. Try again in a few minutes.");
+  return { token, expiresAt: row.exp };
+}
+
 /** Demo sign-in goes through the same session machinery; it only works for seeded is_demo accounts. */
 export async function demoSignIn(personaKey: string): Promise<Session> {
-  if (!demoEnabled()) throw new AppError("forbidden", "The demo is switched off here.");
+  if (!personaLoginEnabled()) throw new AppError("forbidden", "The demo is switched off here.");
   const persona = DEMO_PERSONAS.find((p) => p.key === personaKey);
   if (!persona) throw new AppError("invalid", "Unknown demo account.");
   const row = await withAuth((tx) => tx.one<{ id: string | null }>("select auth.demo_user($1) as id", [persona.email]));

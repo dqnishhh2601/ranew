@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ChevronRight, Mic, PlusCircle, ScanSearch, SquarePen } from "lucide-react";
 import { PageTitle } from "@/components/ui";
-import { requireMember } from "@/web/session";
+import { requireCaretaker } from "@/web/session";
 
 export const metadata = { title: "Add" };
 
@@ -13,7 +13,7 @@ const OPTIONS = [
 ];
 
 export default async function AddPage() {
-  await requireMember();
+  await requireCaretaker("identify");
   return (
     <>
       <PageTitle title="Add">What would you like to do?</PageTitle>

@@ -7,12 +7,12 @@ import { EVENT_TYPES, type EventType } from "@/lib/types";
 import { withUser } from "@/server/db";
 import { getCat } from "@/server/domain/cats";
 import { recentSimilar } from "@/server/domain/logs";
-import { requireMember, sessionToken } from "@/web/session";
+import { requireCaretaker, sessionToken } from "@/web/session";
 
 export const metadata = { title: "Log care" };
 
 export default async function LogCarePage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ action?: string }> }) {
-  const viewer = await requireMember();
+  const viewer = await requireCaretaker("log");
   const { id } = await params;
   const { action } = await searchParams;
   const now = new Date();

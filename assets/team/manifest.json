@@ -1,0 +1,104 @@
+{
+  "note": "Photographs supplied by the team for the Yishun demo. Files are identified by content hash, never by upload name. Only the processed masters next to this file are stored in the repository: cropped, with identifying details removed, re-encoded without metadata. The unprocessed originals stay outside version control. The profile associations are fictional: nothing here says these animals are strays, live in Yishun, are lost or have a medical condition.",
+  "rights": "Supplied by the team in the build conversation on 2026-12-24. The team must confirm it holds reuse rights before any public release; until then these are for the private demo only.",
+  "originals_dir": ".data/team-originals",
+  "items": [
+    {
+      "id": "ginger",
+      "content": "Resting ginger cat lying on a corridor floor behind dark bars",
+      "sha256": "b0493148327aa10268658793c13b9396a49ab2be8e433d15a0105b38d5b71ce0",
+      "demo_cat": "Ginger",
+      "master": {
+        "left": 150,
+        "top": 700,
+        "width": 1356,
+        "height": 760
+      },
+      "obscure": [],
+      "focal": {
+        "avatar": {
+          "x": 0.232,
+          "y": 0.54,
+          "size": 0.52
+        },
+        "card": {
+          "x": 0.46,
+          "y": 0.52
+        }
+      },
+      "hero": {
+        "left": 0,
+        "top": 640,
+        "width": 1506,
+        "height": 847
+      },
+      "review": "No people, text, tags or unit numbers visible. Corridor wall and floor only."
+    },
+    {
+      "id": "oreo",
+      "content": "Fluffy black-and-white long-haired cat sitting on a tiled floor, wearing a tag",
+      "sha256": "96f9888ebcb1ea27fc9f3e0a559a2ab059d4f7c71d59c0b11f58a8db05cbfdbc",
+      "demo_cat": "Oreo",
+      "master": {
+        "left": 250,
+        "top": 290,
+        "width": 460,
+        "height": 660
+      },
+      "obscure": [
+        {
+          "what": "collar tag",
+          "cx": 458,
+          "cy": 630,
+          "rx": 34,
+          "ry": 52,
+          "clone_dx": 62,
+          "clone_dy": 6
+        }
+      ],
+      "focal": {
+        "avatar": {
+          "x": 0.417,
+          "y": 0.285,
+          "size": 0.66
+        },
+        "card": {
+          "x": 0.44,
+          "y": 0.36
+        }
+      },
+      "review": "Collar tag painted over with neighbouring fur. Crop removes most of the dark clothing at the left edge; no face, text or address visible."
+    },
+    {
+      "id": "kopi",
+      "content": "Brown tabby lying on the grey floor of a lift",
+      "sha256": "b1462feaea1439b17acb63b6960709998931681412eabb591004c2e6b62191a0",
+      "demo_cat": "Kopi",
+      "master": {
+        "left": 380,
+        "top": 640,
+        "width": 520,
+        "height": 390
+      },
+      "obscure": [],
+      "focal": {
+        "avatar": {
+          "x": 0.442,
+          "y": 0.667,
+          "size": 0.52
+        },
+        "card": {
+          "x": 0.5,
+          "y": 0.6
+        }
+      },
+      "review": "Crop keeps only the floor covering: lift buttons, handrails, doors and tactile paving are excluded. The animal is small in the frame (about 260 px long), so this photo is shown at small and medium sizes only."
+    },
+    {
+      "id": "sketch",
+      "content": "Hand-drawn notebook sketch: a strip of named portraits beside a map outline",
+      "sha256": "0a7c8e93a6a5103015892e9ed2ef023436df02bf0b666c923b3b73459572fe9f",
+      "use": "Layout reference only. Not used as a photo, background, model input or literal map."
+    }
+  ]
+}

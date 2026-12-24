@@ -8,14 +8,58 @@ export const MAX_UPLOAD_BYTES = 8 * 1024 * 1024;
 const MAX_PIXELS = 40_000_000;
 const ALLOWED = new Set(["jpeg", "png", "webp"]);
 
+/** Editable crop centres, one per purpose, as fractions of the stored image. `size` is the avatar's side as a fraction of the shorter edge. */
+export interface Focal {
+  avatar: { x: number; y: number; size: number };
+  card?: { x: number; y: number };
+}
+
 export interface SanitisedImage {
   full: Buffer;
+  /** Uncropped mid-size copy for cards and profile headers on phones. */
+  medium: Buffer;
+  /** Small square: cut around the avatar focal point when there is one, otherwise around the most salient area. */
   thumb: Buffer;
   width: number;
   height: number;
 }
 
-export async function sanitiseImage(input: Buffer, opts: { maxEdge?: number; thumbEdge?: number } = {}): Promise<SanitisedImage> {
+const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+
+export function parseFocal(v: unknown): Focal | null {
+  const f = v as Focal | null;
+  const ok = (n: unknown, lo: number, hi: number) => typeof n === "number" && Number.isFinite(n) && n >= lo && n <= hi;
+  if (!f || typeof f !== "object" || !f.avatar || !ok(f.avatar.x, 0, 1) || !ok(f.avatar.y, 0, 1) || !ok(f.avatar.size, 0.1, 1)) return null;
+  const card = f.card && ok(f.card.x, 0, 1) && ok(f.card.y, 0, 1) ? { x: f.card.x, y: f.card.y } : undefined;
+  return { avatar: { x: f.avatar.x, y: f.avatar.y, size: f.avatar.size }, ...(card ? { card } : {}) };
+}
+
+/** The square region an avatar focal point selects, kept inside the image. */
+export function avatarBox(width: number, height: number, focal: Focal): { left: number; top: number; width: number; height: number } {
+  const side = Math.max(32, Math.min(width, height, Math.round(focal.avatar.size * Math.min(width, height))));
+  return {
+    left: clamp(Math.round(focal.avatar.x * width - side / 2), 0, width - side),
+    top: clamp(Math.round(focal.avatar.y * height - side / 2), 0, height - side),
+    width: side,
+    height: side,
+  };
+}
+
+/** Rebuilds the small square derivative from an already-sanitised image (used when someone adjusts a crop). */
+export async function makeThumb(full: Buffer, focal: Focal | null, edge = 480): Promise<Buffer> {
+  const base = sharp(full, { limitInputPixels: MAX_PIXELS });
+  if (focal) {
+    const meta = await base.metadata();
+    return base
+      .extract(avatarBox(meta.width!, meta.height!, focal))
+      .resize({ width: edge, height: edge, fit: "cover", withoutEnlargement: true })
+      .jpeg({ quality: 80, mozjpeg: true })
+      .toBuffer();
+  }
+  return base.resize({ width: edge, height: edge, fit: "cover", position: "attention" }).jpeg({ quality: 76, mozjpeg: true }).toBuffer();
+}
+
+export async function sanitiseImage(input: Buffer, opts: { maxEdge?: number; thumbEdge?: number; focal?: Focal | null } = {}): Promise<SanitisedImage> {
   if (!input.length) throw new AppError("invalid", "That file is empty.");
   if (input.length > MAX_UPLOAD_BYTES) throw new AppError("invalid", "That photo is larger than 8 MB. Try a smaller one.");
   let meta: Metadata;
@@ -35,12 +79,12 @@ export async function sanitiseImage(input: Buffer, opts: { maxEdge?: number; thu
       .resize({ width: opts.maxEdge ?? 1600, height: opts.maxEdge ?? 1600, fit: "inside", withoutEnlargement: true })
       .jpeg({ quality: 82, mozjpeg: true })
       .toBuffer({ resolveWithObject: true });
-    const thumb = await base
-      .clone()
-      .resize({ width: opts.thumbEdge ?? 480, height: opts.thumbEdge ?? 480, fit: "cover", position: "attention" })
-      .jpeg({ quality: 76, mozjpeg: true })
+    const medium = await sharp(full)
+      .resize({ width: 800, height: 800, fit: "inside", withoutEnlargement: true })
+      .jpeg({ quality: 78, mozjpeg: true })
       .toBuffer();
-    return { full, thumb, width: info.width, height: info.height };
+    const thumb = await makeThumb(full, opts.focal ?? null, opts.thumbEdge ?? 480);
+    return { full, medium, thumb, width: info.width, height: info.height };
   } catch {
     throw new AppError("invalid", "We couldn't process that photo. Try another one.");
   }

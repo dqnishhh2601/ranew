@@ -3,7 +3,8 @@ import { loadEnv } from "../scripts/lib/env";
 import { recreate } from "../scripts/lib/dbadmin";
 import { startLocalPostgres, type LocalPg } from "../scripts/lib/pg-local";
 
-export const TEST_DB = "ranew_test";
+// RANEW_TEST_DB lets two test runs work side by side on the same local server without sharing a database.
+export const TEST_DB = process.env.RANEW_TEST_DB ?? "ranew_test";
 let local: LocalPg | null = null;
 
 export async function setup() {

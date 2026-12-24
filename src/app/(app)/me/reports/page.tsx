@@ -4,12 +4,12 @@ import { EmptyState, LinkButton, PageTitle } from "@/components/ui";
 import { formatWhen } from "@/lib/time";
 import { withUser } from "@/server/db";
 import { myReports } from "@/server/domain/reports";
-import { requireMember, sessionToken } from "@/web/session";
+import { requireCaretaker, sessionToken } from "@/web/session";
 
 export const metadata = { title: "My reports" };
 
 export default async function MyReportsPage() {
-  const viewer = await requireMember();
+  const viewer = await requireCaretaker("report");
   const now = new Date();
   const reports = await withUser(await sessionToken(), (tx) => myReports(tx));
   return (

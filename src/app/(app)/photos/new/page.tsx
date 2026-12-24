@@ -2,12 +2,12 @@ import { PhotoShare } from "@/components/PhotoShare";
 import { EmptyState, LinkButton, PageTitle } from "@/components/ui";
 import { withUser } from "@/server/db";
 import { listCats } from "@/server/domain/cats";
-import { requireMember, sessionToken } from "@/web/session";
+import { requireCaretaker, sessionToken } from "@/web/session";
 
 export const metadata = { title: "Share a photo" };
 
 export default async function NewPhotoPage({ searchParams }: { searchParams: Promise<{ cat?: string }> }) {
-  await requireMember();
+  await requireCaretaker("photo");
   const sp = await searchParams;
   const cats = await withUser(await sessionToken(), (tx) => listCats(tx, new Date()));
   return (

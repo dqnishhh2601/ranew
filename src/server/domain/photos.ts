@@ -1,6 +1,7 @@
 import { AppError } from "@/lib/errors";
 import type { PhotoItem } from "@/lib/types";
 import type { Tx } from "../db";
+import type { Focal } from "../images";
 
 type Row = {
   id: string; cat_id: string | null; cat_name: string | null; owner_id: string; owner_name: string | null; caption: string | null;
@@ -54,6 +55,8 @@ export interface NewPhoto {
   isReference: boolean;
   objectKey: string;
   thumbKey: string;
+  mediumKey?: string | null;
+  focal?: Focal | null;
   width: number;
   height: number;
   bytes: number;
@@ -63,13 +66,18 @@ export interface NewPhoto {
   expiresAt?: Date | null;
 }
 
+export type StoredKeys = { object_key: string; thumb_key: string; medium_key: string | null };
+/** Every stored object behind a photo row, so removal deletes all derivatives. */
+export const storedKeys = (r: StoredKeys): string[] => [r.object_key, r.thumb_key, ...(r.medium_key ? [r.medium_key] : [])];
+
 export async function createPhoto(tx: Tx, p: NewPhoto): Promise<void> {
   await tx.exec(
     `insert into public.photos (id, neighbourhood_id, owner_id, cat_id, purpose, visibility, is_reference, object_key, thumb_key,
-                                width, height, bytes, caption, caption_source, reviewed_by_owner, expires_at)
-     values ($1, app.nid(), app.uid(), $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)`,
+                                width, height, bytes, caption, caption_source, reviewed_by_owner, expires_at, medium_key, focal)
+     values ($1, app.nid(), app.uid(), $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16)`,
     [p.id, p.catId, p.purpose, p.visibility, p.isReference, p.objectKey, p.thumbKey, p.width, p.height, p.bytes,
-     p.caption?.trim() || null, p.caption?.trim() ? p.captionSource ?? "manual" : null, p.reviewedByOwner, p.expiresAt ?? null],
+     p.caption?.trim() || null, p.caption?.trim() ? p.captionSource ?? "manual" : null, p.reviewedByOwner, p.expiresAt ?? null,
+     p.mediumKey ?? null, p.focal ? JSON.stringify(p.focal) : null],
   );
 }
 
@@ -89,12 +97,12 @@ export async function setLike(tx: Tx, photoId: string, liked: boolean): Promise<
 
 /** Owner removal. Returns storage keys so the caller can delete the objects straight away. */
 export async function removeOwnPhoto(tx: Tx, photoId: string): Promise<string[]> {
-  const row = await tx.one<{ object_key: string; thumb_key: string }>(
-    "update public.photos set visibility = 'removed' where id = $1 and owner_id = app.uid() and visibility <> 'removed' returning object_key, thumb_key",
+  const row = await tx.one<StoredKeys>(
+    "update public.photos set visibility = 'removed' where id = $1 and owner_id = app.uid() and visibility <> 'removed' returning object_key, thumb_key, medium_key",
     [photoId],
   );
   if (!row) throw new AppError("not_found", "That photo isn't yours to remove, or it is already gone.");
-  return [row.object_key, row.thumb_key];
+  return storedKeys(row);
 }
 
 export async function flagPhoto(tx: Tx, photoId: string, reason: string): Promise<void> {
@@ -117,8 +125,8 @@ export async function heldPhotos(tx: Tx): Promise<(PhotoItem & { flags: { reason
 
 export async function moderatePhoto(tx: Tx, photoId: string, action: "restore" | "remove", reason: string): Promise<string[]> {
   const keys = action === "remove"
-    ? await tx.one<{ object_key: string; thumb_key: string }>("select object_key, thumb_key from public.photos where id = $1", [photoId])
+    ? await tx.one<StoredKeys>("select object_key, thumb_key, medium_key from public.photos where id = $1", [photoId])
     : null;
   await tx.exec("select api.moderate_photo($1, $2, $3)", [photoId, action, reason]);
-  return keys ? [keys.object_key, keys.thumb_key] : [];
+  return keys ? storedKeys(keys) : [];
 }

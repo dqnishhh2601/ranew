@@ -4,12 +4,12 @@ import { PageTitle } from "@/components/ui";
 import { bioFacts } from "@/server/ai/bio";
 import { withUser } from "@/server/db";
 import { getCat } from "@/server/domain/cats";
-import { requireMember, sessionToken } from "@/web/session";
+import { requireCaretaker, sessionToken } from "@/web/session";
 
 export const metadata = { title: "Character bio" };
 
 export default async function BioPage({ params }: { params: Promise<{ id: string }> }) {
-  const viewer = await requireMember();
+  const viewer = await requireCaretaker("cat");
   const { id } = await params;
   const cat = await withUser(await sessionToken(), (tx) => getCat(tx, id, new Date()).catch(() => null));
   if (!cat) notFound();

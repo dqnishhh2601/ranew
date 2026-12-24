@@ -5,7 +5,7 @@ import { randomUUID } from "node:crypto";
 import { mkdir, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 
-const KEY_RE = /^(p|t|e)\/[0-9a-f]{2}\/[0-9a-f-]{36}\.jpg$/;
+const KEY_RE = /^(p|t|m|e)\/[0-9a-f]{2}\/[0-9a-f-]{36}\.jpg$/;
 
 function root(): string {
   return path.resolve(process.cwd(), process.env.STORAGE_DIR ?? ".data/storage");
@@ -16,7 +16,7 @@ function resolveKey(key: string): string {
   return path.join(root(), ...key.split("/"));
 }
 
-export type ObjectKind = "p" | "t" | "e"; // photo, thumbnail, evidence
+export type ObjectKind = "p" | "t" | "m" | "e"; // photo, thumbnail, medium copy, evidence
 
 export function newKey(kind: ObjectKind): string {
   const id = randomUUID();
