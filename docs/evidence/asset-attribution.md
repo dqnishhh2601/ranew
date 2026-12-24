@@ -2,7 +2,47 @@
 
 Nothing here was purchased. Licences are as stated by each source at download time (23–24 December 2026); they were not independently verified beyond reading the source's own metadata.
 
-## Photographs
+## Added for the Yishun release
+
+### The team's three photographs: rights NOT yet confirmed
+
+Three photographs supplied by the team are the only pictures of the demo cats Ginger, Oreo and Kopi, and one of
+them is the picture on the welcome screen.
+
+| Demo cat | What the photograph shows | Where the processed copy is |
+|---|---|---|
+| Ginger | A ginger cat lying on a corridor floor behind bars | `assets/team/`, `public/entry/` (welcome picture) |
+| Oreo | A long-haired black-and-white cat sitting on a tiled floor, wearing a tag | `assets/team/` |
+| Kopi | A brown tabby crouching on a lift floor | `assets/team/` |
+
+- **Before any public release the team must confirm who took each photograph and that it may be published.**
+  Nothing has been published. Until that is confirmed they are for the private demo only
+  (`assets/team/manifest.json`, field `rights`).
+- Only processed copies are in the repository: cropped, re-encoded, with no EXIF, XMP or IPTC
+  (`npm run verify`, step "photos", checks this). The unprocessed originals are kept outside version control.
+- Crops keep the tag's text and the lift's fittings out of the small sizes. Crop positions per use (avatar,
+  card, hero) are in the manifest.
+- The names and care histories are fictional. Nothing in the app or this repository says these animals are
+  strays, live in Yishun, are lost or have a medical condition.
+- A fourth image, a hand-drawn sketch, was used only as a layout reference. It is not in the repository.
+- The stock folders `assets/cats/known/{ginger,oreo,kopi}` show **different animals** and are no longer
+  enrolled for those names. They are used only as "a cat that is not in the neighbourhood" in tests.
+
+### Map
+
+`public/map/yishun.json` is a simplified drawing built offline by `scripts/map/build-yishun.ts` from an
+OpenStreetMap extract (Overpass API, data as of 24 December 2026). © OpenStreetMap contributors, Open Database
+Licence 1.0. The credit "© OpenStreetMap" is on the map at all times. No map tiles, keys or third-party map
+services are used when the app runs.
+
+### Recognition test data (not in this repository)
+
+Cat Individual Images, collected by Tzu-Yuan Lin and published on Kaggle by KUAN-TING (`timost1234`), CC BY 4.0
+as declared by the uploader. Used only to measure photo matching. No photograph from it is stored or
+redistributed here; `docs/evidence/reid/dataset-and-licence.md` has the details and the caveat that part of it
+was collected from social media.
+
+## Photographs (stock, from the original build)
 
 79 photographs of cats (and three non-cat or multi-cat "negative" images) from Wikimedia Commons, used as the demo gallery and as the evaluation fixture. The full per-file table — title, author, licence, source URL — is in [`assets/cats/ATTRIBUTION.md`](../../assets/cats/ATTRIBUTION.md), and the machine-readable copy is `assets/cats/manifest.json`.
 
@@ -36,7 +76,7 @@ Weights are fetched by `npm run models:pull` into `.models/` (git-ignored) and a
 
 | Asset | Source | Licence |
 |---|---|---|
-| Fraunces (display), Figtree (text) | `@fontsource-variable/*` npm packages, self-hosted — no request to a font CDN | SIL Open Font License 1.1 |
+| Bricolage Grotesque (headings). Body text uses the device's own system font | `@fontsource-variable/bricolage-grotesque` npm package, self-hosted — no request to a font CDN | SIL Open Font License 1.1 |
 | Icons, including the cat outline used as the app mark | `lucide-react` | ISC |
 
 ## Test fixtures made for this project

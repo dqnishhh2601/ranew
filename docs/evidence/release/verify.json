@@ -1,0 +1,109 @@
+{
+  "verdict": "FAILED",
+  "commit": "9ba34de",
+  "uncommittedChanges": false,
+  "ranAt": "2026-12-24T16:35:23.482Z",
+  "node": "v24.20.0",
+  "platform": "win32-x64",
+  "note": "Run on the development laptop. Nothing here was run on ARM64 or on Oracle Cloud.",
+  "steps": [
+    {
+      "id": "types",
+      "what": "TypeScript, strict",
+      "command": "npx tsc --noEmit",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 37
+    },
+    {
+      "id": "lint",
+      "what": "ESLint, no warnings allowed",
+      "command": "npx eslint src e2e scripts tests worker eval --max-warnings 0",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 72
+    },
+    {
+      "id": "unit",
+      "what": "Unit tests (status rules, map maths, image pipeline, AI guards, Fieldbook rules, cost calculator, load statistics)",
+      "command": "npx vitest run -c vitest.pure.config.mts tests/unit --reporter=json --outputFile=.data/verify/unit.json",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 19,
+      "passed": 225,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "id": "db",
+      "what": "Database tests through the runtime role (permissions, guest sandbox, map payload, Fieldbook, reports, merge)",
+      "command": "npx vitest run tests/db --reporter=json --outputFile=.data/verify/db.json",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 131,
+      "passed": 136,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "id": "photos",
+      "what": "Team photo masters exist and carry no EXIF, XMP or IPTC",
+      "command": "npx tsx scripts/ingest-team-photos.ts --check",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 4
+    },
+    {
+      "id": "map",
+      "what": "Map drawing is present, attributed and holds no cat data",
+      "command": "npx tsx scripts/map/check.ts",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 3
+    },
+    {
+      "id": "reid",
+      "what": "Recognition release test: frozen split, thresholds and gates re-checked from the recorded results",
+      "command": "npx tsx eval/reid/tools/check-gates.ts",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 4
+    },
+    {
+      "id": "build",
+      "what": "Production build",
+      "command": "npx next build",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 80
+    },
+    {
+      "id": "bundle",
+      "what": "No secrets or server-only code in what the browser receives",
+      "command": "npx tsx scripts/scan-bundle.ts",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 4
+    },
+    {
+      "id": "e2e",
+      "what": "Browser tests, Chromium then WebKit, against the production build with a freshly seeded database",
+      "command": "npx playwright test",
+      "status": "failed",
+      "exit": 1,
+      "seconds": 669,
+      "passed": 77,
+      "failed": 1,
+      "skipped": 7,
+      "note": "7 test(s) were skipped; a skipped test is not a pass"
+    },
+    {
+      "id": "checklist",
+      "what": "docs/release-checklist.md: every row marked Passed names tests that ran and passed, and its evidence files exist",
+      "command": "npx tsx scripts/check-checklist.ts",
+      "status": "failed",
+      "exit": 1,
+      "seconds": 6
+    }
+  ]
+}

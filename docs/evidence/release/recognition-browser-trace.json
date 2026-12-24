@@ -15,11 +15,11 @@
         "model": "dinov2-small.fp32.cls.catcrop-v3",
         "dims": 384,
         "scope": "own-neighbourhood",
-        "referencesInScope": 14,
+        "referencesInScope": 15,
         "referencesPerCat": 3,
         "referencesCompared": 12,
-        "catsCompared": 6,
-        "inferenceMs": 2092,
+        "catsCompared": 5,
+        "inferenceMs": 10330,
         "compareMs": 5
       }
     },
@@ -30,18 +30,18 @@
       "shownAsPossibleMatch": [],
       "shownAsSimilarLookingNotAMatch": [
         "Mochi",
-        "Oreo",
-        "Pepper"
+        "Ginger",
+        "Oreo"
       ],
       "trace": {
         "model": "dinov2-small.fp32.cls.catcrop-v3",
         "dims": 384,
         "scope": "own-neighbourhood",
-        "referencesInScope": 14,
+        "referencesInScope": 15,
         "referencesPerCat": 3,
         "referencesCompared": 12,
-        "catsCompared": 6,
-        "inferenceMs": 2540,
+        "catsCompared": 5,
+        "inferenceMs": 2720,
         "compareMs": 5
       }
     },
@@ -53,18 +53,18 @@
       "shownAsSimilarLookingNotAMatch": [
         "Pepper",
         "Kaya",
-        "Kopi"
+        "Oreo"
       ],
       "trace": {
         "model": "dinov2-small.fp32.cls.catcrop-v3",
         "dims": 384,
         "scope": "own-neighbourhood",
-        "referencesInScope": 14,
+        "referencesInScope": 15,
         "referencesPerCat": 3,
         "referencesCompared": 12,
-        "catsCompared": 6,
-        "inferenceMs": 2330,
-        "compareMs": 10
+        "catsCompared": 5,
+        "inferenceMs": 2359,
+        "compareMs": 5
       }
     },
     {
@@ -81,12 +81,12 @@
         "model": "dinov2-small.fp32.cls.catcrop-v3",
         "dims": 384,
         "scope": "own-neighbourhood",
-        "referencesInScope": 15,
+        "referencesInScope": 16,
         "referencesPerCat": 3,
         "referencesCompared": 13,
-        "catsCompared": 7,
-        "inferenceMs": 2177,
-        "compareMs": 5
+        "catsCompared": 6,
+        "inferenceMs": 2954,
+        "compareMs": 12
       }
     },
     {
@@ -97,18 +97,18 @@
       "shownAsSimilarLookingNotAMatch": [
         "Pepper",
         "Kaya",
-        "Kopi"
+        "Oreo"
       ],
       "trace": {
         "model": "dinov2-small.fp32.cls.catcrop-v3",
         "dims": 384,
         "scope": "own-neighbourhood",
-        "referencesInScope": 14,
+        "referencesInScope": 15,
         "referencesPerCat": 3,
         "referencesCompared": 12,
-        "catsCompared": 6,
-        "inferenceMs": 1363,
-        "compareMs": 4
+        "catsCompared": 5,
+        "inferenceMs": 4000,
+        "compareMs": 6
       }
     }
   ]

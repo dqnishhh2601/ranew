@@ -82,6 +82,8 @@ for (const line of rows) {
   count[status] = (count[status] ?? 0) + 1;
 
   for (const m of line.matchAll(/`((?:docs|eval|e2e|tests|scripts|deploy|src|db|assets|public|worker)\/[^`*?]+)`/g)) {
+    // `npm run verify` writes its own summary after this check, so on a first run that one file is not there yet
+    if (stepsSoFar !== undefined && m[1] === "docs/evidence/release/verify.json") continue;
     if (!existsSync(path.join(ROOT, m[1]))) problems.push(`${id}: points at ${m[1]}, which does not exist`);
   }
 

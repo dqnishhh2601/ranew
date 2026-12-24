@@ -108,12 +108,14 @@ export function HomeScreen({ data, variant }: { data: HomeData; variant: HomeVar
       className="wide:grid wide:h-[calc(100dvh-var(--nav-h))] wide:min-h-0 wide:grid-cols-[minmax(0,1fr)_23rem] wide:grid-rows-[auto_auto_minmax(0,1fr)] wide:pb-0 flex min-h-dvh flex-col bg-paper pb-[var(--nav-h)] lg:h-dvh">
       {/* On a short phone a cat's sheet needs the room: the page header steps aside until the sheet is closed
           (the sheet names the cat and carries "Demo data"), so the map keeps enough height to show the chosen portrait. */}
-      <header className={cx("safe-top wide:col-start-2 wide:row-start-1 flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 px-4 pb-1.5 pt-2", sheetOpen && "short:hidden")}>
+      <header className={cx("safe-top wide:col-start-2 wide:row-start-1 flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 px-4 pb-1.5 pt-2", sheetOpen && "short:sr-only")}>
         <div className="min-w-[7rem] flex-1">
           <h1 className="font-display text-[1.75rem] font-extrabold leading-none text-ink">{data.neighbourhood}</h1>
           {data.isDemo ? <p className="mt-0.5 text-sm text-muted">Demo data{data.isGuest ? " · Guest" : ""}</p> : null}
         </div>
-        <div role="group" aria-label="Show cats as" className="flex shrink-0 rounded-xl border border-line p-0.5">
+        {/* On the shortest phones the header steps aside while a sheet is open. The page title stays available to
+            screen readers; the switch is removed entirely so that focus never lands on something invisible. */}
+        <div role="group" aria-label="Show cats as" className={cx("flex shrink-0 rounded-xl border border-line p-0.5", sheetOpen && "short:hidden")}>
           {(["map", "list"] as const).map((v) => (
             <button key={v} type="button" aria-pressed={view === v} onClick={() => go({ view: v === "list" ? "list" : null }, "replace")}
               className={cx("min-h-12 min-w-14 rounded-[0.6rem] px-3 text-base font-semibold", view === v ? "bg-ink text-paper" : "text-ink hover:bg-cream-100")}>

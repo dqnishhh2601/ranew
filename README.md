@@ -29,7 +29,7 @@ Requirements: Node 24 (the only version it was built and tested on), npm, and a 
 ```bash
 npm install
 npm run setup          # writes local secrets, starts a bundled PostgreSQL, applies the migrations
-npm run models:pull    # one-off, about 1 GB: the four local models
+npm run models:pull    # one-off, about 1 GB: the four local models. `npm run models:pull -- embed detect asr` skips the language model (about 190 MB)
 npm run db:seed        # loads the fictional demo neighbourhood (uses the models to index the demo photos)
 npm run dev            # http://localhost:3000  (app + database + inference worker)
 ```

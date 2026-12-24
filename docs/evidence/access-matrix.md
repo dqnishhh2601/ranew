@@ -2,6 +2,19 @@
 
 Source of truth: `db/migrations/0001_tables.sql` (tables), `0002_security.sql` (roles, row-level security, column grants, triggers), `0003_api.sql` and `0004_metrics.sql` (the only functions that perform privileged changes). Every rule below is enforced in PostgreSQL, not only in the web code, and is exercised with ordinary user credentials in `tests/db/stage1.test.ts` and `tests/db/stage3.test.ts`.
 
+## Added for the Yishun release
+
+Migrations `0006` (map and guest), `0007` (Fieldbook), `0008` (guest Identify examples) and `0009` (reference
+cap) add to what is below. The tests named here are in `tests/db/` and run through the runtime role.
+
+| Who | Can | Cannot |
+|---|---|---|
+| **Guest** (one tap, no account; server-issued, expires, holds no membership) | Read the fictional Yishun demo: map by zone, cat profiles, feed. Save practice care logs that only that guest sees and that are deleted with the guest. Run Identify on three prepared example photos | Upload anything, report, attach evidence, add or edit a cat, like, flag, moderate, see exact spots, see another guest's practice logs, write anything another person sees, store an embedding. Refused by the database, not only by the screens (`guest.test.ts`) |
+| **Any signed-in member** | See each cat's broad zone only: the map payload carries zone ids and names and no coordinate, even for a verified caretaker | Hide a cat or zone from the map (moderators only, with a reason, audited) |
+| **Photo owner, the person who added the cat, or a moderator** | Set a portrait crop | Anyone else, a guest, or another neighbourhood's moderator is refused (`recognition.test.ts`) |
+| **Matching** (`api.match_refs`) | Returns ids and scores for approved references in the caller's own neighbourhood, at most three per cat, one encoder version | Never returns a vector; nobody can read stored vectors directly |
+| **Fieldbook** | A member sees only their own cards. Only a moderator posts a request; only a different person can approve an answer | No direct write to any Fieldbook table by the runtime role; nobody approves their own answer; no Fieldbook table has a column for a place, a coordinate or a report (`fieldbook.test.ts`) |
+
 ## Database roles
 
 | Role | Used by | Can do |

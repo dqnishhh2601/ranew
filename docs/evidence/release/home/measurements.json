@@ -1,15 +1,5 @@
 {
-  "taps": {
-    "guest entry": 1,
-    "identify from a primary tab": 1,
-    "marker to last feeding": 1,
-    "selected cat to saved sighting": 2,
-    "selected cat to saved feed": 2,
-    "report form from Home": 1,
-    "report form about a chosen cat": 2,
-    "variation B: steps from the first cat to Pepper": 5,
-    "variation A: taps to reach Pepper from the strip": 1
-  },
+  "taps": {},
   "collapsed (kept variation)": {
     "viewport": {
       "width": 412,
@@ -18,19 +8,5 @@
     "mapHeight": 545,
     "stripHeight": 91,
     "sheetHeight": 80
-  },
-  "selected (kept variation)": {
-    "mapHeight": 340,
-    "sheetHeight": 285
-  },
-  "variation B": {
-    "collapsed": {
-      "mapHeight": 636,
-      "sheetHeight": 80
-    },
-    "selected": {
-      "mapHeight": 358,
-      "sheetHeight": 357
-    }
   }
 }
