@@ -56,7 +56,7 @@ flagged a person in 2 (not checked by eye whether a person is actually present).
 
 **Latency** (per photo, CPU): similarity only — median 2.0 s; detect + crop + embed — median **6.4 s**, 90th
 percentile 10.6 s, worst 16.9 s. In the browser test the whole Identify request on a held-out photo of Kopi
-took {{E2E_IDENTIFY}}.
+took 29.8 s from choosing the photo to seeing "Kopi" as a possible match (one attempt; the machine was short of memory).
 
 **What this does and does not show.**
 
@@ -130,7 +130,11 @@ result**; the AI in that flow is the voice transcription below.
 | Path | Transcript | Word errors | Time |
 |---|---|---|---|
 | File straight to the model, 4 runs | "Fedmachi half a can. She is limping." (all four) | 2 of 8 words | 6.8 s including model load, then 4.4–5.8 s |
-| Through the browser's recorder to the app | {{E2E_VOICE}} | | |
+| Through the browser's recorder to the app (final run) | heard "Fedmachi half again. She is limping." → shown as "Fed Mochi half again. She is limping." with the notice | 4 of 8 as heard; 2 of 8 after the name correction | 18 s for the whole test, one attempt |
+
+Through the browser the amount was also mis-heard ("half a can" → "half again"), which the file run did not
+show: same recording, different audio path, different errors. The draft made from that transcript had the right
+cat (Mochi) but the person would have to put the amount in by hand.
 
 The model has never heard the name "Mochi" and writes something that sounds like it. That breaks the sentence
 for the rules (no cat, no "fed"). **Change made because of this:** voice transcripts — not typed text — are
@@ -167,6 +171,9 @@ passed the check; otherwise the labelled plain version was shown.
 | | 120 s | 3 of 6 | 0 | 3 | 39.1 s | 56.0 s |
 | Photo caption | 15 s (app) | **2 of 6** | 0 | 4 | 3.8 s | 4.8 s |
 | | 60 s | 2 of 6 | 0 | 4 | 23.6 s | 25.5 s |
+
+The longer-limit rows are slower for report wording and captions; the two halves ran one after the other on a
+shared machine and the cause was not investigated. The counts did not change.
 
 **The three runs, because the numbers moved for stated reasons:**
 
@@ -216,21 +223,47 @@ The script performs each task both ways in the real app, starting from Home, and
 characters until the server has saved the log. **No person was timed.** This compares effort in interactions,
 not speed, accuracy or preference.
 
-{{COMPARE_TABLE}}
+| Task | Sentence used for smart entry | Buttons: taps / characters typed | Smart entry, typed: taps / characters | Smart entry, by voice: taps (counted, not performed) | Rule draft time |
+|---|---|---|---|---|---|
+| Feed one cat | "Fed Kaya half a can" | 6 / 0 | 6 / 19 † | 7 | 136 ms |
+| Leave food, cat not seen | "Left food for Oreo but didn't see him" | 6 / 0 | 5 / 37 | 6 | 119 ms |
+| Feed, and flag a limp for follow-up | "Fed Mochi half a can, she's limping" | 10 / 7 | 6 / 35 | 7 | 139 ms |
+| Two actions (groomed + water) | "Brushed Ginger and gave her water" | 7 / 0 | 6 / 33 † | 7 | 288 ms |
+| **All four** | | **29 / 7** | **23 / 124** | **27** | |
 
-**Reading it.** Buttons need no typing and are never wrong about what was tapped. Typed smart entry trades
-taps for typing a sentence; by voice it is a similar number of taps with no typing, at the cost of waiting for
-the transcript and checking it. Smart entry's real advantage in this build is the combined case — one sentence
-that carries an action, an amount and a concern — where buttons need the follow-up form filled in. Whether any
-of this is faster or less error-prone for real people is a hypothesis for the pilot.
+† The sentence did not say whether the cat was seen, so the draft asked and the script answered with one more tap
+(included). The 7 characters under buttons are the word "limping" typed into the follow-up note. Every count
+starts at Home and ends when the server has saved the log. The voice column is the typed flow's taps with the
+typing replaced by Speak and Stop; it was computed, and it assumes the transcript needs no correction — which
+section 3 shows is not a safe assumption.
+
+**Reading it.** Across the four tasks, buttons took 29 taps and 7 typed characters; typed smart entry took
+23 taps and 124 characters. Smart entry clearly saves taps only on the combined task (feed + concern: 6 against 10);
+on the others the difference is one tap or none, and there is a sentence to type. So for a single feeding, buttons are
+less effort and cannot mis-read anything. Smart entry earns its place when one sentence carries an action, an
+amount and a concern — and by voice, where there is nothing to type. Whether any of this is faster or less
+error-prone for real people is a hypothesis for the pilot.
 
 ---
 
 ## 6. What the browser tests observed with the real models
 
-From the final run ([`e2e-summary.json`](e2e-summary.json)); one run, on a busy machine.
+From the final run ([`e2e-summary.json`](e2e-summary.json)): 48 of 48 passed, one run, on a machine short of memory.
 
-{{E2E_OBSERVED}}
+| Feature | What happened in the final run | Earlier full run, same day |
+|---|---|---|
+| Identify, held-out photo of Kopi | "Kopi" offered as a possible match; first attempt | Same |
+| Identify, photo with no cat | "No cat found"; first attempt | Same (in one earlier run under load it needed a retry) |
+| Voice note | Transcribed on the first attempt; name corrected with a notice; amount mis-heard (see §3) | "Fedmachi half a can. She is limping." — no correction existed yet |
+| Daily summary | **Model's order used**, labelled as such | Fallback: standard order |
+| Character bio (Pepper) | **Model's text used**: "Pepper is a grey cat with white paws. Pepper likes quiet corners and comes out at dusk." | Fallback: draft discarded for the word "she" |
+| Photo caption ideas (Kaya) | **Fallback**: two standard-wording suggestions | Same |
+| Report wording | **Model's text used**: "At about 8pm I saw someone throw a stone at the grey cat near the benches." | Same |
+
+Each of these tests passes whether the model's text or the labelled fallback appears, because both are designed
+behaviour; the test records which one it saw, and this table is that record. **A passing test is not a claim
+that the model's output was used.** The two columns differ for the summary and the bio: the same feature on the
+same day gave the model's text in one run and the fallback in the other.
 
 ---
 

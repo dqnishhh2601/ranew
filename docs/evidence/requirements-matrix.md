@@ -147,7 +147,7 @@ Test references: `db1` = `tests/db/stage1.test.ts`, `db3` = `tests/db/stage3.tes
 | Review as four personas; five biggest issues fixed and retested | [`review.md`](review.md) | Done |
 | Visual pass at 320/390/430/tablet/desktop; Chromium and WebKit | e2e4, screenshots; WebKit subset | See `accessibility.md` |
 | Physical-device testing | — | **Not done** — emulation only |
-| Clean install | Fresh clone of the repository → `npm ci` → setup → migrate + seed → typecheck → tests; see `test-results.md` | {{CLEAN_INSTALL_STATUS}} |
+| Clean install | Fresh clone of the repository → `npm ci` → setup → migrate + seed → typecheck → tests; see `test-results.md` | Done — all steps exited 0; the model files were reused rather than downloaded again, and the browser suite was not re-run in the clone |
 | Migration + seed from an empty database | Every e2e run and every `npm test` run builds its database from the migrations | Done |
 | Lint, typecheck, unit, integration, RLS, storage, e2e, accessibility, production build | `test-results.md` | Done |
 | Production build smoke test | The e2e suite runs against `next build` + `next start` | Done |

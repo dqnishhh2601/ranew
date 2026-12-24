@@ -41,7 +41,7 @@ Sign in with one of the demo buttons:
 | **Mei** | Moderator and verified | Moderation, verification, merge |
 | Chitra, Devi, Omar | Unverified member; moderator who is *not* verified; moderator of a *different* neighbourhood | Permission edges (under "More demo roles") |
 
-`npm run demo:reset` puts the demo back to its starting state (only when `DEMO_MODE=1`, and only demo neighbourhoods). A two-minute walkthrough is in [`docs/demo-sequence.md`](docs/demo-sequence.md).
+`npm run demo:reset` puts the demo back to its starting state (only when `DEMO_MODE=1`, and only demo neighbourhoods). A timed walkthrough (2 min 50 s) is in [`docs/demo-sequence.md`](docs/demo-sequence.md).
 
 Without the models the app still works: every AI feature falls back to its manual path and says so. `AI_PROVIDER=off` forces that.
 
