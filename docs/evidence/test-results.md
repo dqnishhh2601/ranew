@@ -1,5 +1,34 @@
 # Test results
 
+## Yishun release: last full run (25 December 2026)
+
+`npm run verify` on commit `178f43a`, development laptop (Windows 11, x64, Node 24), result **PASSED**. The
+machine-readable record is `docs/evidence/release/verify.json`; per-test outcomes are in
+`docs/evidence/e2e-summary.json`.
+
+| Step | Result |
+|---|---|
+| Types, lint | no errors, no warnings |
+| Unit tests | 225 passed, 0 failed, 0 skipped |
+| Database tests through the runtime role | 136 passed, 0 failed, 0 skipped |
+| Team photo and map asset checks | passed |
+| Recognition record check | passed. **This means the record is consistent and the app claims no more than was measured; the recognition targets themselves were missed** (`docs/evidence/reid/report.md`) |
+| Production build, bundle scan for secrets and server code | passed |
+| Browser tests on the production build with real local models | 85 passed, 0 failed, 0 skipped, no retries: 78 in Chromium (Pixel 7 profile), 7 in WebKit (iPhone 14 profile) |
+| Release checklist check | 94 rows: 82 Passed, 1 Experimental, 6 Unverified, 5 Blocked, 0 Failed |
+
+The run before this one failed, and is worth recording: one Chromium test failed at 320 px wide (the page title
+had been removed while a sheet was open), so the seven WebKit tests did not run, and the checklist check
+reported nine rows as unproven. The title was restored for screen readers and the whole command was run again.
+
+Run separately: core flows with `FIELDBOOK=0` (43 passed, plus a check that the game was really off), and a
+10-visitor, 10-minute load test (`docs/evidence/release/infra/loadtest-local-x64/loadtest.md`).
+
+Not run for this release: a clean install from a fresh checkout, the optional writing-help browser pass
+(`AI_WRITING=1`), anything on a phone, on ARM64 or on a hosted server, and anything with real users.
+
+## Original build (kept as written)
+
 What was actually run on the final code, on 24 December 2026, on one Windows 11 development laptop (12 logical
 cores, 16 GB, shared with other programs that were using most of the memory). Nothing here was run on a
 phone, on a hosted server or by another person.

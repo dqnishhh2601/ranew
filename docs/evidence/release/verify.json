@@ -1,8 +1,8 @@
 {
-  "verdict": "FAILED",
-  "commit": "9ba34de",
+  "verdict": "PASSED",
+  "commit": "178f43a",
   "uncommittedChanges": false,
-  "ranAt": "2026-12-24T16:35:23.482Z",
+  "ranAt": "2026-12-24T16:59:15.505Z",
   "node": "v24.20.0",
   "platform": "win32-x64",
   "note": "Run on the development laptop. Nothing here was run on ARM64 or on Oracle Cloud.",
@@ -13,7 +13,7 @@
       "command": "npx tsc --noEmit",
       "status": "passed",
       "exit": 0,
-      "seconds": 37
+      "seconds": 12
     },
     {
       "id": "lint",
@@ -21,7 +21,7 @@
       "command": "npx eslint src e2e scripts tests worker eval --max-warnings 0",
       "status": "passed",
       "exit": 0,
-      "seconds": 72
+      "seconds": 67
     },
     {
       "id": "unit",
@@ -29,7 +29,7 @@
       "command": "npx vitest run -c vitest.pure.config.mts tests/unit --reporter=json --outputFile=.data/verify/unit.json",
       "status": "passed",
       "exit": 0,
-      "seconds": 19,
+      "seconds": 22,
       "passed": 225,
       "failed": 0,
       "skipped": 0
@@ -40,7 +40,7 @@
       "command": "npx vitest run tests/db --reporter=json --outputFile=.data/verify/db.json",
       "status": "passed",
       "exit": 0,
-      "seconds": 131,
+      "seconds": 114,
       "passed": 136,
       "failed": 0,
       "skipped": 0
@@ -59,7 +59,7 @@
       "command": "npx tsx scripts/map/check.ts",
       "status": "passed",
       "exit": 0,
-      "seconds": 3
+      "seconds": 5
     },
     {
       "id": "reid",
@@ -67,7 +67,7 @@
       "command": "npx tsx eval/reid/tools/check-gates.ts",
       "status": "passed",
       "exit": 0,
-      "seconds": 4
+      "seconds": 9
     },
     {
       "id": "build",
@@ -75,7 +75,7 @@
       "command": "npx next build",
       "status": "passed",
       "exit": 0,
-      "seconds": 80
+      "seconds": 67
     },
     {
       "id": "bundle",
@@ -83,26 +83,25 @@
       "command": "npx tsx scripts/scan-bundle.ts",
       "status": "passed",
       "exit": 0,
-      "seconds": 4
+      "seconds": 6
     },
     {
       "id": "e2e",
       "what": "Browser tests, Chromium then WebKit, against the production build with a freshly seeded database",
       "command": "npx playwright test",
-      "status": "failed",
-      "exit": 1,
-      "seconds": 669,
-      "passed": 77,
-      "failed": 1,
-      "skipped": 7,
-      "note": "7 test(s) were skipped; a skipped test is not a pass"
+      "status": "passed",
+      "exit": 0,
+      "seconds": 859,
+      "passed": 85,
+      "failed": 0,
+      "skipped": 0
     },
     {
       "id": "checklist",
       "what": "docs/release-checklist.md: every row marked Passed names tests that ran and passed, and its evidence files exist",
       "command": "npx tsx scripts/check-checklist.ts",
-      "status": "failed",
-      "exit": 1,
+      "status": "passed",
+      "exit": 0,
       "seconds": 6
     }
   ]

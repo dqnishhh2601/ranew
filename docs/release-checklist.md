@@ -27,6 +27,61 @@ INCOMPLETE, never as a pass. The result of the last run, with counts and the com
 - Everything here ran on a Windows x64 development laptop with fictional data. Nothing ran on ARM64, on Oracle
   Cloud, on a real phone, or with real users. Browser results are desktop Chromium and WebKit emulating phones.
 
+## Status at a glance
+
+"Implemented locally" means built, running and tested on a development laptop with fictional data. It does not
+mean deployed, and it does not mean tried by real users.
+
+| Area | Status | What that rests on | Evidence |
+|---|---|---|---|
+| Visual redesign, map-first Home | **Implemented locally** | Two working Home compositions compared; browser tests at 320, 360, 390 and 430 px, landscape, tablet and desktop, doubled text, a 40-character name, in Chromium and WebKit. No real person has tested it | Sections 1 to 4; `docs/design/home-decision.md`; `docs/evidence/release/home`; `docs/evidence/release/final` |
+| Core workflows (entry, guest, care log, follow-ups, photos, reports, moderation) | **Implemented locally** | Browser tests with two and three sessions; database tests through the least-privileged role | Sections 1, 2, 4 and 8; `docs/evidence/access-matrix.md` |
+| Real inference on a new upload | **Implemented locally** | A browser sends fresh bytes; the reply names the encoder and the answer follows the reference set | R-A3; `docs/evidence/release/recognition-browser-trace.json` |
+| Retrieval quality on unseen cats | **Experimental. Not validated** | Tested once on a held-out public set: three of four targets missed for the shipped settings (17 of 73 known cats offered their true match; 10 of 93 unknown cats wrongly offered one) | R-A9; section 9; `docs/evidence/reid/report.md` |
+| Ranew Fieldbook | **Implemented locally** | Database tests of every rule (stamps, review by a different person, corrections, switch, opt-out) and two-session browser tests. Its effect on behaviour is untested; the pilot is a plan | Section 6; `docs/fieldbook.md` |
+| Privacy | **Implemented locally** | No coordinate in the map payload, no device location, reports confined to reporter and moderators, metadata stripped from every stored photo, guests confined by the database | R-M2, R-M3, R-M9, R-P4, R-E5, R-A14 |
+| Cost eligibility (Oracle Always Free) | **Calculator implemented; tenancy not checked** | The preflight aborts over 1,500 OCPU-hours, 9,000 GB-hours or 200 GB and on anything unknown. It has only seen worked examples, never a real tenancy | R-O1, R-O7; `docs/evidence/release/infra/oracle-limits.md` |
+| ARM64 runtime | **Unverified** | Every native dependency publishes a linux-arm64 build. Nothing was installed or run on ARM64 | R-O3; `docs/evidence/release/infra/arm64-audit.md` |
+| Live HTTPS | **Blocked. Not deployed** | No Oracle account or permission to create resources was available to this build. There is no live URL | R-O6; `docs/deploy-oracle.md` |
+
+## Evidence index
+
+| Looking for | Open |
+|---|---|
+| The last verification run: steps, counts, commit | `docs/evidence/release/verify.json` |
+| Every browser test and its outcome | `docs/evidence/e2e-summary.json` |
+| Home: compositions A and B, decision, measurements | `docs/design/home-decision.md`, `docs/evidence/release/home` |
+| Before and after, 390 px | `docs/evidence/release/before/390`, `docs/evidence/screenshots/390` |
+| Final screens at 320 and 430 px in two engines | `docs/evidence/release/final` |
+| The second critique and the five defects fixed | `docs/evidence/review.md` |
+| Recognition: dataset, split, freeze, results, limits, recommendation | `docs/evidence/reid` |
+| What is a model, what is a rule, what a person decides | `docs/evidence/release/ai-and-moderation.md` |
+| Fieldbook rules, tests, pilot plan | `docs/fieldbook.md`, `docs/evidence/release/fieldbook` |
+| Who can read and write what | `docs/evidence/access-matrix.md` |
+| Load test, Oracle limits, ARM64 audit, preflight examples | `docs/evidence/release/infra` |
+| Deployment runbook (not yet executed) | `docs/deploy-oracle.md`, `deploy/oracle` |
+| Photographs, map data, models, fonts and their licences | `docs/evidence/asset-attribution.md` |
+| What is still open | `docs/evidence/unresolved-risks.md` |
+| Human test protocol (not yet run) | `docs/design/human-test-protocol.md` |
+| The 150-second walkthrough | `docs/demo-sequence.md` |
+
+## From a fresh checkout
+
+Node 24 and npm; Windows 11 is the only system this was run on. No accounts, keys or Docker.
+
+```
+npm install
+npm run setup          # local secrets, bundled PostgreSQL, migrations
+npm run models:pull    # one-off download of the local models
+npm run db:seed        # the fictional Yishun record
+npm run dev            # http://localhost:3000, then "Continue as guest"
+npm run verify         # everything in this checklist that a machine can check
+```
+
+`npm run verify` needs the models (the browser tests use real inference) and takes about 25 minutes on the
+laptop it was written on. It ends with PASSED, FAILED or INCOMPLETE and a count per step. The fresh-checkout
+path was last exercised end to end for the previous release, not for this commit (R-X6).
+
 ## 1. Entry, guest demo, wording
 
 | ID | Requirement | Route · files | Check | Actual result | Evidence | Status |

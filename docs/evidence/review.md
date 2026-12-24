@@ -47,7 +47,8 @@ shows only its icon and count; the selected marker is drawn above the caption an
 above and below it for the badge and the name.
 *Re-tested:* "final screens at 320 and 430 in this browser engine" (checks the portrait is at least 99% on
 screen and that nothing lies on top of its centre), in Chromium and WebKit; "Home holds at 320".
-*Cost:* on that phone the Map / List switch is hidden until the sheet is closed.
+*Cost:* on that phone the Map / List switch is hidden until the sheet is closed. The page title stays in place
+for screen readers (the first attempt removed it altogether, which the 320 px layout test caught).
 
 **4. The verification command did not prove what the documents said (engineer).** Eleven AI-guard unit tests
 failed on a clean run: they assumed writing help was on, which stopped being the default in this release, and

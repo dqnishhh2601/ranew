@@ -1,5 +1,31 @@
 # Fieldbook: what was tested, and what was not
 
+## After integration (25 December 2026, commit 178f43a)
+
+The section below this one was written before the Fieldbook was wired into the app, when the browser spec had
+not been run. Since then it has been integrated and run. These are the current results, from `npm run verify`
+(`docs/evidence/release/verify.json`):
+
+| Suite | Result |
+| --- | --- |
+| Unit tests, whole suite (Fieldbook rules, wording and static screen checks among them) | 225 passed, 0 failed |
+| Database tests, whole suite (Fieldbook: stamps, review, corrections, switch, opt-out, cost) | 136 passed, 0 failed |
+| Browser spec `e2e/06-fieldbook.spec.ts`, production build, Chromium | 7 passed, 0 failed: weekly list; two people and a separate reviewer; a moderator cannot pick up their own request; first hello stamps once; hiding it for one member; guest sample; reduced motion |
+| The reduced-motion test again in WebKit | passed |
+| Core flows with `FIELDBOOK=0` (separate run, Chromium) | 43 passed, 0 failed, plus `e2e/09-game-off.spec.ts` confirming the game was off (`game-off-run.json`) |
+
+Pictures from that browser run are next to this file (`first-hello-stamp-390.png`, `card-met-390.png`,
+`card-helping-hand-390.png`, `card-waiting-for-review-390.png`, `card-neighbourhood-friend-390.png`,
+`review-answers-390.png`, `guest-sample-390.png`).
+
+Two things changed during integration and are reflected in the tests: the demo seed now loads the Fieldbook
+demo data itself, and the first-hello browser test picks a cat the person has not met rather than assuming one.
+
+Still not done: offline card state, a notice when an answer is reviewed, bundle-size and browser-memory
+measurements for the Fieldbook screens, and the pilot (a plan only; no participant data exists).
+
+## Before integration (kept as written)
+
 Recorded on 24 December 2026 against the working tree, on a Windows development machine that was at 100%
 CPU from other jobs for the whole session. No real participant data is involved anywhere: every person and
 cat below is a test fixture or part of the fictional demo.
