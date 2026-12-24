@@ -18,10 +18,10 @@ Ordered by how much they matter to a real neighbourhood. Nothing here is hidden 
 
 | Area | Limit |
 |---|---|
-| Identify | Exploratory evaluation on 79 photos of 6 "known" cats. Thresholds were chosen on the same photos they are reported on. Lookalike cats are suggested as candidates in about a quarter of cases, and in one run a lookalike scored higher than a genuine photo of the right cat. The detector misses the cat in about 1 photo in 15 (the person can override). Not evaluated: night photos, phone-camera motion blur, kittens growing up, large galleries. |
-| Language model features (summary order, bio, captions, report wording, smart-log second opinion) | The model is small (0.5 B parameters) and runs on CPU. On the development laptop it often exceeds its time budget or produces text that the grounding check rejects, so **the labelled fallback is what a user will see much of the time**. Measured rates are in `model-evaluation.md`. A faster machine or a larger model would change this; neither was tested. |
-| Voice notes | Tested with one synthetic voice in a quiet recording. Whisper can produce text from silence or noise; a silence check rejects very quiet clips but not noise. English only. |
-| Smart-log rules | English only, written by the developer, evaluated on phrases the developer wrote. 40 phrases is a small sample. Unusual phrasing will fall through to "nothing understood", which is safe but unhelpful. |
+| Identify | Exploratory evaluation on 79 photos (6 "known" cats). Thresholds were chosen on the same photos they are reported on. A cat from outside the neighbourhood still got a suggestion in 7 of 35 cases (6 of 25 lookalikes). The detector found no cat in 5 of 76 single-cat photos (the person can override). Under load one request exceeded its time limit and had to be retried. Not evaluated: night photos, phone-camera blur, kittens growing up, two similar cats in one neighbourhood, more than six cats. |
+| Language model features (bio, captions, report wording, summary order) | The model is small (0.5 B parameters) and runs on CPU. Its text is shown only when every content word traces back to the supplied facts, so **the labelled plain version is what a user sees about half the time for bios and report wording, and most of the time for captions** (measured rates in `model-evaluation.md`). The check is lexical: it catches added words, not every change of meaning. Two allowances were tuned on the evaluation outputs themselves (field-name words in bios; three posture words in captions). |
+| Voice notes | Tested with one synthetic voice in a quiet recording, where the model got the cat's name wrong. A correction snaps near-misses onto the neighbourhood's own cat names and tells the person; it was written after seeing that one failure and could, rarely, turn an ordinary word into a cat's name (it always says when it has). After a restart the first voice note can need a second try while the model loads. No real speakers, accents or street noise were tested. Whisper can produce text from noise; a silence check rejects only very quiet clips. English only. |
+| Smart-log rules | Fixed rules, English only, written by the developer and evaluated on 40 phrases the developer wrote; the 30 later ones were then used to fix the rules, so they are no longer unseen. Still wrong on that set: 1 false action and 5 phrasings not understood (the draft comes back empty). One cat per sentence: "fed everyone" is not understood. A language-model second opinion was measured, made results worse and is switched off (`SMARTLOG_ASSIST=0`). |
 | Shared-text guard | Pattern-based. It blocks obvious phone numbers, emails, links, coordinates, unit numbers and accusation words, and it will both miss creative phrasing and occasionally block innocent text (a cat named after a street, say). |
 | Person detection in photos | A small detector. It misses small, partial or distant people. The owner's "I checked this photo" confirmation and one-flag-hides are the real safeguards. |
 | Flag-to-hide | Any member can hide any photo with one flag until a moderator looks. Flags are attributed and audited, but there is no automatic limit on a person who abuses this beyond the rate limit. |
@@ -32,7 +32,15 @@ Ordered by how much they matter to a real neighbourhood. Nothing here is hidden 
 | Rate limits | Per person, in the database. No IP-level limiting or bot protection in front of sign-up. |
 | Session security | HttpOnly, SameSite=Lax cookie; same-origin check on every mutating route. No second factor. `COOKIE_SECURE` must be switched on behind HTTPS. |
 | Accessibility | Automated axe scan and scripted checks only (see `accessibility.md`). No screen-reader session with a real user, no testing with voice control or switch access. |
-| Unclean shutdown | Stopping the dev process on Windows kills the bundled PostgreSQL without a clean shutdown. It recovers automatically on the next start (tested repeatedly, unintentionally), but this is not how a production database should be run. |
+| Unclean shutdown | Force-stopping the dev or test process on Windows kills the bundled PostgreSQL without a clean shutdown and can leave a worker process holding its port. The launcher now recognises that case, clears its own leftover processes and recovers on the next start (this happened for real during the build), but this is not how a production database should be run. |
+
+## Smaller gaps in the product
+
+- **One cat at a time.** A volunteer feeding six cats logs six times; there is no multi-cat entry.
+- **No crop tool.** A photo with a door number in the corner must be retaken. Identify crops to the detected cat automatically, but the person cannot adjust it.
+- **Tests that do not exist.** No automated test for: the offline banner and retry; back-button scroll restoration; the picker shown when a photo has several cats; `npm run demo:reset` and the moderator bootstrap script; the Docker image.
+- **The browser suite retries like a person.** The voice and Identify tests tap "try again" (up to three times) when a model is still loading or the server is busy, and record how many attempts were needed. A pass therefore means "worked within three tries", not "worked first time".
+- **No code licence chosen.** That is for the team.
 
 ## Things deliberately left out
 

@@ -9,7 +9,7 @@ import { grounded, stems } from "@/lib/grounding";
 import { IDENTIFY, rankCandidates } from "@/lib/identify";
 import { parseSmartLog } from "@/lib/smartlog/rules";
 import type { CatStatus } from "@/lib/status";
-import { bioFacts, draftBio, templateBio, validateBio } from "@/server/ai/bio";
+import { bioFacts, draftBio, neutralisePronouns, templateBio, validateBio } from "@/server/ai/bio";
 import { suggestCaptions, templateCaptions, validateCaption } from "@/server/ai/caption";
 import { flaggedWords, neutralDraft, templateNeutral, validateNeutral } from "@/server/ai/reporthelper";
 import { assist, crossCheck } from "@/server/ai/smartlog";
@@ -245,6 +245,25 @@ describe("character bio: approved facts only", () => {
     expect(draft).toMatchObject({ source: "template", fallback: "rejected", model: null });
     expect(draft.rejectedWords.length).toBeGreaterThan(0);
     expect(validateBio(draft.text, "Kopi", facts).ok).toBe(true);
+  });
+
+  it("gendered pronouns the model adds are replaced by the name, never kept, and the draft is still checked", async () => {
+    expect(neutralisePronouns("She is shy. People greet her. Her tail is white, and he keeps his distance.", "Kopi"))
+      .toBe("Kopi is shy. People greet Kopi. Their tail is white, and Kopi keeps their distance.");
+    mode = { kind: "text", text: "Kopi is a brown tabby with a white chin. She is shy with strangers." };
+    const ok = await draftBio(KOPI, 1000);
+    expect(ok.draft.source).toBe("ai");
+    expect(ok.draft.text).toBe("Kopi is a brown tabby with a white chin. Kopi is shy with strangers.");
+    expect(ok.draft.text).not.toMatch(/\b(she|her|he|his|him)\b/i);
+    // the swap does not rescue an invented trait
+    mode = { kind: "text", text: "Kopi is a brown tabby. She adores salmon." };
+    expect((await draftBio(KOPI, 1000)).draft).toMatchObject({ source: "template", fallback: "rejected" });
+    // when a neighbour's note already says "her", the model may say "she" — and may not switch to "he"
+    const noted = bioFacts({ ...KOPI, personalityFacts: ["keeps her distance", "shy with strangers"] });
+    expect(validateBio("Kopi is a brown tabby with a white chin. She keeps her distance and is shy with strangers.", "Kopi", noted).ok).toBe(true);
+    expect(validateBio("Kopi is a brown tabby with a white chin. He keeps his distance.", "Kopi", noted).ok).toBe(false);
+    // field names such as "coat" add no claim
+    expect(validateBio("Kopi has a brown tabby coat with a white chin. Kopi is shy with strangers.", "Kopi", facts).ok).toBe(true);
   });
 
   it("model off or timing out: template draft, labelled", async () => {

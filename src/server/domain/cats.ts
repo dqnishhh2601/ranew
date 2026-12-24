@@ -17,7 +17,10 @@ type SnapRow = {
 // Voided and future-dated events are excluded. Food left without a sighting does not count as seen.
 const SNAPSHOT_SQL = `
   select c.id, c.name, c.aliases, c.coat, c.markings, c.zone_id, z.name as zone_name, c.sterilised,
-         c.portrait_photo_id, c.version, c.age_estimate_years, c.age_as_of, c.personality_facts, c.bio,
+         -- the chosen portrait, or (if it was removed or is held for review) the newest photo still shared for this cat
+         coalesce(c.portrait_photo_id, (select p.id from public.photos p where p.cat_id = c.id and p.visibility = 'neighbourhood'
+                                          order by p.created_at desc limit 1)) as portrait_photo_id,
+         c.version, c.age_estimate_years, c.age_as_of, c.personality_facts, c.bio,
          c.bio_fact_refs, c.created_by, c.state,
          l.last_fed_at, l.last_water_at, l.last_groomed_at, l.last_haircut_at, l.last_seen_at, l.last_vet_at,
          coalesce(f.n, 0)::int as open_follow_ups, lf.last_fed_by

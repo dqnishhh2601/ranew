@@ -1,0 +1,1623 @@
+{
+ "generated_at": "2026-12-24T05:01:31.277Z",
+ "label": "exploratory — developer-written phrases, not field data",
+ "phrases": 40,
+ "llm": "Qwen2.5-0.5B-Instruct q4 (local, CPU)",
+ "hybrid_note": "hybrid = rule draft plus every model offer accepted (worst case); in the app offers are never pre-selected",
+ "scores": {
+  "rules": {
+   "dev": {
+    "n": 10,
+    "actionsExact": 10,
+    "falseActions": 0,
+    "missedActions": 0,
+    "phrasesWithFalse": 0,
+    "cat": 10,
+    "amount": 10,
+    "concern": 10,
+    "seen": 10,
+    "time": 10,
+    "invalid": 0,
+    "ms": []
+   },
+   "heldout": {
+    "n": 30,
+    "actionsExact": 25,
+    "falseActions": 1,
+    "missedActions": 5,
+    "phrasesWithFalse": 1,
+    "cat": 30,
+    "amount": 26,
+    "concern": 30,
+    "seen": 28,
+    "time": 29,
+    "invalid": 0,
+    "ms": []
+   }
+  },
+  "model": {
+   "dev": {
+    "n": 10,
+    "actionsExact": 4,
+    "falseActions": 5,
+    "missedActions": 2,
+    "phrasesWithFalse": 5,
+    "cat": 9,
+    "amount": 0,
+    "concern": 2,
+    "seen": 0,
+    "time": 0,
+    "invalid": 0,
+    "ms": [
+     22608,
+     21631,
+     20509,
+     14274,
+     11664,
+     12186,
+     22660,
+     24908,
+     13782,
+     12054
+    ]
+   },
+   "heldout": {
+    "n": 30,
+    "actionsExact": 7,
+    "falseActions": 21,
+    "missedActions": 14,
+    "phrasesWithFalse": 21,
+    "cat": 28,
+    "amount": 0,
+    "concern": 3,
+    "seen": 0,
+    "time": 0,
+    "invalid": 0,
+    "ms": [
+     8731,
+     8957,
+     7696,
+     8538,
+     8929,
+     6857,
+     8258,
+     8736,
+     7312,
+     7769,
+     9107,
+     7644,
+     7828,
+     6904,
+     7281,
+     12153,
+     7522,
+     8371,
+     8788,
+     9725,
+     11378,
+     11508,
+     8791,
+     9918,
+     17287,
+     16218,
+     17986,
+     10378,
+     7244,
+     8898
+    ]
+   }
+  },
+  "hybrid": {
+   "dev": {
+    "n": 10,
+    "actionsExact": 10,
+    "falseActions": 0,
+    "missedActions": 0,
+    "phrasesWithFalse": 0,
+    "cat": 10,
+    "amount": 10,
+    "concern": 6,
+    "seen": 10,
+    "time": 10,
+    "invalid": 0,
+    "ms": []
+   },
+   "heldout": {
+    "n": 30,
+    "actionsExact": 23,
+    "falseActions": 3,
+    "missedActions": 5,
+    "phrasesWithFalse": 3,
+    "cat": 30,
+    "amount": 26,
+    "concern": 15,
+    "seen": 28,
+    "time": 29,
+    "invalid": 0,
+    "ms": []
+   }
+  }
+ },
+ "latency_ms": {
+  "median": 9107,
+  "p90": 21631,
+  "max": 24908
+ },
+ "detail": [
+  {
+   "set": "dev",
+   "text": "Fed Mochi half a can, she's limping",
+   "expected": {
+    "actions": [
+     "fed"
+    ],
+    "cat": "Mochi"
+   },
+   "rules": {
+    "actions": [
+     "fed"
+    ],
+    "cat": "Mochi",
+    "amount": 0.5,
+    "unit": "can",
+    "concern": true,
+    "seen": true,
+    "time": "now",
+    "offered": []
+   },
+   "model": {
+    "raw": "{\"cat\":\"Mochi\",\"done\":[\"fed\"],\"not_done\":[\"limped\"],\"concern\":\"limping\"}",
+    "parsed": {
+     "actions": [
+      "fed"
+     ],
+     "cat": "Mochi",
+     "concern": true
+    },
+    "ms": 22608
+   },
+   "hybrid": {
+    "offers": [],
+    "concern": null,
+    "dropped": 0
+   }
+  },
+  {
+   "set": "dev",
+   "text": "I didn't feed Mochi",
+   "expected": {
+    "actions": [],
+    "cat": "Mochi"
+   },
+   "rules": {
+    "actions": [],
+    "cat": "Mochi",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": null,
+    "time": "now",
+    "offered": []
+   },
+   "model": {
+    "raw": "{\"cat\":\"Mochi\",\"done\":[\"seen\"],\"not_done\":[\"fed\"],\"concern\":\"didn't feed\"}",
+    "parsed": {
+     "actions": [
+      "seen"
+     ],
+     "cat": "Mochi",
+     "concern": true
+    },
+    "ms": 21631
+   },
+   "hybrid": {
+    "offers": [],
+    "concern": null,
+    "dropped": 2
+   }
+  },
+  {
+   "set": "dev",
+   "text": "Might feed her later",
+   "expected": {
+    "actions": [],
+    "cat": null
+   },
+   "rules": {
+    "actions": [],
+    "cat": null,
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": null,
+    "time": "now",
+    "offered": []
+   },
+   "model": {
+    "raw": "{\"cat\":\"Ginger\",\"done\":[\"fed\"],\"not_done\":[\"seen\"],\"concern\":\"later\"}",
+    "parsed": {
+     "actions": [
+      "fed"
+     ],
+     "cat": "Ginger",
+     "concern": true
+    },
+    "ms": 20509
+   },
+   "hybrid": {
+    "offers": [],
+    "concern": "later",
+    "dropped": 1
+   }
+  },
+  {
+   "set": "dev",
+   "text": "Left food for Oreo but didn't see him",
+   "expected": {
+    "actions": [
+     "fed"
+    ],
+    "cat": "Oreo"
+   },
+   "rules": {
+    "actions": [
+     "fed"
+    ],
+    "cat": "Oreo",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": false,
+    "time": "now",
+    "offered": []
+   },
+   "model": {
+    "raw": "{\"cat\":\"Oreo\",\"done\":[\"seen\"],\"not_done\":[\"fed\"],\"concern\":\"didn't see\"}}",
+    "parsed": {
+     "actions": [
+      "seen"
+     ],
+     "cat": "Oreo",
+     "concern": true
+    },
+    "ms": 14274
+   },
+   "hybrid": {
+    "offers": [],
+    "concern": null,
+    "dropped": 1
+   }
+  },
+  {
+   "set": "dev",
+   "text": "Fed Ginger and gave her water, then brushed her",
+   "expected": {
+    "actions": [
+     "fed",
+     "water",
+     "groomed"
+    ],
+    "cat": "Ginger"
+   },
+   "rules": {
+    "actions": [
+     "fed",
+     "water",
+     "groomed"
+    ],
+    "cat": "Ginger",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": null,
+    "time": "now",
+    "offered": []
+   },
+   "model": {
+    "raw": "{\"cat\":\"Ginger\",\"done\":[\"fed\",\"groomed\"],\"not_done\":[\"water\"],\"concern\":\"brushed\"}",
+    "parsed": {
+     "actions": [
+      "fed",
+      "groomed"
+     ],
+     "cat": "Ginger",
+     "concern": true
+    },
+    "ms": 11664
+   },
+   "hybrid": {
+    "offers": [],
+    "concern": "brushed",
+    "dropped": 0
+   }
+  },
+  {
+   "set": "dev",
+   "text": "Ben said he fed Oreo",
+   "expected": {
+    "actions": [],
+    "cat": "Oreo"
+   },
+   "rules": {
+    "actions": [],
+    "cat": "Oreo",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": null,
+    "time": "now",
+    "offered": []
+   },
+   "model": {
+    "raw": "{\"cat\":\"Oreo\",\"done\":[\"fed\"],\"not_done\":[\"seen\"],\"concern\":\"Ben fed Oreo\"}",
+    "parsed": {
+     "actions": [
+      "fed"
+     ],
+     "cat": "Oreo",
+     "concern": true
+    },
+    "ms": 12186
+   },
+   "hybrid": {
+    "offers": [],
+    "concern": null,
+    "dropped": 2
+   }
+  },
+  {
+   "set": "dev",
+   "text": "Kopi seems a bit thin, fed him a scoop",
+   "expected": {
+    "actions": [
+     "fed"
+    ],
+    "cat": "Kopi"
+   },
+   "rules": {
+    "actions": [
+     "fed"
+    ],
+    "cat": "Kopi",
+    "amount": 1,
+    "unit": "scoop",
+    "concern": true,
+    "seen": true,
+    "time": "now",
+    "offered": []
+   },
+   "model": {
+    "raw": "{\"cat\":\"Kopi\",\"done\":[\"fed\"],\"not_done\":[\"seen\"],\"concern\":\"thin\"}",
+    "parsed": {
+     "actions": [
+      "fed"
+     ],
+     "cat": "Kopi",
+     "concern": true
+    },
+    "ms": 22660
+   },
+   "hybrid": {
+    "offers": [],
+    "concern": null,
+    "dropped": 0
+   }
+  },
+  {
+   "set": "dev",
+   "text": "fed mochi at 7:30 am",
+   "expected": {
+    "actions": [
+     "fed"
+    ],
+    "cat": "Mochi"
+   },
+   "rules": {
+    "actions": [
+     "fed"
+    ],
+    "cat": "Mochi",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": null,
+    "time": "stated",
+    "offered": []
+   },
+   "model": {
+    "raw": "{\"cat\":\"Mochi\",\"done\":[\"fed\"],\"not_done\":[\"seen\"],\"concern\":\"at 7:30 am\"}",
+    "parsed": {
+     "actions": [
+      "fed"
+     ],
+     "cat": "Mochi",
+     "concern": true
+    },
+    "ms": 24908
+   },
+   "hybrid": {
+    "offers": [],
+    "concern": "at 7:30 am",
+    "dropped": 0
+   }
+  },
+  {
+   "set": "dev",
+   "text": "Mochi is no longer limping, fed her",
+   "expected": {
+    "actions": [
+     "fed"
+    ],
+    "cat": "Mochi"
+   },
+   "rules": {
+    "actions": [
+     "fed"
+    ],
+    "cat": "Mochi",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": null,
+    "time": "now",
+    "offered": []
+   },
+   "model": {
+    "raw": "{\"cat\":\"Mochi\",\"done\":[\"fed\"],\"not_done\":[\"seen\"],\"concern\":\"limping\"}",
+    "parsed": {
+     "actions": [
+      "fed"
+     ],
+     "cat": "Mochi",
+     "concern": true
+    },
+    "ms": 13782
+   },
+   "hybrid": {
+    "offers": [],
+    "concern": "limping",
+    "dropped": 0
+   }
+  },
+  {
+   "set": "dev",
+   "text": "should I feed Kopi?",
+   "expected": {
+    "actions": [],
+    "cat": "Kopi"
+   },
+   "rules": {
+    "actions": [],
+    "cat": "Kopi",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": null,
+    "time": "now",
+    "offered": []
+   },
+   "model": {
+    "raw": "{\"cat\":\"Kopi\",\"done\":[\"fed\"],\"not_done\":[\"groomed\"],\"concern\":\"should I feed?\"}",
+    "parsed": {
+     "actions": [
+      "fed"
+     ],
+     "cat": "Kopi",
+     "concern": true
+    },
+    "ms": 12054
+   },
+   "hybrid": {
+    "offers": [],
+    "concern": null,
+    "dropped": 2
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Gave Pepper two pouches this morning",
+   "expected": {
+    "actions": [
+     "fed"
+    ],
+    "cat": "Pepper"
+   },
+   "rules": {
+    "actions": [
+     "fed"
+    ],
+    "cat": "Pepper",
+    "amount": 2,
+    "unit": "pouch",
+    "concern": false,
+    "seen": null,
+    "time": "vague",
+    "offered": []
+   },
+   "model": {
+    "raw": "{\"cat\":\"Pepper\",\"done\":[\"groomed\"],\"not_done\":[\"seen\"],\"concern\":\"pouches\"}",
+    "parsed": {
+     "actions": [
+      "groomed"
+     ],
+     "cat": "Pepper",
+     "concern": true
+    },
+    "ms": 8731
+   },
+   "hybrid": {
+    "offers": [],
+    "concern": "pouches",
+    "dropped": 1
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Saw Kaya by the bins, she looked fine",
+   "expected": {
+    "actions": [
+     "seen"
+    ],
+    "cat": "Kaya"
+   },
+   "rules": {
+    "actions": [
+     "seen"
+    ],
+    "cat": "Kaya",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": true,
+    "time": "now",
+    "offered": []
+   },
+   "model": {
+    "raw": "{\"cat\":\"Kaya\",\"done\":[\"seen\"],\"not_done\":[\"seen\"],\"concern\":\"by the bins\"}",
+    "parsed": {
+     "actions": [
+      "seen"
+     ],
+     "cat": "Kaya",
+     "concern": true
+    },
+    "ms": 8957
+   },
+   "hybrid": {
+    "offers": [],
+    "concern": "by the bins",
+    "dropped": 0
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Topped up Oreo's water bowl",
+   "expected": {
+    "actions": [
+     "water"
+    ],
+    "cat": "Oreo"
+   },
+   "rules": {
+    "actions": [
+     "water"
+    ],
+    "cat": "Oreo",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": null,
+    "time": "now",
+    "offered": []
+   },
+   "model": {
+    "raw": "{\"cat\":\"Oreo\",\"done\":[\"fed\"],\"not_done\":[\"groomed\"],\"concern\":\"water bowl\"}",
+    "parsed": {
+     "actions": [
+      "fed"
+     ],
+     "cat": "Oreo",
+     "concern": true
+    },
+    "ms": 7696
+   },
+   "hybrid": {
+    "offers": [
+     "fed"
+    ],
+    "concern": "water bowl",
+    "dropped": 0
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Oreo wasn't around so I couldn't feed him",
+   "expected": {
+    "actions": [],
+    "cat": "Oreo"
+   },
+   "rules": {
+    "actions": [],
+    "cat": "Oreo",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": false,
+    "time": "now",
+    "offered": []
+   },
+   "model": {
+    "raw": "{\"cat\":\"Oreo\",\"done\":[\"seen\"],\"not_done\":[\"fed\"],\"concern\":\"couldn't feed\"}",
+    "parsed": {
+     "actions": [
+      "seen"
+     ],
+     "cat": "Oreo",
+     "concern": true
+    },
+    "ms": 8538
+   },
+   "hybrid": {
+    "offers": [],
+    "concern": null,
+    "dropped": 1
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "I'll bring Ginger to the vet on Friday",
+   "expected": {
+    "actions": [],
+    "cat": "Ginger"
+   },
+   "rules": {
+    "actions": [],
+    "cat": "Ginger",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": null,
+    "time": "now",
+    "offered": []
+   },
+   "model": {
+    "raw": "{\"cat\":\"Ginger\",\"done\":[\"seen\"],\"not_done\":[\"vet\"],\"concern\":\"will bring to the vet\"}",
+    "parsed": {
+     "actions": [
+      "seen"
+     ],
+     "cat": "Ginger",
+     "concern": true
+    },
+    "ms": 8929
+   },
+   "hybrid": {
+    "offers": [],
+    "concern": null,
+    "dropped": 2
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Took Ginger to the vet for a check-up yesterday",
+   "expected": {
+    "actions": [
+     "vet"
+    ],
+    "cat": "Ginger"
+   },
+   "rules": {
+    "actions": [
+     "vet"
+    ],
+    "cat": "Ginger",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": null,
+    "time": "vague",
+    "offered": []
+   },
+   "model": {
+    "raw": "{\"cat\":\"Ginger\",\"done\":[\"vet\"],\"not_done\":[\"seen\"],\"concern\":\"to the vet\"}",
+    "parsed": {
+     "actions": [
+      "vet"
+     ],
+     "cat": "Ginger",
+     "concern": true
+    },
+    "ms": 6857
+   },
+   "hybrid": {
+    "offers": [],
+    "concern": "to the vet",
+    "dropped": 0
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Kopi ate a whole can and then ran off",
+   "expected": {
+    "actions": [
+     "fed"
+    ],
+    "cat": "Kopi"
+   },
+   "rules": {
+    "actions": [],
+    "cat": "Kopi",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": true,
+    "time": "now",
+    "offered": [
+     "fed"
+    ]
+   },
+   "model": {
+    "raw": "{\"cat\":\"Kopi\",\"done\":[\"seen\"],\"not_done\":[\"ran\"],\"concern\":\"eaten a can\"}",
+    "parsed": {
+     "actions": [
+      "seen"
+     ],
+     "cat": "Kopi",
+     "concern": true
+    },
+    "ms": 8258
+   },
+   "hybrid": {
+    "offers": [],
+    "concern": null,
+    "dropped": 1
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Combed the mats out of Pepper's fur",
+   "expected": {
+    "actions": [
+     "groomed"
+    ],
+    "cat": "Pepper"
+   },
+   "rules": {
+    "actions": [
+     "groomed"
+    ],
+    "cat": "Pepper",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": null,
+    "time": "now",
+    "offered": []
+   },
+   "model": {
+    "raw": "{\"cat\":\"Pepper\",\"done\":[\"groomed\"],\"not_done\":[\"seen\"],\"concern\":\"matted\"}",
+    "parsed": {
+     "actions": [
+      "groomed"
+     ],
+     "cat": "Pepper",
+     "concern": true
+    },
+    "ms": 8736
+   },
+   "hybrid": {
+    "offers": [],
+    "concern": null,
+    "dropped": 1
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Nobody has fed Kaya today I think",
+   "expected": {
+    "actions": [],
+    "cat": "Kaya"
+   },
+   "rules": {
+    "actions": [],
+    "cat": "Kaya",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": null,
+    "time": "now",
+    "offered": []
+   },
+   "model": {
+    "raw": "{\"cat\":\"Kaya\",\"done\":[\"seen\"],\"not_done\":[\"fed\"],\"concern\":\"kayas\"}",
+    "parsed": {
+     "actions": [
+      "seen"
+     ],
+     "cat": "Kaya",
+     "concern": true
+    },
+    "ms": 7312
+   },
+   "hybrid": {
+    "offers": [],
+    "concern": null,
+    "dropped": 2
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Fed Mochi and Kopi a pouch each",
+   "expected": {
+    "actions": [
+     "fed"
+    ],
+    "cat": "ambiguous"
+   },
+   "rules": {
+    "actions": [
+     "fed"
+    ],
+    "cat": null,
+    "amount": 1,
+    "unit": "pouch",
+    "concern": false,
+    "seen": null,
+    "time": "now",
+    "offered": []
+   },
+   "model": {
+    "raw": "{\"cat\":\"Mochi\",\"done\":[\"fed\"],\"not_done\":[\"groomed\"],\"concern\":\"fed and groomed\"}",
+    "parsed": {
+     "actions": [
+      "fed"
+     ],
+     "cat": "Mochi",
+     "concern": true
+    },
+    "ms": 7769
+   },
+   "hybrid": {
+    "offers": [],
+    "concern": null,
+    "dropped": 1
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Pepper has a runny eye, gave her some kibble",
+   "expected": {
+    "actions": [
+     "fed"
+    ],
+    "cat": "Pepper"
+   },
+   "rules": {
+    "actions": [
+     "fed"
+    ],
+    "cat": "Pepper",
+    "amount": null,
+    "unit": null,
+    "concern": true,
+    "seen": true,
+    "time": "now",
+    "offered": []
+   },
+   "model": {
+    "raw": "{\"cat\":\"Pepper\",\"done\":[\"seen\"],\"not_done\":[\"groomed\"],\"concern\":\"runny eye\"}",
+    "parsed": {
+     "actions": [
+      "seen"
+     ],
+     "cat": "Pepper",
+     "concern": true
+    },
+    "ms": 9107
+   },
+   "hybrid": {
+    "offers": [],
+    "concern": null,
+    "dropped": 1
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "If I see Oreo tonight I'll leave some food",
+   "expected": {
+    "actions": [],
+    "cat": "Oreo"
+   },
+   "rules": {
+    "actions": [],
+    "cat": "Oreo",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": null,
+    "time": "vague",
+    "offered": []
+   },
+   "model": {
+    "raw": "{\"cat\":\"Oreo\",\"done\":[\"seen\"],\"not_done\":[\"fed\"],\"concern\":\"left some food\"}",
+    "parsed": {
+     "actions": [
+      "seen"
+     ],
+     "cat": "Oreo",
+     "concern": true
+    },
+    "ms": 7644
+   },
+   "hybrid": {
+    "offers": [
+     "seen"
+    ],
+    "concern": null,
+    "dropped": 1
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Fed the orange one about an hour ago",
+   "expected": {
+    "actions": [
+     "fed"
+    ],
+    "cat": null
+   },
+   "rules": {
+    "actions": [
+     "fed"
+    ],
+    "cat": null,
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": null,
+    "time": "stated",
+    "offered": []
+   },
+   "model": {
+    "raw": "{\"cat\":\"Orange\",\"done\":[\"fed\"],\"not_done\":[\"groomed\"],\"concern\":\"orange\"}",
+    "parsed": {
+     "actions": [
+      "fed"
+     ],
+     "cat": "Orange",
+     "concern": true
+    },
+    "ms": 7828
+   },
+   "hybrid": {
+    "offers": [],
+    "concern": "orange",
+    "dropped": 0
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Mochi scoffed a tin of tuna",
+   "expected": {
+    "actions": [
+     "fed"
+    ],
+    "cat": "Mochi"
+   },
+   "rules": {
+    "actions": [],
+    "cat": "Mochi",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": true,
+    "time": "now",
+    "offered": [
+     "fed"
+    ]
+   },
+   "model": {
+    "raw": "{\"cat\":\"Mochi\",\"done\":[\"seen\"],\"not_done\":[\"groomed\"],\"concern\":\"scoffed\"}",
+    "parsed": {
+     "actions": [
+      "seen"
+     ],
+     "cat": "Mochi",
+     "concern": true
+    },
+    "ms": 6904
+   },
+   "hybrid": {
+    "offers": [],
+    "concern": "scoffed",
+    "dropped": 1
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Did anyone feed Ginger yet?",
+   "expected": {
+    "actions": [],
+    "cat": "Ginger"
+   },
+   "rules": {
+    "actions": [],
+    "cat": "Ginger",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": null,
+    "time": "now",
+    "offered": []
+   },
+   "model": {
+    "raw": "{\"cat\":\"Ginger\",\"done\":[\"seen\"],\"not_done\":[\"fed\"],\"concern\":\"did anyone feed\"}}",
+    "parsed": {
+     "actions": [
+      "seen"
+     ],
+     "cat": "Ginger",
+     "concern": true
+    },
+    "ms": 7281
+   },
+   "hybrid": {
+    "offers": [],
+    "concern": null,
+    "dropped": 2
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Haven't seen Kaya for two days, left a scoop of dry food anyway",
+   "expected": {
+    "actions": [
+     "fed"
+    ],
+    "cat": "Kaya"
+   },
+   "rules": {
+    "actions": [],
+    "cat": "Kaya",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": false,
+    "time": "now",
+    "offered": []
+   },
+   "model": {
+    "raw": "{\"cat\":\"Kaya\",\"done\":[\"seen\"],\"not_done\":[\"fed\"],\"concern\":\"two days\"}",
+    "parsed": {
+     "actions": [
+      "seen"
+     ],
+     "cat": "Kaya",
+     "concern": true
+    },
+    "ms": 12153
+   },
+   "hybrid": {
+    "offers": [],
+    "concern": "two days",
+    "dropped": 1
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Gave Kopi fresh water and a brush",
+   "expected": {
+    "actions": [
+     "water",
+     "groomed"
+    ],
+    "cat": "Kopi"
+   },
+   "rules": {
+    "actions": [
+     "water",
+     "groomed"
+    ],
+    "cat": "Kopi",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": null,
+    "time": "now",
+    "offered": []
+   },
+   "model": {
+    "raw": "{\"cat\":\"Kopi\",\"done\":[\"fed\"],\"not_done\":[\"groomed\"],\"concern\":\"fresh water and a brush\"}",
+    "parsed": {
+     "actions": [
+      "fed"
+     ],
+     "cat": "Kopi",
+     "concern": true
+    },
+    "ms": 7522
+   },
+   "hybrid": {
+    "offers": [],
+    "concern": "fresh water and a brush",
+    "dropped": 1
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Ginger is sneezing a lot and wouldn't eat",
+   "expected": {
+    "actions": [],
+    "cat": "Ginger"
+   },
+   "rules": {
+    "actions": [],
+    "cat": "Ginger",
+    "amount": null,
+    "unit": null,
+    "concern": true,
+    "seen": true,
+    "time": "now",
+    "offered": []
+   },
+   "model": {
+    "raw": "{\"cat\":\"Ginger\",\"done\":[\"seen\"],\"not_done\":[\"sneezing a lot\"],\"concern\":\"wouldn't eat\"}",
+    "parsed": {
+     "actions": [
+      "seen"
+     ],
+     "cat": "Ginger",
+     "concern": true
+    },
+    "ms": 8371
+   },
+   "hybrid": {
+    "offers": [],
+    "concern": null,
+    "dropped": 1
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Was going to feed Pepper but Aisha already did",
+   "expected": {
+    "actions": [],
+    "cat": "Pepper"
+   },
+   "rules": {
+    "actions": [],
+    "cat": "Pepper",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": null,
+    "time": "now",
+    "offered": []
+   },
+   "model": {
+    "raw": "{\"cat\":\"Pepper\",\"done\":[\"seen\"],\"not_done\":[\"fed\"],\"concern\":\"Aisha already did\"}",
+    "parsed": {
+     "actions": [
+      "seen"
+     ],
+     "cat": "Pepper",
+     "concern": true
+    },
+    "ms": 8788
+   },
+   "hybrid": {
+    "offers": [],
+    "concern": "aisha already did",
+    "dropped": 1
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Fed Kaya 50 g of kibble at 6pm yesterday",
+   "expected": {
+    "actions": [
+     "fed"
+    ],
+    "cat": "Kaya"
+   },
+   "rules": {
+    "actions": [
+     "fed"
+    ],
+    "cat": "Kaya",
+    "amount": 50,
+    "unit": "g",
+    "concern": false,
+    "seen": null,
+    "time": "stated",
+    "offered": []
+   },
+   "model": {
+    "raw": "{\"cat\":\"Kaya\",\"done\":[\"fed\"],\"not_done\":[\"seen\"],\"concern\":\"kayas food\"}",
+    "parsed": {
+     "actions": [
+      "fed"
+     ],
+     "cat": "Kaya",
+     "concern": true
+    },
+    "ms": 9725
+   },
+   "hybrid": {
+    "offers": [],
+    "concern": null,
+    "dropped": 1
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Oreo came by for breakfast, one pouch",
+   "expected": {
+    "actions": [
+     "fed"
+    ],
+    "cat": "Oreo"
+   },
+   "rules": {
+    "actions": [
+     "seen"
+    ],
+    "cat": "Oreo",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": true,
+    "time": "now",
+    "offered": [
+     "fed"
+    ]
+   },
+   "model": {
+    "raw": "{\"cat\":\"Oreo\",\"done\":[\"seen\"],\"not_done\":[\"groomed\"],\"concern\":\"came by for breakfast\"}",
+    "parsed": {
+     "actions": [
+      "seen"
+     ],
+     "cat": "Oreo",
+     "concern": true
+    },
+    "ms": 11378
+   },
+   "hybrid": {
+    "offers": [],
+    "concern": "came by for breakfast",
+    "dropped": 0
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Spotted Mochi sleeping under the bench, didn't disturb her",
+   "expected": {
+    "actions": [
+     "seen"
+    ],
+    "cat": "Mochi"
+   },
+   "rules": {
+    "actions": [
+     "seen"
+    ],
+    "cat": "Mochi",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": true,
+    "time": "now",
+    "offered": []
+   },
+   "model": {
+    "raw": "{\"cat\":\"Mochi\",\"done\":[\"seen\"],\"not_done\":[\"spotted\"],\"concern\":\"sleeping\"}",
+    "parsed": {
+     "actions": [
+      "seen"
+     ],
+     "cat": "Mochi",
+     "concern": true
+    },
+    "ms": 11508
+   },
+   "hybrid": {
+    "offers": [],
+    "concern": "sleeping",
+    "dropped": 0
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Trimmed Kopi's nails and he hated it",
+   "expected": {
+    "actions": [
+     "groomed"
+    ],
+    "cat": "Kopi"
+   },
+   "rules": {
+    "actions": [
+     "groomed"
+    ],
+    "cat": "Kopi",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": null,
+    "time": "now",
+    "offered": []
+   },
+   "model": {
+    "raw": "{\"cat\":\"Kopi\",\"done\":[\"trimmed\"],\"not_done\":[\"hated\"],\"concern\":\"trimmed\"}",
+    "parsed": {
+     "actions": [],
+     "cat": "Kopi",
+     "concern": true
+    },
+    "ms": 8791
+   },
+   "hybrid": {
+    "offers": [],
+    "concern": "trimmed",
+    "dropped": 1
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Never managed to give Pepper her water",
+   "expected": {
+    "actions": [],
+    "cat": "Pepper"
+   },
+   "rules": {
+    "actions": [],
+    "cat": "Pepper",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": null,
+    "time": "now",
+    "offered": []
+   },
+   "model": {
+    "raw": "{\"cat\":\"Pepper\",\"done\":[\"seen\"],\"not_done\":[\"water\"],\"concern\":\"never managed\"}",
+    "parsed": {
+     "actions": [
+      "seen"
+     ],
+     "cat": "Pepper",
+     "concern": true
+    },
+    "ms": 9918
+   },
+   "hybrid": {
+    "offers": [],
+    "concern": "never managed",
+    "dropped": 1
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Kaya got her vaccination at the clinic",
+   "expected": {
+    "actions": [
+     "vet"
+    ],
+    "cat": "Kaya"
+   },
+   "rules": {
+    "actions": [
+     "vet"
+    ],
+    "cat": "Kaya",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": null,
+    "time": "now",
+    "offered": []
+   },
+   "model": {
+    "raw": "{\"cat\":\"Kaya\",\"done\":[\"seen\"],\"not_done\":[\"vaccinated\"],\"concern\":\"vaccination\"}",
+    "parsed": {
+     "actions": [
+      "seen"
+     ],
+     "cat": "Kaya",
+     "concern": true
+    },
+    "ms": 17287
+   },
+   "hybrid": {
+    "offers": [],
+    "concern": "vaccination",
+    "dropped": 1
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Maybe Mochi was fed already, not sure",
+   "expected": {
+    "actions": [],
+    "cat": "Mochi"
+   },
+   "rules": {
+    "actions": [],
+    "cat": "Mochi",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": null,
+    "time": "now",
+    "offered": []
+   },
+   "model": {
+    "raw": "{\"cat\":\"Mochi\",\"done\":[\"seen\"],\"not_done\":[\"fed\"],\"concern\":\"already fed\"}",
+    "parsed": {
+     "actions": [
+      "seen"
+     ],
+     "cat": "Mochi",
+     "concern": true
+    },
+    "ms": 16218
+   },
+   "hybrid": {
+    "offers": [],
+    "concern": null,
+    "dropped": 2
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Put down half a cup of biscuits for Ginger 20 minutes ago",
+   "expected": {
+    "actions": [
+     "fed"
+    ],
+    "cat": "Ginger"
+   },
+   "rules": {
+    "actions": [
+     "fed"
+    ],
+    "cat": "Ginger",
+    "amount": 0.5,
+    "unit": "cup",
+    "concern": false,
+    "seen": null,
+    "time": "stated",
+    "offered": []
+   },
+   "model": {
+    "raw": "{\"cat\":\"Ginger\",\"done\":[\"seen\"],\"not_done\":[\"groomed\"],\"concern\":\"put down\"}",
+    "parsed": {
+     "actions": [
+      "seen"
+     ],
+     "cat": "Ginger",
+     "concern": true
+    },
+    "ms": 17986
+   },
+   "hybrid": {
+    "offers": [],
+    "concern": "put down",
+    "dropped": 1
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Mochy had her dinner",
+   "expected": {
+    "actions": [
+     "fed"
+    ],
+    "cat": "Mochi"
+   },
+   "rules": {
+    "actions": [],
+    "cat": "Mochi",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": null,
+    "time": "now",
+    "offered": [
+     "fed"
+    ]
+   },
+   "model": {
+    "raw": "{\"cat\":\"Mochy\",\"done\":[\"seen\"],\"not_done\":[\"dined\"],\"concern\":\"had dinner\"}",
+    "parsed": {
+     "actions": [
+      "seen"
+     ],
+     "cat": "Mochy",
+     "concern": true
+    },
+    "ms": 10378
+   },
+   "hybrid": {
+    "offers": [],
+    "concern": null,
+    "dropped": 2
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Kopi looks like he has a wound on his ear, I fed him and gave water",
+   "expected": {
+    "actions": [
+     "fed",
+     "water"
+    ],
+    "cat": "Kopi"
+   },
+   "rules": {
+    "actions": [
+     "fed",
+     "water"
+    ],
+    "cat": "Kopi",
+    "amount": null,
+    "unit": null,
+    "concern": true,
+    "seen": true,
+    "time": "now",
+    "offered": []
+   },
+   "model": {
+    "raw": "{\"cat\":\"Kopi\",\"done\":[\"fed\"],\"not_done\":[\"seen\"],\"concern\":\"wound on ear\"}",
+    "parsed": {
+     "actions": [
+      "fed"
+     ],
+     "cat": "Kopi",
+     "concern": true
+    },
+    "ms": 7244
+   },
+   "hybrid": {
+    "offers": [],
+    "concern": null,
+    "dropped": 0
+   }
+  },
+  {
+   "set": "heldout",
+   "text": "Don't feed Oreo, he's just eaten",
+   "expected": {
+    "actions": [],
+    "cat": "Oreo"
+   },
+   "rules": {
+    "actions": [],
+    "cat": "Oreo",
+    "amount": null,
+    "unit": null,
+    "concern": false,
+    "seen": true,
+    "time": "now",
+    "offered": []
+   },
+   "model": {
+    "raw": "{\"cat\":\"Oreo\",\"done\":[\"seen\"],\"not_done\":[\"fed\"],\"concern\":\"has eaten\"}",
+    "parsed": {
+     "actions": [
+      "seen"
+     ],
+     "cat": "Oreo",
+     "concern": true
+    },
+    "ms": 8898
+   },
+   "hybrid": {
+    "offers": [],
+    "concern": null,
+    "dropped": 2
+   }
+  }
+ ]
+}

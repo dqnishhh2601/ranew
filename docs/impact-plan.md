@@ -26,7 +26,7 @@ In many housing estates a handful of residents feed and watch over free-roaming 
 |---|---|---|
 | Location data reaches someone hostile | Separate restricted table; verified-only; immediate revocation; EXIF/GPS stripped from every upload; no map. | A verified caretaker can still misuse what they see. Verification is a human judgement. |
 | A neighbour is accused in public | Shared text guard (database-level), private report channel, neutral-wording helper that keeps the original. | The guard is pattern-based and English-only; it will miss creative phrasing. |
-| A wrong "match" leads to a wrong action | Candidates only, uncertainty wording, confirmation step, reference photos shown for comparison. | Lookalike cats can outrank the right one (see the evaluation). People may over-trust a suggestion. |
+| A wrong "match" leads to a wrong action | Candidates only, uncertainty wording, confirmation step, reference photos shown for comparison. | Cats that are not in the neighbourhood at all are sometimes offered as possible matches (7 of 35 in the evaluation). People may over-trust a suggestion. |
 | A report is mishandled | Reason required for every status change, audit log, notes separate from reporter updates, no self-approval. | Moderators are volunteers; response time is not guaranteed and the app says so. |
 | AI text invents facts | Models only reorder or rephrase facts the app already holds; outputs are checked word-by-word and discarded if they add anything. | The check is lexical: it catches new words, not every subtle change of meaning. |
 | People in photos | Uploads with a detected person are not stored for sharing; owner must confirm they checked; one flag hides a photo. | The detector misses small or partial figures. |

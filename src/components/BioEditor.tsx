@@ -86,7 +86,7 @@ export function BioEditor({ cat, facts, canApprove }: { cat: { id: string; name:
       </Button>
 
       {draft ? (
-        <Notice tone={draft.source === "ai" ? "success" : "info"} title={draft.source === "ai" ? "Draft written by the on-device language model" : "Draft assembled from the facts"}>
+        <Notice tone={draft.source === "ai" ? "success" : "info"} title={draft.source === "ai" ? "Draft written by the language model on Ranew's server" : "Draft assembled from the facts"}>
           <span data-testid="bio-source" data-source={draft.source}>
             {draft.source === "ai" ? "Every word was checked against the approved facts. Please read it before approving." : FALLBACK_TEXT[draft.fallback ?? "unavailable"]}
             {draft.fallback === "rejected" && draft.rejectedWords.length ? ` Unsupported: ${draft.rejectedWords.slice(0, 6).join(", ")}.` : ""}

@@ -40,7 +40,7 @@ export function DailySummaryCard({ initial, revision, aiEnabled }: { initial: Su
       </ol>
       <p className="mt-2 text-sm text-cocoa-500" aria-live="polite" data-testid="summary-source">
         {pending ? "Standard order shown. Asking the local language model to prioritise…"
-          : ai ? "Order suggested by the on-device language model from today's records. The reasons are Ranew's own records, not AI text."
+          : ai ? "Order suggested by the language model on Ranew's server, from today's records. The reasons are Ranew's own records, not AI text."
             : !aiEnabled ? "Standard order from today's records (AI is switched off)."
               : current?.fallback && current.fallback !== "nothing_to_rank" ? "Standard order from today's records — the language model wasn't available or its answer was rejected."
                 : "Standard order from today's records."}

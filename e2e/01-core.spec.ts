@@ -30,11 +30,11 @@ test("a new neighbour signs up, joins with an invite code, and can reset a forgo
   await expect(page).toHaveURL(/\/join/);
   await page.locator("#code").fill("NOT-A-REAL-CODE");
   await page.getByRole("button", { name: "Join neighbourhood" }).click();
-  await expect(page.getByRole("alert")).toContainText("That invite code is not valid");
+  await expect(page.getByRole("alert").filter({ hasText: "That invite code is not valid" })).toBeVisible();
   await page.locator("#code").fill("WILLOW-DEMO");
   await page.getByRole("button", { name: "Join neighbourhood" }).click();
   await expect(page.getByTestId("summary-headline")).toBeVisible();
-  await expect(page.getByText("Willow Court (demo)").first()).toBeVisible();
+  await expect(page.locator("main").getByText("Willow Court (demo)").first()).toBeVisible();
 
   // a new member is not verified: exact spots stay locked
   await openCat(page, "Mochi");
@@ -58,7 +58,7 @@ test("a new neighbour signs up, joins with an invite code, and can reset a forgo
   await page.locator("#email").fill(email);
   await page.locator("#password").fill(first); // the old password no longer works
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
-  await expect(page.getByRole("alert")).toBeVisible();
+  await expect(page.locator('main [role="alert"]').first()).toBeVisible();
   await page.locator("#email").fill(email);
   await page.locator("#password").fill(second);
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
@@ -68,7 +68,7 @@ test("a new neighbour signs up, joins with an invite code, and can reset a forgo
   await page.goto(`/reset?token=${token}`);
   await page.locator("#password").fill(`Cc3-${randomUUID()}`);
   await page.getByRole("button", { name: "Set new password" }).click();
-  await expect(page.getByRole("alert")).toBeVisible();
+  await expect(page.locator('main [role="alert"]').first()).toBeVisible();
 });
 
 test("Today shows the seeded picture: who needs attention and why", async ({ page }) => {
@@ -118,8 +118,8 @@ test("a second feeding soon after a neighbour's shows a warning first, and the c
 
   const mei = await session(browser, "Mei");
   await mei.page.goto("/moderation");
-  await expect(mei.page.getByText("repeat feed warning shown")).toBeVisible();
-  await expect(mei.page.getByText("repeat feed logged anyway")).toHaveCount(0);
+  await expect(mei.page.getByText("Repeat-feeding warnings shown")).toBeVisible();
+  await expect(mei.page.getByText("Fed anyway after a warning")).toHaveCount(0);
   await mei.context.close();
 });
 

@@ -38,6 +38,17 @@ export default async function MePage({ searchParams }: { searchParams: Promise<{
         {m.role === "moderator" ? <Item href="/moderation" icon={<Gavel className="size-5" aria-hidden="true" />} title="Moderation" text="Private reports, verification requests, held photos and duplicate cats." /> : null}
       </ul>
 
+      <SectionTitle>How Ranew uses AI</SectionTitle>
+      <Card>
+        <ul className="list-disc space-y-2 pl-5 text-cocoa-700">
+          <li><strong className="text-cocoa-900">It only suggests.</strong> Possible photo matches, the text of a voice note, a tidier sentence, a draft bio. Nothing is saved, linked or changed until a person confirms it.</li>
+          <li><strong className="text-cocoa-900">It runs on Ranew&apos;s own server.</strong> Small open models do the matching, voice-to-text and writing help. Your photos, voice and words are not sent to another company.</li>
+          <li><strong className="text-cocoa-900">It doesn&apos;t keep what it doesn&apos;t need.</strong> Voice recordings are never stored. A photo used to find a match stays private to you and is deleted unless you choose to share it.</li>
+          <li><strong className="text-cocoa-900">It can be wrong.</strong> Similar-looking cats get confused and voice notes get misheard, so every suggestion is shown for you to check. When a model is slow or unavailable, Ranew says so and uses a plain version instead.</li>
+          <li><strong className="text-cocoa-900">Statuses and smart-log drafts are not AI.</strong> &ldquo;Needs care&rdquo; and &ldquo;Not seen&rdquo; come from fixed rules over what neighbours logged &mdash; records, not diagnoses. Smart log turns your sentence into a draft with fixed rules too; a language model was tried there, made it worse, and was switched off.</li>
+        </ul>
+      </Card>
+
       <SectionTitle>Your account</SectionTitle>
       <Card>
         <p className="text-cocoa-700">Neighbours see your display name next to what you log. Your email is never shown to anyone.</p>

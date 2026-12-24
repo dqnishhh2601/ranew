@@ -5,7 +5,7 @@ import { unsafeTextReason } from "@/lib/safety";
 import { generateText, type AiFailure } from "./worker";
 
 export interface CaptionSuggestion { text: string; source: "ai" | "template" }
-const CAPTION_GLUE = new Set("spotted today hello again says hi out and about enjoying taking moment afternoon morning evening sun sunny quiet nap napping relaxing posing pose camera ready beside next keeping watch company".split(" "));
+const CAPTION_GLUE = new Set("spotted today hello again says hi out and about enjoying taking moment afternoon morning evening sun sunny quiet nap napping relaxing posing pose camera ready beside next keeping watch company lounging lounges lounge resting rests rest sitting sits sit".split(" "));
 
 export function templateCaptions(name: string, objects: string[]): string[] {
   const o = objects[0];

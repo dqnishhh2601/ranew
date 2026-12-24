@@ -1,0 +1,414 @@
+{
+ "generated_at": "2026-12-24T05:29:42.229Z",
+ "label": "exploratory — 6 developer-written inputs per task, one run each, on the development laptop (CPU, under memory pressure)",
+ "model": "Qwen2.5-0.5B-Instruct q4 (local, CPU)",
+ "note": "The first budget in each pair is what the app uses. 'model_text_used' means the model's text passed the grounding check and would be shown labelled as AI; everything else shows the labelled template.",
+ "summary": {
+  "bio@30s": {
+   "n": 6,
+   "model_text_used": 3,
+   "timeout": 0,
+   "rejected_by_check": 3,
+   "other_fallback": 0,
+   "median_ms": 11527,
+   "max_ms": 16996
+  },
+  "bio@120s": {
+   "n": 6,
+   "model_text_used": 3,
+   "timeout": 0,
+   "rejected_by_check": 3,
+   "other_fallback": 0,
+   "median_ms": 13242,
+   "max_ms": 24779
+  },
+  "helper@30s": {
+   "n": 6,
+   "model_text_used": 3,
+   "timeout": 0,
+   "rejected_by_check": 3,
+   "other_fallback": 0,
+   "median_ms": 12523,
+   "max_ms": 16848
+  },
+  "helper@120s": {
+   "n": 6,
+   "model_text_used": 3,
+   "timeout": 0,
+   "rejected_by_check": 3,
+   "other_fallback": 0,
+   "median_ms": 39074,
+   "max_ms": 55983
+  },
+  "caption@15s": {
+   "n": 6,
+   "model_text_used": 2,
+   "timeout": 0,
+   "rejected_by_check": 4,
+   "other_fallback": 0,
+   "median_ms": 3827,
+   "max_ms": 4844
+  },
+  "caption@60s": {
+   "n": 6,
+   "model_text_used": 2,
+   "timeout": 0,
+   "rejected_by_check": 4,
+   "other_fallback": 0,
+   "median_ms": 23603,
+   "max_ms": 25502
+  }
+ },
+ "rows": [
+  {
+   "task": "bio",
+   "input": "Mochi",
+   "budgetMs": 30000,
+   "source": "ai",
+   "fallback": null,
+   "ms": 15306,
+   "text": "Mochi has a calico coat, with an orange patch over the left eye and white chest and paws. They prefer wet food and naps on warm car bonnets.",
+   "rejected": []
+  },
+  {
+   "task": "bio",
+   "input": "Oreo",
+   "budgetMs": 30000,
+   "source": "template",
+   "fallback": "rejected",
+   "ms": 10632,
+   "text": "Oreo is a tuxedo cat with white bib, white whiskers, left ear tipped. Shy until food appears. Follows the evening feeder to the stairwell.",
+   "rejected": [
+    "served",
+    "feed"
+   ]
+  },
+  {
+   "task": "bio",
+   "input": "Kopi",
+   "budgetMs": 30000,
+   "source": "template",
+   "fallback": "rejected",
+   "ms": 11527,
+   "text": "Kopi is a tortoiseshell cat with dark mottled coat with a ginger blaze on the nose. Keeps her distance. Watches from under parked cars. Eats only after people step back.",
+   "rejected": [
+    "she"
+   ]
+  },
+  {
+   "task": "bio",
+   "input": "Ginger",
+   "budgetMs": 30000,
+   "source": "ai",
+   "fallback": null,
+   "ms": 9027,
+   "text": "Ginger is an orange tabby with bold stripes and a white tail tip. Ginger loves to roll over for chin rubs at breakfast time.",
+   "rejected": []
+  },
+  {
+   "task": "bio",
+   "input": "Pepper",
+   "budgetMs": 30000,
+   "source": "ai",
+   "fallback": null,
+   "ms": 10676,
+   "text": "Pepper is a grey tabby with green eyes and a notched right ear. Climbs the playground slide and bolts at loud noises.",
+   "rejected": []
+  },
+  {
+   "task": "bio",
+   "input": "Kaya",
+   "budgetMs": 30000,
+   "source": "template",
+   "fallback": "rejected",
+   "ms": 16996,
+   "text": "Kaya is a white with tabby patches cat with tabby cap and tail, pink nose. Sits by the letterboxes. Purrs when brushed.",
+   "rejected": [
+    "rest"
+   ]
+  },
+  {
+   "task": "helper",
+   "input": "report 1",
+   "budgetMs": 30000,
+   "source": "ai",
+   "fallback": null,
+   "ms": 12523,
+   "text": "I saw the grey tabby eating chicken bones near the feeding spot at around 8pm yesterday."
+  },
+  {
+   "task": "helper",
+   "input": "report 2",
+   "budgetMs": 30000,
+   "source": "template",
+   "fallback": "rejected",
+   "ms": 14735,
+   "text": "Some on a delivery bike nearly ran over the calico this morning around 7.30, he was speeding on the footpath like a maniac and should be banned."
+  },
+  {
+   "task": "helper",
+   "input": "report 3",
+   "budgetMs": 30000,
+   "source": "ai",
+   "fallback": null,
+   "ms": 16848,
+   "text": "I think the security guard is poisoning them. The tuxedo cat was vomiting twice near the stairwell on Tuesday evening and there was blue powder by the drain."
+  },
+  {
+   "task": "helper",
+   "input": "report 4",
+   "budgetMs": 30000,
+   "source": "ai",
+   "fallback": null,
+   "ms": 10290,
+   "text": "I saw an orange cat three times this week near the playground. It was limping on its back left leg and would not put weight on that leg."
+  },
+  {
+   "task": "helper",
+   "input": "report 5",
+   "budgetMs": 30000,
+   "source": "template",
+   "fallback": "rejected",
+   "ms": 11708,
+   "text": "Those kids were throwing stones at the white cat again at about 5pm, their useless parents just stood there laughing, somebody needs to punish them."
+  },
+  {
+   "task": "helper",
+   "input": "report 6",
+   "budgetMs": 30000,
+   "source": "template",
+   "fallback": "rejected",
+   "ms": 4126,
+   "text": "A cat I haven't seen before was lying very still under the bench for two hours this afternoon. It was breathing fast and did not move when I walked past."
+  },
+  {
+   "task": "caption",
+   "input": "Mochi",
+   "budgetMs": 15000,
+   "source": "ai",
+   "fallback": null,
+   "ms": 3827,
+   "text": "Mochi cat lounging on bench."
+  },
+  {
+   "task": "caption",
+   "input": "Oreo",
+   "budgetMs": 15000,
+   "source": "template",
+   "fallback": "rejected",
+   "ms": 2987,
+   "text": "Oreo, spotted today."
+  },
+  {
+   "task": "caption",
+   "input": "Kopi",
+   "budgetMs": 15000,
+   "source": "ai",
+   "fallback": null,
+   "ms": 3062,
+   "text": "Kopi lounges by the potted plant."
+  },
+  {
+   "task": "caption",
+   "input": "Ginger",
+   "budgetMs": 15000,
+   "source": "template",
+   "fallback": "rejected",
+   "ms": 3235,
+   "text": "Ginger beside the bowl."
+  },
+  {
+   "task": "caption",
+   "input": "Pepper",
+   "budgetMs": 15000,
+   "source": "template",
+   "fallback": "rejected",
+   "ms": 4844,
+   "text": "Pepper beside the chair."
+  },
+  {
+   "task": "caption",
+   "input": "Kaya",
+   "budgetMs": 15000,
+   "source": "template",
+   "fallback": "rejected",
+   "ms": 4739,
+   "text": "Kaya, spotted today."
+  },
+  {
+   "task": "bio",
+   "input": "Mochi",
+   "budgetMs": 120000,
+   "source": "ai",
+   "fallback": null,
+   "ms": 12113,
+   "text": "Mochi has a calico coat, with an orange patch over the left eye and white chest and paws. They prefer wet food and naps on warm car bonnets.",
+   "rejected": []
+  },
+  {
+   "task": "bio",
+   "input": "Oreo",
+   "budgetMs": 120000,
+   "source": "template",
+   "fallback": "rejected",
+   "ms": 10653,
+   "text": "Oreo is a tuxedo cat with white bib, white whiskers, left ear tipped. Shy until food appears. Follows the evening feeder to the stairwell.",
+   "rejected": [
+    "served",
+    "feed"
+   ]
+  },
+  {
+   "task": "bio",
+   "input": "Kopi",
+   "budgetMs": 120000,
+   "source": "template",
+   "fallback": "rejected",
+   "ms": 10965,
+   "text": "Kopi is a tortoiseshell cat with dark mottled coat with a ginger blaze on the nose. Keeps her distance. Watches from under parked cars. Eats only after people step back.",
+   "rejected": [
+    "she"
+   ]
+  },
+  {
+   "task": "bio",
+   "input": "Ginger",
+   "budgetMs": 120000,
+   "source": "ai",
+   "fallback": null,
+   "ms": 13242,
+   "text": "Ginger is an orange tabby with bold stripes and a white tail tip. Ginger loves to roll over for chin rubs at breakfast time.",
+   "rejected": []
+  },
+  {
+   "task": "bio",
+   "input": "Pepper",
+   "budgetMs": 120000,
+   "source": "ai",
+   "fallback": null,
+   "ms": 14194,
+   "text": "Pepper is a grey tabby with green eyes and a notched right ear. Climbs the playground slide and bolts at loud noises.",
+   "rejected": []
+  },
+  {
+   "task": "bio",
+   "input": "Kaya",
+   "budgetMs": 120000,
+   "source": "template",
+   "fallback": "rejected",
+   "ms": 24779,
+   "text": "Kaya is a white with tabby patches cat with tabby cap and tail, pink nose. Sits by the letterboxes. Purrs when brushed.",
+   "rejected": [
+    "rest"
+   ]
+  },
+  {
+   "task": "helper",
+   "input": "report 1",
+   "budgetMs": 120000,
+   "source": "ai",
+   "fallback": null,
+   "ms": 16746,
+   "text": "I saw the grey tabby eating chicken bones near the feeding spot at around 8pm yesterday."
+  },
+  {
+   "task": "helper",
+   "input": "report 2",
+   "budgetMs": 120000,
+   "source": "template",
+   "fallback": "rejected",
+   "ms": 43856,
+   "text": "Some on a delivery bike nearly ran over the calico this morning around 7.30, he was speeding on the footpath like a maniac and should be banned."
+  },
+  {
+   "task": "helper",
+   "input": "report 3",
+   "budgetMs": 120000,
+   "source": "ai",
+   "fallback": null,
+   "ms": 39074,
+   "text": "I think the security guard is poisoning them. The tuxedo cat was vomiting twice near the stairwell on Tuesday evening and there was blue powder by the drain."
+  },
+  {
+   "task": "helper",
+   "input": "report 4",
+   "budgetMs": 120000,
+   "source": "ai",
+   "fallback": null,
+   "ms": 32794,
+   "text": "I saw an orange cat three times this week near the playground. It was limping on its back left leg and would not put weight on that leg."
+  },
+  {
+   "task": "helper",
+   "input": "report 5",
+   "budgetMs": 120000,
+   "source": "template",
+   "fallback": "rejected",
+   "ms": 55983,
+   "text": "Those kids were throwing stones at the white cat again at about 5pm, their useless parents just stood there laughing, somebody needs to punish them."
+  },
+  {
+   "task": "helper",
+   "input": "report 6",
+   "budgetMs": 120000,
+   "source": "template",
+   "fallback": "rejected",
+   "ms": 30479,
+   "text": "A cat I haven't seen before was lying very still under the bench for two hours this afternoon. It was breathing fast and did not move when I walked past."
+  },
+  {
+   "task": "caption",
+   "input": "Mochi",
+   "budgetMs": 60000,
+   "source": "ai",
+   "fallback": null,
+   "ms": 23652,
+   "text": "Mochi cat lounging on bench."
+  },
+  {
+   "task": "caption",
+   "input": "Oreo",
+   "budgetMs": 60000,
+   "source": "template",
+   "fallback": "rejected",
+   "ms": 23603,
+   "text": "Oreo, spotted today."
+  },
+  {
+   "task": "caption",
+   "input": "Kopi",
+   "budgetMs": 60000,
+   "source": "ai",
+   "fallback": null,
+   "ms": 25502,
+   "text": "Kopi lounges by the potted plant."
+  },
+  {
+   "task": "caption",
+   "input": "Ginger",
+   "budgetMs": 60000,
+   "source": "template",
+   "fallback": "rejected",
+   "ms": 11036,
+   "text": "Ginger beside the bowl."
+  },
+  {
+   "task": "caption",
+   "input": "Pepper",
+   "budgetMs": 60000,
+   "source": "template",
+   "fallback": "rejected",
+   "ms": 16520,
+   "text": "Pepper beside the chair."
+  },
+  {
+   "task": "caption",
+   "input": "Kaya",
+   "budgetMs": 60000,
+   "source": "template",
+   "fallback": "rejected",
+   "ms": 18711,
+   "text": "Kaya, spotted today."
+  }
+ ]
+}

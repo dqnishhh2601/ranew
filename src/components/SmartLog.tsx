@@ -37,7 +37,7 @@ export function SmartLog({ cats, recentByCat, nowLocal, timeZoneLabel }: { cats:
     const id = ++run.current;
     try {
       const res = await fetch("/api/smartlog", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: said, mode: "rules", voice }) });
-      const data = (await res.json().catch(() => ({}))) as { draft?: ParsedLog; aiAvailable?: boolean; error?: { message: string } };
+      const data = (await res.json().catch(() => ({}))) as { draft?: ParsedLog; aiAvailable?: boolean; assist?: "on" | "off"; error?: { message: string } };
       if (id !== run.current) return;
       if (!res.ok || !data.draft) {
         setMessage({ tone: "error", text: res.status === 401 ? "Your session has ended. Sign in again in a new tab — your words are still here." : data.error?.message ?? "We couldn't draft that. Try again, or use Log care." });
@@ -47,7 +47,7 @@ export function SmartLog({ cats, recentByCat, nowLocal, timeZoneLabel }: { cats:
         if (data.aiAvailable) {
           setAssist({ phase: "pending" });
           void secondOpinion(said, id);
-        } else setAssist({ phase: "failed", why: "disabled" });
+        } else setAssist({ phase: "failed", why: data.assist === "off" ? "off" : "disabled" });
       }
     } catch {
       if (id === run.current) setMessage({ tone: "error", text: "We couldn't reach Ranew. Your words are still here — check your connection and try again." });
@@ -151,7 +151,9 @@ export function SmartLog({ cats, recentByCat, nowLocal, timeZoneLabel }: { cats:
         <p className="mt-3 text-sm text-cocoa-700" aria-live="polite" data-testid="smart-assist">
           {assist.phase === "pending" ? "Checked by rules. Asking the local language model for a second opinion…"
             : assist.phase === "done" ? (assist.agreed ? "Checked by rules and by the local language model — they agree." : "The local language model had a suggestion — it's offered below, not added.")
-              : assist.phase === "failed" ? "Checked by rules only — the language model isn't available right now. Everything still works." : null}
+              : assist.phase === "failed" ? (assist.why === "off"
+                ? "Drafted by fixed rules from your words, not by a language model. Check each field."
+                : "Checked by rules only — the language model isn't available right now. Everything still works.") : null}
         </p>
       </section>
 

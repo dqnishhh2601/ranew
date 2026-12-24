@@ -58,7 +58,7 @@ function portOpen(port: number): Promise<boolean> {
 /** The port opens slightly before the server accepts queries (and well before, during crash recovery). */
 async function waitUntilReady(deadline: number): Promise<void> {
   for (;;) {
-    const c = new pg.Client({ connectionString: withDatabase(need("DATABASE_URL_ADMIN"), "postgres") });
+    const c = new pg.Client({ connectionString: withDatabase(need("DATABASE_URL_ADMIN"), "postgres"), connectionTimeoutMillis: 5000 });
     try {
       await c.connect();
       await c.query("select 1");
@@ -74,8 +74,35 @@ async function waitUntilReady(deadline: number): Promise<void> {
 
 export type LocalPg = { started: boolean; stop: () => Promise<void> };
 
+const alive = (pid: number) => { try { process.kill(pid, 0); return true; } catch { return false; } };
+
+/**
+ * If our own server was killed outright (a test runner force-stopping its process tree on Windows does this), its
+ * worker processes can outlive it and keep the port open without answering. Recognise that case — the pid file names
+ * a main process that no longer exists — and stop only the leftover children of that pid. Returns true if it did.
+ */
+function clearOrphans(dataDir: string): boolean {
+  const pidFile = path.join(dataDir, "postmaster.pid");
+  if (!existsSync(pidFile)) return false;
+  const main = Number(readFileSync(pidFile, "utf8").split("\n")[0]);
+  if (!Number.isInteger(main) || main <= 0 || alive(main)) return false;
+  if (process.platform === "win32") {
+    const found = spawnSync("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command",
+      `Get-CimInstance Win32_Process -Filter "Name='postgres.exe' AND ParentProcessId=${main}" | ForEach-Object { $_.ProcessId }`], { encoding: "utf8", windowsHide: true });
+    for (const pid of (found.stdout ?? "").split(/\s+/).map(Number).filter((n) => Number.isInteger(n) && n > 0)) {
+      spawnSync("taskkill", ["/PID", String(pid), "/F"], { windowsHide: true });
+    }
+  }
+  // elsewhere the children notice the main process is gone and exit by themselves
+  return true;
+}
+
 export async function startLocalPostgres(): Promise<LocalPg> {
   const port = Number(need("LOCAL_PG_PORT"));
+  if ((await portOpen(port)) && clearOrphans(path.join(ROOT, ".data", "pg"))) {
+    console.log("[postgres] cleared leftover processes from a server that was killed; starting it again");
+    for (let i = 0; i < 50 && (await portOpen(port)); i++) await new Promise((r) => setTimeout(r, 200));
+  }
   if (await portOpen(port)) {
     // Someone else started it (another script, or a previous run). It may still be recovering after an
     // unclean stop, so wait until it answers before handing it back.

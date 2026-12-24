@@ -148,7 +148,7 @@ export function ReportForm({ cats, zones, initialCatId, nowLocal, timeZoneLabel,
         {helperCurrent ? (
           <div className="mt-3 space-y-2" data-testid="report-helper-result" data-source={helper!.source}>
             <p className="text-sm font-semibold text-cocoa-700">
-              {helper!.source === "ai" ? "Suggested by the on-device model (checked: nothing added that you didn't write)" : helper!.fallback === "rejected" ? "The model's version added or changed details, so it was discarded. This version only removes judgement words:" : "Your words with judgement words removed:"}
+              {helper!.source === "ai" ? "Suggested by the model on Ranew's server (checked: nothing added that you didn't write)" : helper!.fallback === "rejected" ? "The model's version added or changed details, so it was discarded. This version only removes judgement words:" : "Your words with judgement words removed:"}
             </p>
             {helper!.flagged.length ? <p className="text-sm text-cocoa-700">Words that read as judgement rather than observation: {helper!.flagged.join(", ")}.</p> : null}
             <label htmlFor="report-reviewed" className="sr-only">Suggested wording (you can edit it)</label>

@@ -78,13 +78,16 @@ export function VoiceButton({ onText, onMessage, disabled }: { onText: (text: st
     try {
       const wav = await toWav16k(blob);
       const res = await fetch("/api/transcribe", { method: "POST", body: wav, headers: { "Content-Type": "audio/wav" } });
-      const data = (await res.json().catch(() => ({}))) as { status?: string; text?: string; error?: { message: string } };
+      const data = (await res.json().catch(() => ({}))) as { status?: string; text?: string; changes?: { heard: string; read: string }[]; error?: { message: string } };
       if (cancelled.current) return;
       if (res.status === 401) onMessage({ tone: "error", text: "Your session has ended. Sign in again in a new tab — nothing was saved." });
       else if (data.error) onMessage({ tone: "error", text: data.error.message });
       else if (data.status === "ok" && data.text) {
         onText(data.text);
-        onMessage({ tone: "info", text: "Here's what we heard. Check it and fix anything that's wrong before drafting." });
+        const fixes = (data.changes ?? []).map((c) => `“${c.heard}” as “${c.read}”`).join(", ");
+        onMessage({ tone: "info", text: fixes
+          ? `Here's what we heard. We read ${fixes} because it sounded like one of your cats' names — change it back if that's wrong, and check the rest before drafting.`
+          : "Here's what we heard. Check it and fix anything that's wrong before drafting." });
       } else if (data.status === "timeout" || data.status === "busy") onMessage({ tone: "warning", text: "The speech model is still starting up on this server. Try once more in a moment, or type what you did instead." });
       else if (data.status === "silent") onMessage({ tone: "warning", text: "We couldn't hear anything. Try again a little closer to the microphone, or type instead." });
       else onMessage({ tone: "warning", text: "Voice notes aren't available right now. Type what you did instead — everything else works." });

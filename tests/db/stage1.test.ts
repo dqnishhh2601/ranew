@@ -57,6 +57,18 @@ describe("initial demo state", () => {
   });
 });
 
+describe("demo sign-in is a demo-only door", () => {
+  it("is refused when DEMO_MODE is off, and for anything that is not a seeded demo persona", async () => {
+    process.env.DEMO_MODE = "0";
+    try {
+      await expect(demoSignIn("mei")).rejects.toMatchObject({ code: "forbidden" });
+    } finally {
+      process.env.DEMO_MODE = "1";
+    }
+    await expect(demoSignIn("admin")).rejects.toMatchObject({ code: "invalid" });
+  });
+});
+
 describe("logging a feed, seen by a second session", () => {
   const requestId = uuid();
   let logId: string;

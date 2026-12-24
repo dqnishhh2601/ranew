@@ -4,7 +4,7 @@ import { CatPortrait } from "@/components/CatPortrait";
 import { HeldPhotoDecision, RevokeVerification, VerificationDecision } from "@/components/ModerationBits";
 import { ReportStatusChip, ReportTypeChip } from "@/components/ReportBits";
 import { Card, Chip, LinkButton, Notice, PageTitle, SectionTitle } from "@/components/ui";
-import { formatWhen } from "@/lib/time";
+import { formatAgo, formatWhen } from "@/lib/time";
 import { withUser } from "@/server/db";
 import { members, metrics, pendingVerifications, recentAudit } from "@/server/domain/moderation";
 import { heldPhotos } from "@/server/domain/photos";
@@ -15,6 +15,29 @@ export const metadata = { title: "Moderation" };
 
 const VERIFICATION_TEXT: Record<string, string> = { unverified: "Not verified", pending: "Requested", verified: "Verified", rejected: "Not approved", revoked: "Withdrawn" };
 const FLAG_TEXT: Record<string, string> = { face_or_person: "person or face", location_or_landmark: "shows the location", identifier: "door number, plate or identifier", unsafe: "upsetting or unsafe", other: "other" };
+
+// plain names for the counters moderators see (the stored names are fixed identifiers)
+const METRIC_LABELS: Record<string, string> = {
+  identify_started: "Photo matches started",
+  identify_candidates: "Photo matches with suggestions",
+  identify_no_match: "Photo matches with no suggestion",
+  identify_confirmed: "Matches confirmed by a person",
+  identify_none_of_these: "“None of these” chosen",
+  identify_photo_saved: "Match photos saved to a gallery",
+  smartlog_parsed: "Smart log drafts made",
+  smartlog_saved: "Smart log drafts saved",
+  smartlog_voice: "Voice notes transcribed",
+  summary_ai: "Summaries ordered by the model",
+  summary_template: "Summaries in standard order",
+  bio_drafted: "Bios drafted",
+  bio_approved: "Bios approved by a person",
+  caption_suggested: "Captions suggested",
+  caption_used: "Suggested captions used",
+  follow_up_claimed: "Follow-ups claimed",
+  photo_shared: "Photos shared",
+  repeat_feed_warning_shown: "Repeat-feeding warnings shown",
+  repeat_feed_logged_anyway: "Fed anyway after a warning",
+};
 
 export default async function ModerationPage({ searchParams }: { searchParams: Promise<{ merged?: string; reports?: string }> }) {
   const viewer = await requireModerator();
@@ -54,7 +77,7 @@ export default async function ModerationPage({ searchParams }: { searchParams: P
               <Link href={`/moderation/reports/${r.id}`} className="block rounded-[var(--radius-card)] bg-white p-4 shadow-card ring-1 ring-cream-200 hover:bg-cream-100">
                 <span className="flex flex-wrap items-center gap-1.5"><ReportStatusChip status={r.status} /><ReportTypeChip type={r.type} urgency={r.urgency} />{r.mine ? <Chip className="bg-cream-200 text-cocoa-700">You sent this</Chip> : null}</span>
                 <span className="mt-2 block [overflow-wrap:anywhere]">{r.excerpt}{r.excerpt.length >= 140 ? "…" : ""}</span>
-                <span className="mt-1 block text-sm text-cocoa-700">{r.catName ? `${r.catName} · ` : ""}Sent {formatWhen(new Date(r.submittedAt), now, m.timeZone)}</span>
+                <span className="mt-1 block text-sm text-cocoa-700">{r.catName ? `${r.catName} · ` : ""}Sent {formatWhen(new Date(r.submittedAt), now, m.timeZone)} · <span data-testid="report-age">{formatAgo(new Date(r.submittedAt), now)}</span></span>
               </Link>
             </li>
           ))}
@@ -129,7 +152,7 @@ export default async function ModerationPage({ searchParams }: { searchParams: P
       <SectionTitle>Usage, last 30 days</SectionTitle>
       {data.metrics.length === 0 ? <p className="text-cocoa-700">No activity counted yet.</p> : (
         <ul className="grid grid-cols-2 gap-2 text-sm">
-          {data.metrics.map((x) => <li key={x.name} className="rounded-2xl bg-white p-3 ring-1 ring-cream-200"><span className="block font-semibold">{x.name.replace(/_/g, " ")}</span>{x.events} event{x.events === 1 ? "" : "s"} · {x.people} {x.people === 1 ? "person" : "people"}</li>)}
+          {data.metrics.map((x) => <li key={x.name} className="rounded-2xl bg-white p-3 ring-1 ring-cream-200"><span className="block font-semibold">{METRIC_LABELS[x.name] ?? x.name.replace(/_/g, " ")}</span>{x.events} event{x.events === 1 ? "" : "s"} · {x.people} {x.people === 1 ? "person" : "people"}</li>)}
         </ul>
       )}
       <p className="mt-2 text-sm text-cocoa-500">Counts only — no content. Private reports are not counted here.</p>

@@ -379,8 +379,12 @@ describe("photos: likes, flags, removal", () => {
     await expectCode(as(bystander, (tx) => moderatePhoto(tx, photoId, "restore", "looks fine to me")), "forbidden");
     await expectCode(as(outMod, (tx) => moderatePhoto(tx, photoId, "remove", "not my area")), "not_found");
     await expectCode(as(modPlain, (tx) => moderatePhoto(tx, photoId, "restore", "")), "invalid");
+    // while it is held, the cat's profile picture is never the hidden photo
+    expect((await as(reporter, (tx) => getCat(tx, cat, new Date())))?.portraitPhotoId ?? null).not.toBe(photoId);
     await as(modPlain, (tx) => moderatePhoto(tx, photoId, "restore", "No person visible"));
     expect((await as(reporter, (tx) => photoFeed(tx))).map((p) => p.id)).toContain(photoId);
+    // once restored it can serve as the picture again: a cat with a shared photo is never shown blank
+    expect((await as(reporter, (tx) => getCat(tx, cat, new Date())))?.portraitPhotoId).toBeTruthy();
   });
 
   it("moderator removal takes it out everywhere and is audited", async () => {

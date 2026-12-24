@@ -4,7 +4,8 @@ const PORT = process.env.E2E_PORT ?? "3100";
 const voice = "tests/fixtures/voice-fed-mochi.wav";
 
 // Browser tests run against a production build with an isolated, freshly seeded database (scripts/e2e-server.ts).
-// The suite is stateful and ordered, so it runs serially. WebKit runs the state-tolerant subset tagged @webkit.
+// The suite is stateful and ordered, so it runs serially. WebKit runs the state-tolerant subset tagged @webkit,
+// after the Chromium project (so `npx playwright test` runs both, in that order, against one seeded database).
 export default defineConfig({
   testDir: "e2e",
   fullyParallel: false,
@@ -13,7 +14,8 @@ export default defineConfig({
   maxFailures: 0,
   timeout: 120_000,
   expect: { timeout: 15_000 },
-  reporter: [["list"], ["json", { outputFile: "docs/evidence/e2e-results.json" }]],
+  // the raw report embeds machine paths, so it stays in .data; `npm run e2e:summary` writes the evidence file
+  reporter: [["list"], ["json", { outputFile: ".data/e2e-results.json" }]],
   outputDir: ".data/e2e-output",
   use: { baseURL: `http://127.0.0.1:${PORT}`, trace: "retain-on-failure", screenshot: "only-on-failure", locale: "en-SG", timezoneId: "Asia/Singapore" },
   projects: [

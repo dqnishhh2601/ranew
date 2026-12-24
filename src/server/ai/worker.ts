@@ -69,7 +69,7 @@ const analysisSchema = z.object({
 export type ImageAnalysis = z.infer<typeof analysisSchema>;
 
 export const analyseImage = (jpeg: Buffer) =>
-  callWorker({ path: "/analyse", body: jpeg, contentType: "image/jpeg", schema: analysisSchema, timeoutMs: 20_000, model: (d) => d.embedding.model });
+  callWorker({ path: "/analyse", body: jpeg, contentType: "image/jpeg", schema: analysisSchema, timeoutMs: 40_000, model: (d) => d.embedding.model });
 
 const transcriptSchema = z.object({ model: z.string().max(80), text: z.string().max(2000), silent: z.boolean() });
 /** Ask the worker to start loading the speech model. Best effort: never throws, never waits for the load. */

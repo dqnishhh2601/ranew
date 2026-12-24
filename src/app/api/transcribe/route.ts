@@ -1,4 +1,5 @@
 import { AppError } from "@/lib/errors";
+import { snapNames } from "@/lib/smartlog/names";
 import { recordRun, transcribeWav, warmSpeech } from "@/server/ai/worker";
 import { assertSameOrigin, errorResponse, json, readLimited } from "@/web/api";
 import { asUser } from "@/web/session";
@@ -22,10 +23,17 @@ export async function POST(req: Request) {
     const wav = await readLimited(req, MAX_WAV);
     if (wav.length < 44 || wav.toString("ascii", 0, 4) !== "RIFF" || wav.toString("ascii", 8, 12) !== "WAVE") throw new AppError("invalid", "That recording couldn't be read. Try again, or type instead.");
     const run = await transcribeWav(wav);
-    await asUser((tx) => recordRun(tx, "transcribe", run));
+    const names = await asUser(async (tx) => {
+      await recordRun(tx, "transcribe", run);
+      const cats = await tx.rows<{ name: string; aliases: string[] }>("select name, aliases from public.cats where state = 'active'");
+      return cats.flatMap((c) => [c.name, ...c.aliases]);
+    });
     if (!run.ok) return json({ status: run.reason });
     if (run.data.silent || !run.data.text.trim()) return json({ status: "silent" });
-    return json({ status: "ok", text: run.data.text.trim().slice(0, 400), model: run.model, ms: run.ms });
+    // the speech model does not know this neighbourhood's cat names; near-misses are snapped onto them, and reported
+    const heard = run.data.text.trim().slice(0, 400);
+    const snapped = snapNames(heard, names);
+    return json({ status: "ok", text: snapped.text, heard, changes: snapped.changes, model: run.model, ms: run.ms });
   } catch (e) {
     return errorResponse(e);
   }

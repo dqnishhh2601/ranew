@@ -4,7 +4,7 @@
 
 Built for ForgeHacks, December 2026 — AI for Social Good track.
 
-> **Read this first.** All cats, people, logs and reports in the app are fictional demo data. Ranew has no real users and is **not deployed**; it runs on your own machine. The AI features are real (they run local open models) but small and slow on a laptop, and their measured accuracy is exploratory. What was and wasn't tested is listed in [`docs/evidence/`](docs/evidence/), and the open gaps are in [`docs/evidence/unresolved-risks.md`](docs/evidence/unresolved-risks.md).
+> **Read this first.** All cats, people, logs and reports in the app are fictional demo data. Ranew has no real users and is **not deployed**; it runs on your own machine. The AI features are real (they run local open models) but small and slow on a laptop, and their measured accuracy is exploratory. One of them — a language-model check on smart-log drafts — was measured, found to make things worse, and switched off. What was and wasn't tested is listed in [`docs/evidence/`](docs/evidence/), and the open gaps are in [`docs/evidence/unresolved-risks.md`](docs/evidence/unresolved-risks.md).
 
 ## What it does
 
@@ -13,10 +13,10 @@ Built for ForgeHacks, December 2026 — AI for Social Good track.
 | **Today** | Which cats could use attention and why: an open follow-up, not seen for 72 hours, no feeding logged since local midnight. One status engine, same answer on every screen. |
 | **Log care** | Feed, water, sighting, grooming, vet visit — one record per action, a few taps, safe against double taps and retries. Corrections and voids keep an audit trail. |
 | **Follow-ups** | "She's limping" becomes an open item one neighbour can pick up ("I'll check"). Competing claims resolve to one person. |
-| **Smart log** | Type or say "Fed Mochi half a can, she's limping" and get an editable draft. Negations and hypotheticals are not logged. Speech is transcribed on the server. |
+| **Smart log** | Type or say "Fed Mochi half a can, she's limping" and get an editable draft, made by fixed rules. Negations and plans are not logged. Speech is transcribed on the server, and a mis-heard cat's name is corrected visibly. |
 | **Identify** | Photograph a cat; get up to three *possible* matches from your neighbourhood's own confirmed photos, with "none of these" always available. Nothing is saved or linked until you confirm. |
-| **Summary, bio, captions** | Drafted only from facts already in the record, checked word-by-word, and replaced by a labelled plain version if the model is slow, off or adds anything. |
-| **Photos** | A neighbourhood feed. Uploads are re-encoded with all metadata stripped; photos with a detected person are not shared; one flag hides a photo until a moderator looks. |
+| **Summary, bio, captions** | Drafted by a small language model only from facts already in the record, checked word by word, and replaced by a labelled plain version if the model is slow, off or adds anything — which, measured, is about half the time. |
+| **Photos** | A neighbourhood feed, or a cat's gallery only — the sharer chooses. Uploads are re-encoded with all metadata stripped; photos with a detected person are not shared; one flag hides a photo until a moderator looks. |
 | **Report a concern** | Private to the reporter and the neighbourhood's moderators. A wording helper removes judgement words without adding facts. Ranew never contacts authorities. |
 | **Moderation** | Report workflow with reasons and audit, caretaker verification (no self-approval), photo review, duplicate-profile merge that fully happens or doesn't. |
 
@@ -26,8 +26,9 @@ Requirements: Node 24 (the only version it was built and tested on), npm, and a 
 
 ```bash
 npm install
-npm run setup          # writes local secrets, starts a bundled PostgreSQL, applies migrations, seeds the demo
-npm run models:pull    # one-off, ~1 GB: the four local models
+npm run setup          # writes local secrets, starts a bundled PostgreSQL, applies the migrations
+npm run models:pull    # one-off, about 1 GB: the four local models
+npm run db:seed        # loads the fictional demo neighbourhood (uses the models to index the demo photos)
 npm run dev            # http://localhost:3000  (app + database + inference worker)
 ```
 
@@ -50,8 +51,8 @@ Without the models the app still works: every AI feature falls back to its manua
 |---|---|
 | `npm run lint` · `npm run typecheck` | ESLint · TypeScript strict |
 | `npm test` | Unit tests and database tests (real PostgreSQL, real row-level security, ordinary user credentials) |
-| `npx playwright install chromium webkit` then `npm run build && npm run test:e2e` | Browser tests against a production build with its own freshly seeded database and real local models |
-| `npm run eval:identify` · `npm run eval:smartlog` · `npm run eval:aitext` | Model evaluations; results land in `docs/evidence/` |
+| `npx playwright install chromium webkit` then `npm run build && npm run test:e2e` | Browser tests against a production build with its own freshly seeded database and real local models: the full suite on Chromium, then the `@webkit` subset on WebKit. `npm run e2e:summary` writes the result table to `docs/evidence/e2e-summary.json` |
+| `npm run eval:identify` · `eval:smartlog` · `eval:aitext` · `eval:voice` | Model evaluations; results land in `docs/evidence/` |
 | `npm run build && npm run start` | Production build and server |
 | `npm run scan:bundle` | Checks everything the browser can download for secrets and server-only strings |
 | `npm run admin -- …` | Operator tasks: create a neighbourhood, issue an invite, appoint a moderator |
@@ -71,7 +72,7 @@ Browser ──HTTPS──▶ Next.js 16 (App Router, server components + server 
 ```
 
 - **The database is the security boundary.** The web process connects as a role that can only do what the policies allow for the signed-in person. Author, neighbourhood, timestamps and status are stamped by triggers. Exact cat locations, report locations, embeddings and moderator notes are separate tables with their own rules. See [`docs/evidence/access-matrix.md`](docs/evidence/access-matrix.md).
-- **AI proposes, people decide.** No model can write to the database; every AI output goes through a confirm step. Model text is accepted only if every content word traces back to supplied facts. Nothing a neighbour types, says or photographs leaves the machine.
+- **AI proposes, people decide.** No model can write to the database; every AI output goes through a confirm step. Model text is accepted only if every content word traces back to supplied facts. Nothing a neighbour types, says or photographs leaves the server Ranew runs on.
 - **Honest fallbacks.** Each AI feature has a non-AI path that is labelled as such, and tests for disabled, slow, failing and malformed model responses.
 
 Where things are: `db/migrations/` (schema, security, functions) · `src/server/` (typed server boundary, validation, AI calls) · `src/lib/` (status engine, smart-log rules, text guard — pure and unit-tested) · `src/app/` (screens and routes) · `worker/` (models) · `tests/` · `e2e/` · `eval/` · `docs/`.
@@ -86,6 +87,7 @@ The brief suggested Supabase (Auth, Storage, pgvector). This machine had no Dock
 |---|---|
 | [`docs/evidence/requirements-matrix.md`](docs/evidence/requirements-matrix.md) | Every requirement → where it is implemented → which test covers it → status |
 | [`docs/evidence/test-results.md`](docs/evidence/test-results.md) | What was run, the counts, and which tests use real models versus a stub |
+| [`docs/evidence/e2e-summary.json`](docs/evidence/e2e-summary.json) | Every browser test with its outcome, duration and the notes it recorded (for example the exact voice transcript) |
 | [`docs/evidence/access-matrix.md`](docs/evidence/access-matrix.md) | Tables, roles, who can read and change what |
 | [`docs/evidence/model-evaluation.md`](docs/evidence/model-evaluation.md) | Identify, smart log, voice and text-drafting measurements, with caveats |
 | [`docs/evidence/accessibility.md`](docs/evidence/accessibility.md) | Automated and scripted accessibility checks, and what was not checked |
@@ -96,7 +98,9 @@ The brief suggested Supabase (Auth, Storage, pgvector). This machine had no Dock
 | [`docs/evidence/screenshots/`](docs/evidence/screenshots/) | Main screens at 320, 390, 430, 768 and 1280 px |
 | [`docs/impact-plan.md`](docs/impact-plan.md) | Impact hypotheses and an ethical pilot plan (not started) |
 | [`docs/deployment.md`](docs/deployment.md) | Hosting requirements, health check, release and rollback steps |
-| [`docs/submission/`](docs/submission/) | Pitch, demo script, video checklist, submission notes — drafts; nothing has been submitted |
+| [`docs/demo-sequence.md`](docs/demo-sequence.md) | The 2 min 50 s demo, click by click, with timings |
+| [`docs/submission/`](docs/submission/) | Submission text, pitch, timed video script and video checklist — drafts; nothing has been submitted, recorded or published |
+| [`docs/assumptions.md`](docs/assumptions.md) | Where the brief was ambiguous and what was assumed |
 
 ## Licence and credits
 

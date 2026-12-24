@@ -27,8 +27,10 @@
     "eval:identify": "tsx eval/identify.ts",
     "eval:smartlog": "tsx eval/smartlog.ts",
     "eval:aitext": "tsx eval/aitext.ts",
+    "eval:voice": "tsx eval/voice.ts",
     "admin": "tsx scripts/admin.ts",
     "scan:bundle": "tsx scripts/scan-bundle.ts",
+    "e2e:summary": "tsx scripts/e2e-summary.ts .data/e2e-results.json docs/evidence/e2e-summary.json",
     "setup": "tsx scripts/setup.ts"
   },
   "dependencies": {

@@ -19,3 +19,6 @@ Decisions taken where the brief left room, so a reviewer can disagree with them 
 | 13 | "Daily summary" must never contain anything the status engine didn't produce, so the model may only order the lines and offer one lead sentence. | The summary is correct by construction. |
 | 14 | English only. | Guard patterns, smart-log rules and speech model are all English. |
 | 15 | Demo accounts sign in with one tap when `DEMO_MODE=1`; there are no shared demo passwords in the repository. | Demo mode must be off for real use. |
+| 16 | "Real AI" in smart log is satisfied by real speech-to-text; the sentence-to-draft step may be fixed rules if rules measure better. | The language model's second opinion was measured, made drafts worse and is off by default. The draft is labelled as rule-made. |
+| 17 | Correcting a mis-heard cat's name in a voice transcript is acceptable if the change is shown to the person before anything is drafted. | Voice notes are snapped onto the neighbourhood's own cat names, visibly; typed text is never altered. |
+| 18 | A draft bio may have "she" or "he" replaced by the cat's name when nobody recorded the cat's sex. | The model's text is edited mechanically in that one way before it is checked and shown. |

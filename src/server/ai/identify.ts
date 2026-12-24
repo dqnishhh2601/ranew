@@ -117,7 +117,9 @@ export async function identify(token: string | null, upload: Buffer, pick: Box |
       return { ...out, status: "no_match" };
     }
     const cats = await tx.rows<{ id: string; name: string; coat: string | null; markings: string | null; zone_name: string | null; portrait_photo_id: string | null }>(
-      `select c.id, c.name, c.coat, c.markings, z.name as zone_name, c.portrait_photo_id
+      `select c.id, c.name, c.coat, c.markings, z.name as zone_name,
+              coalesce(c.portrait_photo_id, (select p.id from public.photos p where p.cat_id = c.id and p.visibility = 'neighbourhood'
+                                               order by p.created_at desc limit 1)) as portrait_photo_id
          from public.cats c left join public.zones z on z.id = c.zone_id where c.id = any($1) and c.state = 'active'`,
       [ranked.map((r) => r.catId)],
     );

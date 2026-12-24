@@ -1,0 +1,19 @@
+[eval] warming the language model…
+[bio 30s] Mochi: template (timeout) 32059 ms
+[bio 30s] Oreo: template (timeout) 31512 ms
+[bio 30s] Kopi: template (timeout) 31519 ms
+[bio 30s] Ginger: template (timeout) 31516 ms
+[bio 30s] Pepper: template (timeout) 31513 ms
+[bio 30s] Kaya: template (timeout) 31515 ms
+[helper 30s] 1: template (timeout) 31515 ms
+[helper 30s] 2: template (timeout) 33318 ms
+[helper 30s] 3: template (timeout) 31520 ms
+[helper 30s] 4: template (timeout) 31820 ms
+[helper 30s] 5: template (timeout) 31515 ms
+[helper 30s] 6: template (rejected) 19985 ms
+[caption 15s] Mochi: ai 11631 ms
+[caption 15s] Oreo: template (rejected) 9864 ms
+[caption 15s] Kopi: ai 13024 ms
+[caption 15s] Ginger: template (rejected) 7684 ms
+[caption 15s] Pepper: template (rejected) 11215 ms
+[caption 15s] Kaya: template (rejected) 11803 ms

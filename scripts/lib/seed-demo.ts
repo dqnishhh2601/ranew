@@ -214,6 +214,8 @@ export async function seedDemo(database: string, opts: SeedOptions = {}): Promis
                $3,'normal',$4,$5,$6) returning id`,
       [nid, users.chitra, zones["Car park edge"], ago(5), randomUUID(), ago(4)],
     )).id as string;
+    // the "submitted" history entry is written by a trigger at insert time; line it up with the back-dated report
+    await c.query("update public.report_status_history set at = $2 where report_id = $1", [reportId, ago(4)]);
     await c.query("insert into public.report_locations (report_id, neighbourhood_id, precise_location) values ($1,$2,'Bin area behind the car park ramp, left of the recycling cage')", [reportId, nid]);
 
     // ── photos ──

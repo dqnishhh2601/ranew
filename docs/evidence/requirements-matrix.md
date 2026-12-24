@@ -26,15 +26,15 @@ Test references: `db1` = `tests/db/stage1.test.ts`, `db3` = `tests/db/stage3.tes
 | Foreign keys prevent cross-neighbourhood links | composite FKs `(id, neighbourhood_id)` | db3 "refuses a cat from another neighbourhood" | Done |
 | Server-derived identity and timestamps | `app.stamp()` triggers | db1 "identity, neighbourhood and timestamps are derived by the server" | Done |
 | Recoverable conflicts shown | version columns; "This report changed", stale-log message | db1 "a stale version is a recoverable conflict", db3 "two moderators acting at once" | Done |
-| Orphaned uploads cleaned up | `src/server/housekeeping.ts`, `auth.purge_expired()` | Code path; exercised manually via `npm run admin -- sweep` | **Partial** — no automated test |
+| Orphaned uploads cleaned up | `src/server/housekeeping.ts`, `auth.purge_expired()`; db3 "the sweep deletes stored files the database no longer knows about, but never a fresh upload" | Done |
 
 ## Permission boundaries
 
 | Requirement | Evidence | Status |
 |---|---|---|
 | Sign-in required for every content route, object and action | e2e1 "signed-out visitors…", db1 "a signed-out connection as the runtime role reads nothing" | Done |
-| Sign-up, sign-in, sign-out, recovery, session expiry | e2e1 "a session that ends keeps the draft…", "signing out clears access…". Sign-up, join and recovery pages exist and were exercised by hand in development | **Partial** — sign-up/join/recovery have no browser test; recovery mail goes to a local file |
-| Join one neighbourhood through a validated invite | `api.join_with_invite` (hashed codes, rate-limited) | **Partial** — function used by seed and by hand; no automated test of the join screen |
+| Sign-up, sign-in, sign-out, recovery, session expiry | e2e1 "a new neighbour signs up, joins with an invite code, and can recover a forgotten password"; "a session that ends keeps the draft…"; "signing out clears access…"; db1 "demo sign-in is a demo-only door" | Done — recovery mail goes to a local outbox file, not an email provider |
+| Join one neighbourhood through a validated invite | `api.join_with_invite` (hashed codes, rate-limited); same e2e1 sign-up test (wrong code refused, right code joins) | Done |
 | Frictionless demo login through real authentication | Demo buttons create a normal session (`DEMO_MODE=1` only) | Done (every e2e test signs in this way) |
 | No client-chosen roles or self-verification | db3 "nobody can grant it to themselves…", db1 "columns outside the grant cannot be written" | Done |
 | Moderators bootstrapped by a documented trusted procedure | `npm run admin -- moderator <email>` (`docs/deployment.md`) | Done (script); not covered by a test |
@@ -54,8 +54,8 @@ Test references: `db1` = `tests/db/stage1.test.ts`, `db3` = `tests/db/stage3.tes
 | Block coordinates, addresses, accusations, contact details in shared text, including direct writes | db1 "shared notes refuse…on every write path", db3 caption + reporter-update tests; e2e3 unsafe caption | Done |
 | Photo review for landmarks, faces, identifiers; hold questionable submissions | Owner confirmation required; person detection refuses the upload; one flag holds it (db3, e2e3) | **Partial** — no in-app crop tool (remove and re-upload instead) |
 | Images: validate type, size, pixels; re-encode; strip EXIF/GPS/XMP; real GPS fixture | unit/images (9 tests) | Done |
-| Temporary images and voice discarded promptly | Identify uploads expire in 60 min and are swept; audio is never written to disk | Done (code); sweep untested automatically |
-| Rate-limit uploads, AI and sensitive actions | `api.rate_check` at every such call | **Partial** — limits exist; only the report limit path is asserted indirectly |
+| Temporary images and voice discarded promptly | Identify uploads expire in 60 min and are swept (db3 sweep test); audio is never written to disk | Done |
+| Rate-limit uploads, AI and sensitive actions | `api.rate_check` at every such call; db3 "rate limits are per person and per action, enforced in the database" | Done — the limiter itself is tested; not every call site is individually asserted |
 | Never log raw sensitive inputs | `ai_runs` stores task/model/latency/outcome only; no request logging of bodies | Done (by inspection) |
 | Secret-free environment example | `.env.example`; `npm run scan:bundle` | Done |
 
@@ -107,16 +107,16 @@ Test references: `db1` = `tests/db/stage1.test.ts`, `db3` = `tests/db/stage3.tes
 | Uncertainty wording; no forced choice; "None of these"; manual search; create new | e2e2 "identify: a held-out photo of Kopi…" | Done |
 | Confirm before linking; saving the image is a separate question | e2e2 | Done |
 | No cat, multiple cats, non-photo handled | e2e2 "a photo with no cat…", "a file that is not a photo…"; multiple-cat picker | **Partial** — the multiple-cat picker has no browser test |
-| Smart log: voice with permission, stop, cancel, server-side transcription, editable transcript | e2e2 "voice: a spoken note is transcribed…" | Done, real model — the transcript contained errors; see `model-evaluation.md` |
+| Smart log: voice with permission, stop, cancel, server-side transcription, editable transcript | e2e2 "voice: a spoken note is transcribed…" (records the exact transcript, attempts and whether a draft followed); unit/smartlog name-correction tests; `voice-eval.json` | Done, real model — the model mis-hears the cat's name; the app corrects it visibly. One synthetic voice only; see `model-evaluation.md` |
 | Text and buttons when voice is unavailable | e2e2 "microphone denied…" | Done |
-| Parse into cat, actions, amount, time, sighting, observation, possible concern; editable | unit/smartlog (10 tests), e2e2 | Done |
+| Parse into cat, actions, amount, time, sighting, observation, possible concern; editable | unit/smartlog, e2e2 | Done — **by fixed rules, not a language model** (the model was measured, made drafts worse, and is off; `model-evaluation.md` §2) |
 | Headline example; negation and plans not recorded; conflicting names asked | unit/smartlog, unit/ai-guards, e2e2 (three tests) | Done |
 | Separate follow-up offered, never automatic; no diagnosis | e2e2 "…with the concern offered separately" | Done |
 | Daily summary grounded in engine facts, bound to cat ids and reason codes, fallback, cache per revision | unit/ai-guards summary tests (stub), e2e2 "daily summary…" (real model or labelled fallback — which one ran is recorded) | Done |
-| Character bio from approved facts, traceable, preview/edit/approve, invented traits rejected | unit/ai-guards bio tests, e2e2 "character bio…" | Done |
+| Character bio from approved facts, traceable, preview/edit/approve, invented traits rejected | unit/ai-guards bio tests, e2e2 "character bio…", `aitext-eval.json` | Done — the model's text passes the check for only some cats; otherwise a labelled plain version (rates in `model-evaluation.md` §4) |
 | Evaluation: fixture manifest, known/unknown/lookalike, baseline, top-1/top-3, denominators, failures, latency | `eval/identify.ts`, `identify-eval.json` | Done — labelled exploratory |
 | ≥20 annotated phrases; false actions reported | `eval/smartlog-phrases.json` (40), `smartlog-eval*.json` | Done |
-| Compare button entry and smart entry on the same tasks | Interaction counts in `model-evaluation.md` | **Partial** — counted steps, not timed with people |
+| Compare button entry and smart entry on the same tasks | e2e5 "the same four tasks by buttons and by smart entry" performs both in the running app and counts taps and typed characters; table in `model-evaluation.md` §5 | **Partial** — interactions counted by a script; no person was timed |
 | Gate 2: providers disabled, malformed output, timeouts, mic denied | unit/ai-guards (stub), e2e2 | Done |
 | Gate 2: camera denied | Identify uses the system photo picker, which has no permission prompt to deny; the "choose a photo" path is the fallback | **Not applicable as written** — disclosed |
 
@@ -147,13 +147,13 @@ Test references: `db1` = `tests/db/stage1.test.ts`, `db3` = `tests/db/stage3.tes
 | Review as four personas; five biggest issues fixed and retested | [`review.md`](review.md) | Done |
 | Visual pass at 320/390/430/tablet/desktop; Chromium and WebKit | e2e4, screenshots; WebKit subset | See `accessibility.md` |
 | Physical-device testing | — | **Not done** — emulation only |
-| Clean install | — | **Not done** — dependencies were installed once; a from-scratch `npm install` was not re-run |
+| Clean install | Fresh clone of the repository → `npm ci` → setup → migrate + seed → typecheck → tests; see `test-results.md` | {{CLEAN_INSTALL_STATUS}} |
 | Migration + seed from an empty database | Every e2e run and every `npm test` run builds its database from the migrations | Done |
 | Lint, typecheck, unit, integration, RLS, storage, e2e, accessibility, production build | `test-results.md` | Done |
 | Production build smoke test | The e2e suite runs against `next build` + `next start` | Done |
 | Client bundle inspected for secrets | `npm run scan:bundle` | Done |
 | Logout clears previous user's data | e2e1 "signing out clears access…" | Done |
-| Demo reset restricted to demo environments | `scripts/seed.ts` refuses without `DEMO_MODE=1`; only `is_demo` neighbourhoods are touched | Done (not covered by a test) |
+| Demo reset restricted to demo environments | `scripts/seed.ts` refuses without `DEMO_MODE=1` (run by hand: "Demo seed/reset only runs with DEMO_MODE=1.", exit 1); only `is_demo` neighbourhoods are touched; demo sign-in refused without it (db1) | Done — the script's refusal was checked by hand, not by an automated test |
 | Deployment configuration, health check, rollback | `docs/deployment.md`, `Dockerfile`, `/api/health` | **Partial** — Dockerfile never built; not deployed |
 | Live URL | — | **None.** Not deployed |
 | README, evidence folder, impact plan, submission folder, demo sequence | `README.md`, `docs/` | Done |

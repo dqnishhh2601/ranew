@@ -1,0 +1,469 @@
+{
+  "startedAt": "2026-12-24T05:48:46.852Z",
+  "minutes": 15.2,
+  "passed": 48,
+  "failed": 0,
+  "passedOnRetry": 0,
+  "skipped": 0,
+  "tests": [
+    {
+      "file": "01-core.spec.ts",
+      "title": "signed-out visitors are sent to sign-in and see no neighbourhood data",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 3.4,
+      "notes": {}
+    },
+    {
+      "file": "01-core.spec.ts",
+      "title": "a new neighbour signs up, joins with an invite code, and can reset a forgotten password",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 12.4,
+      "notes": {}
+    },
+    {
+      "file": "01-core.spec.ts",
+      "title": "Today shows the seeded picture: who needs attention and why",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 3.4,
+      "notes": {}
+    },
+    {
+      "file": "01-core.spec.ts",
+      "title": "Ben logs a feed in three taps and Aisha's open screen updates within five seconds",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 24.5,
+      "notes": {}
+    },
+    {
+      "file": "01-core.spec.ts",
+      "title": "a second feeding soon after a neighbour's shows a warning first, and the choice is counted",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 21.1,
+      "notes": {}
+    },
+    {
+      "file": "01-core.spec.ts",
+      "title": "a double tap on Save records one log, not two",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 5.4,
+      "notes": {}
+    },
+    {
+      "file": "01-core.spec.ts",
+      "title": "a follow-up is claimed once and everyone sees who has it",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 14.5,
+      "notes": {}
+    },
+    {
+      "file": "01-core.spec.ts",
+      "title": "search and filters narrow the cat grid",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 6.1,
+      "notes": {}
+    },
+    {
+      "file": "01-core.spec.ts",
+      "title": "exact spots: shown to a verified caretaker, locked for everyone else",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 22,
+      "notes": {}
+    },
+    {
+      "file": "01-core.spec.ts",
+      "title": "another neighbourhood cannot open this neighbourhood's cats or photos",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 6.1,
+      "notes": {}
+    },
+    {
+      "file": "01-core.spec.ts",
+      "title": "a session that ends keeps the draft on screen and asks to sign in again @webkit",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 3.5,
+      "notes": {}
+    },
+    {
+      "file": "01-core.spec.ts",
+      "title": "a session that ends keeps the draft on screen and asks to sign in again @webkit",
+      "project": "webkit",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 69.4,
+      "notes": {}
+    },
+    {
+      "file": "01-core.spec.ts",
+      "title": "signing out clears access, including the back button and cached images @webkit",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 3.3,
+      "notes": {}
+    },
+    {
+      "file": "01-core.spec.ts",
+      "title": "signing out clears access, including the back button and cached images @webkit",
+      "project": "webkit",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 50.7,
+      "notes": {}
+    },
+    {
+      "file": "01-core.spec.ts",
+      "title": "core loop on WebKit: sign in, open a cat, log a sighting @webkit",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 4,
+      "notes": {}
+    },
+    {
+      "file": "01-core.spec.ts",
+      "title": "core loop on WebKit: sign in, open a cat, log a sighting @webkit",
+      "project": "webkit",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 45.7,
+      "notes": {}
+    },
+    {
+      "file": "02-ai.spec.ts",
+      "title": "typed smart log: a draft to confirm, with the concern offered separately",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 3.8,
+      "notes": {}
+    },
+    {
+      "file": "02-ai.spec.ts",
+      "title": "typed smart log: when the words do not say whether the cat was seen, the person must choose",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 2.3,
+      "notes": {}
+    },
+    {
+      "file": "02-ai.spec.ts",
+      "title": "negation, plans and questions produce nothing to save",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 3.7,
+      "notes": {}
+    },
+    {
+      "file": "02-ai.spec.ts",
+      "title": "an unknown or ambiguous cat is asked about, never guessed",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 2.3,
+      "notes": {}
+    },
+    {
+      "file": "02-ai.spec.ts",
+      "title": "voice: a spoken note is transcribed by the local speech model into an editable draft",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 18.2,
+      "notes": {
+        "voice-attempts": "1",
+        "transcript-shown": "Fed Mochi half again. She is limping.",
+        "transcript-notice": "Here's what we heard. We read “Fedmachi” as “Fed Mochi” because it sounded like one of your cats' names — change it back if that's wrong, and check the rest before drafting.",
+        "name-corrected": "true",
+        "transcript-matches-spoken": "false",
+        "draft-cat-from-voice": "Mochi"
+      }
+    },
+    {
+      "file": "02-ai.spec.ts",
+      "title": "microphone denied: a plain explanation, and typing still works",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 4.1,
+      "notes": {}
+    },
+    {
+      "file": "02-ai.spec.ts",
+      "title": "identify: a held-out photo of Kopi returns candidates, and nothing is linked until confirmed",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 29.8,
+      "notes": {
+        "identify-attempts": "1",
+        "identify-status": "candidates",
+        "identify-candidates": "Kopi"
+      }
+    },
+    {
+      "file": "02-ai.spec.ts",
+      "title": "identify: a photo with no cat gives no candidates",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 7.3,
+      "notes": {
+        "identify-attempts": "1"
+      }
+    },
+    {
+      "file": "02-ai.spec.ts",
+      "title": "identify: a file that is not a photo is refused with a useful message",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 3.6,
+      "notes": {}
+    },
+    {
+      "file": "02-ai.spec.ts",
+      "title": "daily summary: engine facts first, then the model's order or a labelled fallback",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 2.7,
+      "notes": {
+        "summary-source": "ai: Order suggested by the language model on Ranew's server, from today's records. The reasons are Ranew's own records, not AI text."
+      }
+    },
+    {
+      "file": "02-ai.spec.ts",
+      "title": "character bio: drafted from approved facts, previewed, edited and approved by a person",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 23.8,
+      "notes": {
+        "bio-source": "ai: Every word was checked against the approved facts. Please read it before approving.",
+        "bio-draft": "Pepper is a grey cat with white paws. Pepper likes quiet corners and comes out at dusk."
+      }
+    },
+    {
+      "file": "03-community.spec.ts",
+      "title": "photos: share with a reviewed caption, like, and remove your own",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 34.3,
+      "notes": {}
+    },
+    {
+      "file": "03-community.spec.ts",
+      "title": "photos: AI-suggested captions are suggestions, labelled by source",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 15,
+      "notes": {
+        "caption-suggestions": "Ideas — tap one to use it, then edit freely | Kaya, spotted today. · standard wording | Hello again, Kaya. · standard wording"
+      }
+    },
+    {
+      "file": "03-community.spec.ts",
+      "title": "photos: gallery-only sharing shows on the cat's profile and stays out of the feed",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 14.8,
+      "notes": {}
+    },
+    {
+      "file": "03-community.spec.ts",
+      "title": "photos: one flag hides a photo for everyone until a moderator decides",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 17.3,
+      "notes": {}
+    },
+    {
+      "file": "03-community.spec.ts",
+      "title": "report: wording help keeps the original, the reporter chooses, and gets a private receipt",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 14.8,
+      "notes": {
+        "helper-source": "ai",
+        "helper-text": "At about 8pm I saw someone throw a stone at the grey cat near the benches."
+      }
+    },
+    {
+      "file": "03-community.spec.ts",
+      "title": "moderators: unverified sees the report without the exact place; verified sees it; outsiders see nothing",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 15.2,
+      "notes": {}
+    },
+    {
+      "file": "03-community.spec.ts",
+      "title": "the reporter sees status and updates, never notes or reasons",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 2.7,
+      "notes": {}
+    },
+    {
+      "file": "03-community.spec.ts",
+      "title": "verification: requested, approved by another moderator, then withdrawn — access follows at once",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 9.3,
+      "notes": {}
+    },
+    {
+      "file": "03-community.spec.ts",
+      "title": "merge duplicates: preview, confirm, and the old profile redirects",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 25.7,
+      "notes": {}
+    },
+    {
+      "file": "04-quality.spec.ts",
+      "title": "no WCAG A/AA violations found by axe on any main screen",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 51.8,
+      "notes": {
+        "axe-pages-scanned": "19"
+      }
+    },
+    {
+      "file": "04-quality.spec.ts",
+      "title": "controls are large enough to tap and form text is at least 16px",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 10.3,
+      "notes": {}
+    },
+    {
+      "file": "04-quality.spec.ts",
+      "title": "layout holds at 320px wide: no sideways scrolling, nothing clipped",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 14.4,
+      "notes": {}
+    },
+    {
+      "file": "04-quality.spec.ts",
+      "title": "layout holds at 390px wide: no sideways scrolling, nothing clipped",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 16.6,
+      "notes": {}
+    },
+    {
+      "file": "04-quality.spec.ts",
+      "title": "layout holds at 430px wide: no sideways scrolling, nothing clipped",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 13.4,
+      "notes": {}
+    },
+    {
+      "file": "04-quality.spec.ts",
+      "title": "layout holds at 768px wide: no sideways scrolling, nothing clipped",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 26.5,
+      "notes": {}
+    },
+    {
+      "file": "04-quality.spec.ts",
+      "title": "layout holds at 1280px wide: no sideways scrolling, nothing clipped",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 26.3,
+      "notes": {}
+    },
+    {
+      "file": "04-quality.spec.ts",
+      "title": "keyboard: skip link, visible focus and a logical first tab stop @webkit",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 2.9,
+      "notes": {}
+    },
+    {
+      "file": "04-quality.spec.ts",
+      "title": "keyboard: skip link, visible focus and a logical first tab stop @webkit",
+      "project": "webkit",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 15.8,
+      "notes": {}
+    },
+    {
+      "file": "04-quality.spec.ts",
+      "title": "reduced motion is respected @webkit",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 2,
+      "notes": {}
+    },
+    {
+      "file": "04-quality.spec.ts",
+      "title": "reduced motion is respected @webkit",
+      "project": "webkit",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 25.3,
+      "notes": {}
+    },
+    {
+      "file": "05-compare.spec.ts",
+      "title": "the same four tasks by buttons and by smart entry: taps and typed characters are counted",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 31.7,
+      "notes": {
+        "entry-comparison": "[{\"task\":\"feed\",\"words\":\"Fed Kaya half a can\",\"buttons\":{\"taps\":6,\"chars\":0},\"smartTyped\":{\"taps\":6,\"chars\":19,\"draftMs\":136,\"askedWhetherSeen\":true},\"smartVoiceTaps\":7},{\"task\":\"food-left-not-seen\",\"words\":\"Left food for Oreo but didn't see him\",\"buttons\":{\"taps\":6,\"chars\":0},\"smartTyped\":{\"taps\":5,\"chars\":37,\"draftMs\":119,\"askedWhetherSeen\":false},\"smartVoiceTaps\":6},{\"task\":\"feed-with-concern\",\"words\":\"Fed Mochi half a can, she's limping\",\"buttons\":{\"taps\":10,\"chars\":7},\"smartTyped\":{\"taps\":6,\"chars\":35,\"draftMs\":139,\"askedWhetherSeen\":false},\"smartVoiceTaps\":7},{\"task\":\"two-actions\",\"words\":\"Brushed Ginger and gave her water\",\"buttons\":{\"taps\":7,\"chars\":0},\"smartTyped\":{\"taps\":6,\"chars\":33,\"draftMs\":288,\"askedWhetherSeen\":true},\"smartVoiceTaps\":7}]"
+      }
+    }
+  ]
+}

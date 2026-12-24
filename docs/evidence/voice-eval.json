@@ -1,0 +1,42 @@
+{
+  "generatedAt": "2026-12-24T05:19:05.991Z",
+  "kind": "measured on the development machine (CPU only)",
+  "model": "whisper-base.en.q8",
+  "fixture": {
+    "file": "tests/fixtures/voice-fed-mochi.wav",
+    "seconds": 6.5,
+    "spoken": "Fed Mochi half a can. She is limping.",
+    "voice": "synthetic (text-to-speech), one speaker"
+  },
+  "runs": [
+    {
+      "ms": 6847,
+      "text": "Fedmachi half a can. She is limping.",
+      "cold": true,
+      "wordErrors": 2,
+      "referenceWords": 8
+    },
+    {
+      "ms": 5779,
+      "text": "Fedmachi half a can. She is limping.",
+      "cold": false,
+      "wordErrors": 2,
+      "referenceWords": 8
+    },
+    {
+      "ms": 5194,
+      "text": "Fedmachi half a can. She is limping.",
+      "cold": false,
+      "wordErrors": 2,
+      "referenceWords": 8
+    },
+    {
+      "ms": 4424,
+      "text": "Fedmachi half a can. She is limping.",
+      "cold": false,
+      "wordErrors": 2,
+      "referenceWords": 8
+    }
+  ],
+  "caveat": "One synthetic recording of one sentence. Not a measure of accuracy for real speakers, accents, noise or other phrases."
+}

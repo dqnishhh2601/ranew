@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-23T18:30:06.229Z",
+ "generated_at": "2026-12-24T04:53:13.827Z",
  "label": "exploratory — small licensed fixture set, thresholds chosen on this same set",
  "model": {
   "id": "Xenova/dinov2-small",
   "dtype": "fp32",
-  "version": "dinov2-small.fp32.cls.catcrop-v2",
+  "version": "dinov2-small.fp32.cls.catcrop-v3",
   "licence": "Apache-2.0 (facebook/dinov2-small)"
  },
  "detector": {
@@ -2453,173 +2453,173 @@
   },
   "crop": {
    "foldA": {
-    "top1": 18,
+    "top1": 19,
     "top3": 19,
     "n": 19
    },
    "foldB": {
-    "top1": 21,
+    "top1": 22,
     "top3": 22,
     "n": 22
    },
    "sweep": [
     {
      "floor": 0.3,
-     "known_correct_top1_shown": 17,
-     "known_wrong_top1_shown": 1,
-     "known_nothing_shown": 1,
+     "known_correct_top1_shown": 19,
+     "known_wrong_top1_shown": 0,
+     "known_nothing_shown": 0,
      "outside_suggested": 35,
      "outside_total": 35
     },
     {
      "floor": 0.32,
-     "known_correct_top1_shown": 17,
-     "known_wrong_top1_shown": 1,
-     "known_nothing_shown": 1,
+     "known_correct_top1_shown": 19,
+     "known_wrong_top1_shown": 0,
+     "known_nothing_shown": 0,
      "outside_suggested": 35,
      "outside_total": 35
     },
     {
      "floor": 0.34,
-     "known_correct_top1_shown": 17,
-     "known_wrong_top1_shown": 1,
-     "known_nothing_shown": 1,
+     "known_correct_top1_shown": 19,
+     "known_wrong_top1_shown": 0,
+     "known_nothing_shown": 0,
      "outside_suggested": 35,
      "outside_total": 35
     },
     {
      "floor": 0.36,
-     "known_correct_top1_shown": 17,
-     "known_wrong_top1_shown": 1,
-     "known_nothing_shown": 1,
-     "outside_suggested": 35,
+     "known_correct_top1_shown": 19,
+     "known_wrong_top1_shown": 0,
+     "known_nothing_shown": 0,
+     "outside_suggested": 34,
      "outside_total": 35
     },
     {
      "floor": 0.38,
-     "known_correct_top1_shown": 17,
-     "known_wrong_top1_shown": 1,
-     "known_nothing_shown": 1,
+     "known_correct_top1_shown": 19,
+     "known_wrong_top1_shown": 0,
+     "known_nothing_shown": 0,
      "outside_suggested": 34,
      "outside_total": 35
     },
     {
      "floor": 0.4,
-     "known_correct_top1_shown": 17,
-     "known_wrong_top1_shown": 1,
-     "known_nothing_shown": 1,
+     "known_correct_top1_shown": 19,
+     "known_wrong_top1_shown": 0,
+     "known_nothing_shown": 0,
      "outside_suggested": 34,
      "outside_total": 35
     },
     {
      "floor": 0.42,
-     "known_correct_top1_shown": 17,
-     "known_wrong_top1_shown": 1,
-     "known_nothing_shown": 1,
+     "known_correct_top1_shown": 19,
+     "known_wrong_top1_shown": 0,
+     "known_nothing_shown": 0,
      "outside_suggested": 34,
      "outside_total": 35
     },
     {
      "floor": 0.44,
-     "known_correct_top1_shown": 17,
-     "known_wrong_top1_shown": 1,
-     "known_nothing_shown": 1,
+     "known_correct_top1_shown": 19,
+     "known_wrong_top1_shown": 0,
+     "known_nothing_shown": 0,
      "outside_suggested": 33,
      "outside_total": 35
     },
     {
      "floor": 0.46,
-     "known_correct_top1_shown": 17,
-     "known_wrong_top1_shown": 1,
-     "known_nothing_shown": 1,
-     "outside_suggested": 29,
+     "known_correct_top1_shown": 19,
+     "known_wrong_top1_shown": 0,
+     "known_nothing_shown": 0,
+     "outside_suggested": 28,
      "outside_total": 35
     },
     {
      "floor": 0.48,
-     "known_correct_top1_shown": 17,
-     "known_wrong_top1_shown": 1,
-     "known_nothing_shown": 1,
-     "outside_suggested": 27,
+     "known_correct_top1_shown": 19,
+     "known_wrong_top1_shown": 0,
+     "known_nothing_shown": 0,
+     "outside_suggested": 28,
      "outside_total": 35
     },
     {
      "floor": 0.5,
-     "known_correct_top1_shown": 17,
-     "known_wrong_top1_shown": 1,
-     "known_nothing_shown": 1,
-     "outside_suggested": 23,
+     "known_correct_top1_shown": 19,
+     "known_wrong_top1_shown": 0,
+     "known_nothing_shown": 0,
+     "outside_suggested": 24,
      "outside_total": 35
     },
     {
      "floor": 0.52,
-     "known_correct_top1_shown": 17,
-     "known_wrong_top1_shown": 1,
-     "known_nothing_shown": 1,
-     "outside_suggested": 21,
+     "known_correct_top1_shown": 19,
+     "known_wrong_top1_shown": 0,
+     "known_nothing_shown": 0,
+     "outside_suggested": 19,
      "outside_total": 35
     },
     {
      "floor": 0.54,
-     "known_correct_top1_shown": 17,
-     "known_wrong_top1_shown": 1,
-     "known_nothing_shown": 1,
-     "outside_suggested": 15,
+     "known_correct_top1_shown": 19,
+     "known_wrong_top1_shown": 0,
+     "known_nothing_shown": 0,
+     "outside_suggested": 16,
      "outside_total": 35
     },
     {
      "floor": 0.56,
-     "known_correct_top1_shown": 17,
-     "known_wrong_top1_shown": 1,
-     "known_nothing_shown": 1,
-     "outside_suggested": 12,
+     "known_correct_top1_shown": 19,
+     "known_wrong_top1_shown": 0,
+     "known_nothing_shown": 0,
+     "outside_suggested": 13,
      "outside_total": 35
     },
     {
      "floor": 0.58,
-     "known_correct_top1_shown": 17,
-     "known_wrong_top1_shown": 1,
-     "known_nothing_shown": 1,
+     "known_correct_top1_shown": 19,
+     "known_wrong_top1_shown": 0,
+     "known_nothing_shown": 0,
      "outside_suggested": 10,
      "outside_total": 35
     },
     {
      "floor": 0.6,
-     "known_correct_top1_shown": 17,
-     "known_wrong_top1_shown": 1,
-     "known_nothing_shown": 1,
+     "known_correct_top1_shown": 19,
+     "known_wrong_top1_shown": 0,
+     "known_nothing_shown": 0,
      "outside_suggested": 8,
      "outside_total": 35
     },
     {
      "floor": 0.62,
-     "known_correct_top1_shown": 17,
-     "known_wrong_top1_shown": 1,
-     "known_nothing_shown": 1,
-     "outside_suggested": 4,
+     "known_correct_top1_shown": 19,
+     "known_wrong_top1_shown": 0,
+     "known_nothing_shown": 0,
+     "outside_suggested": 7,
      "outside_total": 35
     },
     {
      "floor": 0.64,
-     "known_correct_top1_shown": 16,
-     "known_wrong_top1_shown": 1,
+     "known_correct_top1_shown": 17,
+     "known_wrong_top1_shown": 0,
      "known_nothing_shown": 2,
-     "outside_suggested": 4,
+     "outside_suggested": 6,
      "outside_total": 35
     },
     {
      "floor": 0.66,
-     "known_correct_top1_shown": 15,
-     "known_wrong_top1_shown": 1,
+     "known_correct_top1_shown": 16,
+     "known_wrong_top1_shown": 0,
      "known_nothing_shown": 3,
-     "outside_suggested": 2,
+     "outside_suggested": 5,
      "outside_total": 35
     },
     {
      "floor": 0.68,
-     "known_correct_top1_shown": 14,
-     "known_wrong_top1_shown": 1,
-     "known_nothing_shown": 4,
+     "known_correct_top1_shown": 13,
+     "known_wrong_top1_shown": 0,
+     "known_nothing_shown": 6,
      "outside_suggested": 2,
      "outside_total": 35
     },
@@ -2628,22 +2628,22 @@
      "known_correct_top1_shown": 12,
      "known_wrong_top1_shown": 0,
      "known_nothing_shown": 7,
-     "outside_suggested": 2,
+     "outside_suggested": 1,
      "outside_total": 35
     },
     {
      "floor": 0.72,
-     "known_correct_top1_shown": 12,
+     "known_correct_top1_shown": 11,
      "known_wrong_top1_shown": 0,
-     "known_nothing_shown": 7,
-     "outside_suggested": 2,
+     "known_nothing_shown": 8,
+     "outside_suggested": 1,
      "outside_total": 35
     },
     {
      "floor": 0.74,
-     "known_correct_top1_shown": 8,
+     "known_correct_top1_shown": 11,
      "known_wrong_top1_shown": 0,
-     "known_nothing_shown": 11,
+     "known_nothing_shown": 8,
      "outside_suggested": 0,
      "outside_total": 35
     },
@@ -2657,25 +2657,25 @@
     },
     {
      "floor": 0.78,
-     "known_correct_top1_shown": 4,
+     "known_correct_top1_shown": 5,
      "known_wrong_top1_shown": 0,
-     "known_nothing_shown": 15,
+     "known_nothing_shown": 14,
      "outside_suggested": 0,
      "outside_total": 35
     },
     {
      "floor": 0.8,
-     "known_correct_top1_shown": 3,
+     "known_correct_top1_shown": 5,
      "known_wrong_top1_shown": 0,
-     "known_nothing_shown": 16,
+     "known_nothing_shown": 14,
      "outside_suggested": 0,
      "outside_total": 35
     },
     {
      "floor": 0.82,
-     "known_correct_top1_shown": 2,
+     "known_correct_top1_shown": 3,
      "known_wrong_top1_shown": 0,
-     "known_nothing_shown": 17,
+     "known_nothing_shown": 16,
      "outside_suggested": 0,
      "outside_total": 35
     },
@@ -2695,15 +2695,15 @@
      "top": [
       {
        "cat": "known:mochi",
-       "score": 0.8046
+       "score": 0.8023
       },
       {
        "cat": "known:ginger",
-       "score": 0.4087
+       "score": 0.3645
       },
       {
        "cat": "known:pepper",
-       "score": 0.2274
+       "score": 0.2164
       }
      ]
     },
@@ -2713,15 +2713,15 @@
      "top": [
       {
        "cat": "known:mochi",
-       "score": 0.7781
+       "score": 0.8272
       },
       {
        "cat": "known:ginger",
-       "score": 0.4714
+       "score": 0.4959
       },
       {
        "cat": "known:pepper",
-       "score": 0.3091
+       "score": 0.3158
       }
      ]
     },
@@ -2731,15 +2731,15 @@
      "top": [
       {
        "cat": "known:mochi",
-       "score": 0.8483
+       "score": 0.8423
       },
       {
        "cat": "known:ginger",
-       "score": 0.5406
+       "score": 0.5223
       },
       {
        "cat": "known:pepper",
-       "score": 0.2788
+       "score": 0.2938
       }
      ]
     },
@@ -2749,15 +2749,15 @@
      "top": [
       {
        "cat": "known:mochi",
-       "score": 0.797
+       "score": 0.8067
       },
       {
        "cat": "known:ginger",
-       "score": 0.4958
+       "score": 0.4806
       },
       {
        "cat": "known:pepper",
-       "score": 0.2365
+       "score": 0.2796
       }
      ]
     },
@@ -2767,15 +2767,15 @@
      "top": [
       {
        "cat": "known:oreo",
-       "score": 0.2264
-      },
-      {
-       "cat": "known:kopi",
-       "score": 0.1933
+       "score": 0.6829
       },
       {
        "cat": "known:kaya",
-       "score": 0.1912
+       "score": 0.4891
+      },
+      {
+       "cat": "known:pepper",
+       "score": 0.4661
       }
      ]
     },
@@ -2785,15 +2785,15 @@
      "top": [
       {
        "cat": "known:oreo",
-       "score": 0.684
+       "score": 0.6755
       },
       {
        "cat": "known:kaya",
-       "score": 0.5885
+       "score": 0.5486
       },
       {
        "cat": "known:pepper",
-       "score": 0.54
+       "score": 0.4342
       }
      ]
     },
@@ -2803,15 +2803,15 @@
      "top": [
       {
        "cat": "known:kopi",
-       "score": 0.7284
+       "score": 0.7427
       },
       {
        "cat": "known:pepper",
-       "score": 0.4709
+       "score": 0.4532
       },
       {
        "cat": "known:kaya",
-       "score": 0.4358
+       "score": 0.4475
       }
      ]
     },
@@ -2821,15 +2821,15 @@
      "top": [
       {
        "cat": "known:kopi",
-       "score": 0.7204
+       "score": 0.754
       },
       {
        "cat": "known:pepper",
-       "score": 0.5728
+       "score": 0.5732
       },
       {
        "cat": "known:oreo",
-       "score": 0.4695
+       "score": 0.4678
       }
      ]
     },
@@ -2839,15 +2839,15 @@
      "top": [
       {
        "cat": "known:kopi",
-       "score": 0.7694
+       "score": 0.7767
       },
       {
        "cat": "known:kaya",
-       "score": 0.549
+       "score": 0.5733
       },
       {
-       "cat": "known:pepper",
-       "score": 0.5263
+       "cat": "known:oreo",
+       "score": 0.5154
       }
      ]
     },
@@ -2857,15 +2857,15 @@
      "top": [
       {
        "cat": "known:kopi",
-       "score": 0.7653
+       "score": 0.7467
       },
       {
        "cat": "known:pepper",
-       "score": 0.5512
+       "score": 0.5471
       },
       {
        "cat": "known:kaya",
-       "score": 0.4806
+       "score": 0.4703
       }
      ]
     },
@@ -2875,15 +2875,15 @@
      "top": [
       {
        "cat": "known:ginger",
-       "score": 0.7209
+       "score": 0.7171
       },
       {
        "cat": "known:mochi",
-       "score": 0.4403
+       "score": 0.4356
       },
       {
        "cat": "known:pepper",
-       "score": 0.3741
+       "score": 0.411
       }
      ]
     },
@@ -2893,15 +2893,15 @@
      "top": [
       {
        "cat": "known:ginger",
-       "score": 0.6483
+       "score": 0.632
       },
       {
        "cat": "known:pepper",
-       "score": 0.4287
+       "score": 0.4122
       },
       {
        "cat": "known:mochi",
-       "score": 0.3223
+       "score": 0.3374
       }
      ]
     },
@@ -2911,15 +2911,15 @@
      "top": [
       {
        "cat": "known:ginger",
-       "score": 0.6744
+       "score": 0.6686
       },
       {
        "cat": "known:mochi",
-       "score": 0.5093
+       "score": 0.5432
       },
       {
        "cat": "known:pepper",
-       "score": 0.3915
+       "score": 0.3773
       }
      ]
     },
@@ -2928,16 +2928,16 @@
      "truth": "known:pepper",
      "top": [
       {
-       "cat": "known:kopi",
-       "score": 0.6937
-      },
-      {
        "cat": "known:pepper",
-       "score": 0.6895
+       "score": 0.7772
       },
       {
        "cat": "known:oreo",
-       "score": 0.6396
+       "score": 0.6822
+      },
+      {
+       "cat": "known:kopi",
+       "score": 0.6681
       }
      ]
     },
@@ -2947,15 +2947,15 @@
      "top": [
       {
        "cat": "known:pepper",
-       "score": 0.8782
+       "score": 0.89
       },
       {
        "cat": "known:kopi",
-       "score": 0.7292
+       "score": 0.7249
       },
       {
        "cat": "known:oreo",
-       "score": 0.6623
+       "score": 0.6804
       }
      ]
     },
@@ -2969,11 +2969,11 @@
       },
       {
        "cat": "known:kopi",
-       "score": 0.6595
+       "score": 0.6925
       },
       {
        "cat": "known:oreo",
-       "score": 0.5708
+       "score": 0.5573
       }
      ]
     },
@@ -2983,15 +2983,15 @@
      "top": [
       {
        "cat": "known:kaya",
-       "score": 0.6971
+       "score": 0.6535
       },
       {
        "cat": "known:oreo",
-       "score": 0.5905
+       "score": 0.5393
       },
       {
        "cat": "known:pepper",
-       "score": 0.4473
+       "score": 0.4743
       }
      ]
     },
@@ -3001,11 +3001,11 @@
      "top": [
       {
        "cat": "known:kaya",
-       "score": 0.626
+       "score": 0.6389
       },
       {
        "cat": "known:oreo",
-       "score": 0.551
+       "score": 0.5486
       },
       {
        "cat": "known:pepper",
@@ -3019,15 +3019,15 @@
      "top": [
       {
        "cat": "known:kaya",
-       "score": 0.7288
+       "score": 0.6693
       },
       {
        "cat": "known:oreo",
-       "score": 0.5392
+       "score": 0.4997
       },
       {
-       "cat": "known:pepper",
-       "score": 0.493
+       "cat": "known:kopi",
+       "score": 0.4624
       }
      ]
     }
@@ -3039,7 +3039,7 @@
      "top": [
       {
        "cat": "known:mochi",
-       "score": 0.6054
+       "score": 0.5709
       },
       {
        "cat": "known:ginger",
@@ -3047,7 +3047,7 @@
       },
       {
        "cat": "known:oreo",
-       "score": 0.3484
+       "score": 0.346
       }
      ]
     },
@@ -3057,15 +3057,15 @@
      "top": [
       {
        "cat": "known:mochi",
-       "score": 0.587
+       "score": 0.6439
       },
       {
        "cat": "known:pepper",
-       "score": 0.4914
+       "score": 0.4997
       },
       {
        "cat": "known:oreo",
-       "score": 0.4072
+       "score": 0.4137
       }
      ]
     },
@@ -3075,15 +3075,15 @@
      "top": [
       {
        "cat": "known:mochi",
-       "score": 0.6183
+       "score": 0.6273
       },
       {
        "cat": "known:pepper",
-       "score": 0.3972
+       "score": 0.3803
       },
       {
-       "cat": "known:oreo",
-       "score": 0.341
+       "cat": "known:kaya",
+       "score": 0.3331
       }
      ]
     },
@@ -3093,15 +3093,15 @@
      "top": [
       {
        "cat": "known:kopi",
-       "score": 0.518
+       "score": 0.5211
       },
       {
        "cat": "known:pepper",
-       "score": 0.457
+       "score": 0.4708
       },
       {
        "cat": "known:mochi",
-       "score": 0.4395
+       "score": 0.4391
       }
      ]
     },
@@ -3111,15 +3111,15 @@
      "top": [
       {
        "cat": "known:ginger",
-       "score": 0.6194
+       "score": 0.6163
       },
       {
        "cat": "known:pepper",
-       "score": 0.576
+       "score": 0.5852
       },
       {
        "cat": "known:kopi",
-       "score": 0.5542
+       "score": 0.5348
       }
      ]
     },
@@ -3133,11 +3133,11 @@
       },
       {
        "cat": "known:mochi",
-       "score": 0.4767
+       "score": 0.4748
       },
       {
        "cat": "known:kopi",
-       "score": 0.4405
+       "score": 0.446
       }
      ]
     },
@@ -3147,15 +3147,15 @@
      "top": [
       {
        "cat": "known:oreo",
-       "score": 0.6466
+       "score": 0.6761
       },
       {
        "cat": "known:kaya",
-       "score": 0.6172
+       "score": 0.5781
       },
       {
        "cat": "known:pepper",
-       "score": 0.4692
+       "score": 0.5241
       }
      ]
     },
@@ -3165,15 +3165,15 @@
      "top": [
       {
        "cat": "known:oreo",
-       "score": 0.7324
-      },
-      {
-       "cat": "known:kaya",
-       "score": 0.6547
+       "score": 0.7376
       },
       {
        "cat": "known:pepper",
-       "score": 0.6091
+       "score": 0.6003
+      },
+      {
+       "cat": "known:kaya",
+       "score": 0.5805
       }
      ]
     },
@@ -3183,15 +3183,15 @@
      "top": [
       {
        "cat": "known:oreo",
-       "score": 0.4416
+       "score": 0.4547
       },
       {
        "cat": "known:kaya",
-       "score": 0.2756
+       "score": 0.2867
       },
       {
        "cat": "known:kopi",
-       "score": 0.2651
+       "score": 0.2626
       }
      ]
     },
@@ -3200,16 +3200,16 @@
      "truth": null,
      "top": [
       {
-       "cat": "known:kopi",
-       "score": 0.5588
-      },
-      {
        "cat": "known:pepper",
-       "score": 0.5454
+       "score": 0.5011
       },
       {
        "cat": "known:ginger",
-       "score": 0.5296
+       "score": 0.4671
+      },
+      {
+       "cat": "known:kopi",
+       "score": 0.4481
       }
      ]
     },
@@ -3219,15 +3219,15 @@
      "top": [
       {
        "cat": "known:pepper",
-       "score": 0.502
+       "score": 0.5053
       },
       {
        "cat": "known:kopi",
-       "score": 0.4522
+       "score": 0.4332
       },
       {
        "cat": "known:ginger",
-       "score": 0.4255
+       "score": 0.427
       }
      ]
     },
@@ -3237,15 +3237,15 @@
      "top": [
       {
        "cat": "known:ginger",
-       "score": 0.4341
-      },
-      {
-       "cat": "known:pepper",
-       "score": 0.4182
+       "score": 0.4315
       },
       {
        "cat": "known:kopi",
-       "score": 0.3791
+       "score": 0.3817
+      },
+      {
+       "cat": "known:pepper",
+       "score": 0.3663
       }
      ]
     },
@@ -3255,15 +3255,15 @@
      "top": [
       {
        "cat": "known:pepper",
-       "score": 0.4807
-      },
-      {
-       "cat": "known:kopi",
-       "score": 0.4679
+       "score": 0.483
       },
       {
        "cat": "known:ginger",
-       "score": 0.4536
+       "score": 0.4711
+      },
+      {
+       "cat": "known:kopi",
+       "score": 0.4558
       }
      ]
     },
@@ -3273,15 +3273,15 @@
      "top": [
       {
        "cat": "known:ginger",
-       "score": 0.533
+       "score": 0.5133
       },
       {
        "cat": "known:pepper",
-       "score": 0.3995
+       "score": 0.3914
       },
       {
        "cat": "known:kopi",
-       "score": 0.3125
+       "score": 0.3162
       }
      ]
     },
@@ -3291,15 +3291,15 @@
      "top": [
       {
        "cat": "known:ginger",
-       "score": 0.5949
+       "score": 0.5983
       },
       {
        "cat": "known:pepper",
-       "score": 0.3835
+       "score": 0.3785
       },
       {
        "cat": "known:mochi",
-       "score": 0.3657
+       "score": 0.3724
       }
      ]
     },
@@ -3309,15 +3309,15 @@
      "top": [
       {
        "cat": "known:ginger",
-       "score": 0.4666
+       "score": 0.491
       },
       {
        "cat": "known:kopi",
-       "score": 0.4115
+       "score": 0.3884
       },
       {
        "cat": "known:pepper",
-       "score": 0.4003
+       "score": 0.3701
       }
      ]
     },
@@ -3327,15 +3327,15 @@
      "top": [
       {
        "cat": "known:ginger",
-       "score": 0.7348
+       "score": 0.6943
       },
       {
        "cat": "known:mochi",
-       "score": 0.5545
+       "score": 0.5508
       },
       {
        "cat": "known:pepper",
-       "score": 0.2278
+       "score": 0.1986
       }
      ]
     },
@@ -3345,15 +3345,15 @@
      "top": [
       {
        "cat": "known:ginger",
-       "score": 0.6591
+       "score": 0.6723
       },
       {
        "cat": "known:mochi",
-       "score": 0.5124
+       "score": 0.5732
       },
       {
-       "cat": "known:oreo",
-       "score": 0.1534
+       "cat": "known:pepper",
+       "score": 0.1753
       }
      ]
     },
@@ -3363,15 +3363,15 @@
      "top": [
       {
        "cat": "known:oreo",
-       "score": 0.44
-      },
-      {
-       "cat": "known:kaya",
-       "score": 0.3855
+       "score": 0.4438
       },
       {
        "cat": "known:pepper",
-       "score": 0.3713
+       "score": 0.3927
+      },
+      {
+       "cat": "known:kaya",
+       "score": 0.3741
       }
      ]
     },
@@ -3381,15 +3381,15 @@
      "top": [
       {
        "cat": "known:pepper",
-       "score": 0.4473
+       "score": 0.4814
+      },
+      {
+       "cat": "known:kaya",
+       "score": 0.4539
       },
       {
        "cat": "known:oreo",
-       "score": 0.4353
-      },
-      {
-       "cat": "known:kopi",
-       "score": 0.4266
+       "score": 0.4511
       }
      ]
     },
@@ -3398,16 +3398,16 @@
      "truth": null,
      "top": [
       {
-       "cat": "known:oreo",
-       "score": 0.5545
+       "cat": "known:kaya",
+       "score": 0.577
       },
       {
-       "cat": "known:kaya",
-       "score": 0.5438
+       "cat": "known:oreo",
+       "score": 0.572
       },
       {
        "cat": "known:pepper",
-       "score": 0.534
+       "score": 0.5501
       }
      ]
     },
@@ -3417,15 +3417,15 @@
      "top": [
       {
        "cat": "known:pepper",
-       "score": 0.529
+       "score": 0.5763
       },
       {
        "cat": "known:kopi",
-       "score": 0.4756
+       "score": 0.5312
       },
       {
-       "cat": "known:ginger",
-       "score": 0.4673
+       "cat": "known:kaya",
+       "score": 0.4915
       }
      ]
     },
@@ -3435,15 +3435,15 @@
      "top": [
       {
        "cat": "known:mochi",
-       "score": 0.3681
-      },
-      {
-       "cat": "known:kaya",
-       "score": 0.359
+       "score": 0.3573
       },
       {
        "cat": "known:ginger",
-       "score": 0.2826
+       "score": 0.3292
+      },
+      {
+       "cat": "known:kopi",
+       "score": 0.2847
       }
      ]
     },
@@ -3453,15 +3453,15 @@
      "top": [
       {
        "cat": "known:pepper",
-       "score": 0.5711
+       "score": 0.5473
       },
       {
        "cat": "known:kopi",
-       "score": 0.5559
+       "score": 0.5461
       },
       {
-       "cat": "known:kaya",
-       "score": 0.5352
+       "cat": "known:oreo",
+       "score": 0.4321
       }
      ]
     },
@@ -3470,16 +3470,16 @@
      "truth": null,
      "top": [
       {
-       "cat": "known:pepper",
-       "score": 0.5579
+       "cat": "known:kopi",
+       "score": 0.5989
       },
       {
-       "cat": "known:kopi",
-       "score": 0.5486
+       "cat": "known:pepper",
+       "score": 0.5541
       },
       {
        "cat": "known:kaya",
-       "score": 0.5416
+       "score": 0.4638
       }
      ]
     },
@@ -3489,15 +3489,15 @@
      "top": [
       {
        "cat": "known:kopi",
-       "score": 0.6176
+       "score": 0.6683
       },
       {
        "cat": "known:pepper",
-       "score": 0.6069
+       "score": 0.6118
       },
       {
-       "cat": "known:kaya",
-       "score": 0.4371
+       "cat": "known:oreo",
+       "score": 0.4235
       }
      ]
     },
@@ -3507,15 +3507,15 @@
      "top": [
       {
        "cat": "known:kopi",
-       "score": 0.4812
+       "score": 0.4943
       },
       {
        "cat": "known:pepper",
-       "score": 0.4548
+       "score": 0.4858
       },
       {
        "cat": "known:kaya",
-       "score": 0.4537
+       "score": 0.4125
       }
      ]
     },
@@ -3525,15 +3525,15 @@
      "top": [
       {
        "cat": "known:pepper",
-       "score": 0.5227
+       "score": 0.534
       },
       {
        "cat": "known:kopi",
-       "score": 0.5187
+       "score": 0.4934
       },
       {
        "cat": "known:ginger",
-       "score": 0.3963
+       "score": 0.4271
       }
      ]
     },
@@ -3543,15 +3543,15 @@
      "top": [
       {
        "cat": "known:pepper",
-       "score": 0.4638
+       "score": 0.4496
       },
       {
        "cat": "known:kopi",
-       "score": 0.4155
+       "score": 0.4344
       },
       {
        "cat": "known:ginger",
-       "score": 0.3517
+       "score": 0.3683
       }
      ]
     },
@@ -3561,15 +3561,15 @@
      "top": [
       {
        "cat": "known:oreo",
-       "score": 0.4982
+       "score": 0.5074
       },
       {
        "cat": "known:pepper",
-       "score": 0.4645
+       "score": 0.4699
       },
       {
        "cat": "known:kaya",
-       "score": 0.4458
+       "score": 0.4446
       }
      ]
     },
@@ -3578,16 +3578,16 @@
      "truth": null,
      "top": [
       {
-       "cat": "known:kopi",
-       "score": 0.4471
-      },
-      {
        "cat": "known:pepper",
-       "score": 0.4288
+       "score": 0.449
       },
       {
-       "cat": "known:mochi",
-       "score": 0.3998
+       "cat": "known:kopi",
+       "score": 0.4473
+      },
+      {
+       "cat": "known:kaya",
+       "score": 0.3965
       }
      ]
     },
@@ -3597,15 +3597,15 @@
      "top": [
       {
        "cat": "known:mochi",
-       "score": 0.5682
+       "score": 0.5524
       },
       {
        "cat": "known:ginger",
-       "score": 0.5518
+       "score": 0.5297
       },
       {
        "cat": "known:pepper",
-       "score": 0.2135
+       "score": 0.147
       }
      ]
     },
@@ -3615,15 +3615,15 @@
      "top": [
       {
        "cat": "known:kaya",
-       "score": 0.5223
+       "score": 0.5419
       },
       {
        "cat": "known:kopi",
-       "score": 0.4654
+       "score": 0.4537
       },
       {
        "cat": "known:oreo",
-       "score": 0.4633
+       "score": 0.4464
       }
      ]
     },
@@ -3633,15 +3633,15 @@
      "top": [
       {
        "cat": "known:ginger",
-       "score": 0.4845
-      },
-      {
-       "cat": "known:oreo",
-       "score": 0.4392
+       "score": 0.4435
       },
       {
        "cat": "known:kaya",
-       "score": 0.407
+       "score": 0.4245
+      },
+      {
+       "cat": "known:oreo",
+       "score": 0.4157
       }
      ]
     },
@@ -3651,15 +3651,15 @@
      "top": [
       {
        "cat": "known:pepper",
-       "score": 0.5297
+       "score": 0.5074
       },
       {
        "cat": "known:kopi",
-       "score": 0.4646
+       "score": 0.4808
       },
       {
        "cat": "known:oreo",
-       "score": 0.2346
+       "score": 0.2153
       }
      ]
     }
@@ -3675,19 +3675,19 @@
   },
   "known": {
    "n": 19,
-   "top1_shown": 17,
-   "top3_shown": 18,
-   "wrong_first": 1,
-   "nothing_shown": 1,
-   "closer_band_correct": 12,
+   "top1_shown": 19,
+   "top3_shown": 19,
+   "wrong_first": 0,
+   "nothing_shown": 0,
+   "closer_band_correct": 11,
    "closer_band_wrong": 0
   },
   "outside": {
    "n": 35,
-   "any_suggestion": 4,
-   "lookalike_any_suggestion": 4,
-   "unknown_any_suggestion": 0,
-   "closer_band": 2
+   "any_suggestion": 7,
+   "lookalike_any_suggestion": 6,
+   "unknown_any_suggestion": 1,
+   "closer_band": 1
   }
  },
  "negatives": [
@@ -3698,7 +3698,7 @@
   },
   {
    "file": "negative/neg_02.jpg",
-   "cats_detected": 2,
+   "cats_detected": 3,
    "people_detected": 0
   },
   {
@@ -3710,15 +3710,14 @@
  "detector_on_cat_photos": {
   "photos": 76,
   "no_cat_found": [
-   "known/mochi/mochi_02.jpg",
-   "known/oreo/oreo_04.jpg",
+   "known/mochi/mochi_03.jpg",
+   "known/kaya/kaya_03.jpg",
    "known/kaya/kaya_04.jpg",
-   "lookalike/tuxedo_L1_03.jpg"
+   "lookalike/tuxedo_L1_03.jpg",
+   "lookalike/calico_L1_02.jpg"
   ],
   "multiple_cats": [
-   "known/oreo/oreo_05.jpg",
-   "lookalike/tuxedo_L1_01.jpg",
-   "lookalike/calico_L1_01.jpg"
+   "known/pepper/pepper_05.jpg"
   ],
   "people_flagged": [
    "known/oreo/oreo_04.jpg",
@@ -3727,14 +3726,14 @@
  },
  "latency_ms_cpu": {
   "embed_only": {
-   "median": 1483,
-   "p90": 2460,
-   "max": 7476
+   "median": 1965,
+   "p90": 2971,
+   "max": 5684
   },
   "detect_crop_embed": {
-   "median": 29231,
-   "p90": 48970,
-   "max": 62412
+   "median": 6439,
+   "p90": 10581,
+   "max": 16909
   },
   "note": "first call per run includes model load; measured on the development laptop under memory pressure"
  }

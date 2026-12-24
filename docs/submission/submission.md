@@ -12,7 +12,7 @@ AI for Social Good
 
 ## Short pitch
 
-Ranew is a shared field guide for a neighbourhood's community cats. Log a feed in a few taps and every neighbour's Today screen updates; say "Fed Mochi half a can, she's limping" and get an editable draft with the limp offered as a follow-up; photograph a cat and get *possible* matches, never a verdict. Exact locations stay with verified caretakers and concerns go privately to moderators. Every AI feature runs on local open models, proposes rather than decides, and has a labelled fallback.
+Ranew is a shared field guide for a neighbourhood's community cats. Log a feed in a few taps and every neighbour's Today screen updates; say "Fed Mochi half a can, she's limping" and get an editable draft with the limp offered as a follow-up; photograph a cat and get *possible* matches, never a verdict. Exact locations stay with verified caretakers and concerns go privately to moderators. The AI (photo matching, speech-to-text, a small language model for wording) runs as open models on Ranew's own server, proposes rather than decides, has a labelled fallback — and was removed from the one place where measuring showed it made things worse.
 
 ## Problem
 
@@ -35,15 +35,25 @@ Free-roaming community cats are looked after by a few residents who rarely see e
 
 ## Actual AI contribution
 
-| Feature | Model (open weights, run locally) | What the model does | What it is not allowed to do |
-|---|---|---|---|
-| Identify | YOLOS-tiny detector → DINOv2-small embeddings | Finds the cat in the photo, compares it with the neighbourhood's confirmed photos, returns up to three candidates | Decide which cat it is; save or link anything |
-| Voice notes | Whisper base.en | Turns speech into text in an editable box | Save a log |
-| Smart log | Rules first; Qwen2.5-0.5B-Instruct as a second opinion | Rules draft the log (cat, action, amount, time, concern); the model may add *unticked* suggestions that are cross-checked against the words | Add or change a recorded action; override a negation |
-| Daily summary | Qwen2.5-0.5B-Instruct | Orders cats that need attention and offers one lead sentence | Introduce a cat, reason or number the status engine did not produce |
-| Character bio, photo captions, report wording | Qwen2.5-0.5B-Instruct | Rephrases facts already in the record | Add any word not supported by those facts — such drafts are discarded for a labelled template |
+What each model really does in the build, and what was measured. Small sets, one laptop, exploratory — the full
+tables and caveats are in `docs/evidence/model-evaluation.md`.
 
-No model was trained or fine-tuned. No data leaves the machine. Measured results and their limits: `docs/evidence/model-evaluation.md`.
+| Feature | Model (open weights, run on Ranew's own server) | What it does | Measured | Not allowed to |
+|---|---|---|---|---|
+| Identify | YOLOS-tiny detector → DINOv2-small embeddings | Finds the cat in the photo, compares it with the neighbourhood's confirmed photos, returns up to three possible matches | Right cat first for 19 of 19 unseen photos of six demo cats (colour baseline: 6). A cat from outside the neighbourhood still got a suggestion in 7 of 35 cases. Median 6.4 s per photo | Decide which cat it is; save or link anything |
+| Voice notes | Whisper base.en | Turns speech into text in an editable box | One synthetic recording: 2 of 8 words wrong ("Fed Mochi" heard as "Fedmachi"). The app now snaps near-misses onto the neighbourhood's cat names and says what it changed | Save a log |
+| Bio, report wording, photo captions | Qwen2.5-0.5B-Instruct | Rephrases facts already in the record | See `model-evaluation.md`: the person sees the model's text roughly half the time for bios and report wording, less for captions; otherwise a labelled plain version | Add any word not supported by those facts — such drafts are discarded |
+| Daily summary | Qwen2.5-0.5B-Instruct | May reorder the status engine's own list | Not separately measured; which path ran is recorded in the browser test | Introduce a cat, reason or number the engine did not produce |
+
+**Where AI was tried and removed.** Smart log ("Fed Mochi half a can, she's limping" → a draft) runs on fixed
+rules: 25 of 30 later-written phrases exactly right, 1 false action. A language-model "second opinion" was built
+and measured on 40 phrases: it added 2 action offers and 19 "possible concern" offers, **none correct**, and took
+a median 9 seconds. It is switched off. The smart-log draft is therefore **not** an AI result; only the voice
+transcription in that flow is.
+
+The status engine (who needs attention and why) is fixed rules, not AI, by design.
+
+No model was trained or fine-tuned. No request leaves the server Ranew runs on. No model can write to the database.
 
 ## Impact evidence
 
@@ -90,7 +100,7 @@ Next.js, React, TypeScript, Tailwind CSS, PostgreSQL, sharp, transformers.js / O
 - [ ] Read the rules: eligibility, team size, deadline, required links, video length, licence requirements, AI-assistance disclosure.
 - [ ] Fill in the team table and choose a code licence.
 - [ ] Create the repository yourselves and review what is pushed (`.env.local`, `.env.admin.local`, `.data/` and `.models/` are git-ignored; run `npm run scan:bundle` after a build).
-- [ ] Record the video with `video-checklist.md` and the timed script in `docs/demo-sequence.md`.
+- [ ] Record the video with `video-checklist.md`, the spoken script in `video-script.md` and the click-by-click sequence in `docs/demo-sequence.md`.
 - [ ] If you deploy, open the URL yourselves before claiming it.
 
 ## Claims to avoid

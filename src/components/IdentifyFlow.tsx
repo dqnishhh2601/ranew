@@ -161,7 +161,7 @@ export function IdentifyFlow() {
         {working ? (
           <div role="status" className="rounded-2xl bg-white p-4 ring-1 ring-cream-200">
             <p className="font-semibold">Looking for possible matches…</p>
-            <p className="text-cocoa-700">Checking the photo and comparing it with cats in your neighbourhood. This can take up to 20 seconds.</p>
+            <p className="text-cocoa-700">Checking the photo and comparing it with cats in your neighbourhood. This usually takes under 10 seconds, and up to 40 when the server is busy. You can cancel at any time.</p>
             <div className="mt-3 h-2 overflow-hidden rounded-full bg-cream-200"><div className="h-full w-1/3 animate-pulse rounded-full bg-ember-600 motion-reduce:animate-none" /></div>
           </div>
         ) : null}

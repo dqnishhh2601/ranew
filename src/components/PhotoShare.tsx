@@ -144,7 +144,7 @@ export function PhotoShare({ cats, initialCatId }: { cats: { id: string; name: s
           <div className="flex flex-col gap-2">
             {suggestions.map((s) => (
               <button key={s.text} type="button" onClick={() => { setCaption(s.text); setPicked(s); }} className="min-h-12 rounded-2xl bg-white px-3 py-2 text-left ring-1 ring-inset ring-cream-300 hover:bg-cream-100">
-                {s.text} <span className="text-sm text-cocoa-500">· {s.source === "ai" ? "suggested by the on-device model" : "standard wording"}</span>
+                {s.text} <span className="text-sm text-cocoa-500">· {s.source === "ai" ? "suggested by the model on Ranew's server" : "standard wording"}</span>
               </button>
             ))}
           </div>

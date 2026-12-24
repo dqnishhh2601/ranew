@@ -11,7 +11,8 @@ export const dynamic = "force-dynamic";
 const body = z.object({ text: z.string().trim().min(2).max(400), mode: z.enum(["rules", "assist"]).default("rules"), voice: z.boolean().default(false) });
 
 /**
- * mode "rules": instant deterministic draft. mode "assist": the local model's cross-checked second opinion.
+ * mode "rules": instant deterministic draft. mode "assist": the local model's cross-checked second opinion
+ * (off by default — see below).
  * Nothing is saved here — the person reviews the draft and saves through the normal log-care action.
  * The message text is not stored or logged.
  */
@@ -30,7 +31,11 @@ export async function POST(req: Request) {
     });
     const p = localParts(new Date(), ctx.timeZone);
     const rules = parseSmartLog(text, ctx.cats, { y: p.y, m: p.m, d: p.d, h: p.h, min: p.min });
-    if (mode === "rules") return json({ draft: rules, aiAvailable: aiEnabled() });
+    // The language model's "second opinion" is off unless SMARTLOG_ASSIST=1. Measured on 40 annotated phrases it added
+    // no correct action or concern and 21 wrong offers (docs/evidence/model-evaluation.md), so the draft is rules-only.
+    const assistOn = aiEnabled() && process.env.SMARTLOG_ASSIST === "1";
+    if (mode === "rules") return json({ draft: rules, aiAvailable: assistOn, assist: assistOn ? "on" : "off" });
+    if (!assistOn) return json({ status: "disabled" });
 
     const { run, assist: a } = await assist(text, ctx.cats, rules);
     await asUser((tx) => recordRun(tx, "smartlog", run, run.ok && !a ? "invalid_output" : undefined));

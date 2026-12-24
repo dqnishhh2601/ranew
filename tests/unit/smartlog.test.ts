@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { snapNames } from "@/lib/smartlog/names";
 import { parseAmount, parseSmartLog, parseTime, type CatRef } from "@/lib/smartlog/rules";
 
 const CATS: CatRef[] = [
@@ -98,5 +99,33 @@ describe("smart log rules", () => {
     expect(parse("Pepper is not eating").actions).toHaveLength(0);
     expect(parse("Mochi is no longer limping, fed her").concern).toBeNull();
     expect(parse("is Mochi limping?").concern).toBeNull();
+  });
+});
+
+describe("voice transcripts: near-miss cat names are snapped onto the neighbourhood's own names, visibly", () => {
+  const NAMES = CATS.flatMap((c) => [c.name, ...c.aliases]);
+
+  it("repairs the transcript the real speech model produced for the voice fixture", () => {
+    const r = snapNames("Fedmachi half a can. She is limping.", NAMES);
+    expect(r.text).toBe("Fed Mochi half a can. She is limping.");
+    expect(r.changes).toEqual([{ heard: "Fedmachi", read: "Fed Mochi" }]);
+    // and the repaired sentence now parses as the speaker meant
+    const p = parse(r.text);
+    expect(p.catId).toBe("m");
+    expect(p.actions.filter((a) => a.support === "stated").map((a) => a.type)).toEqual(["fed"]);
+    expect(p.concern?.phrase).toMatch(/limping/);
+  });
+
+  it("fixes a one-letter slip and leaves correct names and ordinary words alone", () => {
+    expect(snapNames("saw mocha by the bench", NAMES)).toEqual({ text: "saw Mochi by the bench", changes: [{ heard: "mocha", read: "Mochi" }] });
+    expect(snapNames("Fed Mochi and Oreo, then left food for Pepper", NAMES).changes).toEqual([]);
+    expect(snapNames("The leftover kibble was fed to the gingery one near the finger post", NAMES).changes).toEqual([]);
+    expect(snapNames("Peppers and a peppery smell by the bins, a kayak on the grass", NAMES).changes).toEqual([]);
+  });
+
+  it("does nothing when two cats fit equally well, and never uses very short names", () => {
+    expect(snapNames("fed moshi", ["Mochi", "Moshe"]).changes).toEqual([]); // ambiguous: the person decides
+    expect(snapNames("mop the floor", ["Mo"]).changes).toEqual([]);
+    expect(snapNames("", NAMES)).toEqual({ text: "", changes: [] });
   });
 });

@@ -82,6 +82,10 @@ for (const [w, h] of WIDTHS) {
     test.setTimeout(300_000);
     const context = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, hasTouch: w < 1024, isMobile: false });
     const page = waitForApp(await context.newPage());
+    if (w === 390) {
+      await page.goto("/sign-in");
+      await page.screenshot({ path: `${shots}/${w}/sign-in.png` });
+    }
     await signIn(page, "Mei");
     const problems: string[] = [];
     for (const [label, url] of await pages(page)) {
@@ -97,7 +101,8 @@ for (const [w, h] of WIDTHS) {
       });
       if (m.scroll > m.vw + 1) problems.push(`${label}: page scrolls sideways (${m.scroll} > ${m.vw})`);
       if (m.wide.length) problems.push(`${label}: outside the viewport: ${m.wide.join(", ")}`);
-      if (["today", "cats", "cat-profile", "log-care", "smart-log", "identify", "photos", "report", "moderation", "me"].includes(label)) {
+      // the ten main screens at every width; every other screen once, at the common phone width
+      if (w === 390 || ["today", "cats", "cat-profile", "log-care", "smart-log", "identify", "photos", "report", "moderation", "me"].includes(label)) {
         // what a person sees on arrival (a full-page capture would paint the fixed bottom bar across the middle)
         await page.evaluate(() => window.scrollTo(0, 0));
         await page.screenshot({ path: `${shots}/${w}/${label}.png` });
@@ -111,10 +116,20 @@ for (const [w, h] of WIDTHS) {
 test("keyboard: skip link, visible focus and a logical first tab stop @webkit", async ({ page, browserName }) => {
   await signIn(page, "Aisha");
   await page.goto("/"); // a fresh page load, so keyboard focus starts at the top of the document
-  await page.keyboard.press(browserName === "webkit" ? "Alt+Tab" : "Tab");
+  const skip = page.getByRole("link", { name: /Skip to (main )?content/i });
+  if (browserName === "webkit") {
+    // Safari's default is that Tab skips links (Option+Tab, or a system setting, includes them), and this WebKit
+    // build does not take the modifier from the test. So here the link is focused directly: what is checked is that
+    // it is first in the document, shows a focus ring and works. The real first-Tab check runs on Chromium.
+    expect(await page.evaluate(() => document.querySelector("a, button, input, select, textarea")?.textContent?.trim())).toMatch(/Skip to (main )?content/i);
+    await skip.focus();
+  } else {
+    await page.keyboard.press("Tab");
+  }
   const first = await page.evaluate(() => ({ text: document.activeElement?.textContent?.trim() ?? "", outline: getComputedStyle(document.activeElement!).outlineStyle, tag: document.activeElement?.tagName }));
   expect(first.text).toMatch(/Skip to (main )?content/i);
   expect(first.outline).not.toBe("none");
+  await expect(skip).toBeInViewport(); // it is visible once focused, not hidden off-screen
   await page.keyboard.press("Enter");
   await expect(page.locator("main")).toBeFocused();
 });
