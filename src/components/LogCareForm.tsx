@@ -1,7 +1,7 @@
 "use client";
 // Log care. A common single feeding from a profile is three taps with no typing:
 // "Log care" → "Fed" → "Save". Drafts live in memory only; the request id makes retries harmless.
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Check, Clock, EyeOff, Eye } from "lucide-react";
@@ -47,8 +47,8 @@ export function LogCareForm({ cat, timeZoneLabel, nowLocal, recent, initial, can
   onSaved?: () => void;
 }) {
   const router = useRouter();
-  const requestId = useRef<string>("");
-  if (!requestId.current) requestId.current = crypto.randomUUID();
+  // one id per form instance: retries and double taps reuse it, so they can never create a second log
+  const [requestId] = useState(() => crypto.randomUUID());
 
   const [actions, setActions] = useState<EventType[]>(initial?.actions ?? []);
   const [amount, setAmount] = useState<number | null>(initial?.amount ?? null);
@@ -111,7 +111,7 @@ export function LogCareForm({ cat, timeZoneLabel, nowLocal, recent, initial, can
     try {
       const res = await logCareAction({
         catId: cat.id,
-        requestId: requestId.current,
+        requestId,
         actions: actions.map((t) => ({
           type: t,
           amount: t === "fed" ? amount : null,

@@ -47,6 +47,7 @@ export default async function MyReportPage({ params, searchParams }: { params: P
           {r.observedAt ? (<><dt className="font-semibold">Observed</dt><dd>{formatWhen(new Date(r.observedAt), now, tz)}</dd></>) : null}
           {r.preciseLocation ? (<><dt className="font-semibold">Exact place</dt><dd className="[overflow-wrap:anywhere]">{r.preciseLocation}</dd></>) : null}
         </dl>
+        {!r.preciseLocation && r.locationHidden ? <p className="mt-2 text-sm text-cocoa-700">If you gave an exact place, it is stored safely and shown only to moderators who are also verified caretakers — so it isn&apos;t repeated on this page.</p> : null}
         {r.evidence.length ? (
           <div className="mt-3 flex flex-wrap gap-2">
             {/* eslint-disable-next-line @next/next/no-img-element -- private evidence, served by an access-checked route */}

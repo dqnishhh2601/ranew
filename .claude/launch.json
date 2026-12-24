@@ -1,6 +1,6 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "ranew", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "--", "--no-worker"], "port": 3000 }
+    { "name": "ranew", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 3000 }
   ]
 }

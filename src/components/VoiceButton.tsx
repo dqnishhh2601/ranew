@@ -1,7 +1,7 @@
 "use client";
 // Voice note → text. Records in the browser, converts to 16 kHz mono WAV in memory and sends it to the
 // server for transcription. Audio is never stored. If the microphone is unavailable or refused, typing still works.
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Mic, Square } from "lucide-react";
 import { cx } from "./ui";
 
@@ -40,10 +40,14 @@ async function toWav16k(blob: Blob): Promise<Blob> {
   }
 }
 
+const noSubscribe = () => () => {};
+const canRecord = () => !!navigator.mediaDevices?.getUserMedia && typeof MediaRecorder !== "undefined";
+
 export function VoiceButton({ onText, onMessage, disabled }: { onText: (text: string) => void; onMessage: (m: { tone: "info" | "warning" | "error"; text: string } | null) => void; disabled?: boolean }) {
   const [phase, setPhase] = useState<Phase>("idle");
   const [seconds, setSeconds] = useState(0);
-  const [supported, setSupported] = useState(true);
+  // assume support while rendering on the server; the browser answers after hydration
+  const supported = useSyncExternalStore(noSubscribe, canRecord, () => true);
   const rec = useRef<MediaRecorder | null>(null);
   const stream = useRef<MediaStream | null>(null);
   const chunks = useRef<Blob[]>([]);
@@ -51,7 +55,6 @@ export function VoiceButton({ onText, onMessage, disabled }: { onText: (text: st
   const cancelled = useRef(false);
 
   useEffect(() => {
-    setSupported(typeof window !== "undefined" && !!navigator.mediaDevices?.getUserMedia && typeof MediaRecorder !== "undefined");
     return () => {
       cancelled.current = true;
       if (timer.current) clearInterval(timer.current);

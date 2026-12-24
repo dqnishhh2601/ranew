@@ -12,6 +12,9 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  devIndicators: false, // the idle dev badge sits on top of the bottom navigation on phones
+  // Development only: the server binds 127.0.0.1; allow the same machine under its other name too.
+  allowedDevOrigins: ["localhost", "127.0.0.1"],
   // Native / large server-only packages stay out of the bundle.
   serverExternalPackages: ["pg", "sharp", "@huggingface/transformers", "onnxruntime-node", "embedded-postgres"],
   experimental: { serverActions: { bodySizeLimit: "1mb" } },

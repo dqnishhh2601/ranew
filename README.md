@@ -1,0 +1,103 @@
+# Ranew
+
+**Neighbours caring for community cats, together.** A mobile-first web app where the people who look after a neighbourhood's free-roaming cats can see who has been fed, who hasn't been seen, and who needs a second look — with exact locations and welfare concerns kept to the people who should have them.
+
+Built for ForgeHacks, December 2026 — AI for Social Good track.
+
+> **Read this first.** All cats, people, logs and reports in the app are fictional demo data. Ranew has no real users and is **not deployed**; it runs on your own machine. The AI features are real (they run local open models) but small and slow on a laptop, and their measured accuracy is exploratory. What was and wasn't tested is listed in [`docs/evidence/`](docs/evidence/), and the open gaps are in [`docs/evidence/unresolved-risks.md`](docs/evidence/unresolved-risks.md).
+
+## What it does
+
+| | |
+|---|---|
+| **Today** | Which cats could use attention and why: an open follow-up, not seen for 72 hours, no feeding logged since local midnight. One status engine, same answer on every screen. |
+| **Log care** | Feed, water, sighting, grooming, vet visit — one record per action, a few taps, safe against double taps and retries. Corrections and voids keep an audit trail. |
+| **Follow-ups** | "She's limping" becomes an open item one neighbour can pick up ("I'll check"). Competing claims resolve to one person. |
+| **Smart log** | Type or say "Fed Mochi half a can, she's limping" and get an editable draft. Negations and hypotheticals are not logged. Speech is transcribed on the server. |
+| **Identify** | Photograph a cat; get up to three *possible* matches from your neighbourhood's own confirmed photos, with "none of these" always available. Nothing is saved or linked until you confirm. |
+| **Summary, bio, captions** | Drafted only from facts already in the record, checked word-by-word, and replaced by a labelled plain version if the model is slow, off or adds anything. |
+| **Photos** | A neighbourhood feed. Uploads are re-encoded with all metadata stripped; photos with a detected person are not shared; one flag hides a photo until a moderator looks. |
+| **Report a concern** | Private to the reporter and the neighbourhood's moderators. A wording helper removes judgement words without adding facts. Ranew never contacts authorities. |
+| **Moderation** | Report workflow with reasons and audit, caretaker verification (no self-approval), photo review, duplicate-profile merge that fully happens or doesn't. |
+
+## Run it
+
+Requirements: Node 24 (the only version it was built and tested on), npm, and a few GB of disk for dependencies and models. Tested on Windows 11 only. No Docker, no accounts, no API keys.
+
+```bash
+npm install
+npm run setup          # writes local secrets, starts a bundled PostgreSQL, applies migrations, seeds the demo
+npm run models:pull    # one-off, ~1 GB: the four local models
+npm run dev            # http://localhost:3000  (app + database + inference worker)
+```
+
+Sign in with one of the demo buttons:
+
+| Demo person | Role | Use them to see |
+|---|---|---|
+| **Aisha** | Verified caretaker | Exact spots, the everyday care loop |
+| **Ben** | New neighbour (not verified) | Locked locations, logging, reporting a concern |
+| **Mei** | Moderator and verified | Moderation, verification, merge |
+| Chitra, Devi, Omar | Unverified member; moderator who is *not* verified; moderator of a *different* neighbourhood | Permission edges (under "More demo roles") |
+
+`npm run demo:reset` puts the demo back to its starting state (only when `DEMO_MODE=1`, and only demo neighbourhoods). A two-minute walkthrough is in [`docs/demo-sequence.md`](docs/demo-sequence.md).
+
+Without the models the app still works: every AI feature falls back to its manual path and says so. `AI_PROVIDER=off` forces that.
+
+### Other commands
+
+| Command | What it does |
+|---|---|
+| `npm run lint` · `npm run typecheck` | ESLint · TypeScript strict |
+| `npm test` | Unit tests and database tests (real PostgreSQL, real row-level security, ordinary user credentials) |
+| `npx playwright install chromium webkit` then `npm run build && npm run test:e2e` | Browser tests against a production build with its own freshly seeded database and real local models |
+| `npm run eval:identify` · `npm run eval:smartlog` · `npm run eval:aitext` | Model evaluations; results land in `docs/evidence/` |
+| `npm run build && npm run start` | Production build and server |
+| `npm run scan:bundle` | Checks everything the browser can download for secrets and server-only strings |
+| `npm run admin -- …` | Operator tasks: create a neighbourhood, issue an invite, appoint a moderator |
+
+## How it is built
+
+```
+Browser ──HTTPS──▶ Next.js 16 (App Router, server components + server actions, strict TypeScript, Tailwind 4)
+                     │  session cookie (HttpOnly) → token → set per transaction
+                     ▼
+                  PostgreSQL ── roles: ranew_app (every request, row-level security) · ranew_auth (sign-in only)
+                     │           all privileged changes are SQL functions with their own checks and audit rows
+                     ├── private file storage (opaque keys, served only through authenticated routes)
+                     ▼
+                  Inference worker (127.0.0.1 only, shared secret)
+                     YOLOS-tiny detector → DINOv2-small embeddings · Whisper base.en · Qwen2.5-0.5B-Instruct
+```
+
+- **The database is the security boundary.** The web process connects as a role that can only do what the policies allow for the signed-in person. Author, neighbourhood, timestamps and status are stamped by triggers. Exact cat locations, report locations, embeddings and moderator notes are separate tables with their own rules. See [`docs/evidence/access-matrix.md`](docs/evidence/access-matrix.md).
+- **AI proposes, people decide.** No model can write to the database; every AI output goes through a confirm step. Model text is accepted only if every content word traces back to supplied facts. Nothing a neighbour types, says or photographs leaves the machine.
+- **Honest fallbacks.** Each AI feature has a non-AI path that is labelled as such, and tests for disabled, slow, failing and malformed model responses.
+
+Where things are: `db/migrations/` (schema, security, functions) · `src/server/` (typed server boundary, validation, AI calls) · `src/lib/` (status engine, smart-log rules, text guard — pure and unit-tested) · `src/app/` (screens and routes) · `worker/` (models) · `tests/` · `e2e/` · `eval/` · `docs/`.
+
+### Differences from the suggested stack
+
+The brief suggested Supabase (Auth, Storage, pgvector). This machine had no Docker or Supabase CLI, so the build uses equivalents that run anywhere: PostgreSQL with the same row-level-security design, its own session auth, private disk storage behind authenticated routes, and exact vector search in SQL. The mapping back to Supabase is in [`docs/deployment.md`](docs/deployment.md); the reasoning is in [`docs/evidence/build-record.md`](docs/evidence/build-record.md).
+
+## Evidence
+
+| File | What it shows |
+|---|---|
+| [`docs/evidence/requirements-matrix.md`](docs/evidence/requirements-matrix.md) | Every requirement → where it is implemented → which test covers it → status |
+| [`docs/evidence/test-results.md`](docs/evidence/test-results.md) | What was run, the counts, and which tests use real models versus a stub |
+| [`docs/evidence/access-matrix.md`](docs/evidence/access-matrix.md) | Tables, roles, who can read and change what |
+| [`docs/evidence/model-evaluation.md`](docs/evidence/model-evaluation.md) | Identify, smart log, voice and text-drafting measurements, with caveats |
+| [`docs/evidence/accessibility.md`](docs/evidence/accessibility.md) | Automated and scripted accessibility checks, and what was not checked |
+| [`docs/evidence/review.md`](docs/evidence/review.md) | Final review as four personas; the five biggest issues and what was done |
+| [`docs/evidence/asset-attribution.md`](docs/evidence/asset-attribution.md) | Photo, model, font and icon licences |
+| [`docs/evidence/build-record.md`](docs/evidence/build-record.md) | What existed before (nothing), decisions, and what changed after measuring |
+| [`docs/evidence/unresolved-risks.md`](docs/evidence/unresolved-risks.md) | Everything not done or not verified |
+| [`docs/evidence/screenshots/`](docs/evidence/screenshots/) | Main screens at 320, 390, 430, 768 and 1280 px |
+| [`docs/impact-plan.md`](docs/impact-plan.md) | Impact hypotheses and an ethical pilot plan (not started) |
+| [`docs/deployment.md`](docs/deployment.md) | Hosting requirements, health check, release and rollback steps |
+| [`docs/submission/`](docs/submission/) | Pitch, demo script, video checklist, submission notes — drafts; nothing has been submitted |
+
+## Licence and credits
+
+Demo photographs are from Wikimedia Commons under CC0, CC BY and CC BY-SA licences; per-file credits are in [`assets/cats/ATTRIBUTION.md`](assets/cats/ATTRIBUTION.md). Models are Apache-2.0 / MIT open weights, downloaded unmodified. No licence has been chosen for the project's own code yet — that is a decision for the team.

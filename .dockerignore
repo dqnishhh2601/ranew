@@ -1,0 +1,8 @@
+node_modules
+.next
+.data
+.models
+.env*
+!.env.example
+.git
+docs/evidence/screenshots

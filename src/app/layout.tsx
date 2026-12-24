@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { Hydrated } from "@/components/Hydrated";
 
 export const metadata: Metadata = {
   title: { default: "Ranew", template: "%s · Ranew" },
@@ -25,6 +26,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         {children}
+        <Hydrated />
       </body>
     </html>
   );

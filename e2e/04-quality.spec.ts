@@ -1,0 +1,122 @@
+// Accessibility scan (axe-core, WCAG 2.x A/AA rules), touch-target sizes, horizontal overflow at five widths,
+// and screenshots for the evidence folder. Automated checks find a subset of accessibility problems; the
+// manual checks that were and were not done are listed in docs/evidence/accessibility.md.
+import AxeBuilder from "@axe-core/playwright";
+import type { Page } from "@playwright/test";
+import { expect, openCat, signIn, test, waitForApp } from "./helpers";
+
+const WIDTHS = [[320, 640], [390, 844], [430, 932], [768, 1024], [1280, 800]] as const;
+const shots = "docs/evidence/screenshots";
+
+async function pages(page: Page): Promise<[string, string][]> {
+  const cat = await openCat(page, "Kopi");
+  return [
+    ["today", "/"], ["cats", "/cats"], ["cat-profile", `/cats/${cat}`], ["log-care", `/cats/${cat}/log?action=fed`], ["smart-log", "/log"],
+    ["identify", "/identify"], ["add", "/add"], ["photos", "/photos"], ["share-photo", "/photos/new"], ["report", "/report"],
+    ["me", "/me"], ["my-reports", "/me/reports"], ["verification", "/me/verification"], ["moderation", "/moderation"], ["merge", "/moderation/merge"],
+    ["bio", `/cats/${cat}/bio`], ["new-cat", "/cats/new"],
+  ];
+}
+
+async function settle(page: Page) {
+  await page.waitForLoadState("networkidle").catch(() => {});
+  await page.evaluate(() => Promise.all(Array.from(document.images).filter((i) => !i.complete).map((i) => new Promise((r) => { i.onload = i.onerror = r; }))));
+}
+
+test("no WCAG A/AA violations found by axe on any main screen", async ({ page }) => {
+  test.setTimeout(300_000);
+  const failures: string[] = [];
+  await page.goto("/sign-in");
+  const scan = async (label: string) => {
+    const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+    for (const v of r.violations) failures.push(`${label}: ${v.id} (${v.impact}) ×${v.nodes.length} — ${v.nodes[0].target.join(" ")} — ${v.nodes[0].failureSummary?.split("\n")[1]?.trim() ?? ""}`);
+  };
+  await scan("sign-in");
+  await page.goto("/sign-up");
+  await scan("sign-up");
+  await signIn(page, "Mei");
+  for (const [label, url] of await pages(page)) {
+    await page.goto(url);
+    await settle(page);
+    await scan(label);
+  }
+  test.info().annotations.push({ type: "axe-pages-scanned", description: "19" });
+  expect(failures, failures.join("\n")).toEqual([]);
+});
+
+test("controls are large enough to tap and form text is at least 16px", async ({ page }) => {
+  test.setTimeout(300_000);
+  await signIn(page, "Mei");
+  const problems: string[] = [];
+  for (const [label, url] of await pages(page)) {
+    await page.goto(url);
+    await settle(page);
+    const found = await page.evaluate(() => {
+      const out: string[] = [];
+      const visible = (el: Element) => { const r = el.getBoundingClientRect(); const s = getComputedStyle(el); return r.width > 0 && r.height > 0 && s.visibility !== "hidden" && s.display !== "none"; };
+      for (const el of Array.from(document.querySelectorAll("button, [role=button], nav a, select, input:not([type=hidden]):not([type=file]), textarea, summary"))) {
+        if (!visible(el) || el.closest(".sr-only")) continue;
+        const input = el as HTMLInputElement;
+        // a checkbox or radio inside a label is tapped through its label row
+        const target = (input.type === "checkbox" || input.type === "radio") && el.closest("label") ? el.closest("label")! : el;
+        const r = target.getBoundingClientRect();
+        if (r.height < 47.5 || r.width < 44) out.push(`${el.tagName.toLowerCase()} "${(el.textContent || input.name || input.id || "").trim().slice(0, 30)}" ${Math.round(r.width)}×${Math.round(r.height)}`);
+        if (/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName) && parseFloat(getComputedStyle(el).fontSize) < 16) out.push(`${el.tagName.toLowerCase()}#${el.id} font ${getComputedStyle(el).fontSize}`);
+      }
+      return out;
+    });
+    for (const f of found) problems.push(`${label}: ${f}`);
+  }
+  expect(problems, problems.join("\n")).toEqual([]);
+});
+
+for (const [w, h] of WIDTHS) {
+  test(`layout holds at ${w}px wide: no sideways scrolling, nothing clipped`, async ({ browser }) => {
+    test.setTimeout(300_000);
+    const context = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, hasTouch: w < 1024, isMobile: false });
+    const page = waitForApp(await context.newPage());
+    await signIn(page, "Mei");
+    const problems: string[] = [];
+    for (const [label, url] of await pages(page)) {
+      await page.goto(url);
+      await settle(page);
+      const m = await page.evaluate(() => {
+        const vw = document.documentElement.clientWidth;
+        const wide = Array.from(document.querySelectorAll("main *")).filter((el) => {
+          const r = el.getBoundingClientRect();
+          return r.width > 0 && (r.right > vw + 1 || r.left < -1) && !el.closest("[data-scroll-x]");
+        }).slice(0, 3).map((el) => `${el.tagName.toLowerCase()}.${(el.className?.toString() ?? "").split(" ").slice(0, 2).join(".")}`);
+        return { scroll: document.documentElement.scrollWidth, vw, wide };
+      });
+      if (m.scroll > m.vw + 1) problems.push(`${label}: page scrolls sideways (${m.scroll} > ${m.vw})`);
+      if (m.wide.length) problems.push(`${label}: outside the viewport: ${m.wide.join(", ")}`);
+      if (["today", "cats", "cat-profile", "log-care", "smart-log", "identify", "photos", "report", "moderation", "me"].includes(label)) {
+        await page.screenshot({ path: `${shots}/${w}/${label}.png`, fullPage: label !== "photos" });
+      }
+    }
+    await context.close();
+    expect(problems, problems.join("\n")).toEqual([]);
+  });
+}
+
+test("keyboard: skip link, visible focus and a logical first tab stop @webkit", async ({ page, browserName }) => {
+  await signIn(page, "Aisha");
+  await page.keyboard.press(browserName === "webkit" ? "Alt+Tab" : "Tab");
+  const first = await page.evaluate(() => ({ text: document.activeElement?.textContent?.trim() ?? "", outline: getComputedStyle(document.activeElement!).outlineStyle, tag: document.activeElement?.tagName }));
+  expect(first.text).toMatch(/Skip to (main )?content/i);
+  expect(first.outline).not.toBe("none");
+  await page.keyboard.press("Enter");
+  await expect(page.locator("main")).toBeFocused();
+});
+
+test("reduced motion is respected @webkit", async ({ browser }) => {
+  const context = await browser.newContext({ reducedMotion: "reduce" });
+  const page = waitForApp(await context.newPage());
+  await signIn(page, "Aisha");
+  const moving = await page.evaluate(() => Array.from(document.querySelectorAll("*")).filter((el) => {
+    const s = getComputedStyle(el);
+    return (parseFloat(s.animationDuration) > 0.01 && s.animationName !== "none") || parseFloat(s.transitionDuration) > 0.01;
+  }).length);
+  expect(moving).toBe(0);
+  await context.close();
+});

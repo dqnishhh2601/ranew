@@ -7,18 +7,20 @@ import type { DailySummary, SummaryLine } from "@/server/ai/summary";
 
 export function DailySummaryCard({ initial, revision, aiEnabled }: { initial: SummaryLine[]; revision: number; aiEnabled: boolean }) {
   const [summary, setSummary] = useState<DailySummary | null>(null);
-  const [pending, setPending] = useState(aiEnabled && initial.length > 1);
+  // the revision whose request has finished (with or without a usable answer)
+  const [settled, setSettled] = useState<number | null>(null);
+  const wanted = aiEnabled && initial.length > 1;
+  const pending = wanted && settled !== revision;
 
   useEffect(() => {
-    if (!aiEnabled || initial.length < 2) return setPending(false);
+    if (!wanted) return;
     const ctl = new AbortController();
-    setPending(true);
     fetch("/api/summary", { signal: ctl.signal, cache: "no-store" })
       .then((r) => (r.ok ? (r.json() as Promise<DailySummary>) : null))
-      .then((s) => { if (s && s.revision === revision) setSummary(s); setPending(false); })
-      .catch(() => { if (!ctl.signal.aborted) setPending(false); });
+      .then((s) => { if (s && s.revision === revision) setSummary(s); setSettled(revision); })
+      .catch(() => { if (!ctl.signal.aborted) setSettled(revision); });
     return () => ctl.abort();
-  }, [revision, aiEnabled, initial.length]);
+  }, [revision, wanted]);
 
   if (initial.length === 0) return null;
   const current = summary && summary.revision === revision ? summary : null;

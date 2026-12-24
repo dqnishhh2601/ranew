@@ -21,8 +21,7 @@ export function ReportForm({ cats, zones, initialCatId, nowLocal, timeZoneLabel,
   cats: { id: string; name: string }[]; zones: { id: string; name: string }[]; initialCatId: string | null; nowLocal: string; timeZoneLabel: string; aiEnabled: boolean;
 }) {
   const router = useRouter();
-  const requestId = useRef("");
-  if (!requestId.current) requestId.current = crypto.randomUUID();
+  const [requestId] = useState(() => crypto.randomUUID()); // retries reuse it: one report per form
   const fileInput = useRef<HTMLInputElement>(null);
 
   const [type, setType] = useState<ReportType>("welfare");
@@ -95,7 +94,7 @@ export function ReportForm({ cats, zones, initialCatId, nowLocal, timeZoneLabel,
     setError(null);
     try {
       const r = await submitReportAction({
-        requestId: requestId.current, type, catId: catId || null, original: original.trim(), reviewed: finalText, descriptionSource: source,
+        requestId, type, catId: catId || null, original: original.trim(), reviewed: finalText, descriptionSource: source,
         observedLocal: observed || null, zoneId: zoneId || null, urgency, preciseLocation: precise.trim() || null, evidenceIds: evidence,
       });
       if (r.ok) {

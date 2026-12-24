@@ -55,11 +55,33 @@ function portOpen(port: number): Promise<boolean> {
   });
 }
 
+/** The port opens slightly before the server accepts queries (and well before, during crash recovery). */
+async function waitUntilReady(deadline: number): Promise<void> {
+  for (;;) {
+    const c = new pg.Client({ connectionString: withDatabase(need("DATABASE_URL_ADMIN"), "postgres") });
+    try {
+      await c.connect();
+      await c.query("select 1");
+      await c.end();
+      return;
+    } catch (e) {
+      await c.end().catch(() => {});
+      if (Date.now() > deadline) throw new Error(`PostgreSQL is not accepting connections: ${(e as Error).message}`);
+      await new Promise((r) => setTimeout(r, 300));
+    }
+  }
+}
+
 export type LocalPg = { started: boolean; stop: () => Promise<void> };
 
 export async function startLocalPostgres(): Promise<LocalPg> {
   const port = Number(need("LOCAL_PG_PORT"));
-  if (await portOpen(port)) return { started: false, stop: async () => {} };
+  if (await portOpen(port)) {
+    // Someone else started it (another script, or a previous run). It may still be recovering after an
+    // unclean stop, so wait until it answers before handing it back.
+    await waitUntilReady(Date.now() + 120_000);
+    return { started: false, stop: async () => {} };
+  }
 
   const dataReal = path.join(ROOT, ".data", "pg");
   mkdirSync(path.join(ROOT, ".data"), { recursive: true });
@@ -89,30 +111,17 @@ export async function startLocalPostgres(): Promise<LocalPg> {
   );
   child.on("error", (e) => console.error("[postgres]", e.message));
 
-  const deadline = Date.now() + 30_000;
+  const deadline = Date.now() + 120_000; // crash recovery after an unclean stop can take a while on a busy machine
   while (!(await portOpen(port))) {
     if (child.exitCode !== null) {
       const tail = readFileSync(path.join(ROOT, ".data", "postgres.log"), "utf8").split("\n").slice(-8).join("\n");
       throw new Error(`PostgreSQL exited during start-up:\n${tail}`);
     }
-    if (Date.now() > deadline) throw new Error("PostgreSQL did not start within 30 s");
+    if (Date.now() > deadline) throw new Error("PostgreSQL did not start within 2 minutes");
     await new Promise((r) => setTimeout(r, 200));
   }
 
-  // The port opens slightly before the server accepts queries.
-  for (;;) {
-    const c = new pg.Client({ connectionString: withDatabase(need("DATABASE_URL_ADMIN"), "postgres") });
-    try {
-      await c.connect();
-      await c.query("select 1");
-      await c.end();
-      break;
-    } catch (e) {
-      await c.end().catch(() => {});
-      if (Date.now() > deadline) throw new Error(`PostgreSQL is not accepting connections: ${(e as Error).message}`);
-      await new Promise((r) => setTimeout(r, 250));
-    }
-  }
+  await waitUntilReady(deadline);
 
   let stopped = false;
   const stop = async () => {

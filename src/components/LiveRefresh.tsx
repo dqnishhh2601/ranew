@@ -10,10 +10,11 @@ const POLL_MS = 3000;
 
 export function LiveRefresh({ initialRevision, initialDay }: { initialRevision: number; initialDay: string }) {
   const router = useRouter();
-  const last = useRef({ revision: initialRevision, day: initialDay, tick: Date.now() });
+  const last = useRef({ revision: initialRevision, day: initialDay, tick: 0 });
   const [state, setState] = useState<"live" | "offline" | "signed_out">("live");
 
   useEffect(() => {
+    last.current.tick = Date.now();
     let stopped = false;
     let timer: ReturnType<typeof setTimeout>;
     const check = async () => {
