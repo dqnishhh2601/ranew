@@ -163,7 +163,7 @@ export function ReportForm({ cats, zones, initialCatId, nowLocal, timeZoneLabel,
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label={<>When? <span className="font-normal text-cocoa-700">— optional</span></>} htmlFor="report-when" hint={`Neighbourhood time (${timeZoneLabel})`} error={observed && observed > nowLocal ? "This can't be in the future." : undefined}>
+        <Field label={<>When? <span className="font-normal text-cocoa-700">— optional</span></>} htmlFor="report-when" hint={`Leave blank if you're not sure. Neighbourhood time (${timeZoneLabel}).`} error={observed && observed > nowLocal ? "This can't be in the future." : undefined}>
           <Input id="report-when" type="datetime-local" value={observed} max={nowLocal} onChange={(e) => setObserved(e.target.value)} />
         </Field>
         <Field label={<>General area <span className="font-normal text-cocoa-700">— optional</span></>} htmlFor="report-zone">

@@ -1,5 +1,7 @@
 // Gate 1 in a real browser: sign-in, Today, three-tap feed, a second session updating within five seconds,
 // follow-ups, search and filters, exact-location permissions, and sign-out.
+import { randomUUID } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { expect, test, openCat, session, signIn } from "./helpers";
 
 
@@ -10,6 +12,63 @@ test("signed-out visitors are sent to sign-in and see no neighbourhood data", as
   expect((await request.get("/api/revision")).status()).toBe(401);
   expect((await request.get("/api/media/00000000-0000-4000-8000-000000000000")).status()).toBe(401);
   expect((await request.get("/api/health")).ok()).toBe(true);
+});
+
+test("a new neighbour signs up, joins with an invite code, and can reset a forgotten password", async ({ page }) => {
+  // throwaway account for this run; the passwords are random and never leave the test
+  const email = `farah-${Date.now()}@example.test`;
+  const first = `Aa1-${randomUUID()}`, second = `Bb2-${randomUUID()}`;
+  await page.goto("/sign-up");
+  await page.locator("#name").fill("Farah");
+  await page.locator("#email").fill(email);
+  await page.locator("#password").fill(first);
+  await page.getByRole("button", { name: "Create account" }).click();
+  await expect(page).toHaveURL(/\/join/);
+
+  // signed in but not a member yet: no neighbourhood content
+  await page.goto("/cats");
+  await expect(page).toHaveURL(/\/join/);
+  await page.locator("#code").fill("NOT-A-REAL-CODE");
+  await page.getByRole("button", { name: "Join neighbourhood" }).click();
+  await expect(page.getByRole("alert")).toContainText("That invite code is not valid");
+  await page.locator("#code").fill("WILLOW-DEMO");
+  await page.getByRole("button", { name: "Join neighbourhood" }).click();
+  await expect(page.getByTestId("summary-headline")).toBeVisible();
+  await expect(page.getByText("Willow Court (demo)").first()).toBeVisible();
+
+  // a new member is not verified: exact spots stay locked
+  await openCat(page, "Mochi");
+  await expect(page.getByTestId("location-locked")).toBeVisible();
+  await page.goto("/me");
+  await page.getByRole("button", { name: "Sign out" }).click();
+  await expect(page).toHaveURL(/signed_out=1/);
+
+  // forgotten password: the answer is the same whether or not the account exists
+  await page.goto("/recover");
+  await page.locator("#email").fill(email);
+  await page.getByRole("button", { name: "Send reset link" }).click();
+  await expect(page.getByText(/If that email has an account/)).toBeVisible();
+  // there is no mail provider: the link goes to a local outbox file (see docs/deployment.md)
+  const token = readFileSync(".data/outbox.log", "utf8").trim().split("\n").pop()!.match(/token=([\w-]+)/)![1];
+  await page.goto(`/reset?token=${token}`);
+  await page.locator("#password").fill(second);
+  await page.getByRole("button", { name: "Set new password" }).click();
+  await expect(page).toHaveURL(/reset=1/);
+
+  await page.locator("#email").fill(email);
+  await page.locator("#password").fill(first); // the old password no longer works
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  await expect(page.getByRole("alert")).toBeVisible();
+  await page.locator("#email").fill(email);
+  await page.locator("#password").fill(second);
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  await expect(page.getByTestId("summary-headline")).toBeVisible();
+
+  // the reset link works once
+  await page.goto(`/reset?token=${token}`);
+  await page.locator("#password").fill(`Cc3-${randomUUID()}`);
+  await page.getByRole("button", { name: "Set new password" }).click();
+  await expect(page.getByRole("alert")).toBeVisible();
 });
 
 test("Today shows the seeded picture: who needs attention and why", async ({ page }) => {
@@ -48,6 +107,22 @@ test("Ben logs a feed in three taps and Aisha's open screen updates within five 
   await ben.context.close();
 });
 
+test("a second feeding soon after a neighbour's shows a warning first, and the choice is counted", async ({ browser }) => {
+  const aisha = await session(browser, "Aisha");
+  const id = await openCat(aisha.page, "Mochi"); // Ben fed Mochi a moment ago
+  await aisha.page.goto(`/cats/${id}/log?action=fed`);
+  await expect(aisha.page.getByText("Mochi was fed recently")).toBeVisible();
+  await expect(aisha.page.getByTestId("save-log")).toHaveText("Save anyway");
+  await aisha.page.getByRole("link", { name: "Cancel" }).click(); // she decides not to
+  await aisha.context.close();
+
+  const mei = await session(browser, "Mei");
+  await mei.page.goto("/moderation");
+  await expect(mei.page.getByText("repeat feed warning shown")).toBeVisible();
+  await expect(mei.page.getByText("repeat feed logged anyway")).toHaveCount(0);
+  await mei.context.close();
+});
+
 test("a double tap on Save records one log, not two", async ({ page }) => {
   await signIn(page, "Ben");
   const id = await openCat(page, "Pepper");
@@ -79,10 +154,17 @@ test("search and filters narrow the cat grid", async ({ page }) => {
   await expect(grid).toContainText("Oreo");
   await page.getByPlaceholder("Name, nickname, coat or markings").fill("zzzz");
   await expect(page.getByText(/No cats match/i)).toBeVisible();
+  // clearing the box and tapping a filter straight away: neither change may undo the other
   await page.getByPlaceholder("Name, nickname, coat or markings").fill("");
   await page.getByRole("button", { name: /Not seen/ }).click();
   await expect(grid.getByRole("link")).toHaveCount(1);
   await expect(grid).toContainText("Oreo");
+  await expect(page).toHaveURL(/\/cats\?status=not_seen$/);
+  // and the other way round: a filter is on, then a quick search
+  await page.getByPlaceholder("Name, nickname, coat or markings").fill("mochi");
+  await expect(page.getByText(/No cats match/i)).toBeVisible(); // Mochi is not "Not seen"
+  await expect(page).toHaveURL(/q=mochi/);
+  await expect(page).toHaveURL(/status=not_seen/);
 });
 
 test("exact spots: shown to a verified caretaker, locked for everyone else", async ({ browser }) => {
@@ -152,5 +234,5 @@ test("core loop on WebKit: sign in, open a cat, log a sighting @webkit", async (
   await page.getByRole("button", { name: "Seen", exact: true }).click();
   await page.getByTestId("save-log").click();
   await expect(page).toHaveURL(new RegExp(`/cats/${id}\\?saved=`));
-  await expect(page.getByText("Chitra saw Ginger").first()).toBeVisible();
+  await expect(page.getByRole("link", { name: /Chitra saw/ }).first()).toBeVisible();
 });

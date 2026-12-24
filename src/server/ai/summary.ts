@@ -14,6 +14,8 @@ export interface DailySummary {
   /** why the template was used, when it was */
   fallback: AiFailure | "rejected" | "nothing_to_rank" | null;
   lead: string;
+  /** "ai" only when the model wrote the lead and it passed the grounding check; otherwise it is the engine's own headline */
+  leadSource: "ai" | "template";
   lines: SummaryLine[];
   model: string | null;
   revision: number;
@@ -32,7 +34,7 @@ export function templateSummary(today: Pick<Today, "attention" | "cats" | "revis
   const lead = total === 0 ? "No cats in the field guide yet."
     : n === 0 ? `All ${total} cats have a feeding and a recent sighting logged today.`
       : `${n} of ${total} cats could use a neighbour's attention.`;
-  return { source: "template", fallback, lead, lines: today.attention.slice(0, MAX_LINES).map(line), model: null, revision: today.revision, day };
+  return { source: "template", fallback, lead, leadSource: "template", lines: today.attention.slice(0, MAX_LINES).map(line), model: null, revision: today.revision, day };
 }
 
 const KEYS = "ABCDEF";
@@ -124,7 +126,7 @@ async function generate(today: Pick<Today, "attention" | "cats" | "revision">, d
     if (!applied) out = templateSummary(today, day, "rejected");
     else {
       const base = templateSummary(today, day);
-      out = { ...base, source: "ai", fallback: null, model: run.model, lines: applied.ordered.map(line), lead: applied.lead ?? base.lead };
+      out = { ...base, source: "ai", fallback: null, model: run.model, lines: applied.ordered.map(line), lead: applied.lead ?? base.lead, leadSource: applied.lead ? "ai" : "template" };
     }
   }
   onRun?.(out, run.ms);

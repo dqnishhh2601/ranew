@@ -7,7 +7,11 @@ export { expect };
 export function waitForApp(page: Page): Page {
   const goto = page.goto.bind(page);
   const reload = page.reload.bind(page);
-  const hydrated = () => page.waitForFunction(() => document.documentElement.dataset.hydrated === "1", null, { timeout: 30_000 }).catch(() => {});
+  // interactive, and the streamed content has replaced the loading skeleton
+  const hydrated = () => page.waitForFunction(
+    () => document.documentElement.dataset.hydrated === "1" && !document.querySelector('[role="status"][aria-label="Loading"]'),
+    null, { timeout: 60_000 },
+  ).catch(() => {});
   page.goto = (async (url: string, options?: Parameters<Page["goto"]>[1]) => { const r = await goto(url, options); await hydrated(); return r; }) as Page["goto"];
   page.reload = (async (options?: Parameters<Page["reload"]>[0]) => { const r = await reload(options); await hydrated(); return r; }) as Page["reload"];
   return page;

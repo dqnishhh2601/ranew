@@ -85,7 +85,8 @@ export function VoiceButton({ onText, onMessage, disabled }: { onText: (text: st
       else if (data.status === "ok" && data.text) {
         onText(data.text);
         onMessage({ tone: "info", text: "Here's what we heard. Check it and fix anything that's wrong before drafting." });
-      } else if (data.status === "silent") onMessage({ tone: "warning", text: "We couldn't hear anything. Try again a little closer to the microphone, or type instead." });
+      } else if (data.status === "timeout" || data.status === "busy") onMessage({ tone: "warning", text: "The speech model is still starting up on this server. Try once more in a moment, or type what you did instead." });
+      else if (data.status === "silent") onMessage({ tone: "warning", text: "We couldn't hear anything. Try again a little closer to the microphone, or type instead." });
       else onMessage({ tone: "warning", text: "Voice notes aren't available right now. Type what you did instead — everything else works." });
     } catch {
       if (!cancelled.current) onMessage({ tone: "error", text: "We couldn't process that recording. Type what you did instead." });
@@ -106,6 +107,8 @@ export function VoiceButton({ onText, onMessage, disabled }: { onText: (text: st
       r.ondataavailable = (e) => { if (e.data.size) chunks.current.push(e.data); };
       r.onstop = () => void finish();
       r.start();
+      // start loading the speech model while the person talks (no audio is sent by this request)
+      void fetch("/api/transcribe?warm=1", { method: "POST" }).catch(() => {});
       setSeconds(0);
       setPhase("recording");
       timer.current = setInterval(() => setSeconds((n) => {

@@ -19,8 +19,15 @@ async function pages(page: Page): Promise<[string, string][]> {
 }
 
 async function settle(page: Page) {
-  await page.waitForLoadState("networkidle").catch(() => {});
-  await page.evaluate(() => Promise.all(Array.from(document.images).filter((i) => !i.complete).map((i) => new Promise((r) => { i.onload = i.onerror = r; }))));
+  await page.waitForLoadState("load").catch(() => {});
+  // never judge (or photograph) a loading skeleton: every check below must see the real screen
+  await expect(page.getByRole("status", { name: "Loading" })).toHaveCount(0, { timeout: 60_000 });
+  await expect(page.locator("main h1").first()).toBeVisible();
+  // images already requested get a moment to finish; lazy ones further down never load until scrolled, so cap the wait
+  await page.evaluate(() => Promise.race([
+    Promise.all(Array.from(document.images).filter((i) => !i.complete && i.loading !== "lazy").map((i) => new Promise((r) => { i.onload = i.onerror = r; }))),
+    new Promise((r) => setTimeout(r, 4000)),
+  ]));
 }
 
 test("no WCAG A/AA violations found by axe on any main screen", async ({ page }) => {
@@ -91,7 +98,9 @@ for (const [w, h] of WIDTHS) {
       if (m.scroll > m.vw + 1) problems.push(`${label}: page scrolls sideways (${m.scroll} > ${m.vw})`);
       if (m.wide.length) problems.push(`${label}: outside the viewport: ${m.wide.join(", ")}`);
       if (["today", "cats", "cat-profile", "log-care", "smart-log", "identify", "photos", "report", "moderation", "me"].includes(label)) {
-        await page.screenshot({ path: `${shots}/${w}/${label}.png`, fullPage: label !== "photos" });
+        // what a person sees on arrival (a full-page capture would paint the fixed bottom bar across the middle)
+        await page.evaluate(() => window.scrollTo(0, 0));
+        await page.screenshot({ path: `${shots}/${w}/${label}.png` });
       }
     }
     await context.close();
@@ -101,6 +110,7 @@ for (const [w, h] of WIDTHS) {
 
 test("keyboard: skip link, visible focus and a logical first tab stop @webkit", async ({ page, browserName }) => {
   await signIn(page, "Aisha");
+  await page.goto("/"); // a fresh page load, so keyboard focus starts at the top of the document
   await page.keyboard.press(browserName === "webkit" ? "Alt+Tab" : "Tab");
   const first = await page.evaluate(() => ({ text: document.activeElement?.textContent?.trim() ?? "", outline: getComputedStyle(document.activeElement!).outlineStyle, tag: document.activeElement?.tagName }));
   expect(first.text).toMatch(/Skip to (main )?content/i);

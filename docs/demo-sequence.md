@@ -1,19 +1,30 @@
-# Demo sequence (under three minutes)
+# Demo sequence (2 min 50 s)
 
-Before you start: `npm run demo:reset`, then `npm run dev`. Open two browser windows side by side at phone width (one normal, one private/incognito). Left: sign in as **Aisha**. Right: sign in as **Ben**. Warm the models once beforehand (run one Identify and one voice note) so the first live call isn't a cold start.
+Fictional data only. Rehearse from a clean reset every time: the seed is relative to "now", and several steps change state.
 
-| Time | Screen | Do | Say |
+## Set-up (before the clock starts)
+
+1. `npm run demo:reset`, then `npm run dev`. Wait for "worker listening".
+2. Three browser windows at about 390 px wide, each with its own session (one normal, one private, one other browser or profile):
+   **A** = Aisha (verified caretaker), **B** = Ben (new neighbour), **M** = Mei (moderator). Sign each in with its demo button.
+3. Warm the models once so nothing on camera is a cold start: in a spare tab run one Identify and one voice note, then `npm run demo:reset` again and reload the three windows.
+4. Have `assets/cats/known/mochi/mochi_07.jpg` ready to pick (a photo of Mochi that is **not** in the seeded gallery — the gallery uses mochi_01, 04, 05 and 06... check `assets/cats/roles.json` if the seed changes).
+5. Allow the microphone for the site in window B ahead of time.
+
+## Script
+
+| Time | Window | Do | Say |
 |---|---|---|---|
-| 0:00 | Aisha — Today | Point at the headline and the three reasons. | "Six community cats, two neighbours who've never met. Three cats need attention — and the app says why: an open follow-up, not seen for four days, no feeding logged today." |
-| 0:20 | Ben — Today | Tap **Log a feeding** on Mochi → **Yes, I saw Mochi** → **Save**. | "Three taps." |
-| 0:30 | Aisha — Today | Don't touch it. The headline drops to 2 of 6 and "Ben fed Mochi" appears. | "Aisha's screen updates by itself. Nobody double-feeds, nobody wonders." |
-| 0:45 | Ben — Add → Smart log | Tap the microphone, say *"Fed Kaya half a can, she's limping"*, stop. Then **Draft my log**. | "Speech is transcribed on our own server. It drafts — Fed, half a can, Kaya — and offers the limp as a separate follow-up. It never guessed whether he saw her; he has to say." |
-| 1:10 | Ben | Type *"Didn't feed Oreo today"* → Draft. | "And it doesn't log things that didn't happen." |
-| 1:20 | Aisha — Identify | Choose `assets/cats/known/kopi/kopi_04.jpg` → **Find possible matches**. | "A photo the system has never seen. It offers candidates from this neighbourhood's own photos — 'not an identification' — and 'none of these' is always there. Saving the photo is a separate question." |
-| 1:50 | Aisha — Kopi's profile | Show the exact spot. Switch to Ben: locked. | "Exact spots are for verified caretakers only. Ben's a member, so he doesn't see it. Even a moderator doesn't unless they're verified too." |
-| 2:05 | Ben — Report concern | Type a heated sentence → **Suggest neutral wording** → show both versions → send. | "A concern goes privately to moderators. The helper only removes judgement words — it can't add facts, and the original is kept." |
-| 2:25 | Third window — Mei → Moderation | Open the report, **Start reviewing** with a reason. | "Moderators see it; every change needs a reason and is audited. Ranew never contacts authorities itself." |
-| 2:40 | Aisha — Today | Show the summary card's source line. | "The summary is built from the same facts. If the language model is too slow, it says so and shows the standard order. Nothing here depends on trusting a model." |
-| 2:50 | — | — | "Fictional data, no real users yet — our evidence folder says exactly what was tested and what wasn't." |
+| **0:00–0:20** | A, then B | Show Aisha's Today: "3 of 6 cats could use a neighbour's attention" with the reasons. Flick to Ben's: the same queue. | "Two neighbours who have never met look after six community cats. Has Mochi eaten today? Has anyone seen Oreo? Until now that lived in someone's memory. Ranew puts it in one place: no feeding logged today, not seen for four days, a follow-up waiting." |
+| **0:20–0:55** | A | Add → **Which cat is this?** → choose the Mochi photo → **Find possible matches**. Point at "Suggestions from photo similarity — not an identification" and "None of these". Tap **This is Mochi** to confirm. Decline saving the photo. | "Aisha isn't sure which cat she's looking at. This photo has never been seen by the system. It suggests candidates from this neighbourhood's own photos — it never decides. She confirms by eye. Nothing is saved or linked until she says so, and the photo is checked and compared on our own server." |
+| **0:55–1:35** | B | Add → **Say or type what you did** → tap the microphone, say **"Fed Mochi half a can, she's limping"**, stop. The words appear and can be edited. **Draft my log**. Show: Fed · ½ can · Mochi · saw Mochi, and the dashed "Possible follow-up: limping" offer. Tick **Ask a neighbour to follow up**. **Save**. | "Ben just says it. Speech is transcribed locally. The draft is his to correct: one feeding, half a can — and the limp is offered as a separate follow-up, not silently logged and not a diagnosis. If he'd said 'didn't feed Mochi', nothing would be recorded." |
+| **1:35–2:05** | A | Don't touch Aisha's Today until it changes by itself: Mochi's feeding appears, and a follow-up "moving oddly" is waiting. Tap **I'll check**. Point at Oreo: still "Not seen". | "Aisha's screen updates within seconds. She takes the follow-up, so nobody duplicates it and nobody assumes someone else will. Oreo is still not seen — feeding Mochi doesn't hide that." |
+| **2:05–2:30** | B, then M | Ben: Me → **Report a concern** → type one heated sentence → **Suggest neutral wording** → show both versions → **Send**. Mei: Moderation → open it → **Start reviewing** with a reason. | "Something more serious goes privately to moderators — never to the feed. The helper only removes judgement words; the original is kept. Mei's every action needs a reason and is audited. Ranew does not contact authorities; people do." |
+| **2:30–2:50** | Any | Show the evaluation table from `docs/evidence/model-evaluation.md` (one line). | "One measured result: on 41 held-out photos of our six demo cats, the right cat was the top suggestion every time, against 14 for a colour baseline — but that's a small set, and lookalike cats still get suggested about a quarter of the time, which is exactly why a person confirms. Exact locations stay with verified caretakers. No real users yet. The benefit we're aiming for is simple: fewer cats missed, fewer worries lost in a chat group." |
 
-If the language model is slow on the day, the summary and bio screens will show their labelled fallbacks. That is expected behaviour, not a failure — say so.
+## If something goes differently on the day
+
+- **The language model is slow** (summary line, bio, wording helper): the app shows its labelled fallback ("standard order", "plain version"). Say so; it is designed behaviour.
+- **The microphone is blocked:** type the sentence instead. Same draft.
+- **Identify shows "closer match" for more than one cat or none:** that is the uncertainty wording; confirm by eye as scripted.
+- **Never** describe a fallback as the AI result, and never state an accuracy figure without the set size.

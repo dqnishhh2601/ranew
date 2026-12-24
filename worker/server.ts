@@ -77,6 +77,15 @@ const server = http.createServer(async (req, res) => {
       const out = await enqueue("asr", () => transcribe(pcm));
       return send(res, 200, { ...out, silent: false, ms: Date.now() - started });
     }
+    if (route === "POST /warm") {
+      // Start loading the speech model while the person is still talking, so the first note is not a cold start.
+      // Answers at once; the load continues in the model's own lane and its result is discarded.
+      if (!loadState().asr && !lanes.asr?.depth) {
+        lastUsed.asr = Date.now();
+        void enqueue("asr", () => transcribe(new Float32Array(8000))).catch(() => {});
+      }
+      return send(res, 202, { warming: true });
+    }
     if (route === "POST /generate") {
       const input = JSON.parse(body.toString("utf8")) as { messages: ChatMessage[]; maxTokens?: number; deadlineMs?: number };
       if (!Array.isArray(input.messages) || JSON.stringify(input.messages).length > 12_000) return send(res, 400, { error: "bad_request" });
@@ -94,4 +103,16 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, "127.0.0.1", () => console.log(`[worker] listening on 127.0.0.1:${PORT} · models load on first use`));
+server.listen(PORT, "127.0.0.1", () => {
+  console.log(`[worker] listening on 127.0.0.1:${PORT} · speech and language models load on first use`);
+  // The two small image models are loaded straight away so the first Identify or photo check is not a cold start.
+  if (process.env.WORKER_PRELOAD !== "0") {
+    void (async () => {
+      const sharp = (await import("sharp")).default;
+      const blank = await sharp({ create: { width: 224, height: 224, channels: 3, background: "#c9a27a" } }).jpeg().toBuffer();
+      const t = Date.now();
+      await enqueue("image", () => analyseImage(blank));
+      console.log(`[worker] image models ready (${Date.now() - t} ms)`);
+    })().catch(() => console.log("[worker] image models not loaded yet (run `npm run models:pull` if they are missing)"));
+  }
+});

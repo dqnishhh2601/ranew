@@ -16,7 +16,7 @@ export const metadata = { title: "Moderation" };
 const VERIFICATION_TEXT: Record<string, string> = { unverified: "Not verified", pending: "Requested", verified: "Verified", rejected: "Not approved", revoked: "Withdrawn" };
 const FLAG_TEXT: Record<string, string> = { face_or_person: "person or face", location_or_landmark: "shows the location", identifier: "door number, plate or identifier", unsafe: "upsetting or unsafe", other: "other" };
 
-export default async function ModerationPage({ searchParams }: { searchParams: Promise<{ merged?: string }> }) {
+export default async function ModerationPage({ searchParams }: { searchParams: Promise<{ merged?: string; reports?: string }> }) {
   const viewer = await requireModerator();
   const m = viewer.membership;
   const sp = await searchParams;
@@ -26,6 +26,10 @@ export default async function ModerationPage({ searchParams }: { searchParams: P
   }));
   const open = data.reports.filter((r) => r.status !== "closed");
   const closed = data.reports.filter((r) => r.status === "closed");
+  const FILTERS = [["", "All open"], ["urgent", "Urgent"], ["new", "New"], ["reviewing", "Reviewing"], ["referred", "Referred"]] as const;
+  const filter = FILTERS.some(([v]) => v === sp.reports) ? sp.reports! : "";
+  const shown = open.filter((r) => (filter === "" ? true : filter === "urgent" ? r.urgency === "urgent" : r.status === filter));
+  const count = (v: string) => open.filter((r) => (v === "" ? true : v === "urgent" ? r.urgency === "urgent" : r.status === v)).length;
   return (
     <>
       <PageTitle eyebrow={m.neighbourhoodName} title="Moderation">Private to moderators of this neighbourhood. Every decision here is recorded.</PageTitle>
@@ -33,9 +37,19 @@ export default async function ModerationPage({ searchParams }: { searchParams: P
       {m.verification !== "verified" ? <Notice tone="info" className="mb-4">You&apos;re a moderator but not a verified caretaker, so exact locations (cats&apos; spots and report places) stay hidden from you.</Notice> : null}
 
       <SectionTitle id="mod-reports">Private reports <span className="font-normal text-cocoa-700">({open.length} open)</span></SectionTitle>
-      {open.length === 0 ? <p className="text-cocoa-700">No open reports.</p> : (
+      {open.length > 0 ? (
+        <nav aria-label="Filter reports" className="mb-3 flex flex-wrap gap-2" data-testid="report-filters">
+          {FILTERS.map(([value, label]) => (
+            <Link key={value} href={value ? `/moderation?reports=${value}` : "/moderation"} scroll={false} aria-current={filter === value ? "true" : undefined}
+              className={`inline-flex min-h-12 shrink-0 items-center rounded-full px-4 text-[0.95rem] font-semibold ring-1 ring-inset ${filter === value ? "bg-cocoa-900 text-cream-50 ring-cocoa-900" : "bg-white text-cocoa-700 ring-cream-300"}`}>
+              {label}&nbsp;<span className={filter === value ? "text-cream-200" : "text-cocoa-500"}>{count(value)}</span>
+            </Link>
+          ))}
+        </nav>
+      ) : null}
+      {open.length === 0 ? <p className="text-cocoa-700">No open reports.</p> : shown.length === 0 ? <p className="text-cocoa-700">No open reports match that filter.</p> : (
         <ul className="space-y-3" aria-labelledby="mod-reports" data-testid="report-queue">
-          {open.map((r) => (
+          {shown.map((r) => (
             <li key={r.id}>
               <Link href={`/moderation/reports/${r.id}`} className="block rounded-[var(--radius-card)] bg-white p-4 shadow-card ring-1 ring-cream-200 hover:bg-cream-100">
                 <span className="flex flex-wrap items-center gap-1.5"><ReportStatusChip status={r.status} /><ReportTypeChip type={r.type} urgency={r.urgency} />{r.mine ? <Chip className="bg-cream-200 text-cocoa-700">You sent this</Chip> : null}</span>

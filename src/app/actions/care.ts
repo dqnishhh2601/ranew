@@ -24,6 +24,8 @@ const submissionSchema = z.object({
   directlySeen: z.boolean(),
   source: z.enum(["manual", "smart_text", "smart_voice"]).default("manual"),
   followUp: z.object({ category: z.enum(FOLLOW_UP_CATEGORIES), note: z.string().max(200).nullish() }).nullish(),
+  /** The form was showing "fed recently by a neighbour" when Save was pressed. Counted only if the server agrees. */
+  repeatWarningShown: z.boolean().default(false),
 });
 export type CareSubmissionInput = z.input<typeof submissionSchema>;
 
@@ -43,7 +45,16 @@ export async function logCareAction(input: CareSubmissionInput): Promise<ActionR
       const now = new Date();
       const occurredAt = s.localTime ? fromLocalInput(s.localTime, viewer.membership.timeZone) : now;
       if (!occurredAt) throw new AppError("invalid", "That time isn't valid.");
+      // Before writing: did another neighbour feed this cat in the last three hours? (a count for the impact plan, no content)
+      const repeat = s.repeatWarningShown && s.actions.some((x) => x.type === "fed")
+        ? await tx.one<{ yes: boolean; retry: boolean }>(
+            `select exists (select 1 from public.care_logs where cat_id = $1 and event_type = 'fed' and voided_at is null
+                              and author_id <> (select app.uid()) and occurred_at > now() - interval '180 minutes') as yes,
+                    exists (select 1 from public.care_logs where client_request_id = $2 and author_id = (select app.uid())) as retry`,
+            [s.catId, s.requestId])
+        : null;
       const rows = await logCare(tx, { ...s, occurredAt }, now);
+      if (repeat?.yes && !repeat.retry) await tx.exec("select api.track('repeat_feed_logged_anyway')");
       let followUpId: string | null = null;
       if (s.followUp) {
         // Idempotent with the log: only open it if this request has not already produced one.
@@ -123,5 +134,18 @@ export async function openFollowUpAction(catId: string, category: string, note: 
     return { ok: true, data: { id } };
   } catch (e) {
     return fail(e);
+  }
+}
+
+/** The log form showed the "fed recently" warning. A count only; failures are ignored. */
+export async function repeatWarningShownAction(catId: string): Promise<void> {
+  try {
+    if (!uuid.safeParse(catId).success) return;
+    await asUser(async (tx) => {
+      const ok = await tx.one<{ ok: boolean }>("select api.rate_check('repeat_warning', 30, 600) as ok");
+      if (ok?.ok) await tx.exec("select api.track('repeat_feed_warning_shown')");
+    });
+  } catch {
+    /* a metric must never get in the way of logging care */
   }
 }

@@ -12,7 +12,7 @@ test("photos: share with a reviewed caption, like, and remove your own", async (
   const aisha = await session(browser, "Aisha");
   await aisha.page.goto("/photos/new");
   await aisha.page.locator("#photo-cat").selectOption({ label: "Ginger" });
-  await aisha.page.getByTestId("photo-file").setInputFiles(photo("known/ginger/ginger_05.jpg"));
+  await aisha.page.getByTestId("photo-file").setInputFiles(photo("known/ginger/ginger_03.jpg"));
   await aisha.page.getByTestId("photo-upload").click();
   await expect(aisha.page.getByTestId("photo-review")).toBeVisible({ timeout: 240_000 });
   await expect(aisha.page.getByTestId("photo-share")).toBeDisabled(); // must confirm the photo was checked for people and places
@@ -32,12 +32,14 @@ test("photos: share with a reviewed caption, like, and remove your own", async (
   await theirs.getByTestId("like-button").click();
   await expect(theirs.getByTestId("like-count")).toHaveText("1");
   await expect(theirs.getByRole("button", { name: /Remove/ })).toHaveCount(0); // not Ben's photo
-  await expect(mine.getByTestId("like-count")).toHaveText("1", { timeout: 6000 }); // Aisha's open feed updates
+  // Aisha's open feed updates by itself. (The five-second requirement is asserted in 01-core on an idle server;
+  // here an image upload and a caption draft may still be using the CPU, so the limit is looser.)
+  await expect(mine.getByTestId("like-count")).toHaveText("1", { timeout: 20_000 });
 
   await mine.getByRole("button", { name: "Remove" }).click();
   await mine.getByRole("button", { name: "Remove photo" }).click();
   await expect(aisha.page.getByTestId("photo-card").filter({ hasText: "Ginger enjoying the afternoon sun" })).toHaveCount(0);
-  await expect(theirs).toHaveCount(0, { timeout: 6000 });
+  await expect(theirs).toHaveCount(0, { timeout: 20_000 });
   await aisha.context.close();
   await ben.context.close();
 });
@@ -60,6 +62,27 @@ test("photos: AI-suggested captions are suggestions, labelled by source", async 
   await page.getByRole("button", { name: "Discard" }).click(); // the private draft is deleted, nothing shared
   await page.goto("/photos");
   await expect(page.getByTestId("photo-feed")).toBeVisible();
+});
+
+test("photos: gallery-only sharing shows on the cat's profile and stays out of the feed", async ({ page }) => {
+  test.setTimeout(300_000);
+  await signIn(page, "Chitra");
+  await page.goto("/photos/new");
+  await page.locator("#photo-cat").selectOption({ label: "Ginger" });
+  await page.getByTestId("photo-file").setInputFiles(photo("known/ginger/ginger_07.jpg"));
+  await page.getByTestId("photo-upload").click();
+  await expect(page.getByTestId("photo-review")).toBeVisible({ timeout: 240_000 });
+  await expect(page.getByTestId("photo-where-feed")).toBeChecked(); // the default is stated, and it is a choice
+  await page.getByTestId("photo-where-gallery").check();
+  await page.locator("#caption").fill("Ginger mid-stretch");
+  await page.getByTestId("photo-reviewed").check();
+  await page.getByTestId("photo-share").click();
+  await expect(page).toHaveURL(/\/cats\/[0-9a-f-]{36}\?photo=1/);
+  await expect(page.getByText("Photo added")).toBeVisible();
+  await expect(page.getByRole("img", { name: "Ginger mid-stretch" })).toBeVisible();
+  await page.goto("/photos");
+  await expect(page.getByTestId("photo-feed")).toBeVisible();
+  await expect(page.getByText("Ginger mid-stretch")).toHaveCount(0);
 });
 
 test("photos: one flag hides a photo for everyone until a moderator decides", async ({ browser }) => {
@@ -141,6 +164,11 @@ test("moderators: unverified sees the report without the exact place; verified s
   const id = reportUrl.split("/").pop()!;
   const devi = await session(browser, "Devi"); // moderator, not verified
   await devi.page.goto("/moderation");
+  // queue filters: the new report is under "New", and nothing has been referred yet
+  await devi.page.getByTestId("report-filters").getByRole("link", { name: /^Referred/ }).click();
+  await expect(devi.page.getByText("No open reports match that filter.")).toBeVisible();
+  await devi.page.getByTestId("report-filters").getByRole("link", { name: /^New/ }).click();
+  await expect(devi.page).toHaveURL(/reports=new/);
   await devi.page.getByTestId("report-queue").getByRole("link").first().click();
   await expect(devi.page).toHaveURL(new RegExp(`/moderation/reports/${id}`));
   await expect(devi.page.getByTestId("mod-report-text")).toContainText("stone");
@@ -258,7 +286,7 @@ test("merge duplicates: preview, confirm, and the old profile redirects", async 
   await mei.page.getByTestId("merge-go").click();
   await expect(mei.page).toHaveURL(/\/cats\/[0-9a-f-]{36}\?merged=1/);
   await expect(mei.page.getByRole("heading", { level: 1 })).toContainText("Pepper");
-  await expect(mei.page.getByText("Aisha saw Pepper").first()).toBeVisible(); // the duplicate's history moved across
+  await expect(mei.page.getByRole("link", { name: /Aisha saw/ }).first()).toBeVisible(); // the duplicate's history moved across
 
   await aisha.page.goto(`/cats/${dupId}`);
   await expect(aisha.page).toHaveURL(/merged_from=1/);

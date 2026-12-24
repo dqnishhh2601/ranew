@@ -1,5 +1,5 @@
 import { AppError } from "@/lib/errors";
-import { recordRun, transcribeWav } from "@/server/ai/worker";
+import { recordRun, transcribeWav, warmSpeech } from "@/server/ai/worker";
 import { assertSameOrigin, errorResponse, json, readLimited } from "@/web/api";
 import { asUser } from "@/web/session";
 
@@ -14,6 +14,11 @@ export async function POST(req: Request) {
       const ok = await tx.one<{ ok: boolean }>("select api.rate_check('transcribe', 20, 600) as ok");
       if (!ok?.ok) throw new AppError("rate_limited", "That's a lot of voice notes in a few minutes. Type it instead, or try again shortly.");
     });
+    if (new URL(req.url).searchParams.get("warm") === "1") {
+      // sent when recording starts: begin loading the speech model, no audio involved
+      await warmSpeech();
+      return json({ status: "warming" });
+    }
     const wav = await readLimited(req, MAX_WAV);
     if (wav.length < 44 || wav.toString("ascii", 0, 4) !== "RIFF" || wav.toString("ascii", 8, 12) !== "WAVE") throw new AppError("invalid", "That recording couldn't be read. Try again, or type instead.");
     const run = await transcribeWav(wav);

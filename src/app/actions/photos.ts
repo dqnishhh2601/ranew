@@ -11,21 +11,23 @@ const share = z.object({
   captionSource: z.enum(["manual", "ai", "ai_edited"]).nullable(),
   /** "I've checked: no people, faces, door numbers, plates, signs or anything that pinpoints a location" */
   reviewed: z.boolean(),
+  /** "feed": the neighbourhood photo feed and the cat's gallery. "gallery": the cat's profile gallery only. */
+  where: z.enum(["feed", "gallery"]).default("feed"),
 });
 
 /** Step 2 of sharing: the owner has reviewed the draft and publishes it to their neighbourhood's feed. */
-export async function sharePhotoAction(input: z.input<typeof share>): Promise<ActionResult> {
+export async function sharePhotoAction(input: z.input<typeof share>): Promise<ActionResult<{ catId: string }>> {
   try {
     const s = share.parse(input);
     if (!s.reviewed) throw new AppError("invalid", "Please confirm you've checked the photo before sharing it.");
-    await asUser(async (tx) => {
+    const catId = await asUser(async (tx) => {
       // a shared photo becomes a matching reference only when the upload check found exactly one cat (it has an embedding)
       const row = await tx.one<{ cat_id: string }>(
         `update public.photos p set visibility = 'neighbourhood', reviewed_by_owner = true, expires_at = null,
-                caption = $2, caption_source = $3, is_reference = api.has_embedding(p.id)
+                caption = $2, caption_source = $3, purpose = $4, is_reference = api.has_embedding(p.id)
           where p.id = $1 and p.owner_id = app.uid() and p.visibility = 'private' and p.purpose = 'feed'
           returning p.cat_id`,
-        [s.photoId, s.caption || null, s.caption ? s.captionSource ?? "manual" : null],
+        [s.photoId, s.caption || null, s.caption ? s.captionSource ?? "manual" : null, s.where],
       );
       if (!row) throw new AppError("not_found", "That draft has expired. Upload the photo again.");
       // first shared photo of a cat becomes its profile picture when the sharer is allowed to set it
@@ -37,8 +39,9 @@ export async function sharePhotoAction(input: z.input<typeof share>): Promise<Ac
       }
       await tx.exec("select api.track('photo_shared')");
       if (s.caption && s.captionSource && s.captionSource !== "manual") await tx.exec("select api.track('caption_used')");
+      return row.cat_id;
     });
-    return { ok: true, data: undefined };
+    return { ok: true, data: { catId } };
   } catch (e) {
     return fail(e);
   }

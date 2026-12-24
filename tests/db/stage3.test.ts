@@ -11,6 +11,9 @@ import { logCare, revision } from "@/server/domain/logs";
 import { mergeCats, mergePreview, metrics, pendingVerifications, recentAudit } from "@/server/domain/moderation";
 import { createPhoto, flagPhoto, getPhoto, heldPhotos, moderatePhoto, photoFeed, removeOwnPhoto, setLike } from "@/server/domain/photos";
 import { getReport, myReports, reportQueue, submitReport, transitionReport, type ReportInput } from "@/server/domain/reports";
+import { utimes } from "node:fs/promises";
+import path from "node:path";
+import { sweep } from "@/server/housekeeping";
 import { getObject, newKey, putObject } from "@/server/storage";
 import { admin, as, closeAdmin, expectCode, makeCat, makeNeighbourhood, makeUser, uuid, type TestUser } from "../helpers";
 
@@ -165,6 +168,46 @@ describe("who can read a report", () => {
     expect(names.some((n) => n.startsWith("report"))).toBe(false);
     const c = await as(bystander, (tx) => getCat(tx, cat, new Date()));
     expect(JSON.stringify(c)).not.toMatch(/limping badly/);
+  });
+});
+
+describe("limits and housekeeping", () => {
+  it("rate limits are per person and per action, enforced in the database", async () => {
+    const results: boolean[] = [];
+    for (let i = 0; i < 4; i++) results.push((await as(bystander, (tx) => tx.one<{ ok: boolean }>("select api.rate_check('test_action', 3, 600) as ok")))!.ok);
+    expect(results).toEqual([true, true, true, false]);
+    expect((await as(bystander, (tx) => tx.one<{ ok: boolean }>("select api.rate_check('another_action', 3, 600) as ok")))!.ok).toBe(true);
+    expect((await as(carer, (tx) => tx.one<{ ok: boolean }>("select api.rate_check('test_action', 3, 600) as ok")))!.ok).toBe(true);
+    await expect(as(bystander, (tx) => tx.rows("select * from app.rate_events"))).rejects.toThrow(); // not readable or resettable by the app role
+  });
+
+  it("the sweep deletes stored files the database no longer knows about, but never a fresh upload", async () => {
+    const stale = newKey("p"), fresh = newKey("p");
+    await putObject(stale, Buffer.from("orphan"));
+    await putObject(fresh, Buffer.from("just uploaded"));
+    const hourAgo = new Date(Date.now() - 60 * 60_000);
+    await utimes(path.join(process.env.STORAGE_DIR!, stale), hourAgo, hourAgo);
+    const { orphans } = await sweep();
+    expect(orphans).toBeGreaterThanOrEqual(1);
+    expect(await getObject(stale)).toBeNull();
+    expect((await getObject(fresh))?.toString()).toBe("just uploaded");
+    expect(await getObject(evidenceKey)).not.toBeNull(); // a file the database knows about is kept, however old
+  });
+});
+
+describe("impact counters", () => {
+  it("counts repeat-feeding warnings as names only, readable by this neighbourhood's moderators and nobody else", async () => {
+    await as(bystander, (tx) => tx.exec("select api.track('repeat_feed_warning_shown')"));
+    await as(bystander, (tx) => tx.exec("select api.track('repeat_feed_warning_shown')"));
+    await as(carer, (tx) => tx.exec("select api.track('repeat_feed_logged_anyway')"));
+    await as(bystander, (tx) => tx.exec("select api.track('not_a_real_metric')")); // ignored, never an error for the user
+    const rows = await as(modPlain, (tx) => metrics(tx));
+    expect(rows.find((r) => r.name === "repeat_feed_warning_shown")).toMatchObject({ events: 2, people: 1 });
+    expect(rows.find((r) => r.name === "repeat_feed_logged_anyway")).toMatchObject({ events: 1, people: 1 });
+    expect(rows.some((r) => r.name === "not_a_real_metric")).toBe(false);
+    await expect(as(bystander, (tx) => metrics(tx))).rejects.toThrow(); // members cannot read counts
+    expect((await as(outMod, (tx) => metrics(tx))).some((r) => r.name.startsWith("repeat_feed"))).toBe(false); // another neighbourhood sees none of it
+    await expect(as(bystander, (tx) => tx.rows("select * from public.metric_events"))).rejects.toThrow(); // the table itself is unreachable
   });
 });
 

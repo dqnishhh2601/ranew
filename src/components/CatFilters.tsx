@@ -20,9 +20,14 @@ export function CatFilters({ counts }: { counts: Record<string, number> }) {
   const status = sp.get("status") ?? "";
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
+  // What the person has asked for so far. Kept outside the URL snapshot because two changes can land before
+  // the first navigation commits (type, then tap a filter straight away) and neither may undo the other.
+  const want = useRef({ q: sp.get("q") ?? "", status: sp.get("status") ?? "" });
+
   const push = (next: { q?: string; status?: string }) => {
+    want.current = { ...want.current, ...next };
     const params = new URLSearchParams(sp.toString());
-    for (const [k, v] of Object.entries(next)) {
+    for (const [k, v] of Object.entries(want.current)) {
       if (v) params.set(k, v);
       else params.delete(k);
     }
@@ -45,17 +50,17 @@ export function CatFilters({ counts }: { counts: Record<string, number> }) {
           }}
           className={cx(inputClass, "pl-12 pr-12 [&::-webkit-search-cancel-button]:hidden")} />
         {q ? (
-          <button type="button" aria-label="Clear search" onClick={() => { setQ(""); push({ q: "" }); }}
+          <button type="button" aria-label="Clear search" onClick={() => { clearTimeout(timer.current); setQ(""); push({ q: "" }); }}
             className="absolute right-1 top-1/2 flex size-12 -translate-y-1/2 items-center justify-center rounded-full text-cocoa-700">
             <X className="size-5" aria-hidden="true" />
           </button>
         ) : null}
       </div>
-      <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1" role="group" aria-label="Filter by status">
+      <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by status">
         {FILTERS.map((f) => {
           const active = status === f.value;
           return (
-            <button key={f.value} type="button" aria-pressed={active} onClick={() => push({ status: f.value })}
+            <button key={f.value} type="button" aria-pressed={active} onClick={() => { clearTimeout(timer.current); push({ q: q.trim(), status: f.value }); }}
               className={cx("min-h-12 shrink-0 rounded-full px-4 text-[0.95rem] font-semibold ring-1 ring-inset",
                 active ? "bg-cocoa-900 text-cream-50 ring-cocoa-900" : "bg-white text-cocoa-700 ring-cream-300")}>
               {f.label} <span className={active ? "text-cream-200" : "text-cocoa-500"}>{counts[f.value || "all"] ?? 0}</span>

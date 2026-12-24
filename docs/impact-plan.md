@@ -41,15 +41,22 @@ In many housing estates a handful of residents feed and watch over free-roaming 
 
 ### What would be measured
 
-Counted automatically, content-free (`metric_events`, moderators can see their own neighbourhood's totals):
+Nothing below has been measured with real people. The demo data is simulated; the only measured results in this repository are the model evaluations and test runs in `docs/evidence/`. Everything here is a definition, so that a pilot's numbers mean one thing.
 
-- days on which every cat had a feeding logged; number of duplicate feeds within two hours;
-- time from a follow-up being opened to someone claiming it, and to resolution;
-- share of Identify attempts where a person confirmed a candidate, chose "none of these", or abandoned;
-- share of smart-log drafts saved unchanged versus edited;
-- how often AI features fell back to templates.
+**Observation window:** each calendar week of the pilot (Monday 00:00 to Sunday 24:00 in the neighbourhood's time zone), reported per week and for the four weeks together. Week 1 is reported but treated as a settling-in week.
 
-Asked of people (because counts cannot answer these): Did it reduce chat-group noise? Did anyone feel watched or accused? Did anything about the app make a cat less safe?
+| Measure | Numerator | Denominator | Source in the app | What it cannot tell us |
+|---|---|---|---|---|
+| **Time to identify and log** | Median seconds from starting an Identify attempt to the same person's next saved care log for the confirmed cat, when that log comes within 10 minutes | Identify attempts in the window that ended in a confirmed cat *and* a log within 10 minutes. Attempts that ended in "none of these", no candidates, or no log are reported separately as counts, not dropped silently. | `metric_events` (`identify_started`, `identify_confirmed`, timestamps per person) joined to `care_logs.recorded_at`. The join is defined here but **no report screen computes it yet** — it is one SQL query for whoever runs the pilot. | Whether the confirmed cat was the right cat. Whether a paper note would have been faster. |
+| **Follow-ups resolved** | Follow-ups opened in the window that reached `resolved` within 7 days of being opened | All follow-ups opened in the window (those opened in the last 7 days of the pilot are excluded from both, because they have not had 7 days) | `follow_ups` and `follow_up_events` | Whether the cat was actually better. "Resolved" means a neighbour recorded an outcome, nothing more. |
+| **Time to first response** | Median time from a follow-up being opened to the first "I'll check" by someone other than the opener; and, separately, from a private report being submitted to its first status change by a moderator | Follow-ups (or reports) opened in the window. Items with no response by the end of the window are counted and reported as "no response yet", not averaged in. | `follow_up_events`; `report_status_history` (moderators only — report timings are shared with the pilot group only as a single median, never per report) | Whether the response was adequate. |
+| **Repeat-feeding warnings acknowledged** | Times a person saved a feeding while the form was showing "fed recently by a neighbour" (`repeat_feed_logged_anyway`) | Times that warning was shown (`repeat_feed_warning_shown`) | `metric_events`; visible to moderators as counts | **This does not measure overfeeding or avoided overfeeding.** A person who backs out may have fed the cat anyway and not logged it; a person who saves may have given a small top-up. It measures only whether the warning is noticed and what people then do in the app. |
+
+Supporting counts (already shown to moderators for their own neighbourhood): smart-log drafts made and saved, Identify outcomes, how often summaries came from the model versus the template, captions suggested versus used.
+
+Asked of people, because counts cannot answer these: Did it reduce chat-group noise? Did anyone feel watched or accused? Did anything about the app make a cat less safe? Did you stop logging, and why?
+
+**What will not be claimed from these numbers:** improved animal health, fewer overfed or underfed cats, or time saved compared with before — there is no baseline measurement and no clinical observation in this design. No interviews with caretakers have taken place; if any are held during a pilot they will be documented with date, consent and notes before being cited.
 
 ### What would count as failure
 

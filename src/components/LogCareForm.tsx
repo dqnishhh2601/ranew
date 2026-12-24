@@ -1,11 +1,11 @@
 "use client";
 // Log care. A common single feeding from a profile is three taps with no typing:
 // "Log care" → "Fed" → "Save". Drafts live in memory only; the request id makes retries harmless.
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Check, Clock, EyeOff, Eye } from "lucide-react";
-import { logCareAction } from "@/app/actions/care";
+import { logCareAction, repeatWarningShownAction } from "@/app/actions/care";
 import { amountText } from "@/lib/format";
 import { UNSAFE_HELP, unsafeTextReason } from "@/lib/safety";
 import { DETAIL_LABEL, DETAILS, EVENT_LABEL, EVENT_TYPES, FOLLOW_UP_CATEGORIES, FOLLOW_UP_LABEL, UNITS, type EventType, type FollowUpCategory, type Unit } from "@/lib/types";
@@ -49,6 +49,7 @@ export function LogCareForm({ cat, timeZoneLabel, nowLocal, recent, initial, can
   const router = useRouter();
   // one id per form instance: retries and double taps reuse it, so they can never create a second log
   const [requestId] = useState(() => crypto.randomUUID());
+  const warned = useRef(false);
 
   const [actions, setActions] = useState<EventType[]>(initial?.actions ?? []);
   const [amount, setAmount] = useState<number | null>(initial?.amount ?? null);
@@ -88,6 +89,11 @@ export function LogCareForm({ cat, timeZoneLabel, nowLocal, recent, initial, can
 
   const similar = useMemo(() => recent.filter((r) => actions.includes(r.type)), [recent, actions]);
   const repeatFeed = similar.some((r) => r.type === "fed" && !r.mine && r.minutesAgo <= 180);
+  useEffect(() => {
+    if (!repeatFeed || warned.current) return;
+    warned.current = true;
+    void repeatWarningShownAction(cat.id);
+  }, [repeatFeed, cat.id]);
   const noteUnsafe = unsafeTextReason(note);
   const fuUnsafe = wantFollowUp ? unsafeTextReason(fuNote) : null;
   const futureTime = customTime && localTime > nowLocal;
@@ -123,6 +129,7 @@ export function LogCareForm({ cat, timeZoneLabel, nowLocal, recent, initial, can
         directlySeen: effectiveSeen === true,
         source: initial?.source ?? "manual",
         followUp: wantFollowUp ? { category: fuCategory, note: fuNote.trim() || null } : null,
+        repeatWarningShown: repeatFeed,
       });
       if (res.ok) {
         onSaved?.();

@@ -20,6 +20,14 @@ export function PhotoCard({ photo, mine, when }: { photo: PhotoItem; mine: boole
   const router = useRouter();
   const [likes, setLikes] = useState(photo.likes);
   const [liked, setLiked] = useState(photo.likedByMe);
+  // When the feed refreshes (another neighbour liked it), follow the server's numbers instead of the first render's.
+  const [fromServer, setFromServer] = useState({ likes: photo.likes, likedByMe: photo.likedByMe });
+  const [liking, setLiking] = useState(false);
+  if (!liking && (fromServer.likes !== photo.likes || fromServer.likedByMe !== photo.likedByMe)) {
+    setFromServer({ likes: photo.likes, likedByMe: photo.likedByMe });
+    setLikes(photo.likes);
+    setLiked(photo.likedByMe);
+  }
   const [panel, setPanel] = useState<"flag" | "remove" | null>(null);
   const [reason, setReason] = useState<(typeof FLAG_REASONS)[number][0]>("face_or_person");
   const [busy, setBusy] = useState(false);
@@ -27,7 +35,8 @@ export function PhotoCard({ photo, mine, when }: { photo: PhotoItem; mine: boole
   const [gone, setGone] = useState<string | null>(null);
 
   const like = async () => {
-    if (busy) return;
+    if (busy || liking) return;
+    setLiking(true);
     const next = !liked;
     // optimistic, rolled back if the server says no
     setLiked(next);
@@ -43,6 +52,8 @@ export function PhotoCard({ photo, mine, when }: { photo: PhotoItem; mine: boole
       setLiked(!next);
       setLikes((n) => n + (next ? -1 : 1));
       setError((e as Error).message || "Couldn't save that. Try again.");
+    } finally {
+      setLiking(false);
     }
   };
 

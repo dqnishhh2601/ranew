@@ -66,6 +66,7 @@ export default async function CatPage({ params, searchParams }: { params: Promis
       {sp.saved ? <Notice tone="success" className="mb-4" title="Saved">{Number(sp.saved) > 1 ? `${sp.saved} care logs recorded` : "Care log recorded"}{sp.followup ? ", and a follow-up is open for neighbours" : ""}. <Link href="#history" className="font-semibold underline">Made a mistake?</Link></Notice> : null}
       {sp.created ? <Notice tone="success" className="mb-4" title={`${cat.name} is in the field guide`}>Add a photo or log care to start the shared record.</Notice> : null}
       {sp.updated ? <Notice tone="success" className="mb-4">Profile updated.</Notice> : null}
+      {sp.photo ? <Notice tone="success" className="mb-4" title="Photo added">It&apos;s in {cat.name}&apos;s gallery below, visible to members of this neighbourhood. It is not in the Photos feed.</Notice> : null}
       {sp.merged ? <Notice tone="success" className="mb-4" title="Profiles merged">History, photos and follow-ups from the duplicate are now here. The old link redirects to this page.</Notice> : null}
       {sp.merged_from ? <Notice tone="info" className="mb-4">That profile was merged into this one. The old link now leads here.</Notice> : null}
 

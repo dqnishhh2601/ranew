@@ -7,7 +7,7 @@ import { ImagePlus, ShieldCheck, Sparkles } from "lucide-react";
 import { removePhotoAction, sharePhotoAction } from "@/app/actions/photos";
 import { UNSAFE_HELP, unsafeTextReason } from "@/lib/safety";
 import { CatPortrait } from "./CatPortrait";
-import { Button, Field, Notice, Select, Textarea } from "./ui";
+import { Button, cx, Field, Notice, Select, Textarea } from "./ui";
 
 interface Draft { photoId: string; catName: string; checked: boolean; objects: string[]; warnings: string[] }
 interface Suggestion { text: string; source: "ai" | "template" }
@@ -23,6 +23,7 @@ export function PhotoShare({ cats, initialCatId }: { cats: { id: string; name: s
   const [suggestions, setSuggestions] = useState<Suggestion[] | null>(null);
   const [suggesting, setSuggesting] = useState(false);
   const [reviewed, setReviewed] = useState(false);
+  const [where, setWhere] = useState<"feed" | "gallery">("feed");
   const [busy, setBusy] = useState<"upload" | "share" | "discard" | null>(null);
   const [error, setError] = useState<string | null>(null);
   const shared = useRef(false);
@@ -73,10 +74,10 @@ export function PhotoShare({ cats, initialCatId }: { cats: { id: string; name: s
     try {
       const text = caption.trim();
       const source = !text ? null : picked ? (picked.source === "ai" ? (text === picked.text ? "ai" : "ai_edited") : "manual") : "manual";
-      const r = await sharePhotoAction({ photoId: draft.photoId, caption: text || null, captionSource: source, reviewed });
+      const r = await sharePhotoAction({ photoId: draft.photoId, caption: text || null, captionSource: source, reviewed, where });
       if (r.ok) {
         shared.current = true;
-        router.push("/photos?shared=1");
+        router.push(where === "feed" ? "/photos?shared=1" : `/cats/${r.data.catId}?photo=1`);
         router.refresh();
         return;
       }
@@ -151,6 +152,19 @@ export function PhotoShare({ cats, initialCatId }: { cats: { id: string; name: s
       ) : (
         <Button type="button" tone="secondary" onClick={() => void suggest()} disabled={suggesting}><Sparkles className="size-5" aria-hidden="true" />{suggesting ? "Thinking… (up to 15 seconds)" : "Suggest a caption"}</Button>
       )}
+
+      <fieldset>
+        <legend className="mb-2 font-semibold">Where should it appear?</legend>
+        <div className="grid gap-2">
+          {([["feed", "Photo feed and gallery", `Neighbours see it in Photos and on ${draft.catName}'s profile.`], ["gallery", "Gallery only", `Only on ${draft.catName}'s profile, not in the Photos feed.`]] as const).map(([value, title, text]) => (
+            <label key={value} className={cx("flex min-h-12 cursor-pointer items-start gap-3 rounded-2xl p-3 ring-1 ring-inset", where === value ? "bg-apricot-50 ring-apricot-300" : "bg-white ring-cream-300")}>
+              <input type="radio" name="photo-where" value={value} checked={where === value} onChange={() => setWhere(value)} className="mt-0.5 size-6 shrink-0 accent-[var(--color-ember-600)]" data-testid={`photo-where-${value}`} />
+              <span><span className="block font-semibold">{title}</span><span className="block text-cocoa-700">{text}</span></span>
+            </label>
+          ))}
+        </div>
+        <p className="mt-1.5 text-sm text-cocoa-700">Either way it is visible only to members of your neighbourhood.</p>
+      </fieldset>
 
       <label className="flex min-h-12 cursor-pointer items-start gap-3 rounded-2xl bg-cream-100 p-3 ring-1 ring-inset ring-cream-300">
         <input type="checkbox" checked={reviewed} onChange={(e) => setReviewed(e.target.checked)} className="mt-0.5 size-6 shrink-0 accent-[var(--color-ember-600)]" data-testid="photo-reviewed" />

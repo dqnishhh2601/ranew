@@ -29,7 +29,7 @@ export function DailySummaryCard({ initial, revision, aiEnabled }: { initial: Su
   return (
     <div className="mt-3 border-t border-cream-200 pt-3" data-testid="daily-summary" data-source={ai ? "ai" : "template"}>
       <h3 className="font-semibold">Who to check first</h3>
-      {ai && current!.lead ? <p className="text-cocoa-900" data-testid="summary-lead">{current!.lead}</p> : null}
+      {ai && current!.leadSource === "ai" && current!.lead ? <p className="text-cocoa-900" data-testid="summary-lead">{current!.lead}</p> : null}
       <ol className="mt-1 space-y-1">
         {lines.map((l, i) => (
           <li key={l.catId} className="flex gap-2">

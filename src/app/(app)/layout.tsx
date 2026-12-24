@@ -13,7 +13,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   return (
     <div className="mx-auto flex w-full max-w-6xl">
       <Nav neighbourhood={viewer.membership.neighbourhoodName} />
-      <main id="main" className="safe-top mx-auto w-full min-w-0 max-w-2xl px-4 pb-36 pt-5 sm:px-6 lg:pb-16 lg:pt-8">
+      <main id="main" tabIndex={-1} className="outline-none safe-top mx-auto w-full min-w-0 max-w-2xl px-4 pb-36 pt-5 sm:px-6 lg:pb-16 lg:pt-8">
         {children}
       </main>
       <LiveRefresh initialRevision={rev} initialDay={localDateKey(new Date(), viewer.membership.timeZone)} />

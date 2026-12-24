@@ -72,6 +72,16 @@ export const analyseImage = (jpeg: Buffer) =>
   callWorker({ path: "/analyse", body: jpeg, contentType: "image/jpeg", schema: analysisSchema, timeoutMs: 20_000, model: (d) => d.embedding.model });
 
 const transcriptSchema = z.object({ model: z.string().max(80), text: z.string().max(2000), silent: z.boolean() });
+/** Ask the worker to start loading the speech model. Best effort: never throws, never waits for the load. */
+export async function warmSpeech(): Promise<void> {
+  if (!aiEnabled()) return;
+  try {
+    await fetch(`${process.env.WORKER_URL}/warm`, { method: "POST", headers: { Authorization: `Bearer ${process.env.WORKER_SECRET ?? ""}` }, body: "{}", cache: "no-store", signal: AbortSignal.timeout(2000) });
+  } catch {
+    /* the worker being away is handled when the recording is sent */
+  }
+}
+
 export const transcribeWav = (wav: Buffer) =>
   callWorker({ path: "/transcribe", body: wav, contentType: "audio/wav", schema: transcriptSchema, timeoutMs: 30_000, model: (d) => d.model });
 

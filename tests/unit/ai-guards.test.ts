@@ -184,14 +184,16 @@ describe("daily summary: the model only orders engine facts", () => {
     mode = { kind: "text", text: '{"order":["A","C","B"],"lead":"Kopi first: a neighbour asked for a check."}' };
     const s = await dailySummary("n1", "2026-12-20", today);
     expect(s.source).toBe("ai");
+    expect(s.leadSource).toBe("ai"); // the model's own sentence, accepted by the grounding check
     // keys follow the engine's attention order (A = Kopi, B = Oreo, C = Mochi); the model asked for Kopi, Mochi, Oreo
     expect(s.lines.map((l) => [l.catId, l.reasons])).toEqual([["c", ["follow_up_open"]], ["a", ["no_feed_today"]], ["b", ["not_seen"]]]);
     const before = calls;
     await dailySummary("n1", "2026-12-20", today);
     expect(calls).toBe(before); // cached
     mode = { kind: "text", text: '{"order":["A"],"lead":""}' };
-    await dailySummary("n1", "2026-12-20", { ...today, revision: 8 });
+    const noLead = await dailySummary("n1", "2026-12-20", { ...today, revision: 8 });
     expect(calls).toBe(before + 1); // new revision → regenerated
+    expect([noLead.source, noLead.leadSource]).toEqual(["ai", "template"]); // order accepted, no lead: the screen must not repeat the headline as if the model wrote it
     await dailySummary("n2", "2026-12-20", today);
     expect(calls).toBe(before + 2); // another neighbourhood never shares a cache entry
   });
