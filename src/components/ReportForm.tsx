@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { Lock, Paperclip, Sparkles, X } from "lucide-react";
+import { Lock, Paperclip, PenLine, X } from "lucide-react";
 import { submitReportAction } from "@/app/actions/reports";
 import { REPORT_TYPES, REPORT_TYPE_LABEL, URGENCIES, type ReportType, type Urgency } from "@/lib/types";
 import { Button, Field, Input, Notice, Select, Textarea, cx } from "./ui";
@@ -138,11 +138,11 @@ export function ReportForm({ cats, zones, initialCatId, nowLocal, timeZoneLabel,
         <Textarea id="report-text" value={original} onChange={(e) => setOriginal(e.target.value)} rows={5} maxLength={4000} required aria-describedby="report-text-hint" />
       </Field>
 
-      <div className="rounded-2xl bg-cream-100 p-3 ring-1 ring-inset ring-cream-300">
+      <div className="rounded-2xl bg-cream-100 p-3 border border-line">
         <p className="font-semibold">Wording help <span className="font-normal text-cocoa-700">— optional</span></p>
-        <p className="text-sm text-cocoa-700">Suggests a calmer, factual version using only your own words. {aiEnabled ? "It runs on this server's own language model — your text isn't sent to any outside service." : "The language model is off, so this only removes judgement words."} Your original is always kept.</p>
+        <p className="text-sm text-cocoa-700">Suggests a calmer, factual version using only your own words. {aiEnabled ? "It runs on this server's own language model — your text isn't sent to any outside service." : "This only removes judgement words; it does not rewrite your sentence."} Your original is always kept.</p>
         <Button type="button" tone="secondary" className="mt-2" onClick={() => void askHelper()} disabled={helping || original.trim().length < 5} data-testid="report-helper">
-          <Sparkles className="size-5" aria-hidden="true" />{helping ? "Working… (up to 30 seconds)" : helperCurrent ? "Suggest again" : "Suggest neutral wording"}
+          {aiEnabled ? <PenLine className="size-5" aria-hidden="true" /> : null}{helping ? "Working… (up to 30 seconds)" : helperCurrent ? "Suggest again" : "Suggest neutral wording"}
         </Button>
         {helper && !helperCurrent ? <p className="mt-2 text-sm text-cocoa-700">You changed your text, so the earlier suggestion was set aside.</p> : null}
         {helperCurrent ? (
@@ -217,11 +217,11 @@ export function ReportForm({ cats, zones, initialCatId, nowLocal, timeZoneLabel,
         </Notice>
       ) : null}
 
-      <div className="sticky bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-20 -mx-4 border-t border-cream-200 bg-cream-50/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6 lg:bottom-0">
+      <div className="sticky bottom-[var(--nav-h)] z-20 -mx-4 border-t border-line bg-paper px-4 py-3 sm:-mx-6 sm:px-6 lg:bottom-0">
         <p className="mb-2 text-sm text-cocoa-700" aria-live="polite">{finalText.length >= 5 ? `Sending ${source === "original" ? "your own words" : "the suggested wording (your original is kept too)"} to moderators only.` : "Describe what you observed to continue."}</p>
         <div className="flex gap-2">
           <Button type="submit" disabled={!canSend} className="flex-1" data-testid="report-send">{saving ? "Sending…" : error ? "Try again" : "Send private report"}</Button>
-          <Link href="/me" className="inline-flex min-h-12 items-center rounded-2xl px-4 font-semibold text-cocoa-700 ring-1 ring-inset ring-cream-300">Cancel</Link>
+          <Link href="/me" className="inline-flex min-h-12 items-center rounded-2xl px-4 font-semibold text-cocoa-700 border border-line">Cancel</Link>
         </div>
       </div>
     </form>

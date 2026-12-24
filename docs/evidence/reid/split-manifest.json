@@ -1,0 +1,3060 @@
+{
+ "dataset": "CatIndividualImages",
+ "sampling": {
+  "seed": 20261224,
+  "enrolledCandidatesPerPartition": 70,
+  "unknownPerPartition": 100,
+  "maxFilesPerCandidate": 16,
+  "filesPerUnknown": 1,
+  "round2": {
+   "minIdentity": "0286",
+   "perPartition": 20
+  },
+  "eligible": "files directly inside an identity folder with extension .jpg/.jpeg/.png (HEIC, video, text and the nested duplicate folder are excluded)"
+ },
+ "rules": {
+  "seed": 20261224,
+  "referencePool": 8,
+  "maxQuerySessionsPerIdentity": 4,
+  "referenceSessionShare": 0.5,
+  "autoSingleBurst": {
+   "minPairwiseColourAgreement": 0.8,
+   "pixelSizeClasses": 1
+  },
+  "session": "one visible setting on one occasion; photographs that share a background, surface or piece of furniture are ONE session even if lighting or pose suggest another day; when unsure, merged"
+ },
+ "session_rule": "Manual capture-session annotation, made from contact sheets (eval/reid/tools/contact-sheet.ts) before any model was run. A session is one visible setting on one occasion. Photographs that share a background, floor, surface or piece of furniture are ONE session even where lighting or pose suggest another day. Photographs are split into different sessions only where the setting clearly differs. When unsure: merged. Entries list the three-digit photograph numbers of each session; \"single\" means every photograph is one session. The same clothing or accessory on the cat (hat, costume, harness) also joins photographs into one session. A photograph whose setting cannot be made out (extreme close-up) is attached to the identity's largest session so that it can never stand alone as an independent query.",
+ "label_doubts": {
+  "note": "Photographs kept in the evaluation although the animal shown may not be the folder's cat, or the frame shows cage-mates. Nothing was removed for this reason.",
+  "photographs": {
+   "0437": [
+    "019"
+   ],
+   "two cats in frame (examples)": [
+    "0083",
+    "0139",
+    "0200",
+    "0063",
+    "0066",
+    "0230",
+    "0472",
+    "0273"
+   ]
+  }
+ },
+ "prescreen_spot_check": {
+  "note": "Identities that passed the automatic single-burst test and were then viewed on a contact sheet to check the test: all were a single setting.",
+  "identities": [
+   "0037",
+   "0064",
+   "0247",
+   "0507",
+   "0334",
+   "0336",
+   "0500",
+   "0502",
+   "0472",
+   "0490",
+   "0312"
+  ]
+ },
+ "note": "Identity ids are the dataset's folder names. The per-photograph manifests (dataset-relative file names, sha256, role, session) are eval/reid/manifests/manifest.dev.json and manifest.final.json.",
+ "partitions": [
+  {
+   "partition": "dev",
+   "manifest": "eval/reid/manifests/manifest.dev.json",
+   "manifest_sha256": "902abf124a52210b9faafb0245bbd6096384146bd86d4ef6384d614ca05089f9",
+   "denominators": {
+    "gallery_identities": 87,
+    "enrolled_identities": 24,
+    "enrolled_identities_with_2_or_more_queries": 22,
+    "distractor_identities": 63,
+    "unknown_identities": 93,
+    "reference_pool_photographs": 648,
+    "known_queries": 75,
+    "unknown_queries": 93
+   },
+   "session_source_of_gallery_identities": {
+    "manual review": 46,
+    "automatic (single burst)": 41
+   },
+   "excluded": [
+    {
+     "id": "0053",
+     "reason": "identity-label conflict: shares byte-identical photographs with another identity folder"
+    },
+    {
+     "id": "0234",
+     "reason": "identity-label conflict: shares byte-identical photographs with another identity folder"
+    },
+    {
+     "id": "0259",
+     "reason": "identity-label conflict: shares byte-identical photographs with another identity folder"
+    },
+    {
+     "id": "0275",
+     "reason": "identity-label conflict: shares byte-identical photographs with another identity folder"
+    },
+    {
+     "id": "0291",
+     "reason": "identity-label conflict: shares byte-identical photographs with another identity folder"
+    },
+    {
+     "id": "0326",
+     "reason": "identity-label conflict: shares byte-identical photographs with another identity folder"
+    },
+    {
+     "id": "0415",
+     "reason": "identity-label conflict: shares byte-identical photographs with another identity folder"
+    },
+    {
+     "id": "0452",
+     "reason": "identity-label conflict: shares byte-identical photographs with another identity folder"
+    },
+    {
+     "id": "0485",
+     "reason": "identity-label conflict: shares byte-identical photographs with another identity folder"
+    },
+    {
+     "id": "0508",
+     "reason": "identity-label conflict: shares byte-identical photographs with another identity folder"
+    }
+   ],
+   "identities": [
+    {
+     "id": "0002",
+     "kind": "enrolled",
+     "sessions": 2,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 1
+    },
+    {
+     "id": "0004",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0005",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0013",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0018",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0020",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0029",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0031",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0035",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0036",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0037",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0041",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0043",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0044",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0047",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0050",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0051",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0052",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0056",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0057",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0059",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0060",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0061",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0064",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0067",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0068",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0073",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0075",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0077",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0080",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0083",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0085",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0087",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0088",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0089",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0091",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0094",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0097",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0100",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0104",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0108",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0110",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0113",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0122",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0125",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0127",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0129",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0132",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0135",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0136",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0139",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0140",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0142",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0146",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0149",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0151",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0158",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0162",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0165",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0171",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0172",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0173",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0174",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0181",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0183",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0184",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0187",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0193",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0196",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0200",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0204",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0205",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0207",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0211",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0216",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0217",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0218",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0219",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0223",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0224",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0227",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0229",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0232",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0237",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0239",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0244",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0247",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0251",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0256",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0261",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0262",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0273",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0277",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0279",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0286",
+     "kind": "enrolled",
+     "sessions": 6,
+     "sessionSource": "manual review",
+     "references": 4,
+     "queries": 3
+    },
+    {
+     "id": "0292",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0296",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0299",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0304",
+     "kind": "enrolled",
+     "sessions": 3,
+     "sessionSource": "manual review",
+     "references": 1,
+     "queries": 2
+    },
+    {
+     "id": "0307",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0308",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0309",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0310",
+     "kind": "enrolled",
+     "sessions": 11,
+     "sessionSource": "manual review",
+     "references": 6,
+     "queries": 4
+    },
+    {
+     "id": "0312",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0319",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0321",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0322",
+     "kind": "enrolled",
+     "sessions": 3,
+     "sessionSource": "manual review",
+     "references": 3,
+     "queries": 2
+    },
+    {
+     "id": "0329",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0334",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0335",
+     "kind": "enrolled",
+     "sessions": 5,
+     "sessionSource": "manual review",
+     "references": 2,
+     "queries": 3
+    },
+    {
+     "id": "0336",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0338",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0339",
+     "kind": "enrolled",
+     "sessions": 8,
+     "sessionSource": "manual review",
+     "references": 5,
+     "queries": 4
+    },
+    {
+     "id": "0340",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0341",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0344",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0346",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0347",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0359",
+     "kind": "enrolled",
+     "sessions": 6,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 3
+    },
+    {
+     "id": "0360",
+     "kind": "enrolled",
+     "sessions": 5,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 3
+    },
+    {
+     "id": "0365",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0367",
+     "kind": "enrolled",
+     "sessions": 7,
+     "sessionSource": "manual review",
+     "references": 4,
+     "queries": 4
+    },
+    {
+     "id": "0371",
+     "kind": "enrolled",
+     "sessions": 8,
+     "sessionSource": "manual review",
+     "references": 7,
+     "queries": 4
+    },
+    {
+     "id": "0374",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0376",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0377",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0379",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0380",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0383",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0387",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0388",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0389",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0395",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0397",
+     "kind": "enrolled",
+     "sessions": 5,
+     "sessionSource": "manual review",
+     "references": 3,
+     "queries": 3
+    },
+    {
+     "id": "0401",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0402",
+     "kind": "enrolled",
+     "sessions": 3,
+     "sessionSource": "manual review",
+     "references": 7,
+     "queries": 2
+    },
+    {
+     "id": "0404",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0407",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0408",
+     "kind": "enrolled",
+     "sessions": 11,
+     "sessionSource": "manual review",
+     "references": 7,
+     "queries": 4
+    },
+    {
+     "id": "0409",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0412",
+     "kind": "enrolled",
+     "sessions": 13,
+     "sessionSource": "manual review",
+     "references": 7,
+     "queries": 4
+    },
+    {
+     "id": "0417",
+     "kind": "enrolled",
+     "sessions": 7,
+     "sessionSource": "manual review",
+     "references": 3,
+     "queries": 4
+    },
+    {
+     "id": "0418",
+     "kind": "enrolled",
+     "sessions": 3,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 2
+    },
+    {
+     "id": "0420",
+     "kind": "enrolled",
+     "sessions": 12,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 4
+    },
+    {
+     "id": "0422",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0426",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0428",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0432",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0433",
+     "kind": "enrolled",
+     "sessions": 8,
+     "sessionSource": "manual review",
+     "references": 7,
+     "queries": 4
+    },
+    {
+     "id": "0434",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0436",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0437",
+     "kind": "enrolled",
+     "sessions": 13,
+     "sessionSource": "manual review",
+     "references": 6,
+     "queries": 4
+    },
+    {
+     "id": "0440",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0444",
+     "kind": "enrolled",
+     "sessions": 11,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 4
+    },
+    {
+     "id": "0445",
+     "kind": "enrolled",
+     "sessions": 2,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 1
+    },
+    {
+     "id": "0446",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0448",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0450",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0455",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0458",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0459",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0462",
+     "kind": "enrolled",
+     "sessions": 7,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 4
+    },
+    {
+     "id": "0466",
+     "kind": "enrolled",
+     "sessions": 4,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 2
+    },
+    {
+     "id": "0472",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0475",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0476",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0487",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0488",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0490",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0491",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0493",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0495",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0497",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0500",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0501",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0502",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0507",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0512",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0513",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0515",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    }
+   ],
+   "sampled": 190
+  },
+  {
+   "partition": "final",
+   "manifest": "eval/reid/manifests/manifest.final.json",
+   "manifest_sha256": "2752a5e63addec564dac473c260a410843795b34fc92f6c03ddff378846b6ce2",
+   "denominators": {
+    "gallery_identities": 84,
+    "enrolled_identities": 26,
+    "enrolled_identities_with_2_or_more_queries": 22,
+    "distractor_identities": 58,
+    "unknown_identities": 93,
+    "reference_pool_photographs": 621,
+    "known_queries": 73,
+    "unknown_queries": 93
+   },
+   "session_source_of_gallery_identities": {
+    "manual review": 55,
+    "automatic (single burst)": 29
+   },
+   "excluded": [
+    {
+     "id": "0109",
+     "reason": "identity-label conflict: shares byte-identical photographs with another identity folder"
+    },
+    {
+     "id": "0220",
+     "reason": "identity-label conflict: shares byte-identical photographs with another identity folder"
+    },
+    {
+     "id": "0265",
+     "reason": "identity-label conflict: shares byte-identical photographs with another identity folder"
+    },
+    {
+     "id": "0266",
+     "reason": "identity-label conflict: shares byte-identical photographs with another identity folder"
+    },
+    {
+     "id": "0269",
+     "reason": "identity-label conflict: shares byte-identical photographs with another identity folder"
+    },
+    {
+     "id": "0290",
+     "reason": "identity-label conflict: shares byte-identical photographs with another identity folder"
+    },
+    {
+     "id": "0327",
+     "reason": "identity-label conflict: shares byte-identical photographs with another identity folder"
+    },
+    {
+     "id": "0394",
+     "reason": "identity-label conflict: shares byte-identical photographs with another identity folder"
+    },
+    {
+     "id": "0477",
+     "reason": "identity-label conflict: shares byte-identical photographs with another identity folder"
+    },
+    {
+     "id": "0478",
+     "reason": "identity-label conflict: shares byte-identical photographs with another identity folder"
+    },
+    {
+     "id": "0481",
+     "reason": "identity-label conflict: shares byte-identical photographs with another identity folder"
+    },
+    {
+     "id": "0486",
+     "reason": "identity-label conflict: shares byte-identical photographs with another identity folder"
+    },
+    {
+     "id": "0509",
+     "reason": "identity-label conflict: shares byte-identical photographs with another identity folder"
+    }
+   ],
+   "identities": [
+    {
+     "id": "0001",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0009",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0010",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0012",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0017",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0021",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0022",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0023",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0024",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0027",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0033",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0046",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0049",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0055",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0062",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0063",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0065",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0066",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0069",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0071",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0078",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0081",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0082",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0095",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0096",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0101",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0102",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0105",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0106",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0111",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0115",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0121",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0123",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0126",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0128",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0131",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0134",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0141",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0145",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0148",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0152",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0153",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0154",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0155",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0156",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0160",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0163",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0164",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0166",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0176",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0177",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0180",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0185",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0188",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0191",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0194",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0195",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0198",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0203",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0206",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0210",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0213",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0214",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0228",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0230",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0231",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0233",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0236",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0241",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0245",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0246",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0248",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0249",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0250",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0252",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0253",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0257",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0263",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0267",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0268",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0272",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0282",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0288",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0289",
+     "kind": "enrolled",
+     "sessions": 3,
+     "sessionSource": "manual review",
+     "references": 7,
+     "queries": 2
+    },
+    {
+     "id": "0293",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0294",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0295",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0297",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0298",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0301",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0303",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0305",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0306",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0311",
+     "kind": "enrolled",
+     "sessions": 7,
+     "sessionSource": "manual review",
+     "references": 7,
+     "queries": 4
+    },
+    {
+     "id": "0313",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0315",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0316",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0318",
+     "kind": "enrolled",
+     "sessions": 9,
+     "sessionSource": "manual review",
+     "references": 6,
+     "queries": 4
+    },
+    {
+     "id": "0320",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0323",
+     "kind": "enrolled",
+     "sessions": 6,
+     "sessionSource": "manual review",
+     "references": 5,
+     "queries": 3
+    },
+    {
+     "id": "0324",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0328",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0330",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0332",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0333",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0342",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0343",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0345",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0348",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0349",
+     "kind": "enrolled",
+     "sessions": 2,
+     "sessionSource": "manual review",
+     "references": 6,
+     "queries": 1
+    },
+    {
+     "id": "0351",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0353",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0355",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0357",
+     "kind": "enrolled",
+     "sessions": 9,
+     "sessionSource": "manual review",
+     "references": 7,
+     "queries": 4
+    },
+    {
+     "id": "0358",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0362",
+     "kind": "enrolled",
+     "sessions": 3,
+     "sessionSource": "manual review",
+     "references": 5,
+     "queries": 2
+    },
+    {
+     "id": "0363",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0364",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0366",
+     "kind": "enrolled",
+     "sessions": 9,
+     "sessionSource": "manual review",
+     "references": 5,
+     "queries": 4
+    },
+    {
+     "id": "0369",
+     "kind": "enrolled",
+     "sessions": 4,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 2
+    },
+    {
+     "id": "0370",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0372",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0373",
+     "kind": "enrolled",
+     "sessions": 6,
+     "sessionSource": "manual review",
+     "references": 6,
+     "queries": 3
+    },
+    {
+     "id": "0375",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0378",
+     "kind": "enrolled",
+     "sessions": 8,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 4
+    },
+    {
+     "id": "0382",
+     "kind": "enrolled",
+     "sessions": 2,
+     "sessionSource": "manual review",
+     "references": 2,
+     "queries": 1
+    },
+    {
+     "id": "0385",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0386",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0390",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0391",
+     "kind": "enrolled",
+     "sessions": 2,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 1
+    },
+    {
+     "id": "0392",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0396",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0399",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0403",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0405",
+     "kind": "enrolled",
+     "sessions": 3,
+     "sessionSource": "manual review",
+     "references": 1,
+     "queries": 2
+    },
+    {
+     "id": "0406",
+     "kind": "enrolled",
+     "sessions": 5,
+     "sessionSource": "manual review",
+     "references": 4,
+     "queries": 3
+    },
+    {
+     "id": "0410",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0413",
+     "kind": "enrolled",
+     "sessions": 7,
+     "sessionSource": "manual review",
+     "references": 5,
+     "queries": 4
+    },
+    {
+     "id": "0414",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0419",
+     "kind": "enrolled",
+     "sessions": 2,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 1
+    },
+    {
+     "id": "0421",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0423",
+     "kind": "enrolled",
+     "sessions": 9,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 4
+    },
+    {
+     "id": "0424",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0425",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0429",
+     "kind": "enrolled",
+     "sessions": 12,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 4
+    },
+    {
+     "id": "0430",
+     "kind": "enrolled",
+     "sessions": 7,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 4
+    },
+    {
+     "id": "0431",
+     "kind": "enrolled",
+     "sessions": 6,
+     "sessionSource": "manual review",
+     "references": 4,
+     "queries": 3
+    },
+    {
+     "id": "0435",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0438",
+     "kind": "enrolled",
+     "sessions": 6,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 3
+    },
+    {
+     "id": "0439",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0441",
+     "kind": "enrolled",
+     "sessions": 5,
+     "sessionSource": "manual review",
+     "references": 5,
+     "queries": 3
+    },
+    {
+     "id": "0442",
+     "kind": "enrolled",
+     "sessions": 4,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 2
+    },
+    {
+     "id": "0443",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0447",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0451",
+     "kind": "enrolled",
+     "sessions": 5,
+     "sessionSource": "manual review",
+     "references": 2,
+     "queries": 3
+    },
+    {
+     "id": "0454",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0456",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0457",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0461",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0463",
+     "kind": "enrolled",
+     "sessions": 4,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 2
+    },
+    {
+     "id": "0468",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0469",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0470",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0471",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0479",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0482",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "manual review",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0483",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0484",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0489",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0498",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0499",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0503",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0504",
+     "kind": "unknown",
+     "sessions": 1,
+     "sessionSource": "single photograph",
+     "references": 0,
+     "queries": 1
+    },
+    {
+     "id": "0510",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0511",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0514",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    },
+    {
+     "id": "0516",
+     "kind": "distractor",
+     "sessions": 1,
+     "sessionSource": "automatic (single burst)",
+     "references": 8,
+     "queries": 0
+    }
+   ],
+   "sampled": 190
+  }
+ ]
+}

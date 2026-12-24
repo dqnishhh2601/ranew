@@ -1,0 +1,121 @@
+# /etc/caddy/Caddyfile: TLS and the only public listener in front of Ranew.
+# NOT RUN BY ITS AUTHOR (Caddy was not available where this was written). On the host, check it with:
+#   sudo sh -c 'set -a; . /etc/ranew/caddy.env; caddy validate --config /etc/caddy/Caddyfile'
+#
+# /etc/ranew/caddy.env provides:
+#   RANEW_HOSTNAME   the public name, e.g. cats.example.org. Caddy obtains and renews a certificate for it
+#                    automatically (ACME, free) and redirects http:// to https://. Ports 80 and 443 must be
+#                    reachable from the internet and the name must already resolve to this host.
+#   RANEW_MAP_ROOT   the release's public folder, /opt/ranew/current/public. It holds only files that are
+#                    the same for everyone: the map drawing (map/…) and the welcome picture (entry/…).
+#
+# What is cached and what is not:
+#   /_next/static/*  file names contain a content hash. Next.js itself answers these with
+#                    "public, max-age=31536000, immutable"; this file leaves that header alone.
+#   /map/*, /entry/*, *.pmtiles
+#                    public, identical for everyone, no personal data: one hour (the names are not hashed).
+#                    Today the map is /map/yishun.json (a small drawing built from OpenStreetMap). A tile
+#                    archive (*.pmtiles) placed in public/ later is read in byte ranges and is covered too.
+#   everything else  pages, API routes and photos are per-person. The app sends "private, no-store"
+#                    (photos: "private, no-cache"); if a response ever arrives without a Cache-Control
+#                    header, "private, no-store" is added here. Caddy itself keeps no cache.
+
+{
+	# Caddy's admin API normally listens on loopback :2019, where any local process (including a
+	# compromised web app) could rewrite this configuration. It is switched off. The price: `systemctl
+	# reload caddy` no longer works; apply changes with `systemctl restart caddy` (a second or two).
+	admin off
+}
+
+{$RANEW_HOSTNAME} {
+	# Browsers that have seen the site once refuse plain HTTP for a year. Left without includeSubDomains
+	# and preload on purpose: the name may be a free subdomain shared with other people.
+	header Strict-Transport-Security "max-age=31536000"
+	header -Server
+
+	# The app accepts photos up to 8 MB; refuse anything much larger before it reaches Node.
+	request_body {
+		max_size 10MB
+	}
+
+	# Access log: bounded, two weeks at most. Caddy redacts Cookie, Set-Cookie and Authorization headers
+	# by default; the one secret that can appear in a URL (the password-reset token) is masked.
+	log {
+		output file /var/log/caddy/ranew-access.log {
+			roll_size 20MiB
+			roll_keep 5
+			roll_keep_for 336h
+		}
+		format filter {
+			wrap json
+			fields {
+				request>uri query {
+					replace token REDACTED
+				}
+			}
+		}
+	}
+
+	# 1a. A map tile archive, served straight from disk when it exists under RANEW_MAP_ROOT. The file server
+	#     answers "Range: bytes=a-b" with 206 Partial Content and sends Accept-Ranges, ETag and
+	#     Last-Modified, which is what a PMTiles reader needs. No compression here: a compressed body has
+	#     different byte offsets, so ranges into it would be meaningless.
+	@tiles {
+		path *.pmtiles
+		file {
+			root {$RANEW_MAP_ROOT}
+		}
+	}
+	handle @tiles {
+		root * {$RANEW_MAP_ROOT}
+		header Cache-Control "public, max-age=3600"
+		header X-Content-Type-Options "nosniff"
+		file_server
+	}
+
+	# 1b. The map drawing and the welcome picture: public files, compressed when that helps (the JSON map).
+	@public {
+		path /map/* /entry/*
+		file {
+			root {$RANEW_MAP_ROOT}
+		}
+	}
+	handle @public {
+		root * {$RANEW_MAP_ROOT}
+		header Cache-Control "public, max-age=3600"
+		header X-Content-Type-Options "nosniff"
+		encode zstd gzip
+		file_server
+	}
+
+	# 2. Hashed build assets. Passed through untouched so a missing file is not stamped as cacheable.
+	@hashed path /_next/static/*
+	handle @hashed {
+		encode zstd gzip
+		reverse_proxy 127.0.0.1:3000
+	}
+
+	# 3. Everything else: the app. Request headers (including Range, Cookie and Origin) pass through
+	#    unchanged; Caddy adds X-Forwarded-For, X-Forwarded-Proto and X-Forwarded-Host, which the app's
+	#    same-origin check reads. A public file that is not found under RANEW_MAP_ROOT also lands here and
+	#    is answered by Next.js (which marks it "private, no-store": slower for visitors, never wrong).
+	handle {
+		header ?Cache-Control "private, no-store"
+		encode zstd gzip
+		reverse_proxy 127.0.0.1:3000 {
+			# Photo identification can legitimately take tens of seconds on two cores; do not cut it short,
+			# but do not wait forever for a dead upstream either.
+			transport http {
+				dial_timeout 5s
+				response_header_timeout 90s
+			}
+		}
+	}
+
+	# When the app is down (deploy, crash, restart) say so plainly instead of an empty 502.
+	handle_errors {
+		header Cache-Control "no-store"
+		# No status is given, so the reply keeps the status of the error (502 while the app restarts).
+		respond "Ranew is not available right now ({err.status_code}). Please try again in a minute."
+	}
+}

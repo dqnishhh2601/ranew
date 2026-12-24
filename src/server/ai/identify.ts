@@ -4,7 +4,7 @@
 import { randomUUID } from "node:crypto";
 import sharp from "sharp";
 import { AppError } from "@/lib/errors";
-import { IDENTIFY, rankCandidates, type RefMatch } from "@/lib/identify";
+import { IDENTIFY, REFERENCES_PER_CAT, rankCandidates, similarLooking, type Ranked, type RefMatch } from "@/lib/identify";
 import { withUser } from "../db";
 import { createPhoto } from "../domain/photos";
 import { sanitiseImage, sharpness } from "../images";
@@ -14,7 +14,9 @@ import { analyseImage, recordRun, type AiFailure } from "./worker";
 export interface Box { x: number; y: number; w: number; h: number }
 export interface IdentifyCandidate {
   catId: string; name: string; coat: string | null; markings: string | null; zoneName: string | null;
-  portraitPhotoId: string | null; matchedPhotoId: string; band: "closer" | "possible";
+  portraitPhotoId: string | null; matchedPhotoId: string;
+  /** Always "possible". The evaluation found the stronger band wrong too often to show (3 of 9 were cats not enrolled at all). */
+  band: "possible";
 }
 export type IdentifyStatus = "candidates" | "no_match" | "no_references" | "no_cat" | "multiple_cats" | "unavailable";
 export interface IdentifyResponse {
@@ -24,10 +26,31 @@ export interface IdentifyResponse {
   /** false when a person may be visible: the photo cannot be saved to the shared gallery */
   canSave: boolean;
   candidates: IdentifyCandidate[];
+  /** Only with "no_match": the nearest cats by appearance, for comparing by eye. Not matches, and never shown as such. */
+  similar: IdentifyCandidate[];
   warnings: ("blurry" | "person" | "picked_most_prominent")[];
   boxes: Box[];
   reason: AiFailure | null;
   objects: string[];
+  /** What ran, without anything private: no vector, no similarity, no file name, no storage key. */
+  trace?: IdentifyTrace;
+}
+export interface IdentifyTrace {
+  /** encoder name and version; references made with any other version are never compared */
+  model: string;
+  /** length of the vector the encoder produced for this photo */
+  dims: number;
+  /** always the caller's own neighbourhood */
+  scope: "own-neighbourhood";
+  /** approved reference photos in that neighbourhood, and how many of them share this encoder version */
+  referencesInScope: number;
+  /** at most this many per cat take part (oldest first), so a much-photographed cat does not win by numbers */
+  referencesPerCat: number;
+  referencesCompared: number;
+  catsCompared: number;
+  /** detector + encoder time on the worker, and the database comparison, in milliseconds */
+  inferenceMs: number;
+  compareMs: number;
 }
 
 const BLUR_THRESHOLD = 9;
@@ -46,8 +69,12 @@ async function cropToBox(jpeg: Buffer, box: Box): Promise<Buffer> {
   return sharp(jpeg).extract(region).jpeg({ quality: 90 }).toBuffer();
 }
 
-export async function identify(token: string | null, upload: Buffer, pick: Box | null, force = false): Promise<IdentifyResponse> {
-  const base: IdentifyResponse = { status: "unavailable", photoId: null, canSave: false, candidates: [], warnings: [], boxes: [], reason: null, objects: [] };
+/**
+ * `keep: false` runs the same pipeline without storing the photo anywhere (used for the prepared guest examples):
+ * same sanitising, same detector, same encoder, same thresholds, so what a guest sees is a real result.
+ */
+export async function identify(token: string | null, upload: Buffer, pick: Box | null, force = false, opts: { keep?: boolean } = {}): Promise<IdentifyResponse> {
+  const base: IdentifyResponse = { status: "unavailable", photoId: null, canSave: false, candidates: [], similar: [], warnings: [], boxes: [], reason: null, objects: [] };
 
   const refCount = await withUser(token, async (tx) => {
     const me = await tx.one<{ n: string | null }>("select app.nid() as n");
@@ -82,7 +109,7 @@ export async function identify(token: string | null, upload: Buffer, pick: Box |
   }
   if (a.cats > 1) warnings.push("picked_most_prominent");
   if (a.people > 0) warnings.push("person");
-  const canSave = a.people === 0;
+  const canSave = a.people === 0 && opts.keep !== false;
 
   // Keep a private, temporary copy only when it could be saved later. A photo that may show a person is never stored.
   let photoId: string | null = null;
@@ -109,26 +136,32 @@ export async function identify(token: string | null, upload: Buffer, pick: Box |
   return withUser(token, async (tx) => {
     await recordRun(tx, "identify", run);
     const out: IdentifyResponse = { ...base, photoId, canSave, warnings, objects: a.objects };
+    const trace: IdentifyTrace = { model: a.embedding.model, dims: a.embedding.vector.length, scope: "own-neighbourhood", referencesInScope: refCount, referencesPerCat: REFERENCES_PER_CAT,
+      referencesCompared: 0, catsCompared: 0, inferenceMs: Math.round(run.ms), compareMs: 0 };
+    out.trace = trace;
     if (refCount === 0) return { ...out, status: "no_references" };
+    const t0 = performance.now();
     const matches = await tx.rows<{ cat_id: string; photo_id: string; similarity: number }>("select cat_id, photo_id, similarity from api.match_refs($1, $2)", [a.embedding.vector, a.embedding.model]);
-    const ranked = rankCandidates(matches.map((m): RefMatch => ({ catId: m.cat_id, photoId: m.photo_id, similarity: Number(m.similarity) })), IDENTIFY);
-    if (!ranked.length) {
-      await tx.exec("select api.track('identify_no_match')");
-      return { ...out, status: "no_match" };
-    }
+    trace.compareMs = Math.round(performance.now() - t0);
+    trace.referencesCompared = matches.length;
+    trace.catsCompared = new Set(matches.map((m) => m.cat_id)).size;
+    const refs = matches.map((m): RefMatch => ({ catId: m.cat_id, photoId: m.photo_id, similarity: Number(m.similarity) }));
+    const ranked = rankCandidates(refs, IDENTIFY);
+    const nearest = ranked.length ? [] : similarLooking(refs, IDENTIFY);
     const cats = await tx.rows<{ id: string; name: string; coat: string | null; markings: string | null; zone_name: string | null; portrait_photo_id: string | null }>(
       `select c.id, c.name, c.coat, c.markings, z.name as zone_name,
               coalesce(c.portrait_photo_id, (select p.id from public.photos p where p.cat_id = c.id and p.visibility = 'neighbourhood'
                                                order by p.created_at desc limit 1)) as portrait_photo_id
          from public.cats c left join public.zones z on z.id = c.zone_id where c.id = any($1) and c.state = 'active'`,
-      [ranked.map((r) => r.catId)],
+      [[...ranked, ...nearest].map((r) => r.catId)],
     );
     const byId = new Map(cats.map((c) => [c.id, c]));
-    const candidates = ranked.flatMap((r): IdentifyCandidate[] => {
+    const describe = (list: Ranked[]) => list.flatMap((r): IdentifyCandidate[] => {
       const c = byId.get(r.catId);
-      return c ? [{ catId: c.id, name: c.name, coat: c.coat, markings: c.markings, zoneName: c.zone_name, portraitPhotoId: c.portrait_photo_id, matchedPhotoId: r.bestPhotoId, band: r.band }] : [];
+      return c ? [{ catId: c.id, name: c.name, coat: c.coat, markings: c.markings, zoneName: c.zone_name, portraitPhotoId: c.portrait_photo_id, matchedPhotoId: r.bestPhotoId, band: "possible" }] : [];
     });
+    const candidates = describe(ranked);
     await tx.exec("select api.track($1)", [candidates.length ? "identify_candidates" : "identify_no_match"]);
-    return { ...out, status: candidates.length ? "candidates" : "no_match", candidates };
+    return candidates.length ? { ...out, status: "candidates", candidates } : { ...out, status: "no_match", similar: describe(nearest) };
   });
 }

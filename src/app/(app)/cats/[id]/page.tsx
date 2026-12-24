@@ -1,10 +1,14 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { Lock, MapPin, MessageSquareWarning, Pencil, ShieldCheck, ShieldQuestion, Sparkles, SquarePen } from "lucide-react";
+import { BookOpen, Lock, MapPin, MessageSquareWarning, NotebookPen, Pencil, ShieldCheck, ShieldQuestion, SquarePen } from "lucide-react";
 import { ActivityList } from "@/components/ActivityList";
 import { CatPortrait } from "@/components/CatPortrait";
 import { FollowUpCard } from "@/components/FollowUpCard";
 import { LocationCard } from "@/components/LocationCard";
+import { MapVisibility } from "@/components/MapVisibility";
+import { StampToast } from "@/components/fieldbook/StampToast";
+import { cardSummary, freshStamp } from "@/server/domain/fieldbook";
+import { features } from "@/server/features";
 import { StatusChip } from "@/components/status";
 import { Card, Chip, EmptyState, LinkButton, Notice, SectionTitle } from "@/components/ui";
 import { ageText } from "@/lib/format";
@@ -29,6 +33,7 @@ export default async function CatPage({ params, searchParams }: { params: Promis
   const { id } = await params;
   const sp = await searchParams;
   const now = new Date();
+  const fb = features().fieldbook && !viewer.isGuest;
   const data = await withUser(await sessionToken(), async (tx) => {
     const cat = await getCat(tx, id, now).catch(() => null);
     if (!cat) return null;
@@ -44,6 +49,8 @@ export default async function CatPage({ params, searchParams }: { params: Promis
       // Fresh check on every render: RLS returns nothing unless the viewer is a verified active caretaker right now.
       location: await getCatLocation(tx, id),
       verified: (await tx.one<{ v: boolean }>("select app.is_verified() as v"))!.v,
+      met: fb && sp.saved && !sp.followup ? await freshStamp(tx, id).catch(() => null) : null,
+      fieldbook: fb ? await cardSummary(tx, id).catch(() => null) : null,
     } as const;
   });
   if (!data) notFound();
@@ -64,14 +71,15 @@ export default async function CatPage({ params, searchParams }: { params: Promis
   return (
     <article>
       {sp.saved ? <Notice tone="success" className="mb-4" title="Saved">{Number(sp.saved) > 1 ? `${sp.saved} care logs recorded` : "Care log recorded"}{sp.followup ? ", and a follow-up is open for neighbours" : ""}. <Link href="#history" className="font-semibold underline">Made a mistake?</Link></Notice> : null}
+      {data.met ? <StampToast catId={data.met.catId} name={data.met.name} className="mb-4" /> : null}
       {sp.created ? <Notice tone="success" className="mb-4" title={`${cat.name} is in the field guide`}>Add a photo or log care to start the shared record.</Notice> : null}
       {sp.updated ? <Notice tone="success" className="mb-4">Profile updated.</Notice> : null}
       {sp.photo ? <Notice tone="success" className="mb-4" title="Photo added">It&apos;s in {cat.name}&apos;s gallery below, visible to members of this neighbourhood. It is not in the Photos feed.</Notice> : null}
       {sp.merged ? <Notice tone="success" className="mb-4" title="Profiles merged">History, photos and follow-ups from the duplicate are now here. The old link redirects to this page.</Notice> : null}
       {sp.merged_from ? <Notice tone="info" className="mb-4">That profile was merged into this one. The old link now leads here.</Notice> : null}
 
-      <header className="overflow-hidden rounded-[var(--radius-card)] bg-white shadow-card ring-1 ring-cream-200">
-        <CatPortrait photoId={cat.portraitPhotoId} name={cat.name} size="full" className="aspect-[4/3] w-full sm:aspect-[16/9]" />
+      <header className="overflow-hidden rounded-[var(--radius-card)] border border-hairline bg-white">
+        <CatPortrait eager photoId={cat.portraitPhotoId} name={cat.name} size="full" className="aspect-[4/3] w-full sm:aspect-[16/9]" />
         <div className="p-4">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
             <h1 className="text-[2rem] font-semibold leading-tight [overflow-wrap:anywhere]">{cat.name}</h1>
@@ -80,7 +88,7 @@ export default async function CatPage({ params, searchParams }: { params: Promis
           {cat.aliases.length ? <p className="text-cocoa-700 [overflow-wrap:anywhere]">Also called {cat.aliases.join(", ")}</p> : null}
           {status.reasons.length ? (
             <ul className="mt-2 flex flex-wrap gap-1.5">
-              {status.reasons.map((r) => <li key={r}><Chip className="bg-cream-100 text-cocoa-700 ring-1 ring-inset ring-cream-300">{reasonText(r, status, m.notSeenHours)}</Chip></li>)}
+              {status.reasons.map((r) => <li key={r}><Chip className="bg-cream-100 text-cocoa-700 border border-line">{reasonText(r, status, m.notSeenHours)}</Chip></li>)}
             </ul>
           ) : null}
           {cat.bio ? (
@@ -90,7 +98,7 @@ export default async function CatPage({ params, searchParams }: { params: Promis
           )}
           {canEdit ? (
             <div className="mt-3 flex flex-wrap gap-2">
-              <LinkButton href={`/cats/${cat.id}/bio`} tone="secondary"><Sparkles className="size-5" aria-hidden="true" />{cat.bio ? "Rewrite bio" : "Draft a bio"}</LinkButton>
+              <LinkButton href={`/cats/${cat.id}/bio`} tone="secondary"><NotebookPen className="size-5" aria-hidden="true" />{cat.bio ? "Rewrite bio" : "Write a bio"}</LinkButton>
               <LinkButton href={`/cats/${cat.id}/edit`} tone="secondary"><Pencil className="size-5" aria-hidden="true" />Edit details</LinkButton>
             </div>
           ) : null}
@@ -127,7 +135,7 @@ export default async function CatPage({ params, searchParams }: { params: Promis
             <LocationCard catId={cat.id} catName={cat.name}
               location={location ? { description: location.description, updatedByName: location.updatedByName, updatedText: formatAgo(new Date(location.updatedAt), now) } : null} />
           ) : (
-            <div className="flex gap-3 rounded-2xl bg-cream-100 p-3.5 ring-1 ring-inset ring-cream-300" data-testid="location-locked">
+            <div className="flex gap-3 rounded-2xl bg-cream-100 p-3.5 border border-line" data-testid="location-locked">
               <Lock className="mt-0.5 size-5 shrink-0 text-cocoa-700" aria-hidden="true" />
               <p className="text-cocoa-700">
                 <span className="font-semibold text-cocoa-900">Exact spot is restricted.</span> To protect {cat.name}, only verified caretakers can see it.{" "}
@@ -138,6 +146,7 @@ export default async function CatPage({ params, searchParams }: { params: Promis
         </div>
       </Card>
 
+      <div id="follow-ups" className="scroll-mt-4" />
       <SectionTitle>Follow-ups</SectionTitle>
       {open.length === 0 && closed.length === 0 ? (
         <p className="text-cocoa-700">No open follow-ups. If something looks off, log care and tick “Ask a neighbour to follow up”.</p>
@@ -173,12 +182,22 @@ export default async function CatPage({ params, searchParams }: { params: Promis
       )}
       <p className="mt-2 text-sm text-cocoa-500">Tap an entry to see its details, fix a mistake or view its edit history.</p>
 
+      {data.fieldbook ? (
+        <p className="mt-6">
+          <Link href={`/me/fieldbook/${data.fieldbook.catId}`} data-testid="fieldbook-link" className="inline-flex min-h-12 items-center gap-2 font-semibold text-terracotta underline underline-offset-4">
+            <BookOpen className="size-5" aria-hidden="true" />{data.fieldbook.chapter ? `Your Fieldbook card: ${data.fieldbook.chapter}` : "Fieldbook"}
+          </Link>
+        </p>
+      ) : null}
+
+      {m.role === "moderator" ? <MapVisibility catId={cat.id} name={cat.name} hidden={cat.mapHidden} /> : null}
+
       <div className="mt-6">
         <LinkButton href={`/report?cat=${cat.id}`} tone="secondary" className="w-full"><MessageSquareWarning className="size-5" aria-hidden="true" />Report a concern privately</LinkButton>
         <p className="mt-1.5 text-center text-sm text-cocoa-500">Goes only to this neighbourhood&apos;s moderators. Never shown on the profile or feed.</p>
       </div>
 
-      <div className="sticky bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-20 -mx-4 mt-6 border-t border-cream-200 bg-cream-50/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6 lg:bottom-0">
+      <div className="sticky bottom-[var(--nav-h)] z-20 -mx-4 mt-6 border-t border-line bg-paper px-4 py-3 sm:-mx-6 sm:px-6 lg:bottom-0">
         <LinkButton href={`/cats/${cat.id}/log`} className="min-h-14 w-full text-lg" data-testid="log-care"><SquarePen className="size-5" aria-hidden="true" />Log care</LinkButton>
       </div>
     </article>

@@ -50,7 +50,7 @@ const Geography = memo(function Geography({ geo }: { geo: Geo }) {
   );
 });
 
-export function YishunMap({ groups, selectedId, selectedZoneId, onSelectCat, onOpenZone, onOpenList }: {
+export function YishunMap({ groups, selectedId, selectedZoneId, onSelectCat, onOpenZone, onOpenList, compact = false }: {
   groups: ZoneGroup[];
   selectedId: string | null;
   /** Zone to keep in view: the selected cat's, or an opened cluster's. */
@@ -58,6 +58,8 @@ export function YishunMap({ groups, selectedId, selectedZoneId, onSelectCat, onO
   onSelectCat: (id: string) => void;
   onOpenZone: (zoneId: string) => void;
   onOpenList: () => void;
+  /** A sheet is open: on short phones the zoom buttons step aside (pinch, drag and the arrow keys still work). */
+  compact?: boolean;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState<Size>({ w: 0, h: 0 });
@@ -111,6 +113,9 @@ export function YishunMap({ groups, selectedId, selectedZoneId, onSelectCat, onO
     if (z) setView((v) => (v ? reveal(v, size, z) : v));
   }, [selectedZoneId, size]);
 
+  const sizeRef = useRef(size);
+  useEffect(() => { sizeRef.current = size; }, [size]);
+
   const save = useCallback((v: View) => {
     try { sessionStorage.setItem(VIEW_KEY, JSON.stringify(v)); } catch { /* private mode */ }
   }, []);
@@ -124,8 +129,6 @@ export function YishunMap({ groups, selectedId, selectedZoneId, onSelectCat, onO
       return next;
     });
   }, [save]);
-  const sizeRef = useRef(size);
-  useEffect(() => { sizeRef.current = size; }, [size]);
 
   // Pointer gestures: one finger pans, two fingers pinch. Nothing here is required — every action also has a button.
   const pointers = useRef(new Map<number, { x: number; y: number }>());
@@ -211,6 +214,7 @@ export function YishunMap({ groups, selectedId, selectedZoneId, onSelectCat, onO
       onClickCapture={swallowAfterDrag}
       onKeyDown={onKeyDown}
       data-testid="yishun-map"
+      data-scroll-x
       className="relative h-full w-full touch-none select-none overflow-hidden bg-[#f6eedf]"
     >
       {ready && geo ? (
@@ -232,13 +236,13 @@ export function YishunMap({ groups, selectedId, selectedZoneId, onSelectCat, onO
       </div>
 
       {failed ? (
-        <div className="absolute inset-x-3 top-14 rounded-xl border border-line bg-paper p-3 text-[0.95rem]" role="status">
+        <div className="absolute inset-x-3 top-16 z-30 rounded-xl border border-line bg-paper p-3 text-[0.95rem]" role="status">
           The street drawing didn&apos;t load. Cats and areas still work here, and everything is in the list.
           <button type="button" onClick={onOpenList} className="mt-1 block min-h-12 font-semibold text-terracotta underline underline-offset-4">Open the list</button>
         </div>
       ) : null}
 
-      <ul className="absolute inset-0" aria-label="Cats on the map">
+      <ul className="pointer-events-none absolute inset-0" aria-label="Cats on the map">
         {markers.map(({ g, at }) => (
           <li key={g.zone.id} className="absolute" style={{ left: at.left, top: at.top }}>
             {g.cats.length === 1
@@ -251,7 +255,7 @@ export function YishunMap({ groups, selectedId, selectedZoneId, onSelectCat, onO
       <p className="pointer-events-none absolute left-3 top-3 z-30 rounded-full border border-hairline bg-paper px-3 py-1.5 text-sm font-semibold text-ink" data-testid="map-caption">
         Last seen · Approximate areas
       </p>
-      <div className="absolute right-3 top-3 z-30 flex flex-col overflow-hidden rounded-xl border border-line bg-paper shadow-[var(--shadow-float)]">
+      <div className={cx("absolute right-3 top-3 z-30 flex flex-col overflow-hidden rounded-xl border border-line bg-paper shadow-[var(--shadow-float)]", compact && "short:hidden")}>
         <button type="button" aria-label="Zoom in" onClick={() => change((v, s) => zoomAt(v, s, 1.4))} className="flex size-12 items-center justify-center hover:bg-cream-100"><Plus className="size-5" aria-hidden="true" /></button>
         <button type="button" aria-label="Zoom out" onClick={() => change((v, s) => zoomAt(v, s, 1 / 1.4))} className="flex size-12 items-center justify-center border-t border-hairline hover:bg-cream-100"><Minus className="size-5" aria-hidden="true" /></button>
         <button type="button" aria-label="Show all cats on the map" onClick={() => change((_v, s) => fitZones(zonesRef.current, s), true)} className="flex size-12 items-center justify-center border-t border-hairline hover:bg-cream-100"><LocateFixed className="size-5" aria-hidden="true" /></button>
@@ -284,7 +288,7 @@ function CatMarker({ cat, zoneName, selected, onSelect }: { cat: HomeCat; zoneNa
   return (
     <button type="button" onClick={() => onSelect(cat.id)} aria-pressed={selected} aria-label={describe(cat, zoneName)} data-testid={`marker-${cat.name}`}
       data-needs-help={cat.needsHelp ? "1" : "0"}
-      className={cx("group absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center rounded-2xl p-1", selected ? "z-20" : "z-10")}>
+      className={cx("group pointer-events-auto absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center rounded-2xl p-1", selected ? "z-40" : "z-10")}>
       <span className={cx("relative block rounded-full transition-[width,height] duration-150", selected ? "size-14" : "size-12",
         // white separation ring, then: ink for selected, red for needs help, a thin neutral edge otherwise
         selected ? "shadow-[0_0_0_3px_#fff,0_0_0_6px_#302720,0_6px_14px_rgb(48_39_32/0.35)]"
@@ -304,12 +308,15 @@ function ClusterMarker({ group, selectedId, open, onOpen }: { group: ZoneGroup; 
   const chosen = group.cats.find((c) => c.id === selectedId);
   const faces = [...(chosen ? [chosen] : []), ...group.cats.filter((c) => c !== chosen)].slice(0, 3);
   const active = open || !!chosen;
+  // One spoken sentence that contains the visible words (the count and the area name). It is the button's own
+  // text rather than an aria-label, and the visual pieces are hidden from assistive technology, so the name is
+  // exactly this sentence with nothing doubled.
   const label = `${group.cats.length} cats last seen around ${group.zone.name}` +
     (group.attention ? `, ${group.attention} need${group.attention === 1 ? "s" : ""} a check` : "") + ". Show them";
   return (
-    <button type="button" onClick={() => onOpen(group.zone.id)} aria-label={label} aria-expanded={open} data-testid={`cluster-${group.zone.name}`}
+    <button type="button" onClick={() => onOpen(group.zone.id)} aria-expanded={open} data-testid={`cluster-${group.zone.name}`}
       data-count={group.cats.length} data-attention={group.attention}
-      className={cx("absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center rounded-2xl p-1", active ? "z-20" : "z-10")}>
+      className={cx("pointer-events-auto absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center rounded-2xl p-1", active ? "z-40" : "z-10")}>
       <span className="relative flex">
         {faces.map((c, i) => (
           <span key={c.id} className={cx("relative block size-11 rounded-full", i > 0 && "-ml-5",
@@ -317,14 +324,15 @@ function ClusterMarker({ group, selectedId, open, onOpen }: { group: ZoneGroup; 
             <CatPortrait eager photoId={c.photoId} name={c.name} alt="" className="size-full rounded-full" />
           </span>
         ))}
-        <span className="absolute -bottom-1.5 -right-2 z-[4] flex h-6 min-w-6 items-center justify-center rounded-full bg-ink px-1.5 text-sm font-bold leading-none text-paper ring-2 ring-white tabular">
+        <span aria-hidden="true" className="absolute -bottom-1.5 -right-2 z-[4] flex h-6 min-w-6 items-center justify-center rounded-full bg-ink px-1.5 text-sm font-bold leading-none text-paper ring-2 ring-white tabular">
           {group.cats.length}
         </span>
         {group.attention ? <AttentionBadge count={group.attention} /> : null}
       </span>
-      <span className={cx("mt-2 max-w-32 truncate rounded-full px-2 py-0.5 text-sm font-semibold leading-tight", active ? "bg-ink text-paper" : "border border-hairline bg-paper text-ink")}>
+      <span aria-hidden="true" className={cx("mt-2 max-w-32 truncate rounded-full px-2 py-0.5 text-sm font-semibold leading-tight", active ? "bg-ink text-paper" : "border border-hairline bg-paper text-ink")}>
         {group.zone.name}
       </span>
+      <span className="sr-only">{label}</span>
     </button>
   );
 }

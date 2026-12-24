@@ -32,8 +32,15 @@ export default async function CatsPage({ searchParams }: { searchParams: Promise
       <PageTitle title={picking ? "Who did you care for?" : "Cats"} eyebrow={m.neighbourhoodName}>
         {picking ? "Pick a cat to log care." : `${all} cat${all === 1 ? "" : "s"} in this neighbourhood's field guide.`}
       </PageTitle>
+      {!viewer.isGuest && !picking ? (
+        <p className="-mt-2 mb-3 flex flex-wrap gap-x-5">
+          <Link href="/cats?pick=log" className="inline-flex min-h-12 items-center font-semibold text-terracotta underline underline-offset-4">Log care</Link>
+          <Link href="/log" className="inline-flex min-h-12 items-center font-semibold text-terracotta underline underline-offset-4">Log by voice or typing</Link>
+          <Link href="/cats/new" className="inline-flex min-h-12 items-center font-semibold text-terracotta underline underline-offset-4">Add a cat</Link>
+        </p>
+      ) : null}
       {all === 0 ? (
-        <EmptyState title="No cats yet" action={<LinkButton href="/add">Add the first cat</LinkButton>}>
+        <EmptyState title="No cats yet" action={<LinkButton href="/cats/new">Add the first cat</LinkButton>}>
           Add a cat you know so neighbours can start a shared record.
         </EmptyState>
       ) : (
@@ -50,7 +57,7 @@ export default async function CatsPage({ searchParams }: { searchParams: Promise
               {shown.map((c) => (
                 <li key={c.id}>
                   <Link href={picking ? `/cats/${c.id}/log` : `/cats/${c.id}`}
-                    className="group block h-full overflow-hidden rounded-[var(--radius-card)] bg-white shadow-card ring-1 ring-cream-200">
+                    className="group block h-full overflow-hidden rounded-[var(--radius-card)] border border-hairline bg-white">
                     <CatPortrait photoId={c.portraitPhotoId} name={c.name} className="aspect-square w-full" />
                     <div className="p-3">
                       <p className="font-display text-lg font-semibold leading-tight [overflow-wrap:anywhere]">{c.name}</p>

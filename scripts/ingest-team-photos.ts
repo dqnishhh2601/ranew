@@ -16,7 +16,7 @@ const MANIFEST = path.join(DIR, "manifest.json");
 type Box = { left: number; top: number; width: number; height: number };
 type Patch = { what: string; cx: number; cy: number; rx: number; ry: number; clone_dx: number; clone_dy: number };
 type Item = {
-  id: string; content: string; sha256: string; demo_cat?: string; master?: Box; obscure?: Patch[]; hero?: Box;
+  id: string; content: string; sha256: string; demo_cat?: string; master?: Box; obscure?: Patch[]; hero?: Box; heroTall?: Box;
   focal?: { avatar: { x: number; y: number; size: number }; card: { x: number; y: number } }; use?: string; review?: string;
 };
 type Manifest = { note: string; rights: string; originals_dir: string; items: Item[] };
@@ -56,6 +56,15 @@ async function main() {
       if (m.exif || m.xmp || m.iptc) { console.error(`metadata left in assets/team/${it.id}.jpg`); bad++; }
       else console.log(`ok  assets/team/${it.id}.jpg  ${m.width}x${m.height}  no EXIF/XMP/IPTC`);
     }
+    // the welcome pictures are public files: they must exist and carry no metadata either
+    const entry = path.join(ROOT, "public", "entry");
+    const heroes = existsSync(entry) ? readdirSync(entry).filter((f) => /\.(jpg|webp)$/.test(f)).sort() : [];
+    if (heroes.length < 8) { console.error(`expected 8 welcome pictures in public/entry, found ${heroes.length}`); bad++; }
+    for (const f of heroes) {
+      const m = await sharp(path.join(entry, f)).metadata();
+      if (m.exif || m.xmp || m.iptc) { console.error(`metadata left in public/entry/${f}`); bad++; }
+      else console.log(`ok  public/entry/${f}  ${m.width}x${m.height}  no EXIF/XMP/IPTC`);
+    }
     process.exit(bad ? 1 : 0);
   }
 
@@ -92,6 +101,16 @@ async function main() {
           .toFile(path.join(ROOT, "public", "entry", `hero-${w}.webp`));
       }
       console.log("wrote public/entry/hero-{828,1500}.{jpg,webp}");
+    }
+    if (it.heroTall) {
+      // the same photo cut taller, for phones held upright: the welcome picture fills the space above the buttons
+      for (const w of [640, 1080]) {
+        await sharp(work).extract(it.heroTall).resize({ width: w, withoutEnlargement: true }).jpeg({ quality: 80, mozjpeg: true })
+          .toFile(path.join(ROOT, "public", "entry", `hero-tall-${w}.jpg`));
+        await sharp(work).extract(it.heroTall).resize({ width: w, withoutEnlargement: true }).webp({ quality: 78 })
+          .toFile(path.join(ROOT, "public", "entry", `hero-tall-${w}.webp`));
+      }
+      console.log("wrote public/entry/hero-tall-{640,1080}.{jpg,webp}");
     }
   }
   if (missing.length) console.log("not processed:\n  " + missing.join("\n  "));

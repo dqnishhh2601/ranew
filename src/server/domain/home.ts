@@ -7,11 +7,13 @@ import { formatSince, formatWhen, toLocalInput } from "@/lib/time";
 import { EVENT_LABEL } from "@/lib/types";
 import type { Tx } from "../db";
 import { listCats, listMapZones, listZones } from "./cats";
+import { features } from "../features";
+import { yishunTogether } from "./fieldbook";
 import { openFollowUps } from "./followups";
 import { recentActivity } from "./logs";
 import { withStatus, type CatWithStatus } from "./today";
 
-function toHomeCat(c: CatWithStatus, now: Date, cfg: StatusConfig, note: string | null, drawable: Set<string>): HomeCat {
+function toHomeCat(c: CatWithStatus, now: Date, cfg: StatusConfig, note: string | null, claim: string | null, drawable: Set<string>): HomeCat {
   const s = c.status;
   const first = s.reasons[0] ?? null;
   const onMap = c.onMap && !!c.seenZoneId && drawable.has(c.seenZoneId);
@@ -36,16 +38,22 @@ function toHomeCat(c: CatWithStatus, now: Date, cfg: StatusConfig, note: string 
       : null,
     fedRecent: !!c.lastFedAt && now.getTime() - new Date(c.lastFedAt).getTime() < 180 * 60_000,
     followUpNote: note,
+    followUpClaim: claim,
   };
 }
 
-export async function loadHome(tx: Tx, now: Date, cfg: StatusConfig, who: { neighbourhood: string; isDemo: boolean; isGuest: boolean }): Promise<HomeData> {
+export async function loadHome(tx: Tx, now: Date, cfg: StatusConfig, who: { neighbourhood: string; isDemo: boolean; isGuest: boolean; viewerId?: string }): Promise<HomeData> {
   const cats = withStatus(await listCats(tx, now), now, cfg);
   const mapZones = await listMapZones(tx);
   const drawable = new Set(mapZones.map((z) => z.id));
   const followUps = await openFollowUps(tx);
   const noteFor = new Map<string, string | null>();
-  for (const f of followUps) if (!noteFor.has(f.catId)) noteFor.set(f.catId, f.note ?? null);
+  const claimFor = new Map<string, string | null>();
+  for (const f of followUps) {
+    if (noteFor.has(f.catId)) continue;
+    noteFor.set(f.catId, f.note ?? null);
+    claimFor.set(f.catId, f.state !== "claimed" ? null : f.assigneeId === who.viewerId ? "You said you'll check" : `${f.assigneeName ?? "A neighbour"} said they'll check`);
+  }
   const ordered = [...cats].sort((a, b) => attentionRank(a.status) - attentionRank(b.status) || a.name.localeCompare(b.name));
   const zones: HomeZone[] = mapZones.map((z) => {
     const [x, y] = project(z.lon, z.lat);
@@ -58,11 +66,12 @@ export async function loadHome(tx: Tx, now: Date, cfg: StatusConfig, who: { neig
     abs: formatWhen(new Date(a.occurredAt), now, cfg.timeZone),
   }));
   return {
-    ...who,
-    cats: ordered.map((c) => toHomeCat(c, now, cfg, noteFor.get(c.id) ?? null, drawable)),
+    neighbourhood: who.neighbourhood, isDemo: who.isDemo, isGuest: who.isGuest,
+    cats: ordered.map((c) => toHomeCat(c, now, cfg, noteFor.get(c.id) ?? null, claimFor.get(c.id) ?? null, drawable)),
     zones,
     areas: await listZones(tx),
     needsHelp: cats.filter((c) => c.status.needsHelp).length,
+    together: who.isGuest || !features().fieldbook ? null : await yishunTogether(tx).catch(() => null),
     activity,
     nowLocal: toLocalInput(now, cfg.timeZone),
   };

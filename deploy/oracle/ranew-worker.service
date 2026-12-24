@@ -1,0 +1,78 @@
+# /etc/systemd/system/ranew-worker.service: the single local inference worker (ONNX Runtime), loopback only.
+# One process, one job per model at a time, a queue of four, then it answers "busy" and the app offers the
+# manual path. NOT RUN BY ITS AUTHOR (no Linux host was available).
+[Unit]
+Description=Ranew inference worker (127.0.0.1:8791, shared secret)
+Documentation=file:/opt/ranew/current/docs/deploy-oracle.md
+After=network.target
+# The web app works without it (every AI feature has a manual path), so neither unit requires the other.
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=ranew
+Group=ranew
+WorkingDirectory=/opt/ranew/current
+EnvironmentFile=/etc/ranew/ranew.env
+Environment=NODE_ENV=production
+Environment=HOME=/var/lib/ranew
+# Thread pools. ONNX Runtime sizes its own intra-op pool from the CPU count and has no environment switch
+# in this codebase; CPUQuota below is what actually bounds it. The variables here cover the other pools:
+#   OMP_NUM_THREADS     OpenMP regions, if the bundled runtime uses any
+#   VIPS_CONCURRENCY    libvips threads for the resize/crop done around each inference
+#   UV_THREADPOOL_SIZE  libuv pool (file reads of model weights, sharp)
+Environment=OMP_NUM_THREADS=2
+Environment=VIPS_CONCURRENCY=1
+Environment=UV_THREADPOOL_SIZE=4
+Environment=MALLOC_ARENA_MAX=2
+# Model memory is native, not JavaScript heap, so the heap ceiling can stay small.
+Environment=NODE_OPTIONS=--max-old-space-size=512
+ExecStart=/usr/local/bin/node node_modules/tsx/dist/cli.mjs worker/server.ts
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=15
+
+# Resource limits. Targets to verify on the real host, not measurements. MemoryMax is sized for all four
+# models loaded at once (the repository's own note says "about 2 GB"); with the language model off the
+# worker is expected to stay well under MemoryHigh. If the kernel kills it at MemoryMax, Restart= brings
+# it back and the app shows its manual path meanwhile.
+MemoryHigh=2560M
+MemoryMax=3072M
+MemorySwapMax=256M
+# Leave half a core for the web app and PostgreSQL even while a model is running, and lose ties to them.
+CPUQuota=150%
+CPUWeight=50
+Nice=5
+TasksMax=128
+LimitNOFILE=4096
+OOMScoreAdjust=500
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+LockPersonality=true
+SystemCallArchitectures=native
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=
+AmbientCapabilities=
+UMask=0077
+# The worker reads model weights and writes nothing else. It never downloads at run time
+# (weights are fetched by deploy.sh), so it gets no network beyond loopback.
+ReadWritePaths=/var/lib/ranew/models
+IPAddressDeny=any
+IPAddressAllow=localhost
+
+[Install]
+WantedBy=multi-user.target

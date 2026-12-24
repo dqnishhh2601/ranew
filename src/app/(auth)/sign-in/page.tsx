@@ -15,12 +15,14 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
   const login = sp.login === "1" || !!sp.expired || !!sp.reset;
   return (
     <>
-      <picture>
+      {/* Upright phones get a taller cut of the same photo, so the picture fills the screen above the buttons. */}
+      <picture className={login ? "block" : "block min-h-40 flex-1 basis-40 portrait:max-h-[30rem]"}>
+        {login ? null : <source media="(orientation: portrait)" type="image/webp" srcSet="/entry/hero-tall-640.webp 640w, /entry/hero-tall-1080.webp 1080w" sizes="(min-width: 28rem) 26rem, 100vw" />}
+        {login ? null : <source media="(orientation: portrait)" srcSet="/entry/hero-tall-640.jpg 640w, /entry/hero-tall-1080.jpg 1080w" sizes="(min-width: 28rem) 26rem, 100vw" />}
         <source type="image/webp" srcSet="/entry/hero-828.webp 828w, /entry/hero-1500.webp 1500w" sizes="(min-width: 28rem) 26rem, 100vw" />
-        {/* eslint-disable-next-line @next/next/no-img-element -- a static, pre-sized local asset */}
         <img src="/entry/hero-828.jpg" srcSet="/entry/hero-828.jpg 828w, /entry/hero-1500.jpg 1500w" sizes="(min-width: 28rem) 26rem, 100vw"
           width={828} height={466} alt="A ginger cat resting on a corridor floor behind railings" fetchPriority="high"
-          className="aspect-[16/9] w-full rounded-2xl bg-cream-200 object-cover" />
+          className={login ? "aspect-[16/9] w-full rounded-2xl bg-cream-200 object-cover" : "size-full rounded-2xl bg-cream-200 object-cover object-[50%_42%]"} />
       </picture>
       <h1 className="mt-6 text-[2.5rem] font-extrabold leading-none text-ink">Welcome!</h1>
       <p className="mt-2 text-lg text-muted">Meet the cats of Yishun.</p>

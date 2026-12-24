@@ -89,6 +89,11 @@ export function zoomAt(v: View, size: Size, factor: number, at: { left: number; 
 /** Pan just enough to bring a zone inside the comfortable part of the viewport (so a selected marker is never at the edge). */
 export function reveal(v: View, size: Size, p: { x: number; y: number }, margin = { x: 48, top: 78, bottom: 124 }): View {
   const s = toScreen(p, v, size);
+  // on a very short map the margins give way, so the marker itself always ends up fully on screen
+  // (48 above the centre holds the photo, its ring and the attention badge; 60 below holds the name label)
+  const room = Math.max(0, size.h - 108);
+  const total = margin.top + margin.bottom;
+  if (total > room) margin = { x: margin.x, top: 48 + (margin.top - 48) * room / total, bottom: 60 + (margin.bottom - 60) * room / total };
   let dx = 0, dy = 0;
   if (s.left < margin.x) dx = s.left - margin.x;
   else if (s.left > size.w - margin.x) dx = s.left - (size.w - margin.x);

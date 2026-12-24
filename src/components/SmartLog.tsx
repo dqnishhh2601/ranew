@@ -2,7 +2,7 @@
 // Smart log: say or type what you did → an editable draft → you confirm. Nothing is saved until Save.
 import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { Sparkles, RotateCcw } from "lucide-react";
+import { ListChecks, RotateCcw } from "lucide-react";
 import type { ParsedAction, ParsedLog } from "@/lib/smartlog/rules";
 import { EVENT_LABEL, type EventType } from "@/lib/types";
 import { amountText } from "@/lib/format";
@@ -105,12 +105,12 @@ export function SmartLog({ cats, recentByCat, nowLocal, timeZoneLabel }: { cats:
         <div>
           <p className="mb-2 text-sm font-semibold text-cocoa-700">Try an example</p>
           <div className="flex flex-wrap gap-2">
-            {EXAMPLES.map((e) => <button key={e} type="button" onClick={() => { setText(e); setVoice(false); }} className="min-h-12 rounded-2xl bg-white px-3 text-left text-cocoa-900 ring-1 ring-inset ring-cream-300 hover:bg-cream-100">“{e}”</button>)}
+            {EXAMPLES.map((e) => <button key={e} type="button" onClick={() => { setText(e); setVoice(false); }} className="min-h-12 rounded-2xl bg-white px-3 text-left text-cocoa-900 border border-line hover:bg-cream-100">“{e}”</button>)}
           </div>
         </div>
         <div className="flex gap-2">
           <Button type="submit" disabled={busy || text.trim().length < 2} className="flex-1" data-testid="smart-draft">{busy ? "Drafting…" : "Draft my log"}</Button>
-          <Link href="/add" className="inline-flex min-h-12 items-center rounded-2xl px-4 font-semibold text-cocoa-700 ring-1 ring-inset ring-cream-300">Cancel</Link>
+          <Link href="/add" className="inline-flex min-h-12 items-center rounded-2xl px-4 font-semibold text-cocoa-700 border border-line">Cancel</Link>
         </div>
       </form>
     );
@@ -128,10 +128,10 @@ export function SmartLog({ cats, recentByCat, nowLocal, timeZoneLabel }: { cats:
 
   return (
     <div className="space-y-5">
-      <section aria-labelledby="understood" className="rounded-[var(--radius-card)] bg-white p-4 shadow-card ring-1 ring-cream-200" data-testid="smart-understood">
+      <section aria-labelledby="understood" className="rounded-[var(--radius-card)] bg-white p-4 border border-hairline" data-testid="smart-understood">
         <div className="flex items-start justify-between gap-3">
-          <h2 id="understood" className="flex items-center gap-2 font-display text-xl font-semibold"><Sparkles className="size-5 text-ember-600" aria-hidden="true" />Draft from your words</h2>
-          <button type="button" onClick={reset} className="inline-flex min-h-12 items-center gap-1.5 rounded-2xl px-3 font-semibold text-ember-700 ring-1 ring-inset ring-cream-300"><RotateCcw className="size-4" aria-hidden="true" />Start over</button>
+          <h2 id="understood" className="flex items-center gap-2 font-display text-xl font-semibold"><ListChecks className="size-5 text-ember-600" aria-hidden="true" />Draft from your words</h2>
+          <button type="button" onClick={reset} className="inline-flex min-h-12 items-center gap-1.5 rounded-2xl px-3 font-semibold text-ember-700 border border-line"><RotateCcw className="size-4" aria-hidden="true" />Start over</button>
         </div>
         <p className="mt-1 text-cocoa-700 [overflow-wrap:anywhere]">“{draft.text}”</p>
         <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5">

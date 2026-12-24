@@ -1,0 +1,12 @@
+# /etc/systemd/system/ranew-backup.timer: daily backup. Persistent=true runs a missed backup after the
+# instance comes back from being stopped (for example after Oracle reclaims an idle instance and it is restarted).
+[Unit]
+Description=Daily Ranew backup
+
+[Timer]
+OnCalendar=*-*-* 19:15:00 UTC
+RandomizedDelaySec=600
+Persistent=true
+
+[Install]
+WantedBy=timers.target

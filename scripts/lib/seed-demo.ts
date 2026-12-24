@@ -1,6 +1,7 @@
 // Seeds the clearly-labelled fictional demo: two isolated neighbourhoods, six demo cats with relative
 // histories, demo personas for every permission role, and (when assets are present) licensed photos.
 // Runs as the table owner through the admin connection. Demo data only — it refuses to touch anything else.
+import { seedFieldbook } from "./seed-fieldbook";
 import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
@@ -65,7 +66,7 @@ async function wipeDemo(c: pg.Client): Promise<string[]> {
 export const DEMO_ZONES = [
   { slug: "park", name: "Yishun Park", lon: 103.843, lat: 1.4245 },
   { slug: "central", name: "Yishun Central", lon: 103.835, lat: 1.4294 },
-  { slug: "chong-pang", name: "Chong Pang", lon: 103.8304, lat: 1.433 },
+  { slug: "chong-pang", name: "Chong Pang", lon: 103.8285, lat: 1.4345 },
   { slug: "khatib", name: "Khatib", lon: 103.833, lat: 1.4174 },
   { slug: "east", name: "Yishun East", lon: 103.8466, lat: 1.43 },
   { slug: "northland", name: "Northland", lon: 103.838, lat: 1.4381 },
@@ -317,6 +318,7 @@ export async function seedDemo(database: string, opts: SeedOptions = {}): Promis
         }
       }
     }
+    await seedFieldbook(c, { nid, users, cats, now });
     await c.query("commit");
     for (const k of oldKeys) await deleteObject(k).catch(() => {});
     log(`seeded demo: 2 neighbourhoods, ${Object.keys(users).length} demo accounts, ${CATS.length + 1} cats, ${logs.length + 1} care logs, ${photoCount} photos (${embedded} embedded)`);

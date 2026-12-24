@@ -146,7 +146,7 @@ export function LogCareForm({ cat, timeZoneLabel, nowLocal, recent, initial, can
 
   return (
     <form onSubmit={(e) => { e.preventDefault(); void save(); }} className="space-y-5" aria-label={`Log care for ${cat.name}`}>
-      <div className="flex items-center gap-3 rounded-[var(--radius-card)] bg-white p-3 shadow-card ring-1 ring-cream-200">
+      <div className="flex items-center gap-3 rounded-[var(--radius-card)] bg-white p-3 border border-hairline">
         <CatPortrait photoId={cat.portraitPhotoId} name={cat.name} className="size-16 rounded-2xl" />
         <div className="min-w-0">
           <p className="text-sm font-semibold uppercase tracking-wider text-cocoa-500">Logging care for</p>
@@ -254,7 +254,7 @@ export function LogCareForm({ cat, timeZoneLabel, nowLocal, recent, initial, can
             {futureTime ? <p role="alert" className="mt-1 text-sm font-semibold text-alert-700">The time can&apos;t be in the future.</p> : null}
           </div>
         ) : (
-          <button type="button" onClick={() => setCustomTime(true)} className="flex min-h-12 w-full items-center justify-between rounded-2xl bg-white px-4 ring-1 ring-inset ring-cream-300">
+          <button type="button" onClick={() => setCustomTime(true)} className="flex min-h-12 w-full items-center justify-between rounded-2xl bg-white px-4 border border-line">
             <span className="flex items-center gap-2 font-semibold"><Clock className="size-5 text-cocoa-700" aria-hidden="true" />Just now</span>
             <span className="text-sm font-semibold text-ember-700 underline underline-offset-4">Change time</span>
           </button>
@@ -267,7 +267,7 @@ export function LogCareForm({ cat, timeZoneLabel, nowLocal, recent, initial, can
       </Field>
       {noteUnsafe === "accusation" ? <Notice tone="info">Worried about how a cat is being treated? <Link href={`/report?cat=${cat.id}`} className="font-semibold underline">Send a private report</Link> instead — only moderators see it.</Notice> : null}
 
-      <div className="rounded-2xl bg-cream-100 p-3 ring-1 ring-inset ring-cream-300">
+      <div className="rounded-2xl bg-cream-100 p-3 border border-line">
         <label className="flex min-h-12 cursor-pointer items-center gap-3">
           <input type="checkbox" checked={wantFollowUp} onChange={(e) => setWantFollowUp(e.target.checked)} className="size-6 accent-[var(--color-ember-600)]" />
           <span className="font-semibold">Ask a neighbour to follow up</span>
@@ -298,7 +298,7 @@ export function LogCareForm({ cat, timeZoneLabel, nowLocal, recent, initial, can
         </Notice>
       ) : null}
 
-      <div className="sticky bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-20 -mx-4 border-t border-cream-200 bg-cream-50/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6 lg:bottom-0">
+      <div className="sticky bottom-[var(--nav-h)] z-20 -mx-4 border-t border-line bg-paper px-4 py-3 sm:-mx-6 sm:px-6 lg:bottom-0">
         <p className="mb-2 min-h-6 text-cocoa-900" aria-live="polite" data-testid="log-review">
           {actions.length ? <><strong className="font-semibold">{review}</strong> · {customTime ? "at the time above" : "just now"} · {effectiveSeen === null ? "seen? — choose above" : effectiveSeen ? `saw ${cat.name}` : `didn't see ${cat.name}`}</> : <span className="text-cocoa-700">Choose what you did to continue.</span>}
         </p>
@@ -306,7 +306,7 @@ export function LogCareForm({ cat, timeZoneLabel, nowLocal, recent, initial, can
           <Button type="submit" disabled={!canSave} className="flex-1" data-testid="save-log">
             {saving ? "Saving…" : error ? "Try again" : repeatFeed ? "Save anyway" : "Save"}
           </Button>
-          <Link href={cancelHref} className="inline-flex min-h-12 items-center rounded-2xl px-4 font-semibold text-cocoa-700 ring-1 ring-inset ring-cream-300">Cancel</Link>
+          <Link href={cancelHref} className="inline-flex min-h-12 items-center rounded-2xl px-4 font-semibold text-cocoa-700 border border-line">Cancel</Link>
         </div>
       </div>
     </form>

@@ -8,6 +8,8 @@ const voice = "tests/fixtures/voice-fed-mochi.wav";
 // after the Chromium project (so `npx playwright test` runs both, in that order, against one seeded database).
 export default defineConfig({
   testDir: "e2e",
+  // the game-off check only makes sense against a server started with FIELDBOOK=0
+  testIgnore: process.env.FIELDBOOK === "0" ? [] : ["**/09-game-off.spec.ts"],
   fullyParallel: false,
   workers: 1,
   retries: 0,

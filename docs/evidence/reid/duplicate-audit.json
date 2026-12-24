@@ -1,0 +1,1060 @@
+{
+ "dataset": "CatIndividualImages",
+ "archive": {
+  "entries": 13879,
+  "bytes": 11221834684,
+  "identity_folders": 509
+ },
+ "archive_wide_identity_conflicts": {
+  "method": "every archive entry's CRC-32 and uncompressed size, read from the ZIP central directory (no download needed); two entries with the same pair are byte-identical photographs",
+  "cross_identity_groups": [
+   {
+    "identities": [
+     "0042",
+     "0053"
+    ],
+    "sharedFiles": 7
+   },
+   {
+    "identities": [
+     "0109",
+     "0112"
+    ],
+    "sharedFiles": 12
+   },
+   {
+    "identities": [
+     "0143",
+     "0144"
+    ],
+    "sharedFiles": 17
+   },
+   {
+    "identities": [
+     "0220",
+     "0221"
+    ],
+    "sharedFiles": 69
+   },
+   {
+    "identities": [
+     "0234",
+     "0235"
+    ],
+    "sharedFiles": 14
+   },
+   {
+    "identities": [
+     "0258",
+     "0259"
+    ],
+    "sharedFiles": 87
+   },
+   {
+    "identities": [
+     "0265",
+     "0266"
+    ],
+    "sharedFiles": 38
+   },
+   {
+    "identities": [
+     "0269",
+     "0270"
+    ],
+    "sharedFiles": 23
+   },
+   {
+    "identities": [
+     "0275",
+     "0276"
+    ],
+    "sharedFiles": 25
+   },
+   {
+    "identities": [
+     "0290",
+     "0291"
+    ],
+    "sharedFiles": 3
+   },
+   {
+    "identities": [
+     "0325",
+     "0326",
+     "0327"
+    ],
+    "sharedFiles": 4
+   },
+   {
+    "identities": [
+     "0394",
+     "0415"
+    ],
+    "sharedFiles": 21
+   },
+   {
+    "identities": [
+     "0452",
+     "0453"
+    ],
+    "sharedFiles": 2
+   },
+   {
+    "identities": [
+     "0477",
+     "0478"
+    ],
+    "sharedFiles": 2
+   },
+   {
+    "identities": [
+     "0480",
+     "0481"
+    ],
+    "sharedFiles": 18
+   },
+   {
+    "identities": [
+     "0485",
+     "0486"
+    ],
+    "sharedFiles": 6
+   },
+   {
+    "identities": [
+     "0508",
+     "0509"
+    ],
+    "sharedFiles": 44
+   }
+  ],
+  "identities_excluded_from_every_role": [
+   "0042",
+   "0053",
+   "0109",
+   "0112",
+   "0143",
+   "0144",
+   "0220",
+   "0221",
+   "0234",
+   "0235",
+   "0258",
+   "0259",
+   "0265",
+   "0266",
+   "0269",
+   "0270",
+   "0275",
+   "0276",
+   "0290",
+   "0291",
+   "0325",
+   "0326",
+   "0327",
+   "0394",
+   "0415",
+   "0452",
+   "0453",
+   "0477",
+   "0478",
+   "0480",
+   "0481",
+   "0485",
+   "0486",
+   "0508",
+   "0509"
+  ],
+  "within_identity_copy_groups": 329
+ },
+ "downloaded_sample": {
+  "photographs": 2889,
+  "decode_failures": 0,
+  "photographs_with_exif": 0,
+  "hashes": "sha256 of the file bytes; 64-bit pHash (DCT of a 32×32 grey copy) and 64-bit dHash (9×8 grey copy), both after EXIF rotation",
+  "thresholds": {
+   "near_duplicate": "pHash <= 8 and dHash <= 8, or either <= 3",
+   "borderline": "not near, and either hash <= 14"
+  },
+  "exact_copy_groups": [
+   [
+    "0508/0508_055.jpg",
+    "0509/0509_047.jpg"
+   ],
+   [
+    "0415/0415_000.jpg",
+    "0394/0394_000.jpg"
+   ],
+   [
+    "0415/0415_002.jpg",
+    "0394/0394_002.jpg"
+   ],
+   [
+    "0415/0415_006.jpg",
+    "0394/0394_006.jpg"
+   ],
+   [
+    "0415/0415_007.jpg",
+    "0394/0394_007.jpg"
+   ],
+   [
+    "0415/0415_008.jpg",
+    "0394/0394_008.jpg"
+   ],
+   [
+    "0415/0415_009.jpg",
+    "0394/0394_009.jpg"
+   ],
+   [
+    "0415/0415_011.jpg",
+    "0394/0394_011.jpg"
+   ],
+   [
+    "0415/0415_012.jpg",
+    "0394/0394_012.jpg"
+   ],
+   [
+    "0415/0415_014.jpg",
+    "0394/0394_014.jpg"
+   ],
+   [
+    "0415/0415_015.jpg",
+    "0394/0394_015.jpg"
+   ],
+   [
+    "0415/0415_016.jpg",
+    "0394/0394_016.jpg"
+   ],
+   [
+    "0415/0415_017.jpg",
+    "0394/0394_017.jpg"
+   ],
+   [
+    "0312/0312_010.jpg",
+    "0312/0312_011.jpg"
+   ],
+   [
+    "0391/0391_003.jpg",
+    "0391/0391_006.jpg"
+   ]
+  ],
+  "exact_copies_dropped": {
+   "0509/0509_047.jpg": "exact copy of 0508/0508_055.jpg",
+   "0415/0415_000.jpg": "exact copy of 0394/0394_000.jpg",
+   "0415/0415_002.jpg": "exact copy of 0394/0394_002.jpg",
+   "0415/0415_006.jpg": "exact copy of 0394/0394_006.jpg",
+   "0415/0415_007.jpg": "exact copy of 0394/0394_007.jpg",
+   "0415/0415_008.jpg": "exact copy of 0394/0394_008.jpg",
+   "0415/0415_009.jpg": "exact copy of 0394/0394_009.jpg",
+   "0415/0415_011.jpg": "exact copy of 0394/0394_011.jpg",
+   "0415/0415_012.jpg": "exact copy of 0394/0394_012.jpg",
+   "0415/0415_014.jpg": "exact copy of 0394/0394_014.jpg",
+   "0415/0415_015.jpg": "exact copy of 0394/0394_015.jpg",
+   "0415/0415_016.jpg": "exact copy of 0394/0394_016.jpg",
+   "0415/0415_017.jpg": "exact copy of 0394/0394_017.jpg",
+   "0312/0312_011.jpg": "exact copy of 0312/0312_010.jpg",
+   "0391/0391_006.jpg": "exact copy of 0391/0391_003.jpg"
+  },
+  "near_duplicate_pairs": {
+   "total": 438,
+   "same_identity": 424,
+   "different_identities": 14,
+   "different_identity_pairs": [
+    {
+     "a": "0415/0415_003.jpg",
+     "b": "0394/0394_002.jpg",
+     "phash": 6,
+     "dhash": 6
+    },
+    {
+     "a": "0415/0415_013.jpg",
+     "b": "0394/0394_012.jpg",
+     "phash": 8,
+     "dhash": 7
+    },
+    {
+     "a": "0415/0415_014.jpg",
+     "b": "0394/0394_015.jpg",
+     "phash": 8,
+     "dhash": 6
+    },
+    {
+     "a": "0415/0415_014.jpg",
+     "b": "0394/0394_016.jpg",
+     "phash": 6,
+     "dhash": 3
+    },
+    {
+     "a": "0415/0415_014.jpg",
+     "b": "0394/0394_017.jpg",
+     "phash": 4,
+     "dhash": 3
+    },
+    {
+     "a": "0415/0415_015.jpg",
+     "b": "0394/0394_014.jpg",
+     "phash": 8,
+     "dhash": 6
+    },
+    {
+     "a": "0415/0415_015.jpg",
+     "b": "0394/0394_016.jpg",
+     "phash": 4,
+     "dhash": 3
+    },
+    {
+     "a": "0415/0415_015.jpg",
+     "b": "0394/0394_017.jpg",
+     "phash": 6,
+     "dhash": 5
+    },
+    {
+     "a": "0415/0415_016.jpg",
+     "b": "0394/0394_014.jpg",
+     "phash": 6,
+     "dhash": 3
+    },
+    {
+     "a": "0415/0415_016.jpg",
+     "b": "0394/0394_015.jpg",
+     "phash": 4,
+     "dhash": 3
+    },
+    {
+     "a": "0415/0415_016.jpg",
+     "b": "0394/0394_017.jpg",
+     "phash": 2,
+     "dhash": 2
+    },
+    {
+     "a": "0415/0415_017.jpg",
+     "b": "0394/0394_014.jpg",
+     "phash": 4,
+     "dhash": 3
+    },
+    {
+     "a": "0415/0415_017.jpg",
+     "b": "0394/0394_015.jpg",
+     "phash": 6,
+     "dhash": 5
+    },
+    {
+     "a": "0415/0415_017.jpg",
+     "b": "0394/0394_016.jpg",
+     "phash": 2,
+     "dhash": 2
+    }
+   ]
+  },
+  "borderline_pairs": {
+   "total": 3126,
+   "same_identity": 1755,
+   "different_identities": 1371
+  },
+  "resolution": {
+   "near_duplicates": "treated as one burst: both photographs must lie in the same capture session (04-split.ts stops otherwise), so a near-duplicate pair can never sit on both sides of the reference/query split. Near-duplicate pairs that join different identities all belong to identities already excluded as label conflicts.",
+   "borderline": "every borderline pair that crosses the reference/query split is listed below with its resolution"
+  },
+  "borderline_pairs_crossing_the_split": {
+   "dev": [
+    {
+     "a": "0237/0237_009.jpg",
+     "b": "0387/0387_005.jpg",
+     "phash": 28,
+     "dhash": 13,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0183/0183_013.JPG",
+     "b": "0251/0251_009.jpg",
+     "phash": 28,
+     "dhash": 14,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0183/0183_013.JPG",
+     "b": "0174/0174_012.JPG",
+     "phash": 18,
+     "dhash": 14,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "viewed: unrelated photographs"
+    },
+    {
+     "a": "0035/0035_003.JPG",
+     "b": "0223/0223_003.jpg",
+     "phash": 32,
+     "dhash": 13,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0035/0035_003.JPG",
+     "b": "0132/0132_009.JPG",
+     "phash": 28,
+     "dhash": 14,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0035/0035_014.JPG",
+     "b": "0113/0113_022.JPG",
+     "phash": 26,
+     "dhash": 11,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "viewed: unrelated photographs"
+    },
+    {
+     "a": "0488/0488_009.jpg",
+     "b": "0173/0173_010.JPG",
+     "phash": 32,
+     "dhash": 13,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0462/0462_017.JPG",
+     "b": "0125/0125_003.JPG",
+     "phash": 28,
+     "dhash": 14,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0125/0125_002.JPG",
+     "b": "0401/0401_011.JPG",
+     "phash": 24,
+     "dhash": 13,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "viewed: unrelated photographs"
+    },
+    {
+     "a": "0125/0125_003.JPG",
+     "b": "0401/0401_011.JPG",
+     "phash": 28,
+     "dhash": 14,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0125/0125_006.JPG",
+     "b": "0056/0056_027.JPG",
+     "phash": 32,
+     "dhash": 13,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0339/0339_009.jpg",
+     "b": "0091/0091_000.JPG",
+     "phash": 34,
+     "dhash": 13,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0339/0339_009.jpg",
+     "b": "0091/0091_004.JPG",
+     "phash": 30,
+     "dhash": 14,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0339/0339_009.jpg",
+     "b": "0091/0091_005.JPG",
+     "phash": 30,
+     "dhash": 14,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0395/0395_001.jpg",
+     "b": "0196/0196_013.JPG",
+     "phash": 30,
+     "dhash": 14,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0417/0417_004.jpg",
+     "b": "0444/0444_004.jpeg",
+     "phash": 26,
+     "dhash": 14,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0043/0043_002.JPG",
+     "b": "0089/0089_012.JPG",
+     "phash": 14,
+     "dhash": 16,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "viewed: unrelated photographs (different cats, cage vs shelf)"
+    },
+    {
+     "a": "0043/0043_002.JPG",
+     "b": "0073/0073_037.JPG",
+     "phash": 30,
+     "dhash": 14,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0256/0256_012.jpg",
+     "b": "0338/0338_007.jpg",
+     "phash": 26,
+     "dhash": 14,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0067/0067_001.JPG",
+     "b": "0466/0466_011.jpg",
+     "phash": 14,
+     "dhash": 29,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0052/0052_004.JPG",
+     "b": "0073/0073_037.JPG",
+     "phash": 28,
+     "dhash": 13,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0052/0052_006.JPG",
+     "b": "0073/0073_037.JPG",
+     "phash": 28,
+     "dhash": 14,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0110/0110_002.JPG",
+     "b": "0056/0056_027.JPG",
+     "phash": 26,
+     "dhash": 13,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0204/0204_017.JPG",
+     "b": "0490/0490_003.jpg",
+     "phash": 14,
+     "dhash": 30,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0204/0204_017.JPG",
+     "b": "0490/0490_004.jpg",
+     "phash": 14,
+     "dhash": 31,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    }
+   ],
+   "final": [
+    {
+     "a": "0063/0063_015.JPG",
+     "b": "0504/0504_034.jpg",
+     "phash": 34,
+     "dhash": 14,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0362/0362_012.jpg",
+     "b": "0311/0311_005.jpg",
+     "phash": 26,
+     "dhash": 12,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0362/0362_012.jpg",
+     "b": "0357/0357_005.jpg",
+     "phash": 28,
+     "dhash": 13,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0366/0366_003.jpg",
+     "b": "0101/0101_009.JPG",
+     "phash": 30,
+     "dhash": 14,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0366/0366_003.jpg",
+     "b": "0154/0154_035.JPG",
+     "phash": 30,
+     "dhash": 14,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0366/0366_003.jpg",
+     "b": "0102/0102_009.JPG",
+     "phash": 22,
+     "dhash": 13,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0366/0366_013.jpg",
+     "b": "0145/0145_011.JPG",
+     "phash": 24,
+     "dhash": 13,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0366/0366_013.jpg",
+     "b": "0145/0145_013.JPG",
+     "phash": 34,
+     "dhash": 13,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0164/0164_002.JPG",
+     "b": "0166/0166_018.JPG",
+     "phash": 26,
+     "dhash": 14,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0164/0164_025.JPG",
+     "b": "0357/0357_005.jpg",
+     "phash": 28,
+     "dhash": 14,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0311/0311_005.jpg",
+     "b": "0101/0101_007.JPG",
+     "phash": 26,
+     "dhash": 14,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0311/0311_005.jpg",
+     "b": "0431/0431_000.jpg",
+     "phash": 22,
+     "dhash": 10,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "viewed: unrelated photographs"
+    },
+    {
+     "a": "0311/0311_005.jpg",
+     "b": "0154/0154_016.JPG",
+     "phash": 28,
+     "dhash": 10,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0311/0311_005.jpg",
+     "b": "0154/0154_029.JPG",
+     "phash": 24,
+     "dhash": 14,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0311/0311_005.jpg",
+     "b": "0021/0021_035.JPG",
+     "phash": 32,
+     "dhash": 14,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0311/0311_005.jpg",
+     "b": "0413/0413_003.jpg",
+     "phash": 22,
+     "dhash": 14,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0311/0311_005.jpg",
+     "b": "0333/0333_003.jpg",
+     "phash": 30,
+     "dhash": 14,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0230/0230_006.jpg",
+     "b": "0289/0289_027.jpg",
+     "phash": 32,
+     "dhash": 14,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0230/0230_006.jpg",
+     "b": "0166/0166_018.JPG",
+     "phash": 30,
+     "dhash": 13,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0101/0101_007.JPG",
+     "b": "0214/0214_011.JPG",
+     "phash": 26,
+     "dhash": 12,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0101/0101_009.JPG",
+     "b": "0102/0102_009.JPG",
+     "phash": 26,
+     "dhash": 11,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0357/0357_006.jpg",
+     "b": "0022/0022_007.JPG",
+     "phash": 30,
+     "dhash": 14,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0257/0257_014.jpg",
+     "b": "0378/0378_008.jpg",
+     "phash": 34,
+     "dhash": 13,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0257/0257_014.jpg",
+     "b": "0373/0373_000.jpg",
+     "phash": 32,
+     "dhash": 14,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0257/0257_014.jpg",
+     "b": "0373/0373_012.jpg",
+     "phash": 24,
+     "dhash": 14,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0257/0257_015.jpg",
+     "b": "0102/0102_009.JPG",
+     "phash": 30,
+     "dhash": 14,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0257/0257_020.jpg",
+     "b": "0378/0378_008.jpg",
+     "phash": 30,
+     "dhash": 12,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0430/0430_007.jpg",
+     "b": "0160/0160_006.JPG",
+     "phash": 26,
+     "dhash": 13,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0430/0430_019.jpg",
+     "b": "0263/0263_006.jpg",
+     "phash": 24,
+     "dhash": 14,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0489/0489_016.jpg",
+     "b": "0263/0263_006.jpg",
+     "phash": 22,
+     "dhash": 14,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0392/0392_014.jpg",
+     "b": "0345/0345_006.jpg",
+     "phash": 14,
+     "dhash": 29,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0154/0154_035.JPG",
+     "b": "0378/0378_008.jpg",
+     "phash": 30,
+     "dhash": 14,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0154/0154_035.JPG",
+     "b": "0027/0027_011.JPG",
+     "phash": 22,
+     "dhash": 14,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0252/0252_003.jpg",
+     "b": "0385/0385_031.jpg",
+     "phash": 14,
+     "dhash": 20,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "viewed: unrelated photographs"
+    },
+    {
+     "a": "0252/0252_004.jpg",
+     "b": "0385/0385_031.jpg",
+     "phash": 12,
+     "dhash": 19,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "viewed: unrelated photographs"
+    },
+    {
+     "a": "0267/0267_007.jpg",
+     "b": "0191/0191_048.JPG",
+     "phash": 26,
+     "dhash": 14,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0343/0343_004.jpg",
+     "b": "0095/0095_017.JPG",
+     "phash": 24,
+     "dhash": 14,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0378/0378_008.jpg",
+     "b": "0469/0469_009.JPG",
+     "phash": 38,
+     "dhash": 12,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0248/0248_005.jpg",
+     "b": "0033/0033_009.JPG",
+     "phash": 28,
+     "dhash": 14,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0248/0248_009.jpg",
+     "b": "0191/0191_048.JPG",
+     "phash": 26,
+     "dhash": 14,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0333/0333_003.jpg",
+     "b": "0082/0082_033.JPG",
+     "phash": 32,
+     "dhash": 14,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0461/0461_001.jpg",
+     "b": "0166/0166_018.JPG",
+     "phash": 28,
+     "dhash": 13,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0461/0461_001.jpg",
+     "b": "0345/0345_006.jpg",
+     "phash": 30,
+     "dhash": 12,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0461/0461_010.jpg",
+     "b": "0499/0499_007.jpg",
+     "phash": 32,
+     "dhash": 13,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0069/0069_029.JPG",
+     "b": "0176/0176_009.JPG",
+     "phash": 28,
+     "dhash": 14,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0027/0027_011.JPG",
+     "b": "0469/0469_009.JPG",
+     "phash": 22,
+     "dhash": 10,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "viewed: unrelated photographs"
+    },
+    {
+     "a": "0027/0027_011.JPG",
+     "b": "0469/0469_014.JPG",
+     "phash": 14,
+     "dhash": 33,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0263/0263_006.jpg",
+     "b": "0482/0482_035.jpg",
+     "phash": 38,
+     "dhash": 14,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0214/0214_011.JPG",
+     "b": "0441/0441_008.JPG",
+     "phash": 14,
+     "dhash": 30,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0128/0128_002.JPG",
+     "b": "0152/0152_002.JPG",
+     "phash": 20,
+     "dhash": 14,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0441/0441_007.JPG",
+     "b": "0373/0373_000.jpg",
+     "phash": 26,
+     "dhash": 14,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    },
+    {
+     "a": "0469/0469_009.JPG",
+     "b": "0373/0373_012.jpg",
+     "phash": 32,
+     "dhash": 13,
+     "kind": "borderline",
+     "relation": "different identities",
+     "resolution": "not viewed (farther apart than the viewed pairs)"
+    }
+   ]
+  }
+ },
+ "capture_metadata": "No photograph in the sample carries EXIF, the files were renamed by the dataset author and the archive has one timestamp for all entries. Capture sessions therefore cannot be derived from metadata and were annotated by eye (eval/reid/sessions.manual.json)."
+}

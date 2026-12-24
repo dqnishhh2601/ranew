@@ -44,7 +44,7 @@ test("photos: share with a reviewed caption, like, and remove your own", async (
   await ben.context.close();
 });
 
-test("photos: AI-suggested captions are suggestions, labelled by source", async ({ page }) => {
+test("photos: caption ideas are suggestions, labelled by where they came from", async ({ page }) => {
   test.setTimeout(300_000);
   await signIn(page, "Chitra");
   await page.goto("/photos/new");
@@ -52,10 +52,11 @@ test("photos: AI-suggested captions are suggestions, labelled by source", async 
   await page.getByTestId("photo-file").setInputFiles(photo("known/kaya/kaya_05.jpg"));
   await page.getByTestId("photo-upload").click();
   await expect(page.getByTestId("photo-review")).toBeVisible({ timeout: 240_000 });
-  await page.getByRole("button", { name: "Suggest a caption" }).click();
+  await page.getByRole("button", { name: "Caption ideas" }).click();
   const options = page.getByTestId("caption-suggestions").getByRole("button");
   await expect(options.first()).toBeVisible({ timeout: 60_000 });
   note("caption-suggestions", (await page.getByTestId("caption-suggestions").innerText()).replace(/\n+/g, " | "));
+  if (process.env.E2E_AI_WRITING !== "1") await expect(page.getByTestId("caption-suggestions")).not.toContainText("suggested by the model"); // default profile: standard wording only
   await expect(page.locator("#caption")).toHaveValue(""); // nothing is applied until chosen
   await options.first().click();
   await expect(page.locator("#caption")).toHaveValue(/Kaya/);
@@ -124,6 +125,7 @@ test("report: wording help keeps the original, the reporter chooses, and gets a 
   const helper = chitra.page.getByTestId("report-helper-result");
   await expect(helper).toBeVisible({ timeout: 120_000 });
   note("helper-source", (await helper.getAttribute("data-source")) ?? "");
+  if (process.env.E2E_AI_WRITING !== "1") expect(await helper.getAttribute("data-source"), "default profile: judgement words are removed by rule, no language model").not.toBe("ai");
   const suggested = await chitra.page.locator("#report-reviewed").inputValue();
   note("helper-text", suggested);
   expect(suggested).not.toMatch(/horrible|obviously/i);
@@ -295,4 +297,65 @@ test("merge duplicates: preview, confirm, and the old profile redirects", async 
   await expect(aisha.page.getByTestId("cat-grid").getByRole("link")).toHaveCount(6);
   await aisha.context.close();
   await mei.context.close();
+});
+
+test("portrait crop: a moderator moves the crop, the small portrait really changes, and it stays free of metadata", async ({ page }) => {
+  test.setTimeout(180_000);
+  await signIn(page, "Mei");
+  const id = await openCat(page, "Pepper");
+  await page.goto(`/cats/${id}/edit`);
+  const crop = page.getByTestId("portrait-crop");
+  await expect(crop).toBeVisible();
+  await expect(page.getByTestId("crop-save")).toBeEnabled({ timeout: 30_000 }); // the photo's proportions have loaded
+  const thumbUrl = await page.evaluate(() => {
+    const el = document.querySelector('[data-testid="crop-preview-96"]') as HTMLElement;
+    return (el.style.backgroundImage.match(/url\("?([^")]+)"?\)/)?.[1] ?? "").replace("s=medium", "s=thumb");
+  });
+  expect(thumbUrl).toContain("/api/media/");
+  const before = await (await page.request.get(thumbUrl)).body();
+  // sliders work from the keyboard: move the crop to the left and make it tighter
+  await page.locator("#crop-x").focus();
+  for (let i = 0; i < 20; i++) await page.keyboard.press("ArrowLeft");
+  await page.locator("#crop-size").focus();
+  for (let i = 0; i < 20; i++) await page.keyboard.press("ArrowLeft");
+  await page.getByTestId("crop-save").click();
+  await expect(crop.getByText("Crop saved.")).toBeVisible({ timeout: 30_000 });
+  const after = await (await page.request.get(thumbUrl)).body();
+  expect(after.equals(before)).toBe(false);
+  expect(after.includes(Buffer.from("Exif\0\0", "latin1"))).toBe(false);
+  // someone who neither added the cat nor moderates cannot change it, even by calling the control's page
+  const ben = page.context().browser()!;
+  const other = await session(ben, "Ben");
+  await other.page.goto(`/cats/${id}/edit`);
+  await expect(other.page.getByTestId("portrait-crop")).toHaveCount(0);
+  await other.context.close();
+});
+
+test("a moderator hides a cat from the map: the marker goes, the list says Area hidden, and it can be put back", async ({ browser }) => {
+  test.setTimeout(180_000);
+  const mei = await session(browser, "Mei");
+  const ben = await session(browser, "Ben");
+  await expect(ben.page.getByTestId("marker-Ginger")).toBeVisible();
+  const id = await openCat(mei.page, "Ginger");
+  const control = mei.page.getByTestId("map-visibility");
+  await control.locator("#map-reason").fill("Demo: resting after a vet visit");
+  await control.getByRole("button", { name: "Hide from the map" }).click();
+  await expect(control).toContainText("hidden from the map");
+  // Ben's map follows without a reload; the cat is still in the strip and the list, without an area
+  await expect(ben.page.getByTestId("marker-Ginger")).toHaveCount(0, { timeout: 10_000 });
+  await expect(ben.page.getByTestId("strip-Ginger")).toBeVisible();
+  await ben.page.getByRole("button", { name: "List", exact: true }).click();
+  await expect(ben.page.getByTestId("home-list").getByTestId("row-Ginger")).toContainText("Area hidden");
+  await expect(ben.page.getByTestId("home-list").getByTestId("row-Ginger")).not.toContainText("Chong Pang");
+  // an ordinary member has no such control
+  await ben.page.goto(`/cats/${id}`);
+  await expect(ben.page.getByTestId("map-visibility")).toHaveCount(0);
+  // and back
+  await control.locator("#map-reason").fill("Demo: back to normal");
+  await control.getByRole("button", { name: "Show on the map again" }).click();
+  await expect(control).toContainText("appears on the map");
+  await ben.page.goto("/");
+  await expect(ben.page.getByTestId("marker-Ginger")).toBeVisible();
+  await mei.context.close();
+  await ben.context.close();
 });

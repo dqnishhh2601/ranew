@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "_comment": "EXAMPLE ONLY. Fictional tenancy and figures, written to show the file format. Not a reading from any real account.",
+  "month": "2026-12",
+  "tenancy": {
+    "homeRegion": "xx-example-1",
+    "accountType": "always-free",
+    "limitsReadAt": "2026-12-24T00:00:00Z",
+    "limits": { "a1OcpuHours": 1500, "a1MemoryGbHours": 9000, "blockStorageGb": 200 }
+  },
+  "usageToDate": {
+    "readAt": "2026-12-24T01:00:00Z",
+    "coversThrough": "2026-12-23T00:00:00Z",
+    "a1OcpuHours": 0,
+    "a1MemoryGbHours": 0,
+    "costToDate": 0
+  },
+  "instances": [],
+  "proposed": [
+    { "name": "ranew-app", "shape": "VM.Standard.A1.Flex", "ocpus": 2, "memoryGb": 12, "region": "xx-example-1", "alwaysFreeEligible": true, "startAt": "2026-12-24T06:00:00Z" }
+  ],
+  "volumes": [
+    { "name": "ranew-app boot volume", "kind": "boot", "sizeGb": 100, "region": "xx-example-1", "alwaysFreeEligible": true, "vpusPerGb": 10, "createAt": "2026-12-24T06:00:00Z" }
+  ],
+  "volumeBackups": { "existing": 0, "proposed": 0 },
+  "objectStorage": { "standardGb": 0, "infrequentAccessGb": 0, "archiveGb": 0, "apiRequestsPerMonth": 0 },
+  "egress": { "usedGbToDate": 0, "expectedRemainingGb": 20 },
+  "otherResources": [
+    { "name": "VCN, public subnet, internet gateway, security list", "billable": false, "alwaysFreeEligible": true },
+    { "name": "ephemeral public IPv4 address", "billable": false, "alwaysFreeEligible": true }
+  ],
+  "budgetAlert": { "configured": true, "triggered": false }
+}

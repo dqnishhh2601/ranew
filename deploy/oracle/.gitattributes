@@ -1,0 +1,2 @@
+# Shell scripts, unit files and the Caddyfile must reach the server with LF line endings.
+* text eol=lf

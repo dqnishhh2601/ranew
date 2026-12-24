@@ -8,12 +8,12 @@ import path from "node:path";
 const KEY_RE = /^(p|t|m|e)\/[0-9a-f]{2}\/[0-9a-f-]{36}\.jpg$/;
 
 function root(): string {
-  return path.resolve(process.cwd(), process.env.STORAGE_DIR ?? ".data/storage");
+  return path.resolve(/* turbopackIgnore: true */ process.cwd(), process.env.STORAGE_DIR ?? ".data/storage");
 }
 
 function resolveKey(key: string): string {
   if (!KEY_RE.test(key)) throw new Error("Invalid storage key");
-  return path.join(root(), ...key.split("/"));
+  return path.join(/* turbopackIgnore: true */ root(), ...key.split("/"));
 }
 
 export type ObjectKind = "p" | "t" | "m" | "e"; // photo, thumbnail, medium copy, evidence

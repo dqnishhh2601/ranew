@@ -1,0 +1,432 @@
+{
+ "frozen_at": "2026-12-24T14:49:34.478Z",
+ "status": "FROZEN before the final partition was prepared, embedded or scored. Nothing below may change; later variations are exploratory.",
+ "model": {
+  "encoder": "dinov2-small.fp32",
+  "repo": "Xenova/dinov2-small",
+  "dtype": "fp32",
+  "file": "onnx/model.onnx",
+  "file_sha256": "83141175ec78b4ff9a2bb58a4c7c264ba0054d1c2e122e5a8114b79a8d4179ea",
+  "feature": "cls",
+  "pooling": "CLS token of last_hidden_state, L2-normalised",
+  "post_processing": {
+   "post": "centre",
+   "file": "eval/reid/transforms/dinov2-small.fp32.crop.cls.centre.json",
+   "file_sha256": "46aa18d37bfbac61a949522de965afb423a54596dcb137432f42c1def2427a83",
+   "dims_out": 384,
+   "description": "subtract the stored mean, L2-normalise. Fitted on 648 development reference photographs, without labels"
+  },
+  "version_tag": "Xenova/dinov2-small:fp32:cls:centre"
+ },
+ "preprocessing": {
+  "sanitise": "src/server/images.ts sanitiseImage(buffer, { maxEdge: 1280 }) — rotate by EXIF, strip metadata, re-encode JPEG",
+  "view": "crop",
+  "crop": "worker/models.ts: YOLOS-tiny on a copy with longest edge 512, cat boxes with score >= 0.6, non-maximum suppression, most confident box, margin 0.08; whole frame when no cat is found",
+  "encoder_input": "resize shortest edge 256 (bicubic) → centre crop 224 → scale 1/255 → ImageNet mean/std"
+ },
+ "gallery": {
+  "references_per_identity_cap": 5,
+  "admission_order": "manifest 'order': round-robin over the identity's reference capture sessions, fixed by seed before any model was run",
+  "aggregation": "per identity, the best cosine similarity over its admitted references (src/lib/identify.ts rankCandidates)",
+  "similarity": "cosine (dot product of unit vectors)"
+ },
+ "ranking": {
+  "floor": 0.715,
+  "strong": 0.745,
+  "margin": 0.04,
+  "maxCandidates": 3,
+  "rule": "src/lib/identify.ts rankCandidates: suggest at most three identities whose score is at or above the floor; the first is a 'closer match' (accepted) when its score is at or above strong and it leads the second shown suggestion by at least margin"
+ },
+ "detector": {
+  "repo": "Xenova/yolos-tiny",
+  "file": "onnx/model.onnx",
+  "file_sha256": "0dbdd37573fb6b6ed836aa980ab729c81b659deec900799f37b6a09a57762e88"
+ },
+ "quality_gates": {
+  "known_top3_after_abstention_min": 0.8,
+  "unknown_false_suggestion_rate_max": 0.1,
+  "accepted_top1_precision_min": 0.9,
+  "known_coverage_min": 0.6,
+  "definitions": {
+   "known_top3_after_abstention": "known queries whose true cat is among the suggestions shown (score at or above the floor, at most three), divided by ALL known queries; a query shown nothing counts as a miss",
+   "unknown_false_suggestion_rate": "unknown queries (cats with no reference in the gallery) shown at least one suggestion, divided by all unknown queries",
+   "accepted_top1_precision": "among known queries whose first suggestion is in the 'closer match' band (score at or above strong, and clear of the second shown suggestion by at least margin), the share whose first suggestion is the true cat",
+   "known_coverage": "known queries whose first suggestion is in the 'closer match' band, divided by all known queries"
+  }
+ },
+ "selection": {
+  "protocol": {
+   "comparison_cap": 5,
+   "caps": [
+    1,
+    2,
+    3,
+    5,
+    8
+   ],
+   "floor_rule": "smallest floor on the 0.005 grid at which at most 5% of development unknown queries are shown any suggestion (half the 10% gate, as headroom)",
+   "floor_target_unknown_rate": 0.05,
+   "accept_rule": "the (strong, margin) pair with the largest known coverage whose open-set accepted precision is at least 95% on development data (unknown queries that are accepted count as errors); ties go to the stricter pair",
+   "accept_min_open_set_precision": 0.95,
+   "primary_metric": "cross-validated known top-3 after abstention (development partition)",
+   "selection_rule": "highest primary metric among variants whose encoder licence is permissive and which run under onnxruntime-node; a variant within 2 percentage points of the best is preferred when it is the model the app already ships (no migration) or, failing that, when its model file is smaller",
+   "post_processing_rule": "a fixed post-processing of the vector is a freeze candidate only if its thresholds transfer: in the cross-fitted check, a floor chosen while the transform was fitted on the tested gallery must let through an unknown rate within 3 percentage points of the 5% target once the transform has not seen the gallery",
+   "transfer_tolerance": 0.03,
+   "cap_rule": "for the selected variant, the smallest cap in {1,2,3,5,8} whose cross-validated primary metric is within 1 percentage point of the best cap",
+   "cross_validation": "5 folds over identities (known and unknown identities folded separately, seed 20261224); thresholds are chosen on 4 folds and applied to the 5th; the gallery is always the full development gallery"
+  },
+  "development_benchmark_generated_at": "2026-12-24T14:44:20.437Z",
+  "development_denominators": {
+   "gallery_identities": 87,
+   "enrolled_identities": 24,
+   "enrolled_identities_with_2_or_more_queries": 22,
+   "distractor_identities": 63,
+   "unknown_identities": 93,
+   "reference_pool_photographs": 648,
+   "known_queries": 75,
+   "unknown_queries": 93
+  },
+  "candidates_within_2_points": [
+   {
+    "variant": "dinov2-small.fp32 · crop · cls · centre",
+    "cv_known_top3_after_abstention": 0.28,
+    "model_file_bytes": 88459888
+   },
+   {
+    "variant": "dinov2-small.q8 · crop · cls · centre",
+    "cv_known_top3_after_abstention": 0.28,
+    "model_file_bytes": 24451943
+   }
+  ],
+  "excluded_because_thresholds_do_not_transfer": [],
+  "post_processing_transfer_check": [
+   {
+    "base": "dinov2-small.fp32 · crop · cls",
+    "rows": [
+     {
+      "post": "none",
+      "unknown_rate_when_the_first_floor_meets_an_unseen_gallery": 0.0358,
+      "thresholds_transfer": true
+     },
+     {
+      "post": "centre",
+      "unknown_rate_when_the_first_floor_meets_an_unseen_gallery": 0.0573,
+      "thresholds_transfer": true
+     },
+     {
+      "post": "pca64/0.5",
+      "unknown_rate_when_the_first_floor_meets_an_unseen_gallery": 0.0968,
+      "thresholds_transfer": false
+     },
+     {
+      "post": "pca64/1",
+      "unknown_rate_when_the_first_floor_meets_an_unseen_gallery": 0.2079,
+      "thresholds_transfer": false
+     },
+     {
+      "post": "pca128/0.5",
+      "unknown_rate_when_the_first_floor_meets_an_unseen_gallery": 0.1685,
+      "thresholds_transfer": false
+     },
+     {
+      "post": "pca128/1",
+      "unknown_rate_when_the_first_floor_meets_an_unseen_gallery": 0.5125,
+      "thresholds_transfer": false
+     }
+    ]
+   },
+   {
+    "base": "clip-vit-b32.fp32 · crop · embed",
+    "rows": [
+     {
+      "post": "none",
+      "unknown_rate_when_the_first_floor_meets_an_unseen_gallery": 0.0323,
+      "thresholds_transfer": true
+     },
+     {
+      "post": "centre",
+      "unknown_rate_when_the_first_floor_meets_an_unseen_gallery": 0.0573,
+      "thresholds_transfer": true
+     },
+     {
+      "post": "pca64/0.5",
+      "unknown_rate_when_the_first_floor_meets_an_unseen_gallery": 0.1219,
+      "thresholds_transfer": false
+     },
+     {
+      "post": "pca64/1",
+      "unknown_rate_when_the_first_floor_meets_an_unseen_gallery": 0.1864,
+      "thresholds_transfer": false
+     },
+     {
+      "post": "pca128/0.5",
+      "unknown_rate_when_the_first_floor_meets_an_unseen_gallery": 0.1971,
+      "thresholds_transfer": false
+     },
+     {
+      "post": "pca128/1",
+      "unknown_rate_when_the_first_floor_meets_an_unseen_gallery": 0.3907,
+      "thresholds_transfer": false
+     }
+    ]
+   }
+  ],
+  "best_by_primary_metric": {
+   "variant": "dinov2-small.fp32 · crop · cls · centre",
+   "cv_known_top3_after_abstention": 0.28
+  },
+  "selected": "dinov2-small.fp32 · crop · cls · centre",
+  "reason": "dinov2-small.fp32 · crop · cls · centre has the highest primary metric (28.0%) and uses the model file the app already ships: no new weights, and stored vectors can be converted by arithmetic. The exact shipped variant is more than 2 points behind (17.3%). Also within 2 points, not selected: dinov2-small.q8 · crop · cls · centre (28.0%, 23.3 MiB).",
+  "primary": {
+   "variant": "dinov2-small.fp32 · crop · cls · centre",
+   "cap_candidates": [
+    {
+     "cap": 1,
+     "cv_known_top3_after_abstention": 0.1733
+    },
+    {
+     "cap": 2,
+     "cv_known_top3_after_abstention": 0.24
+    },
+    {
+     "cap": 3,
+     "cv_known_top3_after_abstention": 0.2533
+    },
+    {
+     "cap": 5,
+     "cv_known_top3_after_abstention": 0.28
+    },
+    {
+     "cap": 8,
+     "cv_known_top3_after_abstention": 0.2667
+    }
+   ],
+   "cap_selected": 5,
+   "accept_rule_found_on_development": true,
+   "development_in_sample": {
+    "rates": {
+     "raw_top1": 0.76,
+     "raw_top3": 0.92,
+     "known_top3_after_abstention": 0.2667,
+     "known_top1_after_abstention": 0.2667,
+     "unknown_false_suggestion_rate": 0.043,
+     "accepted_top1_precision": 1,
+     "known_coverage": 0.2533,
+     "accepted_precision_open_set": 0.95,
+     "unknown_accepted_rate": 0.0108
+    },
+    "gates": [
+     {
+      "gate": "known top-3 after abstention",
+      "value": 0.2667,
+      "threshold": 0.8,
+      "comparison": ">=",
+      "result": "MISSED"
+     },
+     {
+      "gate": "unknown false-suggestion rate",
+      "value": 0.043,
+      "threshold": 0.1,
+      "comparison": "<=",
+      "result": "PASSED"
+     },
+     {
+      "gate": "accepted top-1 precision",
+      "value": 1,
+      "threshold": 0.9,
+      "comparison": ">=",
+      "result": "PASSED"
+     },
+     {
+      "gate": "known coverage (accepted)",
+      "value": 0.2533,
+      "threshold": 0.6,
+      "comparison": ">=",
+      "result": "MISSED"
+     }
+    ]
+   },
+   "development_cross_validated": {
+    "counts": {
+     "known": 75,
+     "unknown": 93,
+     "raw_top1": 57,
+     "raw_top3": 69,
+     "shown_top1": 21,
+     "shown_top3": 21,
+     "known_nothing_shown": 54,
+     "known_wrong_only": 0,
+     "accepted_known": 16,
+     "accepted_known_correct": 16,
+     "unknown_any_suggestion": 5,
+     "accepted_unknown": 3
+    },
+    "rates": {
+     "raw_top1": 0.76,
+     "raw_top3": 0.92,
+     "known_top3_after_abstention": 0.28,
+     "known_top1_after_abstention": 0.28,
+     "unknown_false_suggestion_rate": 0.0538,
+     "accepted_top1_precision": 1,
+     "known_coverage": 0.2133,
+     "accepted_precision_open_set": 0.8421,
+     "unknown_accepted_rate": 0.0323
+    }
+   }
+  },
+  "secondary": {
+   "variant": "dinov2-small.fp32 · crop · cls",
+   "cap_candidates": [
+    {
+     "cap": 1,
+     "cv_known_top3_after_abstention": 0.16
+    },
+    {
+     "cap": 2,
+     "cv_known_top3_after_abstention": 0.1867
+    },
+    {
+     "cap": 3,
+     "cv_known_top3_after_abstention": 0.2267
+    },
+    {
+     "cap": 5,
+     "cv_known_top3_after_abstention": 0.1733
+    },
+    {
+     "cap": 8,
+     "cv_known_top3_after_abstention": 0.16
+    }
+   ],
+   "cap_selected": 3,
+   "accept_rule_found_on_development": true,
+   "development_in_sample": {
+    "rates": {
+     "raw_top1": 0.6667,
+     "raw_top3": 0.88,
+     "known_top3_after_abstention": 0.2267,
+     "known_top1_after_abstention": 0.2267,
+     "unknown_false_suggestion_rate": 0.043,
+     "accepted_top1_precision": 1,
+     "known_coverage": 0.0667,
+     "accepted_precision_open_set": 1,
+     "unknown_accepted_rate": 0
+    },
+    "gates": [
+     {
+      "gate": "known top-3 after abstention",
+      "value": 0.2267,
+      "threshold": 0.8,
+      "comparison": ">=",
+      "result": "MISSED"
+     },
+     {
+      "gate": "unknown false-suggestion rate",
+      "value": 0.043,
+      "threshold": 0.1,
+      "comparison": "<=",
+      "result": "PASSED"
+     },
+     {
+      "gate": "accepted top-1 precision",
+      "value": 1,
+      "threshold": 0.9,
+      "comparison": ">=",
+      "result": "PASSED"
+     },
+     {
+      "gate": "known coverage (accepted)",
+      "value": 0.0667,
+      "threshold": 0.6,
+      "comparison": ">=",
+      "result": "MISSED"
+     }
+    ]
+   },
+   "development_cross_validated": {
+    "counts": {
+     "known": 75,
+     "unknown": 93,
+     "raw_top1": 50,
+     "raw_top3": 66,
+     "shown_top1": 17,
+     "shown_top3": 17,
+     "known_nothing_shown": 57,
+     "known_wrong_only": 1,
+     "accepted_known": 3,
+     "accepted_known_correct": 2,
+     "unknown_any_suggestion": 4,
+     "accepted_unknown": 2
+    },
+    "rates": {
+     "raw_top1": 0.6667,
+     "raw_top3": 0.88,
+     "known_top3_after_abstention": 0.2267,
+     "known_top1_after_abstention": 0.2267,
+     "unknown_false_suggestion_rate": 0.043,
+     "accepted_top1_precision": 0.6667,
+     "known_coverage": 0.04,
+     "accepted_precision_open_set": 0.4,
+     "unknown_accepted_rate": 0.0215
+    }
+   }
+  },
+  "encoders_compared": [
+   "dinov2-small.fp32",
+   "dinov2-small.q8",
+   "clip-vit-b32.fp32",
+   "clip-vit-b32.q8",
+   "mobilenetv4-conv-small.fp32",
+   "mobilenetv4-conv-small.q8"
+  ],
+  "note": "In-sample development numbers are optimistic because the thresholds were chosen on the same queries. The cross-validated numbers are the honest development estimate. Neither is the reported result: that comes from the final partition, run once."
+ },
+ "secondary": {
+  "label": "the app's current model and feature, unchanged (no migration of stored vectors)",
+  "why": "Frozen at the same moment as the primary configuration so that the app engineer has unbiased final-partition numbers for the path that needs no change to the stored vectors. Its reference cap and thresholds come from the same protocol. It does not decide the gate verdict.",
+  "model": {
+   "encoder": "dinov2-small.fp32",
+   "repo": "Xenova/dinov2-small",
+   "dtype": "fp32",
+   "file": "onnx/model.onnx",
+   "file_sha256": "83141175ec78b4ff9a2bb58a4c7c264ba0054d1c2e122e5a8114b79a8d4179ea",
+   "feature": "cls",
+   "pooling": "CLS token of last_hidden_state, L2-normalised",
+   "post_processing": {
+    "post": "none",
+    "file": null,
+    "file_sha256": null,
+    "dims_out": 0,
+    "description": "none — the L2-normalised feature is used as it is"
+   },
+   "version_tag": "Xenova/dinov2-small:fp32:cls"
+  },
+  "preprocessing": {
+   "sanitise": "src/server/images.ts sanitiseImage(buffer, { maxEdge: 1280 }) — rotate by EXIF, strip metadata, re-encode JPEG",
+   "view": "crop",
+   "crop": "worker/models.ts: YOLOS-tiny on a copy with longest edge 512, cat boxes with score >= 0.6, non-maximum suppression, most confident box, margin 0.08; whole frame when no cat is found",
+   "encoder_input": "resize shortest edge 256 (bicubic) → centre crop 224 → scale 1/255 → ImageNet mean/std"
+  },
+  "gallery": {
+   "references_per_identity_cap": 3,
+   "admission_order": "manifest 'order': round-robin over the identity's reference capture sessions, fixed by seed before any model was run",
+   "aggregation": "per identity, the best cosine similarity over its admitted references (src/lib/identify.ts rankCandidates)",
+   "similarity": "cosine (dot product of unit vectors)"
+  },
+  "ranking": {
+   "floor": 0.815,
+   "strong": 0.85,
+   "margin": 0.05,
+   "maxCandidates": 3,
+   "rule": "src/lib/identify.ts rankCandidates: suggest at most three identities whose score is at or above the floor; the first is a 'closer match' (accepted) when its score is at or above strong and it leads the second shown suggestion by at least margin"
+  }
+ },
+ "final_manifest": {
+  "path": "eval/reid/manifests/manifest.final.json",
+  "sha256": "2752a5e63addec564dac473c260a410843795b34fc92f6c03ddff378846b6ce2"
+ },
+ "dev_manifest": {
+  "path": "eval/reid/manifests/manifest.dev.json",
+  "sha256": "902abf124a52210b9faafb0245bbd6096384146bd86d4ef6384d614ca05089f9"
+ }
+}

@@ -13,6 +13,6 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   const m = viewer.membership;
   const { v } = await searchParams;
   const data = await withUser(await sessionToken(), (tx) =>
-    loadHome(tx, new Date(), statusConfig(m), { neighbourhood: m.neighbourhoodName, isDemo: m.isDemo, isGuest: viewer.isGuest }));
+    loadHome(tx, new Date(), statusConfig(m), { neighbourhood: m.neighbourhoodName, isDemo: m.isDemo, isGuest: viewer.isGuest, viewerId: viewer.userId }));
   return <HomeScreen data={data} variant={v === "a" || v === "b" ? v : KEPT} />;
 }

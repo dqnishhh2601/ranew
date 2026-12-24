@@ -17,7 +17,7 @@ export function ReportStatusChip({ status }: { status: ReportStatus }) {
 export function ReportTypeChip({ type, urgency }: { type: ReportType; urgency: Urgency }) {
   return (
     <>
-      <Chip className="bg-cream-100 text-cocoa-700 ring-1 ring-inset ring-cream-300">{REPORT_TYPE_LABEL[type]}</Chip>
+      <Chip className="bg-cream-100 text-cocoa-700 border border-line">{REPORT_TYPE_LABEL[type]}</Chip>
       {urgency === "urgent" ? <Chip className={cx("bg-alert-100 text-alert-700")}>Urgent</Chip> : null}
     </>
   );

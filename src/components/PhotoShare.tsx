@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { ImagePlus, ShieldCheck, Sparkles } from "lucide-react";
+import { ImagePlus, ShieldCheck } from "lucide-react";
 import { removePhotoAction, sharePhotoAction } from "@/app/actions/photos";
 import { UNSAFE_HELP, unsafeTextReason } from "@/lib/safety";
 import { CatPortrait } from "./CatPortrait";
@@ -121,7 +121,7 @@ export function PhotoShare({ cats, initialCatId }: { cats: { id: string; name: s
         {error ? <Notice tone="error">{error}</Notice> : null}
         <div className="flex gap-2">
           <Button type="submit" className="flex-1" disabled={!file || !catId || busy !== null} data-testid="photo-upload">{busy === "upload" ? "Checking photo…" : "Continue"}</Button>
-          <Link href="/photos" className="inline-flex min-h-12 items-center rounded-2xl px-4 font-semibold text-cocoa-700 ring-1 ring-inset ring-cream-300">Cancel</Link>
+          <Link href="/photos" className="inline-flex min-h-12 items-center rounded-2xl px-4 font-semibold text-cocoa-700 border border-line">Cancel</Link>
         </div>
       </form>
     );
@@ -143,14 +143,14 @@ export function PhotoShare({ cats, initialCatId }: { cats: { id: string; name: s
           <p className="mb-2 text-sm font-semibold text-cocoa-700">Ideas — tap one to use it, then edit freely</p>
           <div className="flex flex-col gap-2">
             {suggestions.map((s) => (
-              <button key={s.text} type="button" onClick={() => { setCaption(s.text); setPicked(s); }} className="min-h-12 rounded-2xl bg-white px-3 py-2 text-left ring-1 ring-inset ring-cream-300 hover:bg-cream-100">
+              <button key={s.text} type="button" onClick={() => { setCaption(s.text); setPicked(s); }} className="min-h-12 rounded-2xl bg-white px-3 py-2 text-left border border-line hover:bg-cream-100">
                 {s.text} <span className="text-sm text-cocoa-500">· {s.source === "ai" ? "suggested by the model on Ranew's server" : "standard wording"}</span>
               </button>
             ))}
           </div>
         </div>
       ) : (
-        <Button type="button" tone="secondary" onClick={() => void suggest()} disabled={suggesting}><Sparkles className="size-5" aria-hidden="true" />{suggesting ? "Thinking… (up to 15 seconds)" : "Suggest a caption"}</Button>
+        <Button type="button" tone="secondary" onClick={() => void suggest()} disabled={suggesting}>{suggesting ? "One moment…" : "Caption ideas"}</Button>
       )}
 
       <fieldset>
@@ -166,7 +166,7 @@ export function PhotoShare({ cats, initialCatId }: { cats: { id: string; name: s
         <p className="mt-1.5 text-sm text-cocoa-700">Either way it is visible only to members of your neighbourhood.</p>
       </fieldset>
 
-      <label className="flex min-h-12 cursor-pointer items-start gap-3 rounded-2xl bg-cream-100 p-3 ring-1 ring-inset ring-cream-300">
+      <label className="flex min-h-12 cursor-pointer items-start gap-3 rounded-2xl bg-cream-100 p-3 border border-line">
         <input type="checkbox" checked={reviewed} onChange={(e) => setReviewed(e.target.checked)} className="mt-0.5 size-6 shrink-0 accent-[var(--color-ember-600)]" data-testid="photo-reviewed" />
         <span><span className="flex items-center gap-1.5 font-semibold"><ShieldCheck className="size-5 text-sage-700" aria-hidden="true" />I&apos;ve checked this photo</span>
           <span className="block text-cocoa-700">No people or faces, no door numbers, car plates, street signs or anything that pinpoints where {draft.catName} lives.</span></span>

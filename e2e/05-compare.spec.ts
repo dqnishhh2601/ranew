@@ -36,8 +36,9 @@ interface Task {
 }
 
 const pickCat = async (page: Page, c: ReturnType<typeof counting>, cat: string) => {
-  await c.tap(nav(page, "/add"));
+  await c.tap(nav(page, "/cats"));
   await c.tap(page.locator('main a[href="/cats?pick=log"]'));
+  await expect(page.getByRole("heading", { level: 1, name: "Who did you care for?" })).toBeVisible(); // the picker has rendered; the grid now leads to the log form
   await c.tap(page.getByTestId("cat-grid").getByRole("link", { name: new RegExp(cat) }).first());
   await expect(page).toHaveURL(/\/cats\/[0-9a-f-]{36}\/log/);
 };
@@ -98,7 +99,7 @@ test("the same four tasks by buttons and by smart entry: taps and typed characte
     // ── smart entry, typed ──
     const s = counting(page);
     await s.home();
-    await s.tap(nav(page, "/add"));
+    await s.tap(nav(page, "/cats"));
     await s.tap(page.locator('main a[href="/log"]'));
     await s.type(page.locator("#smart-text"), task.words);
     const asked = Date.now();

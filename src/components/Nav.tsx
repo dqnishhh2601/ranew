@@ -23,13 +23,14 @@ export function Nav({ neighbourhood }: { neighbourhood: string }) {
           {ITEMS.map(({ href, label, icon: Icon, match }) => {
             const active = match(path);
             return (
-              <li key={href} className="flex-1">
+              <li key={href} className="min-w-0 flex-1 basis-0">
                 <Link href={href} aria-current={active ? "page" : undefined}
                   className={cx("flex h-full w-full flex-col items-center justify-center gap-0.5 text-[0.8125rem] leading-none", active ? "font-bold text-ink" : "font-medium text-muted")}>
-                  <span className={cx("flex h-8 w-14 items-center justify-center rounded-full", active && "bg-apricot")}>
+                  <span className={cx("flex h-8 w-14 max-w-full items-center justify-center rounded-full", active && "bg-apricot")}>
                     <Icon className="size-[1.375rem]" strokeWidth={active ? 2.4 : 2} aria-hidden="true" />
                   </span>
-                  {label}
+                  {/* with very large text the label shortens; all five destinations stay on screen */}
+                  <span className="max-w-full truncate px-0.5">{label}</span>
                 </Link>
               </li>
             );

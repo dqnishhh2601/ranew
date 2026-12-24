@@ -10,6 +10,15 @@ export function aiEnabled(): boolean {
   return (process.env.AI_PROVIDER ?? "local") !== "off" && !!process.env.WORKER_URL;
 }
 
+/**
+ * Generative writing help (bio drafts, caption ideas, calmer report wording). Off unless AI_WRITING=1: on a small
+ * free server the language model is the slowest and hungriest part, and every one of these has a plain version
+ * that works without it. Photo matching and voice-to-text do not depend on this switch.
+ */
+export function writingHelpEnabled(): boolean {
+  return aiEnabled() && process.env.AI_WRITING === "1";
+}
+
 interface CallOptions<T> {
   path: "/analyse" | "/transcribe" | "/generate";
   body: Buffer | string;
@@ -89,6 +98,7 @@ const generationSchema = z.object({ model: z.string().max(80), text: z.string().
 export interface ChatMessage { role: "system" | "user" | "assistant"; content: string }
 
 export async function generateText(messages: ChatMessage[], opts: { maxTokens: number; timeoutMs: number }): Promise<AiResult<{ text: string }>> {
+  if (!writingHelpEnabled()) return { ok: false, reason: "disabled", ms: 0 };
   const r = await callWorker({
     path: "/generate", contentType: "application/json", schema: generationSchema, timeoutMs: opts.timeoutMs + 1500, model: (d) => d.model,
     body: JSON.stringify({ messages, maxTokens: opts.maxTokens, deadlineMs: opts.timeoutMs }),

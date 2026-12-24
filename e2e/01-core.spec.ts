@@ -1,8 +1,8 @@
-// Gate 1 in a real browser: sign-in, Today, three-tap feed, a second session updating within five seconds,
-// follow-ups, search and filters, exact-location permissions, and sign-out.
+// Core flows in a real browser: sign-in, the map-first Home, saving care in two taps from a cat's sheet, a second
+// session updating within five seconds, follow-ups, search and filters, exact-location permissions, and sign-out.
 import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { expect, test, openCat, session, signIn } from "./helpers";
+import { expect, homeReady, test, openCat, session, signIn } from "./helpers";
 
 
 test("signed-out visitors are sent to sign-in and see no neighbourhood data", async ({ page, request }) => {
@@ -31,16 +31,16 @@ test("a new neighbour signs up, joins with an invite code, and can reset a forgo
   await page.locator("#code").fill("NOT-A-REAL-CODE");
   await page.getByRole("button", { name: "Join neighbourhood" }).click();
   await expect(page.getByRole("alert").filter({ hasText: "That invite code is not valid" })).toBeVisible();
-  await page.locator("#code").fill("WILLOW-DEMO");
+  await page.locator("#code").fill("YISHUN-DEMO");
   await page.getByRole("button", { name: "Join neighbourhood" }).click();
-  await expect(page.getByTestId("summary-headline")).toBeVisible();
-  await expect(page.locator("main").getByText("Willow Court (demo)").first()).toBeVisible();
+  await expect(page.getByTestId("needs-help-line")).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Yishun");
 
   // a new member is not verified: exact spots stay locked
   await openCat(page, "Mochi");
   await expect(page.getByTestId("location-locked")).toBeVisible();
   await page.goto("/me");
-  await page.getByRole("button", { name: "Sign out" }).click();
+  await page.getByRole("button", { name: "Log out" }).click();
   await expect(page).toHaveURL(/signed_out=1/);
 
   // forgotten password: the answer is the same whether or not the account exists
@@ -57,12 +57,12 @@ test("a new neighbour signs up, joins with an invite code, and can reset a forgo
 
   await page.locator("#email").fill(email);
   await page.locator("#password").fill(first); // the old password no longer works
-  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  await page.getByRole("button", { name: "Log in", exact: true }).click();
   await expect(page.locator('main [role="alert"]').first()).toBeVisible();
   await page.locator("#email").fill(email);
   await page.locator("#password").fill(second);
-  await page.getByRole("button", { name: "Sign in", exact: true }).click();
-  await expect(page.getByTestId("summary-headline")).toBeVisible();
+  await page.getByRole("button", { name: "Log in", exact: true }).click();
+  await expect(page.getByTestId("needs-help-line")).toBeVisible();
 
   // the reset link works once
   await page.goto(`/reset?token=${token}`);
@@ -71,38 +71,38 @@ test("a new neighbour signs up, joins with an invite code, and can reset a forgo
   await expect(page.locator('main [role="alert"]').first()).toBeVisible();
 });
 
-test("Today shows the seeded picture: who needs attention and why", async ({ page }) => {
+test("Home shows the seeded picture: who needs a check and why", async ({ page }) => {
   await signIn(page, "Aisha");
-  await expect(page.getByRole("heading", { level: 1, name: "Today" })).toBeVisible();
-  await expect(page.getByTestId("summary-headline")).toHaveText("3 of 6 cats could use a neighbour's attention.");
-  const reasons = page.getByTestId("summary-reasons");
-  await expect(reasons).toContainText("1 with an open follow-up");
-  await expect(reasons).toContainText("1 not seen lately");
-  await expect(reasons).toContainText("1 with no feeding logged today");
-  await expect(page.getByText("Not seen for 4 days").first()).toBeVisible();
+  await homeReady(page);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Yishun");
+  await expect(page.getByTestId("needs-help-line")).toHaveText("3 cats need a check");
+  await page.getByRole("button", { name: "List", exact: true }).click();
+  const list = page.getByTestId("home-list");
+  await expect(list.getByTestId("row-Kopi")).toContainText("Check requested");
+  await expect(list.getByTestId("row-Oreo")).toContainText("Last seen 4 days ago");
+  await expect(list.getByTestId("row-Mochi")).toContainText("No feed logged today");
+  for (const name of ["Ginger", "Pepper", "Kaya"]) await expect(list.getByTestId(`row-${name}`)).not.toContainText(/Needs a check/);
 });
 
-test("Ben logs a feed in three taps and Aisha's open screen updates within five seconds", async ({ browser }) => {
+test("Ben logs a feed in two taps from the selected cat and Aisha's open screen updates within five seconds", async ({ browser }) => {
   const aisha = await session(browser, "Aisha");
   const ben = await session(browser, "Ben");
-  await expect(aisha.page.getByTestId("summary-headline")).toContainText("3 of 6");
+  await expect(aisha.page.getByTestId("needs-help-line")).toHaveText("3 cats need a check");
 
-  // tap 1: the suggested action on the Today card (Fed is pre-selected)
-  await ben.page.getByRole("link", { name: "Log a feeding" }).click();
-  await expect(ben.page.getByRole("button", { name: "Fed", exact: true })).toHaveAttribute("aria-pressed", "true");
-  // "Yes, I saw Mochi" is pre-selected for a manual log and is spelled out in the review line before saving
-  await expect(ben.page.getByRole("button", { name: "Yes, I saw Mochi" })).toHaveAttribute("aria-pressed", "true");
-  // tap 2: how much
-  await ben.page.getByRole("button", { name: "½ can" }).click();
-  await expect(ben.page.getByTestId("log-review")).toContainText("saw Mochi");
-  // tap 3
-  await ben.page.getByTestId("save-log").click();
-  await expect(ben.page).toHaveURL(/\/cats\/[0-9a-f-]{36}\?saved=/);
-  await expect(ben.page.getByText(/care logs? recorded/i)).toBeVisible();
+  await ben.page.getByTestId("strip-Mochi").click(); // choose the cat
+  const sheet = ben.page.getByTestId("cat-sheet");
+  await expect(sheet.getByTestId("cat-reason")).toContainText("No feed logged today");
+  await sheet.getByRole("button", { name: "Feed", exact: true }).click(); // tap 1
+  // nothing is assumed about seeing the cat: the box starts empty and says what leaving it empty means
+  await expect(ben.page.getByRole("checkbox", { name: "I saw Mochi while I was there" })).not.toBeChecked();
+  await ben.page.getByRole("button", { name: "Confirm fed" }).click(); // tap 2
+  await expect(ben.page.getByTestId("saved-bar")).toContainText("Saved: Mochi fed, just now");
+  await expect(ben.page.getByTestId("cat-last-fed")).toContainText("Last fed today");
 
   // Aisha did not touch her screen
-  await expect(aisha.page.getByTestId("summary-headline")).toContainText("2 of 6", { timeout: 5000 });
-  await expect(aisha.page.getByText("Ben fed Mochi")).toBeVisible();
+  await expect(aisha.page.getByTestId("needs-help-line")).toHaveText("2 cats need a check", { timeout: 5000 });
+  await aisha.page.getByRole("button", { name: "List", exact: true }).click();
+  await expect(aisha.page.getByTestId("home-list").getByText(/Mochi · Fed \(cat not seen\) · Ben/)).toBeVisible();
   await aisha.context.close();
   await ben.context.close();
 });
@@ -136,9 +136,18 @@ test("a double tap on Save records one log, not two", async ({ page }) => {
 test("a follow-up is claimed once and everyone sees who has it", async ({ browser }) => {
   const aisha = await session(browser, "Aisha");
   const ben = await session(browser, "Ben");
+  // Aisha has Kopi open on the map; nobody has taken the follow-up yet
+  await aisha.page.getByTestId("strip-Kopi").click();
+  await expect(aisha.page.getByTestId("cat-follow-up")).toContainText("Nobody has said they'll check yet");
+  // Ben goes from the same sheet to the follow-up and takes it
+  await ben.page.getByTestId("strip-Kopi").click();
+  await ben.page.getByTestId("cat-follow-up").getByRole("link", { name: "Open the follow-up" }).click();
   await ben.page.getByRole("button", { name: "I'll check" }).click();
   await expect(ben.page.getByText("You said you'll check")).toBeVisible();
-  await expect(aisha.page.getByText("Ben said they'll check")).toBeVisible({ timeout: 5000 });
+  // Aisha's open sheet says so without a reload, and on the profile the button is gone for her
+  await expect(aisha.page.getByTestId("cat-follow-up")).toContainText("Ben said they'll check", { timeout: 5000 });
+  await aisha.page.getByTestId("cat-follow-up").getByRole("link", { name: "Open the follow-up" }).click();
+  await expect(aisha.page.getByText("Ben said they'll check")).toBeVisible();
   await expect(aisha.page.getByRole("button", { name: "I'll check" })).toHaveCount(0);
   await aisha.context.close();
   await ben.context.close();
@@ -149,7 +158,7 @@ test("search and filters narrow the cat grid", async ({ page }) => {
   await page.goto("/cats");
   const grid = page.getByTestId("cat-grid");
   await expect(grid.getByRole("link")).toHaveCount(6);
-  await page.getByPlaceholder("Name, nickname, coat or markings").fill("tux");
+  await page.getByPlaceholder("Name, nickname, coat or markings").fill("long-haired");
   await expect(grid.getByRole("link")).toHaveCount(1);
   await expect(grid).toContainText("Oreo");
   await page.getByPlaceholder("Name, nickname, coat or markings").fill("zzzz");
@@ -216,7 +225,7 @@ test("signing out clears access, including the back button and cached images @we
   await page.goto("/cats");
   const img = await page.locator('img[src*="/api/media/"]').first().getAttribute("src");
   await page.goto("/me");
-  await page.getByRole("button", { name: "Sign out" }).click();
+  await page.getByRole("button", { name: "Log out" }).click();
   await expect(page).toHaveURL(/\/sign-in/);
   await page.goBack();
   await expect(page).toHaveURL(/\/sign-in/);
@@ -228,7 +237,7 @@ test("signing out clears access, including the back button and cached images @we
 
 test("core loop on WebKit: sign in, open a cat, log a sighting @webkit", async ({ page }) => {
   await signIn(page, "Chitra");
-  await expect(page.getByTestId("summary-headline")).toBeVisible();
+  await expect(page.getByTestId("needs-help-line")).toBeVisible();
   const id = await openCat(page, "Ginger");
   await page.getByTestId("log-care").click();
   await page.getByRole("button", { name: "Seen", exact: true }).click();

@@ -1,0 +1,37 @@
+ ✓ stages > browse until something real happens; a sighting alone is the first hello 5ms
+ ✓ stages > one or two confirmed days are a helping hand; three complete the card 1ms
+ ✓ stages > someone who never sees the cat can still complete the card, and it says Introduced, never Met 1ms
+ ✓ stages > names the chapters exactly 2ms
+ ✓ stages > keeps hidden and merged profiles quiet 1ms
+ ✓ one effective contribution per local day > counts distinct Singapore dates, however many approvals fall on one 5ms
+ ✓ one effective contribution per local day > midnight in Singapore is the boundary, not midnight UTC 1ms
+ ✓ one effective contribution per local day > uses the neighbourhood's zone, including one with daylight saving 2ms
+ ✓ no backdating > accepts any time between picking the request up and now 2ms
+ ✓ no backdating > refuses a time before the request was picked up, and a time in the future 1ms
+ ✓ the weekly list > starts at Monday 00:00 in Singapore 2ms
+ ✓ the weekly list > crosses a month and a year without slipping 1ms
+ ✓ the weekly list > uses local Monday in a zone with daylight saving 1ms
+ ✓ the weekly list > an empty list is a calm sentence: no bar, no division, no postcard 3ms
+ ✓ the weekly list > says how many are done and checked, in words 1ms
+ ✓ the weekly list > mentions requests posted since Monday separately, and stays silent when there are none 0ms
+ ✓ wording > gives the human reason a card changed 1ms
+ ✓ wording > explains a second approval on the same day without calling it lost 5ms
+ ✓ wording > has a plain line for waiting, sent back, withdrawn and corrected records 1ms
+ ✓ wording > never says anything about how the animal feels, and never scolds or hurries the person 15ms
+ ✓ wording > only in-person checks need someone nearby 1ms
+ ✓ wording > a completed card tells the approved bio, or only what is recorded 3ms
+ ✓ wording > writes calendar dates without shifting them 1ms
+ ✓ what a viewer may do with a request > the person who asked can never pick it up 8ms
+ ✓ what a viewer may do with a request > a request asked of one neighbour is theirs alone 1ms
+ ✓ what a viewer may do with a request > only the holder can answer; the holder or a moderator can hand it back 1ms
+ ✓ what a viewer may do with a request > finished requests can be reopened by a moderator only, and never for a merged profile 1ms
+ ✓ the screens themselves > finds the screens 1ms
+ ✓ the screens themselves > uses no game vocabulary, no pressure and no emoji 74ms
+ ✓ the screens themselves > never uses the needs-help red, and nothing is set smaller than 14px 36ms
+ ✓ the screens themselves > the stamp toast says exactly what was agreed, politely, and can always be dismissed 2ms
+ ✓ the screens themselves > the reveal is 250 to 450 ms and switches off for reduced motion 2ms
+ ✓ the screens themselves > the guest sample is labelled and keeps everything in the browser 8ms
+ ✓ the screens themselves > the game never appears in the report or concern screens 7ms
+ ✓ the screens themselves > no screen takes a stage, a count or a reviewer from the browser 2ms
+ Test Files  1 passed (1)
+      Tests  35 passed (35)

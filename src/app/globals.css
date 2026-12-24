@@ -10,6 +10,10 @@
   @media (min-width: 64rem) { @slot; }
   @media (orientation: landscape) and (max-height: 540px) and (min-width: 560px) { @slot; }
 }
+/* A phone on its side: very little height, so the strip stays one row and steps aside while a sheet is open. */
+@custom-variant squat {
+  @media (orientation: landscape) and (max-height: 540px) { @slot; }
+}
 /* Short portrait screens: drop secondary chrome while a sheet is open. */
 @custom-variant short {
   @media (max-height: 660px) and (orientation: portrait) { @slot; }
@@ -79,6 +83,17 @@ body {
   background: var(--color-paper);
   min-height: 100dvh;
 }
+
+/* A name or word longer than the line (a 40-character cat name on a 320px phone, text at 200%) breaks instead of
+   pushing the page sideways. Normal break points are still used first. */
+body { overflow-wrap: anywhere; }
+/* …but a short control label ("Sighting", "Save") should not break mid-word just because its box is snug:
+   inside buttons a word breaks only when it truly cannot fit on a line of its own. */
+button, [role="button"] { overflow-wrap: break-word; }
+/* Form controls and the cells that hold them may shrink below their natural width instead of widening the page
+   (a date-and-time field at twice the text size is wider than a phone). */
+input, select, textarea { min-width: 0; max-width: 100%; }
+fieldset { min-width: 0; }
 
 h1, h2, h3, .font-display {
   font-family: var(--font-display);

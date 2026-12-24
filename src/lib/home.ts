@@ -1,3 +1,4 @@
+import type { Together } from "./fieldbook";
 // What the Home screen receives. Deliberately small and safe: broad zone ids and names, times, one reason.
 // No coordinates of any cat, no exact spots, nothing from confidential reports.
 export interface HomeCat {
@@ -22,6 +23,8 @@ export interface HomeCat {
   /** Fed within the last three hours by anyone: shown before a second feed is logged. */
   fedRecent: boolean;
   followUpNote: string | null;
+  /** who has said they will look into the open follow-up, in words ("Ben said they'll check"); null when nobody has */
+  followUpClaim?: string | null;
 }
 
 export interface HomeZone {
@@ -52,4 +55,6 @@ export interface HomeData {
   activity: HomeActivity[];
   /** datetime-local value for "now" in the neighbourhood's zone. */
   nowLocal: string;
+  /** Fieldbook's shared weekly list; null for guests, when the game is off, or when the member has hidden it. */
+  together?: Together | null;
 }

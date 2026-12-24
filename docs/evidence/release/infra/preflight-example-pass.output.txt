@@ -1,0 +1,20 @@
+$ npx tsx scripts/oci-preflight.ts docs/evidence/release/infra/preflight-example-pass.input.json --now 2026-12-24T03:00:00Z
+Oracle Always Free preflight — 2026-12 (31 days, 744 hours, UTC)
+Evaluated at 2026-12-24T03:00:00.000Z
+
+Allocations (Ampere A1)
+  proposed ranew-app: 2 OCPU / 12 GB · 186 h this month, 186 h still to run · 372 OCPU-h, 2232 GB-h
+
+A1 OCPU-hours: projected 372 of 1500 (headroom 1128)
+  reported to date 0 · listed instances explain 0 · still to accrue 372 · whole month by allocation history 372
+A1 memory GB-hours: projected 2232 of 9000 (headroom 6768)
+  reported to date 0 · listed instances explain 0 · still to accrue 2232 · whole month by allocation history 2232
+Next month (2027-01, 744 h) if nothing changes: 1488 OCPU-h, 8928 GB-h
+Peak simultaneous A1 allocation from now: 2 OCPU / 12 GB
+Boot + block storage peak: 100 of 200 GB · volume backups 0 of 5 · object storage 0 of 20 GB · outbound data 20 of 10000 GB
+
+Blockers: 0
+Warnings: 0
+
+DECISION: PROCEED — inside every allowance on the figures given. This is arithmetic on what was typed in, not a guarantee from Oracle.
+exit status: 0

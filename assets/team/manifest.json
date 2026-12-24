@@ -32,7 +32,13 @@
         "width": 1506,
         "height": 847
       },
-      "review": "No people, text, tags or unit numbers visible. Corridor wall and floor only."
+      "review": "No people, text, tags or unit numbers visible. Corridor wall and floor only.",
+      "heroTall": {
+        "left": 0,
+        "top": 230,
+        "width": 1506,
+        "height": 1600
+      }
     },
     {
       "id": "oreo",

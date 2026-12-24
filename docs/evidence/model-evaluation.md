@@ -26,6 +26,12 @@ No request leaves the server Ranew runs on. No model can write to the database.
 
 ## 1. Identify (photo matching)
 
+> **Superseded for the Yishun release.** The figures in this section were measured on the demo's six fictional
+> cats with the earlier floor of 0.62. A proper test on cats the model had never seen found that floor offered a
+> match for 86 of 93 unknown cats. The app now ships different thresholds and calls photo matching experimental.
+> Current results: [`reid/report.md`](reid/report.md) and
+> [`release/ai-and-moderation.md`](release/ai-and-moderation.md). What follows is kept as a record only.
+
 `npm run eval:identify` → [`identify-eval.json`](identify-eval.json)
 
 **Set.** 79 photos: 6 "known" cats with 41 photos between them (22 seeded as references, **19 held out** and

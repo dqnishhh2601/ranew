@@ -57,7 +57,7 @@ export function LiveRefresh({ initialRevision, initialDay }: { initialRevision: 
 
   if (state === "live") return null;
   return (
-    <div role="status" className="fixed inset-x-3 top-3 z-40 mx-auto flex max-w-md items-center gap-2 rounded-2xl bg-dusk-700 px-4 py-3 text-sm font-semibold text-white shadow-card">
+    <div role="status" className="fixed inset-x-3 top-3 z-40 mx-auto flex max-w-md items-center gap-2 rounded-2xl bg-dusk-700 px-4 py-3 text-sm font-semibold text-white">
       <WifiOff className="size-4 shrink-0" aria-hidden="true" />
       {state === "offline" ? (
         <span>You&apos;re offline. This screen may be out of date — it will refresh when you reconnect.</span>

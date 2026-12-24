@@ -11,10 +11,10 @@ const shots = "docs/evidence/screenshots";
 async function pages(page: Page): Promise<[string, string][]> {
   const cat = await openCat(page, "Kopi");
   return [
-    ["today", "/"], ["cats", "/cats"], ["cat-profile", `/cats/${cat}`], ["log-care", `/cats/${cat}/log?action=fed`], ["smart-log", "/log"],
+    ["home", "/"], ["home-selected", `/?cat=${cat}`], ["home-list", "/?view=list"], ["cats", "/cats"], ["cat-profile", `/cats/${cat}`], ["log-care", `/cats/${cat}/log?action=fed`], ["smart-log", "/log"],
     ["identify", "/identify"], ["add", "/add"], ["photos", "/photos"], ["share-photo", "/photos/new"], ["report", "/report"],
     ["me", "/me"], ["my-reports", "/me/reports"], ["verification", "/me/verification"], ["moderation", "/moderation"], ["merge", "/moderation/merge"],
-    ["bio", `/cats/${cat}/bio`], ["new-cat", "/cats/new"],
+    ["bio", `/cats/${cat}/bio`], ["new-cat", "/cats/new"], ["cat-edit", `/cats/${cat}/edit`], ["fieldbook", "/me/fieldbook"], ["tasks", "/tasks"],
   ];
 }
 
@@ -38,16 +38,32 @@ test("no WCAG A/AA violations found by axe on any main screen", async ({ page })
     const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
     for (const v of r.violations) failures.push(`${label}: ${v.id} (${v.impact}) ×${v.nodes.length} — ${v.nodes[0].target.join(" ")} — ${v.nodes[0].failureSummary?.split("\n")[1]?.trim() ?? ""}`);
   };
-  await scan("sign-in");
+  let scanned = 0;
+  await scan("entry");
+  await page.goto("/sign-in?login=1");
+  await scan("log-in");
   await page.goto("/sign-up");
   await scan("sign-up");
+  scanned += 3;
+  // the guest's screens: Home, the explanation page and the prepared Identify examples
+  await page.goto("/sign-in");
+  await page.getByRole("button", { name: /Continue as guest/ }).click();
+  await page.waitForURL((u) => u.pathname === "/");
+  for (const [label, url] of [["guest-home", "/"], ["guest-explainer", "/guest?for=report"], ["guest-identify", "/identify"], ["guest-me", "/me"]] as const) {
+    await page.goto(url);
+    await settle(page);
+    await scan(label);
+    scanned++;
+  }
+  await page.context().clearCookies();
   await signIn(page, "Mei");
   for (const [label, url] of await pages(page)) {
     await page.goto(url);
     await settle(page);
     await scan(label);
+    scanned++;
   }
-  test.info().annotations.push({ type: "axe-pages-scanned", description: "19" });
+  test.info().annotations.push({ type: "axe-pages-scanned", description: String(scanned) });
   expect(failures, failures.join("\n")).toEqual([]);
 });
 
@@ -102,9 +118,14 @@ for (const [w, h] of WIDTHS) {
       if (m.scroll > m.vw + 1) problems.push(`${label}: page scrolls sideways (${m.scroll} > ${m.vw})`);
       if (m.wide.length) problems.push(`${label}: outside the viewport: ${m.wide.join(", ")}`);
       // the ten main screens at every width; every other screen once, at the common phone width
-      if (w === 390 || ["today", "cats", "cat-profile", "log-care", "smart-log", "identify", "photos", "report", "moderation", "me"].includes(label)) {
+      if (w === 390 || ["home", "home-selected", "home-list", "cats", "cat-profile", "log-care", "smart-log", "identify", "photos", "report", "moderation", "me"].includes(label)) {
         // what a person sees on arrival (a full-page capture would paint the fixed bottom bar across the middle)
         await page.evaluate(() => window.scrollTo(0, 0));
+        // a picture taken before the photos on screen have arrived shows blank frames, which says nothing about the page
+        await page.evaluate(async () => {
+          const pending = [...document.images].filter((i) => i.getBoundingClientRect().top < window.innerHeight && !i.complete);
+          await Promise.all(pending.map((i) => new Promise((done) => { i.addEventListener("load", done, { once: true }); i.addEventListener("error", done, { once: true }); setTimeout(done, 10_000); })));
+        });
         await page.screenshot({ path: `${shots}/${w}/${label}.png` });
       }
     }

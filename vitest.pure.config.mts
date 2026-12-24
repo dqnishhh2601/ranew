@@ -6,5 +6,6 @@ import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   resolve: { alias: { "@": path.resolve(import.meta.dirname, "src") } },
-  test: { include: ["tests/unit/**/*.test.ts"], testTimeout: 30_000 },
+  // tests/setup.ts only reads the local env files and points at the test database name; it opens no connection
+  test: { include: ["tests/unit/**/*.test.ts"], setupFiles: ["tests/setup.ts"], testTimeout: 30_000 },
 });

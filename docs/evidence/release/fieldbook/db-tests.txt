@@ -1,0 +1,46 @@
+ ✓ first hello: the stamp for a first saved direct sighting > a first sighting stamps the card once; a repeat sighting adds nothing 447ms
+ ✓ first hello: the stamp for a first saved direct sighting > identifying by hand, by search or by a typed sentence is the same: any saved Seen log counts once 60ms
+ ✓ first hello: the stamp for a first saved direct sighting > food left without seeing the cat earns nothing, however often 48ms
+ ✓ first hello: the stamp for a first saved direct sighting > repeated feeds, water, grooming and vet logs never move a card past the first hello 70ms
+ ✓ first hello: the stamp for a first saved direct sighting > a retry with the same request id, and two tabs saving at once, end with exactly one stamp 335ms
+ ✓ first hello: the stamp for a first saved direct sighting > seeded history never counts as a sighting 62ms
+ ✓ first hello: the stamp for a first saved direct sighting > voiding the sighting takes the stamp away; restoring it, or another real sighting, brings it back 154ms
+ ✓ first hello: the stamp for a first saved direct sighting > a member can take their own stamp off, and only a sighting saved afterwards earns it again 99ms
+ ✓ first hello: the stamp for a first saved direct sighting > a moderator can invalidate a made-up stamp with a reason; it stays gone until a moderator restores it 69ms
+ ✓ first hello: the stamp for a first saved direct sighting > limits how many first sightings one person can collect in a day, without ever blocking the care log 87ms
+ ✓ first hello: identification is only a suggestion > an identification that was rejected, or confirmed but never saved, earns nothing: only the saved sighting does 47ms
+ ✓ first hello: the moment after the save > the page a save lands on can ask whether that save was the first hello, and only that save says yes 87ms
+ ✓ first hello: the moment after the save > stays quiet when the same save raised a concern, when the member hid Fieldbook, and for a cat kept off the map 79ms
+ ✓ guests and other neighbourhoods > a guest's practice log earns nothing and guests cannot use any Fieldbook function 11692ms
+ ✓ guests and other neighbourhoods > nobody outside the neighbourhood can see or touch anything, and signed-out callers get nothing 84ms
+ ✓ guests and other neighbourhoods > the runtime role cannot write any Fieldbook table directly, so a stage, a reviewer or a stamp cannot be forged 57ms
+ ✓ helper requests: ask, pick up, answer, independent review > only a moderator can ask, must confirm it is an everyday need, and unsafe text is refused 40ms
+ ✓ helper requests: ask, pick up, answer, independent review > the full path: claim earns nothing, a submitted answer earns nothing, an independent approval earns one step 101ms
+ ✓ helper requests: ask, pick up, answer, independent review > a rejection needs a reason, earns nothing, and hands the request back to be fixed 91ms
+ ✓ helper requests: ask, pick up, answer, independent review > nobody can approve their own answer: not through the app, and not even by a direct write as the table owner 265ms
+ ✓ helper requests: ask, pick up, answer, independent review > two moderators approving at the same moment produce one decision and one contribution 166ms
+ ✓ helper requests: ask, pick up, answer, independent review > holds one request per cat and three in all, and rate-limits claims 260ms
+ ✓ helper requests: ask, pick up, answer, independent review > a request asked of one neighbour can only be picked up by that neighbour 29ms
+ ✓ stages: one step per local day, three days for a completed card > someone who never sees the cat can reach the completed card, marked Introduced; a later sighting adds Met 130ms
+ ✓ stages: one step per local day, three days for a completed card > several approvals for the same member, cat and local day count once; another cat or another member is separate 135ms
+ ✓ stages: one step per local day, three days for a completed card > midnight in Singapore is the boundary: 23:59 and 00:01 are two days, 00:01 and 00:02 are one 82ms
+ ✓ stages: one step per local day, three days for a completed card > refuses a date from before the request was picked up, or in the future 45ms
+ ✓ stages: one step per local day, three days for a completed card > reopening a request, or withdrawing an approval, steps the card back down straight away 486ms
+ ✓ stages: one step per local day, three days for a completed card > closing a request with an answer waiting marks the answer withdrawn and earns nothing 37ms
+ ✓ merged, hidden and removed things > a member who met both profiles ends with one card after a merge: one stamp, and help from both counted without doubling 226ms
+ ✓ merged, hidden and removed things > a cat kept off the map earns no stamp and no celebration, and cannot be the subject of an in-person check 52ms
+ ✓ merged, hidden and removed things > a concern raised in the same save is never met with a celebration 32ms
+ ✓ merged, hidden and removed things > a portrait that is removed disappears from the card on the next read 99ms
+ ✓ Yishun together: a weekly list frozen on Monday > with nothing on the list it says so: no bar, no division, no postcard, however much is done later 8848ms
+ ✓ Yishun together: a weekly list frozen on Monday > freezes the requests open at Monday 00:00, counts each reviewed one once, and opens one postcard for everyone 9118ms
+ ✓ Yishun together: a weekly list frozen on Monday > rolls over on the next Monday: what is still open carries forward, what is done does not 8804ms
+ ✓ the switch and the opt-out > off for the neighbourhood: no cards, prompts or counts appear, care logging is untouched, and switching back on restores everything 26814ms
+ ✓ the switch and the opt-out > hidden by one member: nothing renders for them, nothing changes for anyone else, and care is the same 128ms
+ ✓ the switch and the opt-out > a neighbourhood that never switched it on sees nothing, and its care logs save as always 15151ms
+ ✓ privacy > no Fieldbook table has a column for a place, a coordinate or a report, and no payload carries one 422ms
+ ✓ the fictional demo > seeds Aisha two confirmed days with Kaya, a real weekly list, and no stamp for anyone; one more confirmed day completes the card 80987ms
+ ✓ the fictional demo > the seeded weekly list obeys the Monday freeze whatever moment the demo is seeded at 88989ms
+FIELDBOOK_COST {"saves_each":23,"care_save_ms_trigger_disabled":12.2,"care_save_ms_first_sighting":12,"care_save_ms_repeat_sighting":10.7,"care_save_ms_feed_not_seen":10.5,"new_stamps_query_ms_incl_session":4,"home_together_query_ms_incl_session":3.3,"empty_session_roundtrip_ms":0.6}
+ ✓ what it costs > measures what Fieldbook adds to a care save and to Home, against the same database with it disabled 12033ms
+ Test Files  1 passed (1)
+      Tests  43 passed (43)

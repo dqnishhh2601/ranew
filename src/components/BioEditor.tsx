@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { Sparkles } from "lucide-react";
+import { NotebookPen } from "lucide-react";
 import { approveBioAction, draftBioAction } from "@/app/actions/bio";
 import { UNSAFE_HELP, unsafeTextReason } from "@/lib/safety";
 import type { BioDraft, BioFact } from "@/server/ai/bio";
@@ -12,7 +12,7 @@ import { Button, Field, Notice, Textarea } from "./ui";
 const FALLBACK_TEXT: Record<string, string> = {
   rejected: "The language model's draft used details that aren't in the approved facts, so it was discarded. This draft is assembled directly from the facts instead.",
   no_facts: "There are fewer than two approved facts, so this draft is assembled directly from what's there. Add markings or neighbours' notes to the profile for a fuller bio.",
-  disabled: "AI is switched off, so this draft is assembled directly from the facts.",
+  disabled: "This draft is assembled directly from the approved facts. Edit it freely before you approve it.",
   timeout: "The language model took too long, so this draft is assembled directly from the facts.",
   unavailable: "The language model isn't running, so this draft is assembled directly from the facts.",
   busy: "The language model is busy, so this draft is assembled directly from the facts.",
@@ -82,7 +82,7 @@ export function BioEditor({ cat, facts, canApprove }: { cat: { id: string; name:
       </section>
 
       <Button type="button" tone="secondary" onClick={() => void makeDraft()} disabled={busy !== null || facts.length === 0} data-testid="bio-draft">
-        <Sparkles className="size-5" aria-hidden="true" />{busy === "draft" ? "Drafting… (up to 30 seconds)" : draft ? "Draft again" : "Draft a bio from these facts"}
+        <NotebookPen className="size-5" aria-hidden="true" />{busy === "draft" ? "Drafting… (up to 30 seconds)" : draft ? "Draft again" : "Draft a bio from these facts"}
       </Button>
 
       {draft ? (
@@ -104,7 +104,7 @@ export function BioEditor({ cat, facts, canApprove }: { cat: { id: string; name:
         <Button type="button" className="flex-1" onClick={() => void approve()} disabled={!canApprove || busy !== null || !!unsafe || text === (cat.bio ?? "")} data-testid="bio-approve">
           {busy === "save" ? "Saving…" : text.trim() ? "Approve and publish" : "Remove bio"}
         </Button>
-        <Link href={`/cats/${cat.id}`} className="inline-flex min-h-12 items-center rounded-2xl px-4 font-semibold text-cocoa-700 ring-1 ring-inset ring-cream-300">Cancel</Link>
+        <Link href={`/cats/${cat.id}`} className="inline-flex min-h-12 items-center rounded-2xl px-4 font-semibold text-cocoa-700 border border-line">Cancel</Link>
       </div>
     </div>
   );

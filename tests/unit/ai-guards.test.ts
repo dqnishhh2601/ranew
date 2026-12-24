@@ -6,7 +6,7 @@ import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import { grounded, stems } from "@/lib/grounding";
-import { IDENTIFY, rankCandidates } from "@/lib/identify";
+import { IDENTIFY, REFERENCES_PER_CAT, rankCandidates, similarLooking } from "@/lib/identify";
 import { parseSmartLog } from "@/lib/smartlog/rules";
 import type { CatStatus } from "@/lib/status";
 import { bioFacts, draftBio, neutralisePronouns, templateBio, validateBio } from "@/server/ai/bio";
@@ -22,7 +22,7 @@ let mode: Mode = { kind: "text", text: "" };
 let calls = 0;
 let lastAuth = "";
 let server: Server;
-const saved = { url: process.env.WORKER_URL, secret: process.env.WORKER_SECRET, provider: process.env.AI_PROVIDER };
+const saved = { url: process.env.WORKER_URL, secret: process.env.WORKER_SECRET, provider: process.env.AI_PROVIDER, writing: process.env.AI_WRITING };
 
 beforeAll(async () => {
   server = createServer((req, res) => {
@@ -40,9 +40,13 @@ beforeAll(async () => {
   process.env.WORKER_URL = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
   process.env.WORKER_SECRET = "stub-secret";
   process.env.AI_PROVIDER = "local";
+  // Writing help is off unless a server sets AI_WRITING=1. These tests are about its guards, so they switch it on;
+  // the test below checks that with the switch off no request is ever made.
+  process.env.AI_WRITING = "1";
 });
 afterEach(() => {
   process.env.AI_PROVIDER = "local";
+  process.env.AI_WRITING = "1";
   calls = 0;
   clearSummaryCache();
 });
@@ -52,6 +56,7 @@ afterAll(async () => {
   process.env.WORKER_URL = saved.url;
   process.env.WORKER_SECRET = saved.secret;
   process.env.AI_PROVIDER = saved.provider;
+  if (saved.writing === undefined) delete process.env.AI_WRITING; else process.env.AI_WRITING = saved.writing;
 });
 
 const CATS = [{ id: "c1", name: "Mochi", aliases: [] as string[] }, { id: "c2", name: "Oreo", aliases: [] }];
@@ -70,6 +75,15 @@ describe("worker client failure modes", () => {
     expect(await analyseImage(Buffer.from("x"))).toMatchObject({ ok: false, reason: "disabled" });
     expect(await transcribeWav(Buffer.from("x"))).toMatchObject({ ok: false, reason: "disabled" });
     expect(calls).toBe(0);
+  });
+
+  it("writing help switched off (the default): the language model is never called, while photos and voice still are", async () => {
+    delete process.env.AI_WRITING;
+    expect(await generateText([{ role: "user", content: "hi" }], { maxTokens: 5, timeoutMs: 500 })).toMatchObject({ ok: false, reason: "disabled" });
+    expect(calls).toBe(0);
+    mode = { kind: "raw", status: 200, body: JSON.stringify({ model: "stub-asr", text: "fed mochi" }) };
+    await transcribeWav(Buffer.from("x"));
+    expect(calls).toBeGreaterThan(0); // speech-to-text does not depend on the writing switch
   });
 
   it("sends the shared secret and accepts a well-formed reply", async () => {
@@ -330,14 +344,35 @@ describe("identify ranking: candidates, never a forced match", () => {
   });
 
   it("returns at most three cats, best reference per cat, highest first", () => {
-    const r = rankCandidates([m("a", 0.7), m("a", 0.9, "a-best"), m("b", 0.8), m("c", 0.75), m("d", 0.74), m("e", 0.73)]);
+    const r = rankCandidates([m("a", 0.86), m("a", 0.95, "a-best"), m("b", 0.9), m("c", 0.88), m("d", 0.87), m("e", 0.83)]);
     expect(r.map((x) => x.catId)).toEqual(["a", "b", "c"]);
     expect(r[0]).toMatchObject({ bestPhotoId: "a-best", refs: 2 });
   });
 
-  it("only calls a candidate 'closer' when it is strong AND clearly ahead of the next cat", () => {
-    expect(rankCandidates([m("a", 0.9), m("b", 0.7)])[0].band).toBe("closer");
-    expect(rankCandidates([m("a", 0.9), m("b", 0.88)]).map((x) => x.band)).toEqual(["possible", "possible"]);
+  it("uses the thresholds that were tested on unseen cats, with three references per cat", () => {
+    // docs/evidence/reid/frozen.json, secondary configuration. Changing these means re-running the evaluation.
+    expect(IDENTIFY).toEqual({ floor: 0.815, strong: 0.85, margin: 0.05, maxCandidates: 3 });
+    expect(REFERENCES_PER_CAT).toBe(3);
+    // the earlier floor let almost every unknown cat through; a score between the two is no longer a match
+    expect(rankCandidates([m("a", 0.7)])).toEqual([]);
+  });
+
+  it("the internal 'closer' band needs a strong score AND a clear lead (the app shows every match as 'possible')", () => {
+    expect(rankCandidates([m("a", 0.95), m("b", 0.83)])[0].band).toBe("closer");
+    expect(rankCandidates([m("a", 0.95), m("b", 0.93)]).map((x) => x.band)).toEqual(["possible", "possible"]);
     expect(rankCandidates([m("a", IDENTIFY.strong - 0.02)])[0].band).toBe("possible");
+  });
+
+  it("when nothing reaches the floor, lists the nearest three cats as similar-looking, and only then", () => {
+    const below = [m("a", 0.5), m("a", 0.7, "a-best"), m("b", 0.8), m("c", 0.3), m("d", 0.1)];
+    expect(rankCandidates(below)).toEqual([]);
+    const near = similarLooking(below);
+    expect(near.map((x) => x.catId)).toEqual(["b", "a", "c"]);
+    expect(near[1].bestPhotoId).toBe("a-best");
+    expect(near.every((x) => x.band === "possible")).toBe(true); // never promoted to anything stronger
+    // as soon as one cat is a possible match, the similar-looking list is empty: the two are never mixed
+    expect(similarLooking([...below, m("e", 0.9)])).toEqual([]);
+    expect(similarLooking([])).toEqual([]);
+    expect(similarLooking([m("a", Number.NaN)])).toEqual([]);
   });
 });

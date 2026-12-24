@@ -2,7 +2,8 @@
 import { z } from "zod";
 import { AppError, fail, type ActionResult } from "@/lib/errors";
 import { flagPhoto, moderatePhoto, removeOwnPhoto, setLike } from "@/server/domain/photos";
-import { deleteObject } from "@/server/storage";
+import { makeThumb, parseFocal } from "@/server/images";
+import { deleteObject, getObject, putObject } from "@/server/storage";
 import { asUser } from "@/web/session";
 
 const share = z.object({
@@ -94,6 +95,29 @@ export async function moderatePhotoAction(photoId: string, action: "restore" | "
     z.uuid().parse(photoId);
     const keys = await asUser((tx) => moderatePhoto(tx, photoId, action, reason));
     for (const k of keys) await deleteObject(k);
+    return { ok: true, data: undefined };
+  } catch (e) {
+    return fail(e);
+  }
+}
+
+const crop = z.object({ photoId: z.uuid(), x: z.number().min(0).max(1), y: z.number().min(0).max(1), size: z.number().min(0.1).max(1) });
+
+/**
+ * Move the square crop used for a cat's small portraits (map, strip, lists). The database decides who may do this
+ * (the photo's owner, whoever added the cat, or a moderator) and hands back the storage keys; the small derivative
+ * is then rebuilt from the already-sanitised photo, so no new upload is involved.
+ */
+export async function setPhotoFocalAction(input: z.input<typeof crop>): Promise<ActionResult> {
+  try {
+    const c = crop.parse(input);
+    const focal = parseFocal({ avatar: { x: c.x, y: c.y, size: c.size }, card: { x: c.x, y: c.y } });
+    if (!focal) throw new AppError("invalid", "That crop isn't valid.");
+    const keys = await asUser((tx) => tx.one<{ object_key: string; thumb_key: string }>("select * from api.set_photo_focal($1, $2::jsonb)", [c.photoId, JSON.stringify(focal)]));
+    if (!keys) throw new AppError("not_found", "That photo is not available.");
+    const full = await getObject(keys.object_key);
+    if (!full) throw new AppError("not_found", "That photo is not available.");
+    await putObject(keys.thumb_key, await makeThumb(full, focal));
     return { ok: true, data: undefined };
   } catch (e) {
     return fail(e);

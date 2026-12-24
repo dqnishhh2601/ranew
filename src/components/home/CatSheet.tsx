@@ -1,6 +1,7 @@
 "use client";
 // The one bottom sheet on Home. Collapsed it is a single line; with a cat selected it shows who, the broad area,
 // when last seen and fed, one reason, and the three actions. Feed and Sighting are saved from here in two taps.
+import { StampToasts } from "@/components/fieldbook/StampToast";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -11,7 +12,8 @@ import { needsHelpLine } from "@/lib/status";
 import { CatPortrait } from "../CatPortrait";
 import { cx } from "../ui";
 
-const BTN = "inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-4 text-base font-semibold disabled:opacity-60";
+// narrow padding on the smallest phones so "Sighting" stays on one line
+const BTN = "inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-2 min-[360px]:px-4 text-base font-semibold disabled:opacity-60";
 const PRIMARY = `${BTN} bg-terracotta text-white hover:bg-terracotta-deep`;
 const SECONDARY = `${BTN} border border-line bg-paper text-ink hover:bg-cream-100`;
 const QUIET = "inline-flex min-h-12 items-center font-semibold text-terracotta underline underline-offset-4";
@@ -21,6 +23,8 @@ export interface Saved {
   text: string;
   practice: boolean;
   logs: { id: string; version: number }[];
+  /** Fieldbook: cats this save introduced the member to (usually none). */
+  stamps?: { catId: string; name: string }[];
 }
 
 export function ReasonLine({ cat, detail = false }: { cat: HomeCat; detail?: boolean }) {
@@ -97,6 +101,7 @@ export function SelectedSheet({ cat, data, onClose, onStep, position, onSaved, h
       onSaved({
         catId: cat.id, practice: res.data.practice, logs: res.data.logs.map((l) => ({ id: l.id, version: l.version })),
         text: kind === "fed" ? `${cat.name} fed, just now` : `${cat.name} seen, just now`,
+        stamps: res.data.newStamps,
       });
       setMode("summary");
       router.refresh();
@@ -147,6 +152,12 @@ export function SelectedSheet({ cat, data, onClose, onStep, position, onSaved, h
             <div><dt className="sr-only">Last fed</dt><dd data-testid="cat-last-fed" title={cat.fed?.abs}>{cat.fed ? `${cat.fed.text}${cat.fed.by ? ` · ${cat.fed.by}` : ""}` : "No feed on record"}</dd></div>
           </dl>
           <div className="mt-1.5"><ReasonLine cat={cat} detail /></div>
+          {cat.followUpClaim || cat.reasonDetail?.startsWith("Check requested") ? (
+            <p className="mt-0.5 pl-[1.625rem] text-[0.95rem] text-muted" data-testid="cat-follow-up">
+              {cat.followUpClaim ?? "Nobody has said they'll check yet."}{" "}
+              <Link href={`/cats/${cat.id}#follow-ups`} className="font-semibold text-terracotta underline underline-offset-4">Open the follow-up</Link>
+            </p>
+          ) : null}
           <div className="mt-3 grid grid-cols-3 gap-2">
             <button type="button" className={cat.suggest === "feed" ? PRIMARY : SECONDARY} onClick={() => open("feed")}>Feed</button>
             <button type="button" className={cat.suggest === "sighting" ? PRIMARY : SECONDARY} onClick={() => open("sighting")}>Sighting</button>
@@ -154,11 +165,14 @@ export function SelectedSheet({ cat, data, onClose, onStep, position, onSaved, h
           </div>
           <div className="mt-1 flex items-center justify-between">
             <Link href={`/cats/${cat.id}`} className={QUIET}>Profile</Link>
-            <button type="button" className={QUIET} aria-expanded={mode === "more"} onClick={() => setMode(mode === "more" ? "summary" : "more")}>More</button>
+            {/* the page header (with this label) is hidden on short phones while the sheet is open */}
+            {data.isDemo ? <span className="hidden text-sm text-muted short:inline">Demo data</span> : null}
+            <button type="button" className={`${QUIET} min-w-12 justify-end`} aria-expanded={mode === "more"} onClick={() => setMode(mode === "more" ? "summary" : "more")}>More</button>
           </div>
           {mode === "more" ? (
             <ul className="border-t border-hairline">
               <li><Link href={data.isGuest ? "/guest?for=log" : `/cats/${cat.id}/log`} className={QUIET}>Log water, grooming or a vet visit</Link></li>
+              <li><Link href={data.isGuest ? "/guest?for=log" : "/log"} className={QUIET}>Log by voice or typing</Link></li>
               <li><Link href={data.isGuest ? "/guest?for=photo" : `/photos/new?cat=${cat.id}`} className={QUIET}>Add a photo of {cat.name}</Link></li>
               <li><Link href={`/cats/${cat.id}#history`} className={QUIET}>See the care history</Link></li>
             </ul>
@@ -185,9 +199,14 @@ export function SelectedSheet({ cat, data, onClose, onStep, position, onSaved, h
               {areaField("sighting-area")}
             </>
           )}
+          <p className="text-sm text-muted">
+            Time: now.{" "}
+            <Link href={data.isGuest ? "/guest?for=log" : `/cats/${cat.id}/log?action=${mode === "feed" ? "fed" : "seen"}`} className="font-semibold text-terracotta underline underline-offset-4">Set a different time or add a note</Link>
+          </p>
           {data.isGuest ? <p className="text-sm text-muted">Practice only: a guest log is visible to you alone and is deleted when the demo session ends.</p> : null}
           {error ? <p role="alert" className="flex items-start gap-1.5 font-semibold text-ink"><AlertCircle className="mt-0.5 size-5 shrink-0 text-urgent" aria-hidden="true" />{error}</p> : null}
-          <div className="grid grid-cols-[1fr_2fr] gap-2">
+          {/* where the sheet scrolls (a phone on its side, a short desktop window) the two buttons stay in view */}
+          <div className="sticky bottom-[var(--nav-h)] grid grid-cols-[1fr_2fr] gap-2 bg-paper pb-2 pt-1 wide:bottom-0 lg:bottom-0">
             <button type="button" className={SECONDARY} onClick={() => setMode("summary")} disabled={saving}>Back</button>
             <button type="button" className={PRIMARY} onClick={() => save(mode === "feed" ? "fed" : "seen")} disabled={saving} data-testid="quick-save">
               {saving ? "Saving…" : error ? "Try again" : mode === "feed" ? "Confirm fed" : "Save sighting"}
@@ -217,6 +236,8 @@ export function SavedBar({ saved, onDone }: { saved: Saved; onDone: () => void }
     }
   }
   return (
+    <>
+    {state !== "undone" && saved.stamps?.length ? <StampToasts stamps={saved.stamps} className="border-b border-hairline px-3 py-2" /> : null}
     <div role="status" className={cx("flex items-center gap-2 border-b border-hairline bg-sage-100 px-4 py-1 text-ink")} data-testid="saved-bar">
       <p className="min-w-0 flex-1 py-2">
         {state === "undone" ? "Removed. Nothing was kept." : state === "failed" ? "Couldn't undo that here. Open the cat's history to remove it." : (
@@ -226,5 +247,6 @@ export function SavedBar({ saved, onDone }: { saved: Saved; onDone: () => void }
       {state === "idle" || state === "busy" ? <button type="button" onClick={undo} disabled={state === "busy"} className={QUIET}>Undo</button> : null}
       <button type="button" onClick={onDone} aria-label="Dismiss" className="-mr-2 flex size-12 items-center justify-center rounded-xl"><X className="size-5" aria-hidden="true" /></button>
     </div>
+    </>
   );
 }

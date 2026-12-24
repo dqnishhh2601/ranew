@@ -328,7 +328,7 @@ begin
   for r in
     select * from (values
       ('Garden benches', 'Yishun Park',    'park',       103.8430, 1.4245),
-      ('North blocks',   'Chong Pang',     'chong-pang', 103.8304, 1.4330),
+      ('North blocks',   'Chong Pang',     'chong-pang', 103.8285, 1.4345),
       ('Hawker side',    'Yishun Central', 'central',    103.8350, 1.4294),
       ('Car park edge',  'Khatib',         'khatib',     103.8330, 1.4174),
       ('Playground',     'Yishun East',    'east',       103.8466, 1.4300)

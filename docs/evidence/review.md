@@ -1,5 +1,94 @@
 # Review of the running app
 
+## Yishun release: second critique (24 to 25 December 2026)
+
+After the map, guest demo, Fieldbook and recognition work were in, the real screens were looked at again in
+four roles: the pictures in `docs/evidence/release/final/` (320 and 430 px wide, two browser engines), the
+Home pictures in `docs/evidence/release/home/`, and the app itself in a browser. This is still a developer
+reading the screens in role. No caretaker, moderator or judge has used this release; the protocol for that is
+in `docs/design/human-test-protocol.md` and has not been run.
+
+| Role | What they were trying to do | What they would have said |
+|---|---|---|
+| Demanding judge | Find a claim the evidence does not support | "You call it a 'closer match' and say it knows when it is unsure. Show me that on cats it has never seen." |
+| Senior product designer | Look at the hard cases: the smallest phone, a selected cat, doubled text | "On a 320 px phone the cat I just picked is half hidden, and 'Sighting' breaks in the middle of the word." |
+| Software engineer | Check that the one command really proves what the documents say | "Your unit step fails on a clean run, and nothing ties the checklist to the tests." |
+| First-time caretaker | Log one sighting with large text switched on, phone held sideways | "The buttons are gone. I can see the map and a line at the bottom, and nothing to tap." |
+
+### The five most consequential defects, ranked, and what was done
+
+**1. Identify claimed more than it can do (judge).** The screen offered "possible" and "closer" matches from a
+floor of 0.62 and said the app "says so when unsure". Tested on 93 photographs of cats that were not enrolled,
+that floor offered a match for 86 of them, and a third of the "closer" answers under the candidate settings
+were cats that were not in the gallery at all.
+*Fix:* the tested floor (0.815) and a cap of three references per cat; the "closer" label removed; "No clear
+match" with a list labelled "Similar-looking cats, not a match"; search by name first on the page; an
+"Experimental" label with the measured rates in plain words, repeated under "How Ranew helps", in the README
+and in the walkthrough. `npm run reid:check` now fails if the settings or wording drift from the record.
+*Re-tested:* browser tests "identify: a held-out photo of Pepper is offered as a possible match", "…Mochi is
+not close enough…", "…a cat that is not enrolled gets no suggestion", "recognition runs for real"; database
+test "at most three references per cat take part"; unit tests for the ranking rule.
+*Still true:* three of four release targets were missed. This is an honest label on a weak feature, not a fix
+for the feature.
+
+**2. With text at twice its size the Home sheet collapsed to nothing (first-time caretaker).** The page was
+exactly one screen tall, so a taller header and strip squeezed the sheet to a one-pixel line: Feed, Sighting
+and Report could not be reached. The bottom bar clipped "Photos" and "Me", and the Report form scrolled
+sideways because the date-and-time field would not shrink.
+*Fix:* Home grows and scrolls as a whole page when its content cannot fit; bottom-bar labels shorten instead of
+pushing each other off; form controls and long words may shrink or wrap.
+*Re-tested:* "text at twice its size: every Home action is still reachable and nothing scrolls sideways".
+
+**3. On the smallest phone the chosen cat was half hidden (designer).** At 320×568 with a sheet open the map
+was about 96 px tall; the selected portrait was clipped at the top and sat under the zoom buttons and the
+filter.
+*Fix:* on short screens, while a sheet is open, the page header and zoom buttons step aside and the filter
+shows only its icon and count; the selected marker is drawn above the caption and filter; the map keeps room
+above and below it for the badge and the name.
+*Re-tested:* "final screens at 320 and 430 in this browser engine" (checks the portrait is at least 99% on
+screen and that nothing lies on top of its centre), in Chromium and WebKit; "Home holds at 320".
+*Cost:* on that phone the Map / List switch is hidden until the sheet is closed.
+
+**4. The verification command did not prove what the documents said (engineer).** Eleven AI-guard unit tests
+failed on a clean run: they assumed writing help was on, which stopped being the default in this release, and
+the unit step did not load the test environment. Nothing checked the release checklist against the tests, so a
+row could say "Passed" on the strength of a test that had been renamed or had failed.
+*Fix:* the guard tests switch writing help on explicitly and a new test proves the language model is never
+called when it is off; the unit configuration loads the same environment as the full suite;
+`scripts/check-checklist.ts` runs as the last step of `npm run verify` and fails when a "Passed" row names a
+test that did not run and pass, or an evidence file that does not exist.
+*Re-tested:* `npm run verify`.
+
+**5. A two-tap sighting could not be finished with the phone on its side (first-time caretaker).** At 844×390
+"Save sighting" was below the fold of the side panel, and a screen reader heard a cluster as "Yishun Park ,
+1 needs" with a stray space and no verb.
+*Fix:* the Save row stays pinned to the bottom of the panel; a cluster has one spoken sentence ("2 cats last
+seen around Yishun Park, 1 needs a check. Show them").
+*Re-tested:* "Home holds at landscape (844×390)", "a cluster opens a photo list".
+
+### Smaller things fixed in the same pass
+
+- "Sighting" broke mid-word on a 320 px phone (a side effect of letting long words wrap): the three action
+  buttons use narrower padding there, and a button label now breaks only when it cannot fit on a line.
+- A 40-character cat name pushed the profile 15 px sideways at 320 px: long words wrap.
+- The report screen mentioned the Fieldbook by name; the game is no longer named anywhere on a report screen.
+- Decorative sparkle icons were still on four buttons; they are plain pencil and list icons now.
+- The profile hero photo could be blank in a screenshot taken straight after load; it now loads eagerly.
+
+### Seen and left
+
+- At 390 px with some cats selected, Oreo's marker can sit partly under the "Needs help" pill. The selected
+  marker is always on top; an unselected one can be covered until the map is moved.
+- The `/add` hub and the older form screens keep the earlier layout. They were restyled by the shared colours
+  and type but not redesigned.
+- A full-page screenshot shows the bottom bar in the middle of a long page. That is how the capture works with
+  a fixed bar, not what a person sees.
+- On a 320×568 phone with a sheet open, the Map / List switch is hidden (see 3).
+
+---
+
+## Original build: first review
+
 The app was run as a production build with the real local models and used in four roles. This is a
 developer's review **in role**, not user research: no caretaker, volunteer, moderator or judge has seen
 Ranew. The method was (a) browser sessions signed in as the demo people, reading each screen as that person

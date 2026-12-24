@@ -1,0 +1,115 @@
+{
+  "what": "Requests sent by a signed-in caretaker's browser to POST /api/identify on the production build, with the reply's trace. Fictional cats. No vectors, similarities, storage keys or file names are in the reply.",
+  "browser": "chromium",
+  "uploads": "each re-encoded in the test (new bytes, no metadata) and sent under a random file name",
+  "steps": [
+    {
+      "step": "held-out photo of an enrolled cat (Pepper)",
+      "attempt": 1,
+      "status": "candidates",
+      "shownAsPossibleMatch": [
+        "Pepper"
+      ],
+      "shownAsSimilarLookingNotAMatch": [],
+      "trace": {
+        "model": "dinov2-small.fp32.cls.catcrop-v3",
+        "dims": 384,
+        "scope": "own-neighbourhood",
+        "referencesInScope": 14,
+        "referencesPerCat": 3,
+        "referencesCompared": 12,
+        "catsCompared": 6,
+        "inferenceMs": 2092,
+        "compareMs": 5
+      }
+    },
+    {
+      "step": "held-out photo of an enrolled cat (Mochi), below the floor",
+      "attempt": 1,
+      "status": "no_match",
+      "shownAsPossibleMatch": [],
+      "shownAsSimilarLookingNotAMatch": [
+        "Mochi",
+        "Oreo",
+        "Pepper"
+      ],
+      "trace": {
+        "model": "dinov2-small.fp32.cls.catcrop-v3",
+        "dims": 384,
+        "scope": "own-neighbourhood",
+        "referencesInScope": 14,
+        "referencesPerCat": 3,
+        "referencesCompared": 12,
+        "catsCompared": 6,
+        "inferenceMs": 2540,
+        "compareMs": 5
+      }
+    },
+    {
+      "step": "a cat that is not enrolled",
+      "attempt": 1,
+      "status": "no_match",
+      "shownAsPossibleMatch": [],
+      "shownAsSimilarLookingNotAMatch": [
+        "Pepper",
+        "Kaya",
+        "Kopi"
+      ],
+      "trace": {
+        "model": "dinov2-small.fp32.cls.catcrop-v3",
+        "dims": 384,
+        "scope": "own-neighbourhood",
+        "referencesInScope": 14,
+        "referencesPerCat": 3,
+        "referencesCompared": 12,
+        "catsCompared": 6,
+        "inferenceMs": 2330,
+        "compareMs": 10
+      }
+    },
+    {
+      "step": "the same photo after one reference of that cat was approved",
+      "attempt": 1,
+      "status": "no_match",
+      "shownAsPossibleMatch": [],
+      "shownAsSimilarLookingNotAMatch": [
+        "Teh",
+        "Pepper",
+        "Kaya"
+      ],
+      "trace": {
+        "model": "dinov2-small.fp32.cls.catcrop-v3",
+        "dims": 384,
+        "scope": "own-neighbourhood",
+        "referencesInScope": 15,
+        "referencesPerCat": 3,
+        "referencesCompared": 13,
+        "catsCompared": 7,
+        "inferenceMs": 2177,
+        "compareMs": 5
+      }
+    },
+    {
+      "step": "the same photo after that reference was removed",
+      "attempt": 1,
+      "status": "no_match",
+      "shownAsPossibleMatch": [],
+      "shownAsSimilarLookingNotAMatch": [
+        "Pepper",
+        "Kaya",
+        "Kopi"
+      ],
+      "trace": {
+        "model": "dinov2-small.fp32.cls.catcrop-v3",
+        "dims": 384,
+        "scope": "own-neighbourhood",
+        "referencesInScope": 14,
+        "referencesPerCat": 3,
+        "referencesCompared": 12,
+        "catsCompared": 6,
+        "inferenceMs": 1363,
+        "compareMs": 4
+      }
+    }
+  ]
+}

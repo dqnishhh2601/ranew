@@ -6,6 +6,7 @@ import { ReportStatusChip, ReportTypeChip } from "@/components/ReportBits";
 import { Card, Chip, LinkButton, Notice, PageTitle, SectionTitle } from "@/components/ui";
 import { formatAgo, formatWhen } from "@/lib/time";
 import { withUser } from "@/server/db";
+import { pendingReviewCount } from "@/server/domain/fieldbook";
 import { members, metrics, pendingVerifications, recentAudit } from "@/server/domain/moderation";
 import { heldPhotos } from "@/server/domain/photos";
 import { reportQueue } from "@/server/domain/reports";
@@ -45,7 +46,7 @@ export default async function ModerationPage({ searchParams }: { searchParams: P
   const sp = await searchParams;
   const now = new Date();
   const data = await withUser(await sessionToken(), async (tx) => ({
-    reports: await reportQueue(tx), held: await heldPhotos(tx), requests: await pendingVerifications(tx), people: await members(tx), audit: await recentAudit(tx, 15), metrics: await metrics(tx),
+    reports: await reportQueue(tx), held: await heldPhotos(tx), requests: await pendingVerifications(tx), people: await members(tx), audit: await recentAudit(tx, 15), metrics: await metrics(tx), toReview: await pendingReviewCount(tx).catch(() => 0),
   }));
   const open = data.reports.filter((r) => r.status !== "closed");
   const closed = data.reports.filter((r) => r.status === "closed");
@@ -74,7 +75,7 @@ export default async function ModerationPage({ searchParams }: { searchParams: P
         <ul className="space-y-3" aria-labelledby="mod-reports" data-testid="report-queue">
           {shown.map((r) => (
             <li key={r.id}>
-              <Link href={`/moderation/reports/${r.id}`} className="block rounded-[var(--radius-card)] bg-white p-4 shadow-card ring-1 ring-cream-200 hover:bg-cream-100">
+              <Link href={`/moderation/reports/${r.id}`} className="block rounded-[var(--radius-card)] bg-white p-4 border border-hairline hover:bg-cream-100">
                 <span className="flex flex-wrap items-center gap-1.5"><ReportStatusChip status={r.status} /><ReportTypeChip type={r.type} urgency={r.urgency} />{r.mine ? <Chip className="bg-cream-200 text-cocoa-700">You sent this</Chip> : null}</span>
                 <span className="mt-2 block [overflow-wrap:anywhere]">{r.excerpt}{r.excerpt.length >= 140 ? "…" : ""}</span>
                 <span className="mt-1 block text-sm text-cocoa-700">{r.catName ? `${r.catName} · ` : ""}Sent {formatWhen(new Date(r.submittedAt), now, m.timeZone)} · <span data-testid="report-age">{formatAgo(new Date(r.submittedAt), now)}</span></span>
@@ -135,6 +136,15 @@ export default async function ModerationPage({ searchParams }: { searchParams: P
           </li>
         ))}
       </ul>
+
+      <SectionTitle>Requests for help</SectionTitle>
+      <Card className="bg-white">
+        <p className="text-cocoa-700">Ask neighbours for a small, specific job (a profile detail, a check on a cat), then confirm the answers. Nobody can confirm their own.</p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <LinkButton href="/tasks/review" tone="secondary">{data.toReview ? `Review answers (${data.toReview})` : "Review answers"}</LinkButton>
+          <LinkButton href="/tasks/new" tone="secondary">Ask for help</LinkButton>
+        </div>
+      </Card>
 
       <SectionTitle>Duplicate cats</SectionTitle>
       <Card className="bg-white">

@@ -72,7 +72,7 @@ export function Notice({ tone = "info", title, children, className }: { tone?: N
 
 export function Field({ label, hint, error, htmlFor, children }: { label: ReactNode; hint?: ReactNode; error?: ReactNode; htmlFor: string; children: ReactNode }) {
   return (
-    <div>
+    <div className="min-w-0">
       <label htmlFor={htmlFor} className="mb-1.5 block font-semibold text-cocoa-900">{label}</label>
       {children}
       {hint ? <p id={`${htmlFor}-hint`} className="mt-1.5 text-sm text-cocoa-500">{hint}</p> : null}

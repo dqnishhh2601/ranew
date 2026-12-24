@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "_comment": "EXAMPLE ONLY. Fictional tenancy and figures. A rolling replacement: a second full-size instance is created 8 hours before the first is terminated, in a pay-as-you-go tenancy, with one value left unknown.",
+  "month": "2026-12",
+  "tenancy": {
+    "homeRegion": "xx-example-1",
+    "accountType": "pay-as-you-go",
+    "limitsReadAt": "2026-12-24T00:00:00Z",
+    "limits": { "a1OcpuHours": 1500, "a1MemoryGbHours": 9000, "blockStorageGb": 200 }
+  },
+  "usageToDate": {
+    "readAt": "2026-12-24T01:00:00Z",
+    "coversThrough": "2026-12-23T00:00:00Z",
+    "a1OcpuHours": 1056,
+    "a1MemoryGbHours": 6336,
+    "costToDate": 0
+  },
+  "instances": [
+    { "name": "ranew-app", "shape": "VM.Standard.A1.Flex", "ocpus": 2, "memoryGb": 12, "region": "xx-example-1", "alwaysFreeEligible": true, "startAt": "2026-11-01T00:00:00Z", "endAt": "2026-12-24T14:00:00Z" }
+  ],
+  "proposed": [
+    { "name": "ranew-app-new", "shape": "VM.Standard.A1.Flex", "ocpus": 2, "memoryGb": 12, "region": "xx-example-1", "alwaysFreeEligible": true, "startAt": "2026-12-24T06:00:00Z" }
+  ],
+  "volumes": [
+    { "name": "ranew-app boot volume", "kind": "boot", "sizeGb": 150, "region": "xx-example-1", "alwaysFreeEligible": true, "vpusPerGb": 10, "deleteAt": "2026-12-24T14:00:00Z" },
+    { "name": "ranew-app-new boot volume", "kind": "boot", "sizeGb": 100, "region": "xx-example-1", "alwaysFreeEligible": true, "vpusPerGb": 10, "createAt": "2026-12-24T06:00:00Z" }
+  ],
+  "volumeBackups": { "existing": 1, "proposed": 1 },
+  "objectStorage": { "standardGb": 2, "infrequentAccessGb": 0, "archiveGb": 0, "apiRequestsPerMonth": 400 },
+  "egress": { "usedGbToDate": 6, "expectedRemainingGb": 4 },
+  "otherResources": [
+    { "name": "VCN, public subnet, internet gateway, security list", "billable": false, "alwaysFreeEligible": true },
+    { "name": "reserved public IPv4 address", "billable": null, "alwaysFreeEligible": null }
+  ],
+  "budgetAlert": { "configured": true, "triggered": false }
+}

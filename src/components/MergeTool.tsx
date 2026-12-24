@@ -115,7 +115,7 @@ export function MergeTool({ cats }: { cats: MergeCat[] }) {
           </fieldset>
 
           {!preview ? <Button type="button" onClick={() => void loadPreview()} disabled={busy} data-testid="merge-preview">{busy ? "Checking…" : "See what will move"}</Button> : (
-            <div className="space-y-3 rounded-[var(--radius-card)] bg-cream-100 p-4 ring-1 ring-inset ring-cream-300" data-testid="merge-summary">
+            <div className="space-y-3 rounded-[var(--radius-card)] bg-cream-100 p-4 border border-line" data-testid="merge-summary">
               <p className="font-semibold">Moving from {source.name} to {target.name}:</p>
               <ul className="list-disc pl-5"><li>{preview.care_logs} care log{preview.care_logs === 1 ? "" : "s"}</li><li>{preview.photos} photo{preview.photos === 1 ? "" : "s"}</li><li>{preview.follow_ups} follow-up{preview.follow_ups === 1 ? "" : "s"}</li></ul>
               <p className="text-cocoa-700">{source.name}&apos;s page will redirect to {target.name}. This can&apos;t be undone from the app.</p>

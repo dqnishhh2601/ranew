@@ -1,12 +1,25 @@
 {
-  "note": "Held-out split for Identify. A capture session is never on both sides: 'query' files are never seeded as references. Files not listed are references (known cats) or non-gallery queries (lookalike/unknown/negative).",
+  "note": "Held-out split for Identify. A capture session is never on both sides: 'query' files are never seeded as references. Files not listed are references (known cats) or non-gallery queries (lookalike/unknown/negative). Since the Yishun release the demo cats Ginger, Oreo and Kopi use the team's own photographs (assets/team), so the stock folders known/ginger, known/oreo and known/kopi are no longer enrolled at all: every file in them is a photo of a cat that is NOT in the neighbourhood and is useful only as an unknown-cat query. Held-out queries for enrolled cats are the mochi, pepper and kaya files listed below.",
   "query": [
-    "known/mochi/mochi_02.jpg", "known/mochi/mochi_04.jpg", "known/mochi/mochi_06.jpg", "known/mochi/mochi_08.jpg",
-    "known/oreo/oreo_04.jpg", "known/oreo/oreo_05.jpg",
-    "known/kopi/kopi_02.jpg", "known/kopi/kopi_04.jpg", "known/kopi/kopi_06.jpg", "known/kopi/kopi_08.jpg",
-    "known/ginger/ginger_03.jpg", "known/ginger/ginger_05.jpg", "known/ginger/ginger_07.jpg",
-    "known/pepper/pepper_05.jpg", "known/pepper/pepper_06.jpg", "known/pepper/pepper_07.jpg",
-    "known/kaya/kaya_03.jpg", "known/kaya/kaya_04.jpg", "known/kaya/kaya_05.jpg"
+    "known/mochi/mochi_02.jpg",
+    "known/mochi/mochi_04.jpg",
+    "known/mochi/mochi_06.jpg",
+    "known/mochi/mochi_08.jpg",
+    "known/oreo/oreo_04.jpg",
+    "known/oreo/oreo_05.jpg",
+    "known/kopi/kopi_02.jpg",
+    "known/kopi/kopi_04.jpg",
+    "known/kopi/kopi_06.jpg",
+    "known/kopi/kopi_08.jpg",
+    "known/ginger/ginger_03.jpg",
+    "known/ginger/ginger_05.jpg",
+    "known/ginger/ginger_07.jpg",
+    "known/pepper/pepper_05.jpg",
+    "known/pepper/pepper_06.jpg",
+    "known/pepper/pepper_07.jpg",
+    "known/kaya/kaya_03.jpg",
+    "known/kaya/kaya_04.jpg",
+    "known/kaya/kaya_05.jpg"
   ],
   "not_seeded": {
     "known/oreo/oreo_04.jpg": "people in the background",

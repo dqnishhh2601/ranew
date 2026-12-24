@@ -24,11 +24,10 @@ export const test = base.extend({
 export type Persona = "Aisha" | "Ben" | "Mei" | "Chitra" | "Devi" | "Omar";
 
 export async function signIn(page: Page, who: Persona): Promise<void> {
-  await page.goto("/sign-in");
-  const button = page.getByRole("button", { name: new RegExp(`^(Continue as ${who}|${who} ·)`) }); // secondary roles are listed as "Name · role"
-  if (!(await button.isVisible().catch(() => false))) await page.getByText("More demo roles").click();
-  await button.click();
-  await page.waitForURL((u) => !u.pathname.startsWith("/sign-in"));
+  // The team's test-accounts page (off unless DEMO_PERSONA_LOGIN=1; the test server sets it). Visitors never see it.
+  await page.goto("/demo-accounts");
+  await page.getByRole("button", { name: new RegExp(`^Continue as ${who}\\b`) }).click();
+  await page.waitForURL((u) => !u.pathname.startsWith("/demo-accounts"));
   await expect(page.getByRole("navigation").first()).toBeVisible();
 }
 
@@ -38,6 +37,27 @@ export async function session(browser: Browser, who: Persona, options: Parameter
   const page = waitForApp(await context.newPage());
   await signIn(page, who);
   return { context, page };
+}
+
+/** "Continue as guest" from the entry screen: one tap. */
+export async function enterAsGuest(page: Page): Promise<void> {
+  await page.goto("/sign-in");
+  await page.getByRole("button", { name: /Continue as guest/ }).click();
+  await page.waitForURL((u) => u.pathname === "/");
+  await expect(page.getByTestId("yishun-map")).toBeVisible();
+}
+
+export async function guestSession(browser: Browser, options: Parameters<Browser["newContext"]>[0] = {}): Promise<{ context: BrowserContext; page: Page }> {
+  const context = await browser.newContext(options);
+  const page = waitForApp(await context.newPage());
+  await enterAsGuest(page);
+  return { context, page };
+}
+
+/** Home is ready once the map has drawn its streets and placed its markers. */
+export async function homeReady(page: Page): Promise<void> {
+  await expect(page.getByTestId("map-geography")).toBeVisible();
+  await expect(page.getByTestId("yishun-map").getByRole("button").first()).toBeVisible();
 }
 
 export async function openCat(page: Page, name: string): Promise<string> {

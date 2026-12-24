@@ -1,0 +1,13 @@
+# /etc/systemd/system/ranew-backup.service: one backup run (database dump + photo storage archive).
+[Unit]
+Description=Ranew backup (pg_dump + storage archive to /var/backups/ranew)
+After=postgresql.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/ranew/ops/backup.sh
+Nice=10
+IOSchedulingClass=idle
+# Compression of the dump and the archive must not starve the app.
+CPUQuota=50%
+MemoryMax=512M

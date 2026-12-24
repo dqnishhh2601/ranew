@@ -1,0 +1,28 @@
+$ npx tsx scripts/oci-preflight.ts docs/evidence/release/infra/preflight-example-abort.input.json --now 2026-12-24T03:00:00Z
+Oracle Always Free preflight — 2026-12 (31 days, 744 hours, UTC)
+Evaluated at 2026-12-24T03:00:00.000Z
+
+Allocations (Ampere A1)
+  existing ranew-app: 2 OCPU / 12 GB · 566 h this month, 11 h still to run · 1132 OCPU-h, 6792 GB-h
+  proposed ranew-app-new: 2 OCPU / 12 GB · 186 h this month, 186 h still to run · 372 OCPU-h, 2232 GB-h
+
+A1 OCPU-hours: projected 1504 of 1500 (headroom -4)
+  reported to date 1056 · listed instances explain 1056 · still to accrue 448 · whole month by allocation history 1504
+A1 memory GB-hours: projected 9024 of 9000 (headroom -24)
+  reported to date 6336 · listed instances explain 6336 · still to accrue 2688 · whole month by allocation history 9024
+Next month (2027-01, 744 h) if nothing changes: 1488 OCPU-h, 8928 GB-h
+Peak simultaneous A1 allocation from now: 4 OCPU / 24 GB
+Boot + block storage peak: 250 of 200 GB · volume backups 2 of 5 · object storage 2 of 20 GB · outbound data 10 of 10000 GB
+
+Blockers: 5
+  [OVER_ALLOWANCE] A1 OCPU-hours: Projected 1504.00 for 2026-12; the allowance is 1500. Over by 4.00.
+  [OVER_ALLOWANCE] A1 memory GB-hours: Projected 9024.00 for 2026-12; the allowance is 9000. Over by 24.00.
+  [OVER_ALLOWANCE] block storage: Peak boot + block volume storage would be 250 GB; the allowance is 200 GB.
+  [UNKNOWN] otherResources[1] reserved public IPv4 address: Not known whether it is billable.
+  [UNKNOWN] otherResources[1] reserved public IPv4 address: Always Free eligibility not confirmed.
+Warnings: 2
+  [ACCOUNT] tenancy.accountType: Pay-as-you-go: anything above the free allowances is charged automatically. Nothing stops it.
+  [NOTE] A1 simultaneous capacity: Peak simultaneous A1 allocation would be 4 OCPU / 24 GB; an Always-Free-only tenancy holds 2 OCPU / 12 GB at once. Only the monthly hour allowances keep this free.
+
+DECISION: ABORT — do not create, resize or replace anything until every blocker above is cleared.
+exit status: 2

@@ -12,7 +12,7 @@ const DB = "ranew_e2e";
 for (const k of ["DATABASE_URL_APP", "DATABASE_URL_AUTH", "DATABASE_URL_ADMIN"]) process.env[k] = withDatabase(process.env[k]!, DB);
 Object.assign(process.env, {
   RANEW_DATABASE: DB, STORAGE_DIR: path.join(".data", "storage-e2e"), PORT: process.env.E2E_PORT ?? "3100", HOST: "127.0.0.1",
-  APP_URL: `http://127.0.0.1:${process.env.E2E_PORT ?? "3100"}`, WORKER_URL: "http://127.0.0.1:8792", DEMO_MODE: "1", DEMO_PERSONA_LOGIN: "1", DEMO_FEED_CHECK_HOUR: "0", NODE_ENV: "production",
+  APP_URL: `http://127.0.0.1:${process.env.E2E_PORT ?? "3100"}`, WORKER_URL: "http://127.0.0.1:8792", DEMO_MODE: "1", DEMO_PERSONA_LOGIN: "1", DEMO_FEED_CHECK_HOUR: "0", AI_WRITING: process.env.E2E_AI_WRITING === "1" ? "1" : "0", NODE_ENV: "production",
 });
 const tsx = path.join("node_modules", "tsx", "dist", "cli.mjs");
 

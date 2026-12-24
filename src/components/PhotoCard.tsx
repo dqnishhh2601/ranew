@@ -75,7 +75,7 @@ export function PhotoCard({ photo, mine, when }: { photo: PhotoItem; mine: boole
   if (gone) return <li><Notice tone="success">{gone}</Notice></li>;
 
   return (
-    <li className="overflow-hidden rounded-[var(--radius-card)] bg-white shadow-card ring-1 ring-cream-200" data-testid="photo-card">
+    <li className="overflow-hidden rounded-[var(--radius-card)] border border-hairline bg-white" data-testid="photo-card">
       <CatPortrait photoId={photo.id} name={photo.catName ?? "a cat"} size="full" className="aspect-[4/3] w-full" alt={photo.caption ? `${photo.catName}: ${photo.caption}` : `Photo of ${photo.catName}`} />
       <div className="p-3">
         <div className="flex items-start justify-between gap-2">

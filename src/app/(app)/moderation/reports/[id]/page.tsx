@@ -43,7 +43,7 @@ export default async function ModerationReportPage({ params }: { params: Promise
           {r.catName && r.catId ? (<><dt className="font-semibold">Cat</dt><dd><Link href={`/cats/${r.catId}`} className="underline">{r.catName}</Link></dd></>) : null}
           {r.zoneName ? (<><dt className="font-semibold">Area</dt><dd>{r.zoneName}</dd></>) : null}
         </dl>
-        <div className="mt-3 rounded-2xl bg-cream-100 p-3 ring-1 ring-inset ring-cream-300" data-testid="mod-report-location">
+        <div className="mt-3 rounded-2xl bg-cream-100 p-3 border border-line" data-testid="mod-report-location">
           {r.preciseLocation ? (
             <p className="flex gap-2"><MapPin className="mt-0.5 size-5 shrink-0 text-ember-700" aria-hidden="true" /><span><span className="font-semibold">Exact place:</span> <span className="[overflow-wrap:anywhere]">{r.preciseLocation}</span></span></p>
           ) : r.locationHidden ? (

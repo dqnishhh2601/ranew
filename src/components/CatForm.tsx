@@ -83,7 +83,7 @@ export function CatForm({ zones, initial, edit, cancelHref }: {
       {error ? <Notice tone="error" title="Not saved">{error}</Notice> : null}
       <div className="flex gap-2 pt-1">
         <Button type="submit" disabled={saving || !v.name.trim() || !!unsafe} className="flex-1">{saving ? "Saving…" : edit ? "Save changes" : "Add cat"}</Button>
-        <Link href={cancelHref} className="inline-flex min-h-12 items-center rounded-2xl px-4 font-semibold text-cocoa-700 ring-1 ring-inset ring-cream-300">Cancel</Link>
+        <Link href={cancelHref} className="inline-flex min-h-12 items-center rounded-2xl px-4 font-semibold text-cocoa-700 border border-line">Cancel</Link>
       </div>
     </form>
   );

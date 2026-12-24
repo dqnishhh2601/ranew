@@ -70,3 +70,16 @@ export async function mergeCatsAction(input: z.input<typeof merge>): Promise<Act
     return fail(e);
   }
 }
+
+const mapHide = z.object({ catId: z.uuid(), hidden: z.boolean(), reason: z.string().trim().min(3).max(200) });
+/** Moderators can keep a cat off the map (kittens, an injured cat, a dispute). The database checks the role and writes the audit entry. */
+export async function setCatMapHiddenAction(input: z.input<typeof mapHide>): Promise<ActionResult> {
+  try {
+    const p = mapHide.safeParse(input);
+    if (!p.success) throw new AppError("invalid", "Say briefly why, in at least three characters.");
+    await asUser((tx) => tx.exec("select api.set_cat_map_hidden($1, $2, $3)", [p.data.catId, p.data.hidden, p.data.reason]));
+    return { ok: true, data: undefined };
+  } catch (e) {
+    return fail(e);
+  }
+}

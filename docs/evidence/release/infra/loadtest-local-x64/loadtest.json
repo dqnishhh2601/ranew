@@ -1,0 +1,3198 @@
+{
+  "tool": "scripts/loadtest.ts",
+  "startedAt": "2026-12-24T15:57:16.202Z",
+  "finishedAt": "2026-12-24T16:08:29.465Z",
+  "target": "http://127.0.0.1:3100",
+  "sampledOn": "win32 x64, 12 CPUs, 15.7 GiB (the machine running this tool)",
+  "mix": {
+    "visitors": 10,
+    "durationSeconds": 600,
+    "rampSeconds": 10,
+    "pageEverySeconds": 8,
+    "pollEverySeconds": 3,
+    "saveEverySeconds": 45,
+    "burstAtFraction": 0.3333333333333333,
+    "burstPerVisitor": 2,
+    "reviewRounds": 4,
+    "serialUploads": 30,
+    "personas": [
+      "aisha",
+      "ben",
+      "mei",
+      "chitra",
+      "devi"
+    ],
+    "photo": "ginger_01.jpg",
+    "photoBytes": 709461
+  },
+  "schedule": {
+    "page": 748,
+    "poll": 1978,
+    "save": 130,
+    "upload": 20,
+    "review": 4
+  },
+  "setup": [
+    {
+      "step": "health",
+      "ok": true,
+      "detail": "GET /api/health → 200 in 235 ms"
+    },
+    {
+      "step": "sign-in",
+      "ok": true,
+      "detail": "14 demo sessions"
+    },
+    {
+      "step": "cat list",
+      "ok": true,
+      "detail": "6 cats for aisha"
+    },
+    {
+      "step": "action ids",
+      "ok": true,
+      "detail": "10 found in the pages' scripts"
+    },
+    {
+      "step": "care save",
+      "ok": true,
+      "detail": "acknowledged with 1 row id(s)"
+    }
+  ],
+  "routes": [
+    {
+      "route": "ACTION decideVerificationAction",
+      "count": 8,
+      "ok": 4,
+      "expected": 4,
+      "errors": 0,
+      "errorRate": 0,
+      "statuses": {
+        "200": 8
+      },
+      "notes": {
+        "already_decided": 4
+      },
+      "latency": {
+        "count": 8,
+        "min": 15,
+        "p50": 27.6,
+        "p95": 41.6,
+        "p99": 41.6,
+        "max": 41.6,
+        "mean": 30.1
+      }
+    },
+    {
+      "route": "ACTION logCareAction",
+      "count": 130,
+      "ok": 130,
+      "expected": 0,
+      "errors": 0,
+      "errorRate": 0,
+      "statuses": {
+        "200": 130
+      },
+      "notes": {},
+      "latency": {
+        "count": 130,
+        "min": 11,
+        "p50": 36,
+        "p95": 62.2,
+        "p99": 261.9,
+        "max": 1251.4,
+        "mean": 48
+      }
+    },
+    {
+      "route": "ACTION logCareAction (setup)",
+      "count": 1,
+      "ok": 1,
+      "expected": 0,
+      "errors": 0,
+      "errorRate": 0,
+      "statuses": {
+        "200": 1
+      },
+      "notes": {},
+      "latency": {
+        "count": 1,
+        "min": 65,
+        "p50": 65,
+        "p95": 65,
+        "p99": 65,
+        "max": 65,
+        "mean": 65
+      }
+    },
+    {
+      "route": "ACTION requestVerificationAction",
+      "count": 4,
+      "ok": 4,
+      "expected": 0,
+      "errors": 0,
+      "errorRate": 0,
+      "statuses": {
+        "200": 4
+      },
+      "notes": {},
+      "latency": {
+        "count": 4,
+        "min": 31.6,
+        "p50": 64.6,
+        "p95": 155.9,
+        "p99": 155.9,
+        "max": 155.9,
+        "mean": 84.1
+      }
+    },
+    {
+      "route": "GET /",
+      "count": 250,
+      "ok": 250,
+      "expected": 0,
+      "errors": 0,
+      "errorRate": 0,
+      "statuses": {
+        "200": 250
+      },
+      "notes": {},
+      "latency": {
+        "count": 250,
+        "min": 22.2,
+        "p50": 65,
+        "p95": 131.5,
+        "p99": 573.2,
+        "max": 2763.3,
+        "mean": 90
+      }
+    },
+    {
+      "route": "GET /api/revision",
+      "count": 1978,
+      "ok": 1978,
+      "expected": 0,
+      "errors": 0,
+      "errorRate": 0,
+      "statuses": {
+        "200": 1978
+      },
+      "notes": {},
+      "latency": {
+        "count": 1978,
+        "min": 4.8,
+        "p50": 30,
+        "p95": 54.7,
+        "p99": 144.3,
+        "max": 2572.4,
+        "mean": 41
+      }
+    },
+    {
+      "route": "GET /cats",
+      "count": 249,
+      "ok": 249,
+      "expected": 0,
+      "errors": 0,
+      "errorRate": 0,
+      "statuses": {
+        "200": 249
+      },
+      "notes": {},
+      "latency": {
+        "count": 249,
+        "min": 17.6,
+        "p50": 48.1,
+        "p95": 117.8,
+        "p99": 406.1,
+        "max": 3749.6,
+        "mean": 72.7
+      }
+    },
+    {
+      "route": "GET /cats/[id]",
+      "count": 249,
+      "ok": 249,
+      "expected": 0,
+      "errors": 0,
+      "errorRate": 0,
+      "statuses": {
+        "200": 249
+      },
+      "notes": {},
+      "latency": {
+        "count": 249,
+        "min": 28,
+        "p50": 69.6,
+        "p95": 157.4,
+        "p99": 527.4,
+        "max": 3734.9,
+        "mean": 104
+      }
+    },
+    {
+      "route": "GET /logs/[id] (after the run)",
+      "count": 131,
+      "ok": 131,
+      "expected": 0,
+      "errors": 0,
+      "errorRate": 0,
+      "statuses": {
+        "200": 131
+      },
+      "notes": {},
+      "latency": {
+        "count": 131,
+        "min": 29.9,
+        "p50": 40,
+        "p95": 62.1,
+        "p99": 69,
+        "max": 236.9,
+        "mean": 43.9
+      }
+    },
+    {
+      "route": "GET /moderation",
+      "count": 4,
+      "ok": 4,
+      "expected": 0,
+      "errors": 0,
+      "errorRate": 0,
+      "statuses": {
+        "200": 4
+      },
+      "notes": {},
+      "latency": {
+        "count": 4,
+        "min": 38.4,
+        "p50": 46.5,
+        "p95": 97.9,
+        "p99": 97.9,
+        "max": 97.9,
+        "mean": 61.7
+      }
+    },
+    {
+      "route": "POST /api/identify (burst)",
+      "count": 20,
+      "ok": 4,
+      "expected": 16,
+      "errors": 0,
+      "errorRate": 0,
+      "statuses": {
+        "200": 20
+      },
+      "notes": {
+        "busy": 16
+      },
+      "latency": {
+        "count": 20,
+        "min": 5009.3,
+        "p50": 5032.2,
+        "p95": 9585.2,
+        "p99": 11036.2,
+        "max": 11036.2,
+        "mean": 5781
+      }
+    },
+    {
+      "route": "POST /api/identify (first)",
+      "count": 1,
+      "ok": 1,
+      "expected": 0,
+      "errors": 0,
+      "errorRate": 0,
+      "statuses": {
+        "200": 1
+      },
+      "notes": {},
+      "latency": {
+        "count": 1,
+        "min": 1894.6,
+        "p50": 1894.6,
+        "p95": 1894.6,
+        "p99": 1894.6,
+        "max": 1894.6,
+        "mean": 1894.6
+      }
+    },
+    {
+      "route": "POST /api/identify (serial warm)",
+      "count": 30,
+      "ok": 30,
+      "expected": 0,
+      "errors": 0,
+      "errorRate": 0,
+      "statuses": {
+        "200": 30
+      },
+      "notes": {},
+      "latency": {
+        "count": 30,
+        "min": 1615.2,
+        "p50": 2219.9,
+        "p95": 3352.4,
+        "p99": 3385.1,
+        "max": 3385.1,
+        "mean": 2263.8
+      }
+    },
+    {
+      "route": "POST test-account sign-in",
+      "count": 14,
+      "ok": 14,
+      "expected": 0,
+      "errors": 0,
+      "errorRate": 0,
+      "statuses": {
+        "303": 14
+      },
+      "notes": {},
+      "latency": {
+        "count": 14,
+        "min": 12.8,
+        "p50": 15.5,
+        "p95": 209.2,
+        "p99": 209.2,
+        "max": 209.2,
+        "mean": 35.1
+      }
+    }
+  ],
+  "targets": [
+    {
+      "route": "ACTION decideVerificationAction",
+      "label": "ordinary API p95 ≤ 500 ms",
+      "p95": 41.6,
+      "limit": 500,
+      "verdict": "met"
+    },
+    {
+      "route": "ACTION logCareAction",
+      "label": "ordinary API p95 ≤ 500 ms",
+      "p95": 62.2,
+      "limit": 500,
+      "verdict": "met"
+    },
+    {
+      "route": "ACTION requestVerificationAction",
+      "label": "ordinary API p95 ≤ 500 ms",
+      "p95": 155.9,
+      "limit": 500,
+      "verdict": "met"
+    },
+    {
+      "route": "GET /api/revision",
+      "label": "ordinary API p95 ≤ 500 ms",
+      "p95": 54.7,
+      "limit": 500,
+      "verdict": "met"
+    },
+    {
+      "route": "POST /api/identify (serial warm)",
+      "label": "warm single photo p95 ≤ 3 s",
+      "p95": 3352.4,
+      "limit": 3000,
+      "verdict": "missed"
+    }
+  ],
+  "identify": {
+    "first": {
+      "ms": 1895,
+      "status": "no_match"
+    },
+    "serialWarm": {
+      "count": 30,
+      "min": 1615.2,
+      "p50": 2219.9,
+      "p95": 3352.4,
+      "p99": 3385.1,
+      "max": 3385.1,
+      "mean": 2263.8
+    },
+    "burst": {
+      "count": 4,
+      "min": 6324,
+      "p50": 8218.9,
+      "p95": 11036.2,
+      "p99": 11036.2,
+      "max": 11036.2,
+      "mean": 8791.1
+    },
+    "burstOutcomes": {
+      "busy": 16,
+      "no_match": 4
+    },
+    "queueWait": {
+      "baselineMs": 2219.8977000000014,
+      "wait": {
+        "count": 4,
+        "min": 4104.1,
+        "p50": 5999,
+        "p95": 8816.3,
+        "p99": 8816.3,
+        "max": 8816.3,
+        "mean": 6571.2
+      }
+    }
+  },
+  "reviews": {
+    "rounds": 4,
+    "decided": 4,
+    "lostRaceAsDesigned": 4,
+    "skipped": 0,
+    "errors": 0
+  },
+  "reconciliation": {
+    "submitted": 131,
+    "acknowledged": 131,
+    "confirmed": 131,
+    "lost": [],
+    "notSaved": [],
+    "savedWithoutAcknowledgement": [],
+    "unverified": [],
+    "duplicateRequestIds": [],
+    "idsSharedAcrossRequests": [],
+    "consistent": true,
+    "verifiedBy": "loading each acknowledged log's page as its author and looking for its cat (weaker than a database check: it cannot tell whether an unacknowledged request was saved)"
+  },
+  "host": {
+    "samples": 93,
+    "totalBytes": 16890978304,
+    "minAvailableBytes": 632164352,
+    "maxSwapUsedBytes": null,
+    "cpuBusy": {
+      "mean": 66.8,
+      "max": 100
+    },
+    "groups": [
+      {
+        "label": "node: inference worker",
+        "maxProcesses": 2,
+        "peakRssBytes": 416829440,
+        "lastRssBytes": 100397056
+      },
+      {
+        "label": "node: next server",
+        "maxProcesses": 1,
+        "peakRssBytes": 338563072,
+        "lastRssBytes": 251768832
+      },
+      {
+        "label": "node: other",
+        "maxProcesses": 9,
+        "peakRssBytes": 296923136,
+        "lastRssBytes": 187576320
+      },
+      {
+        "label": "postgres",
+        "maxProcesses": 20,
+        "peakRssBytes": 337223680,
+        "lastRssBytes": 254918656
+      }
+    ],
+    "peakCombinedRssBytes": 1167855616,
+    "cgroups": []
+  },
+  "warnings": [],
+  "errors": [],
+  "hostSamples": [
+    {
+      "at": 4.5,
+      "totalBytes": 16890978304,
+      "availableBytes": 1646239744,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 93,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 296673280
+        },
+        {
+          "label": "postgres",
+          "processes": 17,
+          "rssBytes": 241115136
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 404611072
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 157913088
+        }
+      ]
+    },
+    {
+      "at": 12.6,
+      "totalBytes": 16890978304,
+      "availableBytes": 1521283072,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 97,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 296312832
+        },
+        {
+          "label": "postgres",
+          "processes": 17,
+          "rssBytes": 241348608
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 399863808
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 158351360
+        }
+      ]
+    },
+    {
+      "at": 20.1,
+      "totalBytes": 16890978304,
+      "availableBytes": 1086746624,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 99,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 296173568
+        },
+        {
+          "label": "postgres",
+          "processes": 14,
+          "rssBytes": 133840896
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 411537408
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 171585536
+        }
+      ]
+    },
+    {
+      "at": 27.7,
+      "totalBytes": 16890978304,
+      "availableBytes": 1173446656,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 100,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 296923136
+        },
+        {
+          "label": "postgres",
+          "processes": 13,
+          "rssBytes": 126406656
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 416829440
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 168611840
+        }
+      ]
+    },
+    {
+      "at": 35.8,
+      "totalBytes": 16890978304,
+      "availableBytes": 632164352,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 100,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 286765056
+        },
+        {
+          "label": "postgres",
+          "processes": 10,
+          "rssBytes": 52334592
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 399196160
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 169930752
+        }
+      ]
+    },
+    {
+      "at": 43.4,
+      "totalBytes": 16890978304,
+      "availableBytes": 1109164032,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 100,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 286781440
+        },
+        {
+          "label": "postgres",
+          "processes": 10,
+          "rssBytes": 52375552
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 414146560
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 169283584
+        }
+      ]
+    },
+    {
+      "at": 50.8,
+      "totalBytes": 16890978304,
+      "availableBytes": 1011060736,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 100,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 286699520
+        },
+        {
+          "label": "postgres",
+          "processes": 10,
+          "rssBytes": 52387840
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 391614464
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 173932544
+        }
+      ]
+    },
+    {
+      "at": 59.4,
+      "totalBytes": 16890978304,
+      "availableBytes": 925601792,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 90,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 282177536
+        },
+        {
+          "label": "postgres",
+          "processes": 10,
+          "rssBytes": 52408320
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 396902400
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 173682688
+        }
+      ]
+    },
+    {
+      "at": 66.8,
+      "totalBytes": 16890978304,
+      "availableBytes": 1366720512,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 96,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 264187904
+        },
+        {
+          "label": "postgres",
+          "processes": 10,
+          "rssBytes": 52310016
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 405360640
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 169906176
+        }
+      ]
+    },
+    {
+      "at": 74,
+      "totalBytes": 16890978304,
+      "availableBytes": 1396649984,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 80,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 252170240
+        },
+        {
+          "label": "postgres",
+          "processes": 12,
+          "rssBytes": 93106176
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 395935744
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 171753472
+        }
+      ]
+    },
+    {
+      "at": 81.3,
+      "totalBytes": 16890978304,
+      "availableBytes": 1523113984,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 79,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 244551680
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 202817536
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 382332928
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 156504064
+        }
+      ]
+    },
+    {
+      "at": 88.7,
+      "totalBytes": 16890978304,
+      "availableBytes": 1644806144,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 67,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 237719552
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 211206144
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 364322816
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 155467776
+        }
+      ]
+    },
+    {
+      "at": 96.1,
+      "totalBytes": 16890978304,
+      "availableBytes": 1623650304,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 52,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 237457408
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 214552576
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 355618816
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 163577856
+        }
+      ]
+    },
+    {
+      "at": 103.5,
+      "totalBytes": 16890978304,
+      "availableBytes": 1856659456,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 59,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 235220992
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 218116096
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 342589440
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 166400000
+        }
+      ]
+    },
+    {
+      "at": 111,
+      "totalBytes": 16890978304,
+      "availableBytes": 1833242624,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 90,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 232411136
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 218382336
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 342065152
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 171073536
+        }
+      ]
+    },
+    {
+      "at": 118.5,
+      "totalBytes": 16890978304,
+      "availableBytes": 2482044928,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 82,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 215822336
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 217837568
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 336592896
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 184610816
+        }
+      ]
+    },
+    {
+      "at": 125.9,
+      "totalBytes": 16890978304,
+      "availableBytes": 2497511424,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 65,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 198983680
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 218324992
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 332361728
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 196714496
+        }
+      ]
+    },
+    {
+      "at": 133.2,
+      "totalBytes": 16890978304,
+      "availableBytes": 2540859392,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 80,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 195035136
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 218529792
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 330145792
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 195735552
+        }
+      ]
+    },
+    {
+      "at": 140.4,
+      "totalBytes": 16890978304,
+      "availableBytes": 2584436736,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 68,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 189743104
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 219181056
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 319778816
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 194838528
+        }
+      ]
+    },
+    {
+      "at": 147.3,
+      "totalBytes": 16890978304,
+      "availableBytes": 2550996992,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 6,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 189767680
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 222490624
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 315944960
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 196243456
+        }
+      ]
+    },
+    {
+      "at": 154.5,
+      "totalBytes": 16890978304,
+      "availableBytes": 2443128832,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 51,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 189788160
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 223096832
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 295206912
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 196034560
+        }
+      ]
+    },
+    {
+      "at": 161.6,
+      "totalBytes": 16890978304,
+      "availableBytes": 2520141824,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 40,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 189816832
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 222949376
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 295206912
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 197537792
+        }
+      ]
+    },
+    {
+      "at": 168.6,
+      "totalBytes": 16890978304,
+      "availableBytes": 2426888192,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 46,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 189837312
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 223092736
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 295206912
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 205549568
+        }
+      ]
+    },
+    {
+      "at": 175.8,
+      "totalBytes": 16890978304,
+      "availableBytes": 2444541952,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 57,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 189788160
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 222564352
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 295161856
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 218427392
+        }
+      ]
+    },
+    {
+      "at": 183,
+      "totalBytes": 16890978304,
+      "availableBytes": 2478858240,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 59,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 189054976
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 223023104
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 295141376
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 221265920
+        }
+      ]
+    },
+    {
+      "at": 190.4,
+      "totalBytes": 16890978304,
+      "availableBytes": 2445807616,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 68,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 188772352
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 224038912
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 294674432
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 222621696
+        }
+      ]
+    },
+    {
+      "at": 197.6,
+      "totalBytes": 16890978304,
+      "availableBytes": 2374713344,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 73,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 189235200
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 225427456
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 292470784
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 243736576
+        }
+      ]
+    },
+    {
+      "at": 204.9,
+      "totalBytes": 16890978304,
+      "availableBytes": 2408677376,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 80,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 189894656
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 225935360
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 292392960
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 243826688
+        }
+      ]
+    },
+    {
+      "at": 212.1,
+      "totalBytes": 16890978304,
+      "availableBytes": 2464538624,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 91,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 189763584
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 226807808
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 292392960
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 244006912
+        }
+      ]
+    },
+    {
+      "at": 219.1,
+      "totalBytes": 16890978304,
+      "availableBytes": 2528501760,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 57,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 189317120
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 227426304
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 292347904
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 251039744
+        }
+      ]
+    },
+    {
+      "at": 226,
+      "totalBytes": 16890978304,
+      "availableBytes": 2553131008,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 65,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 189075456
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 226975744
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 292823040
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 247132160
+        }
+      ]
+    },
+    {
+      "at": 232.9,
+      "totalBytes": 16890978304,
+      "availableBytes": 2497298432,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 51,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 187121664
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 227151872
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 290676736
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 250388480
+        }
+      ]
+    },
+    {
+      "at": 239.8,
+      "totalBytes": 16890978304,
+      "availableBytes": 2537922560,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 42,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 186740736
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 225845248
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 290336768
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 244744192
+        }
+      ]
+    },
+    {
+      "at": 246.6,
+      "totalBytes": 16890978304,
+      "availableBytes": 2572300288,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 54,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 186523648
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 224251904
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 263471104
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 245112832
+        }
+      ]
+    },
+    {
+      "at": 253.7,
+      "totalBytes": 16890978304,
+      "availableBytes": 2557796352,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 7,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 186630144
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 222666752
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 233656320
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 245039104
+        }
+      ]
+    },
+    {
+      "at": 260.6,
+      "totalBytes": 16890978304,
+      "availableBytes": 2584641536,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 3,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 186650624
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 222777344
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 209305600
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 245063680
+        }
+      ]
+    },
+    {
+      "at": 267.5,
+      "totalBytes": 16890978304,
+      "availableBytes": 2559258624,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 1,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 186494976
+        },
+        {
+          "label": "postgres",
+          "processes": 17,
+          "rssBytes": 245317632
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 186150912
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 244842496
+        }
+      ]
+    },
+    {
+      "at": 275.3,
+      "totalBytes": 16890978304,
+      "availableBytes": 2458116096,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 100,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 185679872
+        },
+        {
+          "label": "postgres",
+          "processes": 20,
+          "rssBytes": 323121152
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 185921536
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 324108288
+        }
+      ]
+    },
+    {
+      "at": 282.7,
+      "totalBytes": 16890978304,
+      "availableBytes": 2271567872,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 100,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 185430016
+        },
+        {
+          "label": "postgres",
+          "processes": 20,
+          "rssBytes": 334389248
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 309473280
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 338563072
+        }
+      ]
+    },
+    {
+      "at": 289.9,
+      "totalBytes": 16890978304,
+      "availableBytes": 2290241536,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 87,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 183222272
+        },
+        {
+          "label": "postgres",
+          "processes": 20,
+          "rssBytes": 337223680
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 284971008
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 266125312
+        }
+      ]
+    },
+    {
+      "at": 296.9,
+      "totalBytes": 16890978304,
+      "availableBytes": 2118017024,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 66,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 183218176
+        },
+        {
+          "label": "postgres",
+          "processes": 19,
+          "rssBytes": 313597952
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 284897280
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 266952704
+        }
+      ]
+    },
+    {
+      "at": 304,
+      "totalBytes": 16890978304,
+      "availableBytes": 2125168640,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 82,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 183365632
+        },
+        {
+          "label": "postgres",
+          "processes": 19,
+          "rssBytes": 313065472
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 284635136
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 269197312
+        }
+      ]
+    },
+    {
+      "at": 310.9,
+      "totalBytes": 16890978304,
+      "availableBytes": 2515140608,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 43,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 183386112
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 230821888
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 284532736
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 271495168
+        }
+      ]
+    },
+    {
+      "at": 317.9,
+      "totalBytes": 16890978304,
+      "availableBytes": 2449956864,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 99,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 184152064
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 232734720
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 282435584
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 264097792
+        }
+      ]
+    },
+    {
+      "at": 324.9,
+      "totalBytes": 16890978304,
+      "availableBytes": 2502168576,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 90,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 184213504
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 234352640
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 282431488
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 266510336
+        }
+      ]
+    },
+    {
+      "at": 331.9,
+      "totalBytes": 16890978304,
+      "availableBytes": 2549571584,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 73,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 184180736
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 234958848
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 282431488
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 267145216
+        }
+      ]
+    },
+    {
+      "at": 339,
+      "totalBytes": 16890978304,
+      "availableBytes": 2503835648,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 71,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 183255040
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 234745856
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 282431488
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 267530240
+        }
+      ]
+    },
+    {
+      "at": 346.5,
+      "totalBytes": 16890978304,
+      "availableBytes": 2477645824,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 85,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 181612544
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 233930752
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 282431488
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 268152832
+        }
+      ]
+    },
+    {
+      "at": 353.6,
+      "totalBytes": 16890978304,
+      "availableBytes": 2550525952,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 56,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 181481472
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 235114496
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 282390528
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 267890688
+        }
+      ]
+    },
+    {
+      "at": 361.1,
+      "totalBytes": 16890978304,
+      "availableBytes": 2594758656,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 96,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 181493760
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 236191744
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 282390528
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 268886016
+        }
+      ]
+    },
+    {
+      "at": 368.4,
+      "totalBytes": 16890978304,
+      "availableBytes": 2515845120,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 65,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 181424128
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 235569152
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 282390528
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 269017088
+        }
+      ]
+    },
+    {
+      "at": 375.7,
+      "totalBytes": 16890978304,
+      "availableBytes": 2495979520,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 68,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 181411840
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 236859392
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 282390528
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 270098432
+        }
+      ]
+    },
+    {
+      "at": 382.9,
+      "totalBytes": 16890978304,
+      "availableBytes": 2472579072,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 34,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 181256192
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 236875776
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 282390528
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 270159872
+        }
+      ]
+    },
+    {
+      "at": 390.2,
+      "totalBytes": 16890978304,
+      "availableBytes": 2518765568,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 50,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 181063680
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 236826624
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 282349568
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 269996032
+        }
+      ]
+    },
+    {
+      "at": 397.4,
+      "totalBytes": 16890978304,
+      "availableBytes": 2114117632,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 57,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 180887552
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 237252608
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 282349568
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 270024704
+        }
+      ]
+    },
+    {
+      "at": 404.5,
+      "totalBytes": 16890978304,
+      "availableBytes": 2221813760,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 48,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 180756480
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 236822528
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 282148864
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 269856768
+        }
+      ]
+    },
+    {
+      "at": 411.4,
+      "totalBytes": 16890978304,
+      "availableBytes": 2448642048,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 53,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 180772864
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 237006848
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 280985600
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 268435456
+        }
+      ]
+    },
+    {
+      "at": 418.3,
+      "totalBytes": 16890978304,
+      "availableBytes": 2445434880,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 48,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 180793344
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 238534656
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 280985600
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 268607488
+        }
+      ]
+    },
+    {
+      "at": 425.3,
+      "totalBytes": 16890978304,
+      "availableBytes": 2440503296,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 45,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 180817920
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 238477312
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 280985600
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 269139968
+        }
+      ]
+    },
+    {
+      "at": 432.6,
+      "totalBytes": 16890978304,
+      "availableBytes": 2424315904,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 82,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 180801536
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 238170112
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 280985600
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 269422592
+        }
+      ]
+    },
+    {
+      "at": 439.8,
+      "totalBytes": 16890978304,
+      "availableBytes": 2439446528,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 70,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 180830208
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 236498944
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 274210816
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 267993088
+        }
+      ]
+    },
+    {
+      "at": 447.1,
+      "totalBytes": 16890978304,
+      "availableBytes": 2428874752,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 90,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 180854784
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 235806720
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 249217024
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 263704576
+        }
+      ]
+    },
+    {
+      "at": 454.7,
+      "totalBytes": 16890978304,
+      "availableBytes": 2390175744,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 96,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 180719616
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 235155456
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 249057280
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 259301376
+        }
+      ]
+    },
+    {
+      "at": 462.1,
+      "totalBytes": 16890978304,
+      "availableBytes": 2326810624,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 96,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 180740096
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 234905600
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 239910912
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 258097152
+        }
+      ]
+    },
+    {
+      "at": 469.6,
+      "totalBytes": 16890978304,
+      "availableBytes": 2372677632,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 76,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 180658176
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 233938944
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 214917120
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 257429504
+        }
+      ]
+    },
+    {
+      "at": 476.9,
+      "totalBytes": 16890978304,
+      "availableBytes": 2417766400,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 83,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 180527104
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 233930752
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 191512576
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 255741952
+        }
+      ]
+    },
+    {
+      "at": 483.9,
+      "totalBytes": 16890978304,
+      "availableBytes": 2346151936,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 53,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 179613696
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 233668608
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 170659840
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 252284928
+        }
+      ]
+    },
+    {
+      "at": 491.2,
+      "totalBytes": 16890978304,
+      "availableBytes": 2282803200,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 68,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 178925568
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 232034304
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 150032384
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 251928576
+        }
+      ]
+    },
+    {
+      "at": 498.3,
+      "totalBytes": 16890978304,
+      "availableBytes": 2156642304,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 4,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 186425344
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 241426432
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 137302016
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 251379712
+        }
+      ]
+    },
+    {
+      "at": 505.2,
+      "totalBytes": 16890978304,
+      "availableBytes": 2250113024,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 2,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 186384384
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 240517120
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 123461632
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 250839040
+        }
+      ]
+    },
+    {
+      "at": 512.2,
+      "totalBytes": 16890978304,
+      "availableBytes": 2207223808,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 3,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 186486784
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 242266112
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 111915008
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 250654720
+        }
+      ]
+    },
+    {
+      "at": 519.6,
+      "totalBytes": 16890978304,
+      "availableBytes": 2234204160,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 65,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 186544128
+        },
+        {
+          "label": "postgres",
+          "processes": 15,
+          "rssBytes": 214519808
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 102629376
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 250675200
+        }
+      ]
+    },
+    {
+      "at": 526.9,
+      "totalBytes": 16890978304,
+      "availableBytes": 2203381760,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 60,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 186626048
+        },
+        {
+          "label": "postgres",
+          "processes": 15,
+          "rssBytes": 213934080
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 102842368
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 250646528
+        }
+      ]
+    },
+    {
+      "at": 534.3,
+      "totalBytes": 16890978304,
+      "availableBytes": 2139938816,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 56,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 186478592
+        },
+        {
+          "label": "postgres",
+          "processes": 15,
+          "rssBytes": 214065152
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 102842368
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 250834944
+        }
+      ]
+    },
+    {
+      "at": 541.7,
+      "totalBytes": 16890978304,
+      "availableBytes": 2147233792,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 88,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 186503168
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 238227456
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 102842368
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 250916864
+        }
+      ]
+    },
+    {
+      "at": 549.3,
+      "totalBytes": 16890978304,
+      "availableBytes": 2044792832,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 91,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 186470400
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 241700864
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 102809600
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 250478592
+        }
+      ]
+    },
+    {
+      "at": 556.6,
+      "totalBytes": 16890978304,
+      "availableBytes": 2206724096,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 85,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 186408960
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 243027968
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 102793216
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 249536512
+        }
+      ]
+    },
+    {
+      "at": 563.8,
+      "totalBytes": 16890978304,
+      "availableBytes": 2219487232,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 69,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 186470400
+        },
+        {
+          "label": "postgres",
+          "processes": 17,
+          "rssBytes": 265809920
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 102670336
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 249708544
+        }
+      ]
+    },
+    {
+      "at": 570.7,
+      "totalBytes": 16890978304,
+      "availableBytes": 2327220224,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 43,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 186621952
+        },
+        {
+          "label": "postgres",
+          "processes": 17,
+          "rssBytes": 265383936
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 100564992
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 249798656
+        }
+      ]
+    },
+    {
+      "at": 577.6,
+      "totalBytes": 16890978304,
+      "availableBytes": 2318385152,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 57,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 186642432
+        },
+        {
+          "label": "postgres",
+          "processes": 17,
+          "rssBytes": 266117120
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 100499456
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 250015744
+        }
+      ]
+    },
+    {
+      "at": 584.6,
+      "totalBytes": 16890978304,
+      "availableBytes": 2307952640,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 45,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 186662912
+        },
+        {
+          "label": "postgres",
+          "processes": 17,
+          "rssBytes": 265928704
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 100499456
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 249913344
+        }
+      ]
+    },
+    {
+      "at": 591.7,
+      "totalBytes": 16890978304,
+      "availableBytes": 2315210752,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 41,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 186613760
+        },
+        {
+          "label": "postgres",
+          "processes": 17,
+          "rssBytes": 266362880
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 100503552
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 251891712
+        }
+      ]
+    },
+    {
+      "at": 599,
+      "totalBytes": 16890978304,
+      "availableBytes": 2178093056,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 73,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 186597376
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 243290112
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 100540416
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 251711488
+        }
+      ]
+    },
+    {
+      "at": 606.4,
+      "totalBytes": 16890978304,
+      "availableBytes": 2235330560,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 57,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 187506688
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 242585600
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 100540416
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 251351040
+        }
+      ]
+    },
+    {
+      "at": 613.9,
+      "totalBytes": 16890978304,
+      "availableBytes": 2202599424,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 93,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 188026880
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 243683328
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 100524032
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 243437568
+        }
+      ]
+    },
+    {
+      "at": 621.4,
+      "totalBytes": 16890978304,
+      "availableBytes": 2193285120,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 85,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 188047360
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 243703808
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 100519936
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 246599680
+        }
+      ]
+    },
+    {
+      "at": 628.8,
+      "totalBytes": 16890978304,
+      "availableBytes": 2336223232,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 82,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 188067840
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 244326400
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 100495360
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 247803904
+        }
+      ]
+    },
+    {
+      "at": 636.6,
+      "totalBytes": 16890978304,
+      "availableBytes": 2116857856,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 91,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 188088320
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 244277248
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 100495360
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 250499072
+        }
+      ]
+    },
+    {
+      "at": 643.9,
+      "totalBytes": 16890978304,
+      "availableBytes": 2181734400,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 91,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 188112896
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 244371456
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 100495360
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 251043840
+        }
+      ]
+    },
+    {
+      "at": 651.1,
+      "totalBytes": 16890978304,
+      "availableBytes": 2453086208,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 68,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 187994112
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 243544064
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 100483072
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 251858944
+        }
+      ]
+    },
+    {
+      "at": 658.1,
+      "totalBytes": 16890978304,
+      "availableBytes": 2563723264,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 71,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 187744256
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 243412992
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 100409344
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 251736064
+        }
+      ]
+    },
+    {
+      "at": 665,
+      "totalBytes": 16890978304,
+      "availableBytes": 2593046528,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 52,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 187727872
+        },
+        {
+          "label": "postgres",
+          "processes": 16,
+          "rssBytes": 243294208
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 100409344
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 251662336
+        }
+      ]
+    },
+    {
+      "at": 672,
+      "totalBytes": 16890978304,
+      "availableBytes": 2658107392,
+      "swapUsedBytes": null,
+      "cpuBusyPercent": 67,
+      "groups": [
+        {
+          "label": "node: other",
+          "processes": 9,
+          "rssBytes": 187576320
+        },
+        {
+          "label": "postgres",
+          "processes": 17,
+          "rssBytes": 254918656
+        },
+        {
+          "label": "node: inference worker",
+          "processes": 2,
+          "rssBytes": 100397056
+        },
+        {
+          "label": "node: next server",
+          "processes": 1,
+          "rssBytes": 251768832
+        }
+      ]
+    }
+  ]
+}

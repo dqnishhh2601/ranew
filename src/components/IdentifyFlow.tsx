@@ -130,10 +130,10 @@ export function IdentifyFlow() {
       <div className="space-y-4">
         {inputs}
         <div className="grid gap-3 min-[430px]:grid-cols-2">
-          <button type="button" onClick={() => cameraInput.current?.click()} className="flex min-h-28 flex-col items-center justify-center gap-2 rounded-[var(--radius-card)] bg-ember-600 p-4 text-lg font-semibold text-white shadow-card hover:bg-ember-700">
+          <button type="button" onClick={() => cameraInput.current?.click()} className="flex min-h-28 flex-col items-center justify-center gap-2 rounded-[var(--radius-card)] bg-ember-600 p-4 text-lg font-semibold text-white hover:bg-ember-700">
             <Camera className="size-8" aria-hidden="true" />Take a photo
           </button>
-          <button type="button" onClick={() => libraryInput.current?.click()} className="flex min-h-28 flex-col items-center justify-center gap-2 rounded-[var(--radius-card)] bg-white p-4 text-lg font-semibold shadow-card ring-1 ring-cream-200 hover:bg-cream-100">
+          <button type="button" onClick={() => libraryInput.current?.click()} className="flex min-h-28 flex-col items-center justify-center gap-2 rounded-[var(--radius-card)] bg-white p-4 text-lg font-semibold border border-hairline hover:bg-cream-100">
             <ImageIcon className="size-8 text-ember-700" aria-hidden="true" />Choose a photo
           </button>
         </div>
@@ -202,7 +202,7 @@ export function IdentifyFlow() {
     const { res, cat } = step;
     return (
       <div className="space-y-4" data-testid="identify-confirm">
-        <div className="flex items-center gap-3 rounded-[var(--radius-card)] bg-white p-3 shadow-card ring-1 ring-cream-200">
+        <div className="flex items-center gap-3 rounded-[var(--radius-card)] bg-white p-3 border border-hairline">
           <CatPortrait photoId={cat.portraitPhotoId ?? cat.matchedPhotoId} name={cat.name} className="size-16 rounded-2xl" />
           <div><p className="text-sm font-semibold uppercase tracking-wider text-cocoa-500">You said this is</p><p className="font-display text-2xl font-semibold">{cat.name}</p></div>
         </div>
@@ -215,7 +215,7 @@ export function IdentifyFlow() {
               <button type="button" aria-pressed={save === false} onClick={() => setSave(false)} className={cx("min-h-14 rounded-2xl px-3 font-semibold ring-1 ring-inset", save === false ? "bg-dusk-100 text-dusk-700 ring-dusk-700" : "bg-white ring-cream-300")}>Don&apos;t save</button>
             </div>
             {save ? (
-              <label className="flex min-h-12 cursor-pointer items-start gap-3 rounded-2xl bg-cream-100 p-3 ring-1 ring-inset ring-cream-300">
+              <label className="flex min-h-12 cursor-pointer items-start gap-3 rounded-2xl bg-cream-100 p-3 border border-line">
                 <input type="checkbox" checked={reviewed} onChange={(e) => setReviewed(e.target.checked)} className="mt-0.5 size-6 shrink-0 accent-[var(--color-ember-600)]" />
                 <span><span className="flex items-center gap-1.5 font-semibold"><ShieldCheck className="size-5 text-sage-700" aria-hidden="true" />I&apos;ve checked this photo</span>
                   <span className="block text-cocoa-700">No people or faces, no door numbers, car plates, street signs or anything that pinpoints where {cat.name} lives.</span></span>
@@ -238,11 +238,11 @@ export function IdentifyFlow() {
 
   const { res } = step;
   const noneOfThese = (
-    <div className="rounded-2xl bg-cream-100 p-3 ring-1 ring-inset ring-cream-300">
-      <p className="font-semibold">{res.status === "candidates" ? "Not one of these?" : "What next?"}</p>
+    <div className="rounded-2xl bg-cream-100 p-3 border border-line">
+      <p className="font-semibold">{res.status === "candidates" || res.similar.length ? "Not one of these?" : "What next?"}</p>
       <p className="text-cocoa-700">That&apos;s fine — similar-looking cats are common. Nothing has been linked.</p>
       <div className="mt-2 grid gap-2 min-[430px]:grid-cols-2">
-        <Button type="button" tone="secondary" disabled={busy} data-testid="identify-none" onClick={() => void resolve(res, null, false)}>{res.status === "candidates" ? "None of these" : "Continue without a match"}</Button>
+        <Button type="button" tone="secondary" disabled={busy} data-testid="identify-none" onClick={() => void resolve(res, null, false)}>{res.status === "candidates" || res.similar.length ? "None of these" : "Continue without a match"}</Button>
         <Button type="button" tone="secondary" onClick={restart} disabled={busy}>Try another photo</Button>
       </div>
     </div>
@@ -273,13 +273,13 @@ export function IdentifyFlow() {
           <div className="min-w-0">
             <h2 className="font-display text-xl font-semibold" aria-live="polite">
               {res.status === "candidates" ? (res.candidates.length === 1 ? "One possible match" : `${res.candidates.length} possible matches`)
-                : res.status === "no_match" ? "No close match here"
+                : res.status === "no_match" ? "No clear match"
                   : res.status === "no_references" ? "No reference photos yet"
                     : res.status === "no_cat" ? "We couldn't find a cat in this photo" : "Photo matching isn't available"}
             </h2>
             <p className="text-cocoa-700">
               {res.status === "candidates" ? "Suggestions from photo similarity — not an identification. Compare the markings before you choose."
-                : res.status === "no_match" ? "None of the cats in your neighbourhood's field guide looked close enough to suggest. This may be a new cat."
+                : res.status === "no_match" ? "Nothing looked close enough to call a possible match. This may be a cat nobody has added yet."
                   : res.status === "no_references" ? "Nobody has saved a confirmed photo of a cat in this neighbourhood yet, so there's nothing to compare with."
                     : res.status === "no_cat" ? "Try a closer, clearer photo with the whole cat in view. If there is a cat here, you can still pick it from the list yourself."
                       : `${UNAVAILABLE[res.reason ?? "unavailable"]} You can still find the cat yourself — nothing else is affected.`}
@@ -293,12 +293,12 @@ export function IdentifyFlow() {
       {res.status === "candidates" ? (
         <ul className="space-y-3">
           {res.candidates.map((c) => (
-            <li key={c.catId} className="rounded-[var(--radius-card)] bg-white p-3 shadow-card ring-1 ring-cream-200" data-testid="identify-candidate">
+            <li key={c.catId} className="rounded-[var(--radius-card)] bg-white p-3 border border-hairline" data-testid="identify-candidate">
               <div className="flex gap-3">
                 <CatPortrait photoId={c.matchedPhotoId} name={c.name} className="size-24 shrink-0 rounded-2xl" alt={`Reference photo of ${c.name}`} />
                 <div className="min-w-0 flex-1">
                   <p className="font-display text-xl font-semibold [overflow-wrap:anywhere]">{c.name}</p>
-                  <p className={cx("inline-block rounded-full px-2.5 py-0.5 text-sm font-semibold", c.band === "closer" ? "bg-sage-100 text-sage-700" : "bg-cream-200 text-cocoa-700")}>{c.band === "closer" ? "Closer match" : "Possible match"}</p>
+                  <p className="inline-block rounded-full bg-cream-200 px-2.5 py-0.5 text-sm font-semibold text-cocoa-700">Possible match</p>
                   {c.coat ? <p className="mt-1 text-cocoa-900">{c.coat}</p> : null}
                   {c.markings ? <p className="text-cocoa-700"><span className="font-semibold">Check:</span> {c.markings}</p> : null}
                   {c.zoneName ? <p className="text-sm text-cocoa-700">Usually around {c.zoneName}</p> : null}
@@ -308,6 +308,25 @@ export function IdentifyFlow() {
             </li>
           ))}
         </ul>
+      ) : null}
+
+      {res.status === "no_match" && res.similar.length ? (
+        <section aria-labelledby="similar-heading" data-testid="identify-similar">
+          <h3 id="similar-heading" className="font-display text-lg font-semibold">Similar-looking cats, not a match</h3>
+          <p className="text-cocoa-700">These are only the nearest in appearance. If this cat is new here, all of them are different cats. Compare the markings yourself.</p>
+          <ul className="mt-2 divide-y divide-hairline border-y border-hairline">
+            {res.similar.map((c) => (
+              <li key={c.catId} className="flex items-center gap-3 py-2.5" data-testid="identify-similar-cat">
+                <CatPortrait photoId={c.matchedPhotoId} name={c.name} className="size-16 shrink-0 rounded-xl" alt={`Reference photo of ${c.name}`} />
+                <div className="min-w-0 flex-1">
+                  <p className="font-semibold">{c.name}</p>
+                  {c.markings ? <p className="text-sm text-cocoa-700"><span className="font-semibold">Check:</span> {c.markings}</p> : c.coat ? <p className="text-sm text-cocoa-700">{c.coat}</p> : null}
+                </div>
+                <Button type="button" tone="secondary" disabled={busy} onClick={() => { setError(null); setStep({ at: "confirm", res, cat: c }); }}>It&apos;s {c.name}</Button>
+              </li>
+            ))}
+          </ul>
+        </section>
       ) : null}
 
       {error ? <Notice tone="error">{error}</Notice> : null}

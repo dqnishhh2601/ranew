@@ -107,7 +107,7 @@ export function ReportWorkflow({ id, status, version }: { id: string; status: Re
             <Textarea id="tr-reason" value={reason} onChange={(e) => setReason(e.target.value)} rows={2} maxLength={500} aria-describedby="tr-reason-hint" />
           </Field>
           {to === "referred" ? (
-            <label className="flex min-h-12 cursor-pointer items-start gap-3 rounded-2xl bg-cream-100 p-3 ring-1 ring-inset ring-cream-300">
+            <label className="flex min-h-12 cursor-pointer items-start gap-3 rounded-2xl bg-cream-100 p-3 border border-line">
               <input type="checkbox" checked={confirmed} onChange={(e) => setConfirmed(e.target.checked)} className="mt-0.5 size-6 shrink-0 accent-[var(--color-ember-600)]" data-testid="referral-confirm" />
               <span><span className="font-semibold">A person has actually contacted the organisation</span><span className="block text-cocoa-700">Ranew never contacts authorities itself. Only mark this once you or another moderator has made the referral.</span></span>
             </label>

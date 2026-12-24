@@ -10,6 +10,7 @@ import type { HomeCat, HomeData } from "@/lib/home";
 import { groupByZone } from "@/lib/map/view";
 import { CatPortrait } from "../CatPortrait";
 import { cx } from "../ui";
+import { YishunTogether } from "@/components/fieldbook/YishunTogether";
 import { CollapsedSheet, ReasonLine, SavedBar, SelectedSheet, type Saved } from "./CatSheet";
 import { YishunMap } from "./YishunMap";
 
@@ -33,6 +34,14 @@ export function HomeScreen({ data, variant }: { data: HomeData; variant: HomeVar
   const opener = useRef<HTMLElement | null>(null);
   /** How many history entries this screen has added for the open sheet (so Close can step back over them). */
   const depth = useRef(0);
+  /** Set when the person has just chosen a cat or an area: the sheet's heading takes focus once it has rendered. */
+  const wantFocus = useRef(false);
+  const shown = selected?.id ?? openGroup?.zone.id ?? null;
+  useEffect(() => {
+    if (!wantFocus.current || !shown) return;
+    wantFocus.current = false;
+    heading.current?.focus({ preventScroll: true });
+  }, [shown]);
 
   const go = useCallback((changes: Record<string, string | null>, mode: "push" | "replace") => {
     const next = new URLSearchParams(window.location.search);
@@ -54,12 +63,12 @@ export function HomeScreen({ data, variant }: { data: HomeData; variant: HomeVar
     if (!sheetOpen) opener.current = document.activeElement as HTMLElement | null;
     // The first selection adds a history entry (Back closes the sheet); moving between cats replaces it.
     go({ cat: id, zone: null }, sheetOpen ? "replace" : "push");
-    requestAnimationFrame(() => heading.current?.focus({ preventScroll: true }));
+    wantFocus.current = true;
   }, [go, sheetOpen]);
   const openZone = useCallback((id: string) => {
     if (!sheetOpen) opener.current = document.activeElement as HTMLElement | null;
     go({ zone: id, cat: null }, sheetOpen ? "replace" : "push");
-    requestAnimationFrame(() => heading.current?.focus({ preventScroll: true }));
+    wantFocus.current = true;
   }, [go, sheetOpen]);
   const close = useCallback(() => {
     if (depth.current > 0) window.history.back();
@@ -93,9 +102,14 @@ export function HomeScreen({ data, variant }: { data: HomeData; variant: HomeVar
 
   return (
     <div data-bleed data-testid="home" data-variant={variant}
-      className="wide:grid wide:grid-cols-[minmax(0,1fr)_23rem] wide:grid-rows-[auto_auto_minmax(0,1fr)] flex h-[calc(100dvh-var(--nav-h))] flex-col bg-paper lg:h-dvh">
-      <header className="safe-top wide:col-start-2 wide:row-start-1 flex shrink-0 items-center gap-3 px-4 pb-1.5 pt-2">
-        <div className="min-w-0 flex-1">
+      /* Normally exactly one screen tall: nothing scrolls and the map takes what is left. If the content cannot fit
+         (very large text, a very small window) the page grows and scrolls as a whole, clear of the bottom bar,
+         rather than squeezing the sheet. Side-by-side layouts keep a fixed height and scroll the panel instead. */
+      className="wide:grid wide:h-[calc(100dvh-var(--nav-h))] wide:min-h-0 wide:grid-cols-[minmax(0,1fr)_23rem] wide:grid-rows-[auto_auto_minmax(0,1fr)] wide:pb-0 flex min-h-dvh flex-col bg-paper pb-[var(--nav-h)] lg:h-dvh">
+      {/* On a short phone a cat's sheet needs the room: the page header steps aside until the sheet is closed
+          (the sheet names the cat and carries "Demo data"), so the map keeps enough height to show the chosen portrait. */}
+      <header className={cx("safe-top wide:col-start-2 wide:row-start-1 flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 px-4 pb-1.5 pt-2", sheetOpen && "short:hidden")}>
+        <div className="min-w-[7rem] flex-1">
           <h1 className="font-display text-[1.75rem] font-extrabold leading-none text-ink">{data.neighbourhood}</h1>
           {data.isDemo ? <p className="mt-0.5 text-sm text-muted">Demo data{data.isGuest ? " · Guest" : ""}</p> : null}
         </div>
@@ -109,13 +123,15 @@ export function HomeScreen({ data, variant }: { data: HomeData; variant: HomeVar
         </div>
       </header>
 
-      <div className="wide:col-start-1 wide:row-span-3 wide:row-start-1 relative min-h-0 flex-1 wide:border-r wide:border-hairline">
+      <div className="wide:col-start-1 wide:row-span-3 wide:row-start-1 wide:min-h-0 relative min-h-24 flex-1 wide:border-r wide:border-hairline">
+        <div className="absolute inset-0">
         {view === "map" ? (
-          <YishunMap groups={groups} selectedId={selected?.id ?? null} selectedZoneId={mapZone} onSelectCat={selectCat} onOpenZone={openZone}
+          <YishunMap groups={groups} selectedId={selected?.id ?? null} selectedZoneId={mapZone} onSelectCat={selectCat} onOpenZone={openZone} compact={sheetOpen}
             onOpenList={() => go({ view: "list" }, "replace")} />
         ) : (
           <CatList cats={cats} data={data} selectedId={selected?.id ?? null} onSelect={selectCat} filter={filter} />
         )}
+        </div>
         <button type="button" aria-pressed={filter} disabled={data.needsHelp === 0 && !filter}
           onClick={() => go({ filter: filter ? null : "help", ...(selected && !selected.needsHelp ? { cat: null } : {}) }, "replace")}
           data-testid="needs-help-filter"
@@ -123,18 +139,18 @@ export function HomeScreen({ data, variant }: { data: HomeData; variant: HomeVar
             view === "map" ? "bottom-3 left-3" : "right-3 top-3",
             filter ? "border-ink bg-ink text-paper" : "border-line bg-paper text-ink")}>
           <AlertCircle className={cx("size-5", filter ? "text-paper" : "text-urgent")} aria-hidden="true" />
-          Needs help
+          <span className={cx(sheetOpen && view === "map" && "short:sr-only")}>Needs help</span>
           <span className={cx("tabular flex h-6 min-w-6 items-center justify-center rounded-full px-1.5 text-sm", filter ? "bg-paper text-ink" : "bg-ink text-paper")} data-testid="needs-help-count">{data.needsHelp}</span>
           {filter ? <X className="size-4" aria-hidden="true" /> : null}
         </button>
       </div>
 
-      {variant === "a" ? (
+      {variant === "a" && view === "map" ? (
         <PhotoStrip cats={cats} selectedId={selected?.id ?? null} onSelect={selectCat} hideWhenShort={sheetOpen} />
       ) : null}
 
       <section aria-label={selected ? `${selected.name}` : openGroup ? `Cats around ${openGroup.zone.name}` : "Summary"}
-        className="wide:col-start-2 wide:row-start-3 wide:overflow-y-auto wide:border-t-0 shrink-0 border-t border-line bg-paper" data-testid="sheet">
+        className="wide:col-start-2 wide:row-start-3 wide:min-h-0 wide:overflow-y-auto wide:border-t-0 shrink-0 border-t border-line bg-paper" data-testid="sheet">
         {saved ? <SavedBar key={saved.logs[0]?.id ?? saved.text} saved={saved} onDone={() => setSaved(null)} /> : null}
         {selected ? (
           <SelectedSheet key={selected.id} cat={selected} data={data} onClose={close} headingRef={heading} onSaved={setSaved}
@@ -147,13 +163,17 @@ export function HomeScreen({ data, variant }: { data: HomeData; variant: HomeVar
               </h2>
               <button type="button" onClick={close} aria-label="Close" className="-mr-2 flex size-12 items-center justify-center rounded-xl hover:bg-cream-100"><X className="size-5" aria-hidden="true" /></button>
             </div>
-            <p className="text-sm text-muted">Last seen around here. Approximate area, not an exact spot.</p>
+            <p className="text-sm text-muted">Last seen around here. Approximate area, not an exact spot.{data.isDemo ? <span className="hidden short:inline"> Demo data.</span> : null}</p>
             <ul className="mt-1 max-h-[34dvh] divide-y divide-hairline overflow-y-auto">
               {openGroup.cats.map((c) => <li key={c.id}><CatRow cat={c} onSelect={selectCat} /></li>)}
             </ul>
           </div>
         ) : (
-          <CollapsedSheet data={data} first={firstHelp} onSelect={selectCat} reportHref={reportHref} />
+          <>
+            <CollapsedSheet data={data} first={firstHelp} onSelect={selectCat} reportHref={reportHref} />
+            {/* a desktop side panel has room the phone sheet does not: show what neighbours did lately */}
+            {view === "map" ? <RecentActivity data={data} className="hidden px-4 pb-4 lg:block" /> : null}
+          </>
         )}
       </section>
     </div>
@@ -170,7 +190,7 @@ function CatRow({ cat, onSelect, selected, showArea }: { cat: HomeCat; onSelect:
       <span className="min-w-0 flex-1">
         <span className="block truncate font-semibold text-ink">{cat.name}</span>
         <span className="block truncate text-sm text-muted">
-          {showArea ? `${cat.zoneName ?? cat.areaNote ?? "Area unknown"} · ` : ""}{cat.seen?.text ?? "No sighting yet"}
+          {[showArea ? cat.zoneName ?? cat.areaNote ?? "Area unknown" : null, cat.reason === (cat.seen?.text ?? "No sighting yet") ? null : cat.seen?.text ?? "No sighting yet"].filter(Boolean).join(" · ")}
         </span>
         {cat.reason ? <span className="block text-sm"><ReasonLine cat={cat} /></span> : null}
       </span>
@@ -189,22 +209,28 @@ function CatList({ cats, data, selectedId, onSelect, filter }: { cats: HomeCat[]
           {cats.map((c) => <li key={c.id}><CatRow cat={c} onSelect={onSelect} selected={c.id === selectedId} showArea /></li>)}
         </ul>
       )}
-      {!filter && data.activity.length ? (
-        <>
-          <h2 className="mt-6 font-display text-xl font-bold text-ink">Recent activity</h2>
-          <ul className="mt-1 divide-y divide-hairline border-y border-hairline">
-            {data.activity.map((a) => (
-              <li key={a.id}>
-                <Link href={`/logs/${a.id}`} className="flex min-h-12 items-center justify-between gap-3 py-2">
-                  <span className="min-w-0 text-ink [overflow-wrap:anywhere]">{a.text}</span>
-                  <span className="shrink-0 text-sm text-muted" title={a.abs}>{a.when}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </>
-      ) : null}
+      {!filter ? <RecentActivity data={data} /> : null}
+      {!filter ? <YishunTogether data={data.together ?? null} place={data.neighbourhood} className="mt-6" /> : null}
       <p className="mt-4"><Link href="/cats" className="inline-flex min-h-12 items-center font-semibold text-terracotta underline underline-offset-4">Search and filter all cats</Link></p>
+    </div>
+  );
+}
+
+function RecentActivity({ data, className }: { data: HomeData; className?: string }) {
+  if (!data.activity.length) return null;
+  return (
+    <div className={className}>
+      <h2 className="mt-6 font-display text-xl font-bold text-ink">Recent activity</h2>
+      <ul className="mt-1 divide-y divide-hairline border-y border-hairline">
+        {data.activity.map((a) => (
+          <li key={a.id}>
+            <Link href={`/logs/${a.id}`} className="flex min-h-12 items-center justify-between gap-3 py-2">
+              <span className="min-w-0 text-ink [overflow-wrap:anywhere]">{a.text}</span>
+              <span className="shrink-0 text-sm text-muted" title={a.abs}>{a.when}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -218,9 +244,9 @@ function PhotoStrip({ cats, selectedId, onSelect, hideWhenShort }: { cats: HomeC
     el?.scrollIntoView({ block: "nearest", inline: "center", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }, [selectedId]);
   return (
-    <nav aria-label="Cats" className={cx("wide:col-start-2 wide:row-start-2 shrink-0 border-t border-hairline bg-paper", hideWhenShort && "short:hidden")} data-testid="photo-strip">
+    <nav aria-label="Cats" className={cx("wide:col-start-2 wide:row-start-2 shrink-0 border-t border-hairline bg-paper", hideWhenShort && "short:hidden squat:hidden")} data-testid="photo-strip">
       {cats.length === 0 ? <p className="px-4 py-3 text-muted">No cats to show.</p> : (
-        <ul ref={list} className="wide:flex-wrap flex gap-1 overflow-x-auto px-3 py-1.5 [scrollbar-width:none]">
+        <ul ref={list} data-scroll-x className="wide:flex-wrap squat:flex-nowrap flex gap-1 overflow-x-auto px-3 py-1.5 [scrollbar-width:none]">
           {cats.map((c) => {
             const on = c.id === selectedId;
             return (

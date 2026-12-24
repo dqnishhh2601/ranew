@@ -1,0 +1,74 @@
+# /etc/systemd/system/ranew-web.service: the Next.js production server, loopback only, behind Caddy.
+# NOT RUN BY ITS AUTHOR (no Linux host was available). Check with `systemd-analyze verify` on the host.
+[Unit]
+Description=Ranew web app (Next.js production server on 127.0.0.1:3000)
+Documentation=file:/opt/ranew/current/docs/deploy-oracle.md
+After=network.target postgresql.service
+Wants=postgresql.service
+# Give up after 5 failed starts in 5 minutes instead of looping forever; `systemctl reset-failed ranew-web` clears it.
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=ranew
+Group=ranew
+WorkingDirectory=/opt/ranew/current
+EnvironmentFile=/etc/ranew/ranew.env
+Environment=NODE_ENV=production
+Environment=NEXT_TELEMETRY_DISABLED=1
+Environment=HOME=/var/lib/ranew
+# Thread pools, sized for a 2-core host that also runs PostgreSQL and the inference worker:
+#   UV_THREADPOOL_SIZE  libuv pool used by file I/O, DNS and sharp's async calls (Node's default is 4)
+#   VIPS_CONCURRENCY    libvips worker threads per image operation in sharp (default = number of cores)
+#   MALLOC_ARENA_MAX    fewer glibc arenas, which keeps resident memory from creeping up with native libraries
+Environment=UV_THREADPOOL_SIZE=4
+Environment=VIPS_CONCURRENCY=1
+Environment=MALLOC_ARENA_MAX=2
+# JavaScript heap ceiling, below MemoryHigh so the garbage collector works before the kernel has to.
+Environment=NODE_OPTIONS=--max-old-space-size=768
+ExecStart=/usr/local/bin/node node_modules/next/dist/bin/next start -p 3000 -H 127.0.0.1
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=20
+KillSignal=SIGTERM
+
+# Resource limits. Targets to verify on the real host, not measurements.
+MemoryHigh=1200M
+MemoryMax=1536M
+MemorySwapMax=256M
+CPUQuota=150%
+CPUWeight=100
+TasksMax=256
+LimitNOFILE=8192
+OOMScoreAdjust=200
+
+# Least privilege: no new privileges, read-only system, its own /tmp, writes only under /var/lib/ranew,
+# and no network except loopback (it talks to PostgreSQL and the worker; it never needs the internet).
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+LockPersonality=true
+SystemCallArchitectures=native
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=
+AmbientCapabilities=
+UMask=0077
+ReadWritePaths=/var/lib/ranew
+IPAddressDeny=any
+IPAddressAllow=localhost
+# MemoryDenyWriteExecute is deliberately NOT set: V8's JIT needs writable-then-executable memory.
+
+[Install]
+WantedBy=multi-user.target

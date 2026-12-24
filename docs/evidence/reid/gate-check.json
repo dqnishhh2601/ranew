@@ -1,0 +1,75 @@
+{
+  "checked_at": "2026-12-24T15:50:52.084Z",
+  "verdict": "experimental",
+  "what_this_check_means": "The record is consistent and the app ships the tested settings and claims no more than was measured. It does not mean the gates were met.",
+  "shipped": {
+    "thresholds": {
+      "floor": 0.815,
+      "strong": 0.85,
+      "margin": 0.05,
+      "maxCandidates": 3
+    },
+    "references_per_cat": 3,
+    "encoder": "dinov2-small.fp32.cls.catcrop-v3"
+  },
+  "shipped_configuration_on_the_final_set": {
+    "known_queries": 73,
+    "unknown_queries": 93,
+    "true_cat_offered_as_possible_match": "17 of 73",
+    "unknown_cat_offered_a_match": "10 of 93",
+    "true_cat_among_nearest_three_without_any_threshold": "65 of 73",
+    "gates": [
+      {
+        "gate": "known top-3 after abstention",
+        "value": 0.2329,
+        "required": ">= 0.8",
+        "result": "MISSED"
+      },
+      {
+        "gate": "unknown false-suggestion rate",
+        "value": 0.1075,
+        "required": "<= 0.1",
+        "result": "MISSED"
+      },
+      {
+        "gate": "accepted top-1 precision",
+        "value": 1,
+        "required": ">= 0.9",
+        "result": "PASSED"
+      },
+      {
+        "gate": "known coverage (accepted)",
+        "value": 0.0822,
+        "required": ">= 0.6",
+        "result": "MISSED"
+      }
+    ]
+  },
+  "primary_gates": [
+    {
+      "gate": "known top-3 after abstention",
+      "value": 0.2055,
+      "required": ">= 0.8",
+      "result": "MISSED"
+    },
+    {
+      "gate": "unknown false-suggestion rate",
+      "value": 0.1075,
+      "required": "<= 0.1",
+      "result": "MISSED"
+    },
+    {
+      "gate": "accepted top-1 precision",
+      "value": 0.8462,
+      "required": ">= 0.9",
+      "result": "MISSED"
+    },
+    {
+      "gate": "known coverage (accepted)",
+      "value": 0.1781,
+      "required": ">= 0.6",
+      "result": "MISSED"
+    }
+  ],
+  "problems": []
+}

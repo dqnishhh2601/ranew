@@ -4,7 +4,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
 import { describe, expect, it } from "vitest";
-import { MAX_UPLOAD_BYTES, sanitiseImage } from "@/server/images";
+import { MAX_UPLOAD_BYTES, avatarBox, makeThumb, parseFocal, sanitiseImage } from "@/server/images";
 import { deleteObject, getObject, listObjects, newKey, putObject } from "@/server/storage";
 import { scanJpeg } from "../exif";
 
@@ -104,5 +104,42 @@ describe("private storage", () => {
     const dir = path.resolve(process.env.STORAGE_DIR ?? ".data/storage");
     expect(dir.startsWith(path.resolve("public"))).toBe(false);
     expect(readFileSync(".gitignore", "utf8")).toMatch(/^\/?\.data\/?$/m);
+  });
+});
+
+describe("derivatives added for the map and the crop control", () => {
+  const clean = { hasExif: false, hasGps: false, lat: null, lon: null, hasXmp: false, make: null };
+
+  it("the medium size carries no EXIF, GPS or XMP either, and is smaller than the full image", async () => {
+    const out = await sanitiseImage(fixture);
+    expect(out.medium, "sanitiseImage returns a medium derivative").toBeInstanceOf(Buffer);
+    expect(scanJpeg(out.medium)).toEqual(clean);
+    for (const needle of NEEDLES) expect(contains(out.medium, needle), needle).toBe(false);
+    const [m, f] = await Promise.all([sharp(out.medium).metadata(), sharp(out.full).metadata()]);
+    expect(Math.max(m.width!, m.height!)).toBeLessThanOrEqual(Math.max(f.width!, f.height!));
+    expect(m.orientation ?? 1).toBe(1); // rotation is applied to the pixels, not left as a tag
+  });
+
+  it("a portrait re-cut from a saved crop is square, metadata-free and taken from the chosen part of the photo", async () => {
+    const out = await sanitiseImage(fixture);
+    const focal = parseFocal({ avatar: { x: 0.25, y: 0.25, size: 0.4 }, card: { x: 0.25, y: 0.25 } })!;
+    const thumb = await makeThumb(out.full, focal);
+    expect(scanJpeg(thumb)).toEqual(clean);
+    const meta = await sharp(thumb).metadata();
+    expect(meta.width).toBe(meta.height);
+    const full = await sharp(out.full).metadata();
+    const box = avatarBox(full.width!, full.height!, focal);
+    expect(box.left + box.width).toBeLessThanOrEqual(full.width!);
+    expect(box.top + box.height).toBeLessThanOrEqual(full.height!);
+    expect(box.width).toBe(box.height);
+    // a different crop gives different pixels: the control really changes the picture
+    const other = await makeThumb(out.full, parseFocal({ avatar: { x: 0.75, y: 0.75, size: 0.4 }, card: { x: 0.75, y: 0.75 } })!);
+    expect(other.equals(thumb)).toBe(false);
+  });
+
+  it("a crop outside the photo or of an absurd size is refused before it reaches storage", () => {
+    expect(parseFocal({ avatar: { x: 1.4, y: 0.5, size: 0.5 }, card: { x: 0.5, y: 0.5 } })).toBeNull();
+    expect(parseFocal({ avatar: { x: 0.5, y: 0.5, size: 0 }, card: { x: 0.5, y: 0.5 } })).toBeNull();
+    expect(parseFocal("left")).toBeNull();
   });
 });

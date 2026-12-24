@@ -17,6 +17,7 @@ export const dynamic = "force-dynamic";
 export async function POST(req: Request) {
   try {
     assertSameOrigin(req);
+    await asUser(async () => undefined); // caretakers only, decided before the upload is even read
     const form = await req.formData().catch(() => null);
     const file = form?.get("photo");
     const catId = z.uuid().safeParse(form?.get("catId"));
