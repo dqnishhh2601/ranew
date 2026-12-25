@@ -1,8 +1,8 @@
 {
   "verdict": "PASSED",
-  "commit": "8d7fb12",
-  "uncommittedChanges": false,
-  "ranAt": "2026-12-25T09:10:14.368Z",
+  "commit": "6e8c5f0",
+  "uncommittedChanges": true,
+  "ranAt": "2026-12-25T11:16:30.173Z",
   "node": "v24.20.0",
   "platform": "win32-x64",
   "note": "Run on the development laptop. Nothing here was run on ARM64 or on Oracle Cloud.",
@@ -13,7 +13,7 @@
       "command": "npx tsc --noEmit",
       "status": "passed",
       "exit": 0,
-      "seconds": 48
+      "seconds": 9
     },
     {
       "id": "lint",
@@ -21,7 +21,7 @@
       "command": "npx eslint src e2e scripts tests worker eval --max-warnings 0",
       "status": "passed",
       "exit": 0,
-      "seconds": 121
+      "seconds": 26
     },
     {
       "id": "unit",
@@ -29,7 +29,7 @@
       "command": "npx vitest run -c vitest.pure.config.mts tests/unit --reporter=json --outputFile=.data/verify/unit.json",
       "status": "passed",
       "exit": 0,
-      "seconds": 28,
+      "seconds": 22,
       "passed": 322,
       "failed": 0,
       "skipped": 0
@@ -40,8 +40,8 @@
       "command": "npx vitest run tests/db --reporter=json --outputFile=.data/verify/db.json",
       "status": "passed",
       "exit": 0,
-      "seconds": 213,
-      "passed": 189,
+      "seconds": 75,
+      "passed": 207,
       "failed": 0,
       "skipped": 0
     },
@@ -51,7 +51,7 @@
       "command": "npx tsx scripts/ingest-team-photos.ts --check",
       "status": "passed",
       "exit": 0,
-      "seconds": 10
+      "seconds": 3
     },
     {
       "id": "map",
@@ -59,7 +59,7 @@
       "command": "npx tsx scripts/map/check.ts",
       "status": "passed",
       "exit": 0,
-      "seconds": 8
+      "seconds": 2
     },
     {
       "id": "reid",
@@ -67,7 +67,7 @@
       "command": "npx tsx eval/reid/tools/check-gates.ts",
       "status": "passed",
       "exit": 0,
-      "seconds": 12
+      "seconds": 4
     },
     {
       "id": "build",
@@ -75,7 +75,7 @@
       "command": "npx next build",
       "status": "passed",
       "exit": 0,
-      "seconds": 158
+      "seconds": 93
     },
     {
       "id": "bundle",
@@ -83,7 +83,7 @@
       "command": "npx tsx scripts/scan-bundle.ts",
       "status": "passed",
       "exit": 0,
-      "seconds": 14
+      "seconds": 4
     },
     {
       "id": "e2e",
@@ -91,8 +91,8 @@
       "command": "npx playwright test",
       "status": "passed",
       "exit": 0,
-      "seconds": 1719,
-      "passed": 106,
+      "seconds": 916,
+      "passed": 109,
       "failed": 0,
       "skipped": 0
     },
@@ -102,8 +102,8 @@
       "command": "npx tsx scripts/e2e-off.ts",
       "status": "passed",
       "exit": 0,
-      "seconds": 576,
-      "passed": 53,
+      "seconds": 342,
+      "passed": 55,
       "failed": 0,
       "skipped": 0
     },
@@ -113,7 +113,7 @@
       "command": "npx tsx scripts/check-checklist.ts",
       "status": "passed",
       "exit": 0,
-      "seconds": 8
+      "seconds": 3
     }
   ]
 }
