@@ -37,7 +37,7 @@ export default async function ScanPage({ searchParams }: { searchParams: Promise
       <ScanFlow key={meet?.id ?? "scan"} guest={guest} upload={upload} samples={guest ? GUEST_SAMPLES : []} cats={cats} meet={meet} place={viewer.membership.neighbourhoodName} />
       {meet ? null : (
         <p className="mx-auto mt-6 max-w-md text-sm text-muted" data-testid="scan-honesty">
-          <span className="mr-1.5 inline-block rounded-full border border-line px-2 py-0.5 font-semibold">{SCAN_STATUS_LABEL}</span>
+          <span className="mr-1.5 inline-block rounded-full border border-line px-2 py-0.5 font-semibold" data-testid="identify-experimental">{SCAN_STATUS_LABEL}</span>
           {SCAN_HONESTY} You choose the match; nothing is saved or linked until you do.{" "}
           <Link href="/me#how" className="font-semibold underline underline-offset-4">How Ranew helps</Link>
         </p>

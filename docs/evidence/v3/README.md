@@ -31,13 +31,13 @@ Each is one of passed, failed, experimental, blocked or unverified, and each sta
 
 | Outcome | Verdict | What it rests on | What it does not show |
 |---|---|---|---|
-| Redesign (Direction C, "Map & Collect") | **Passed** against its measurable rules; visual quality is a judgement, see the board comparison | Map share measured at 60.1% and 60.9% of a 390×844 screen and 92.8% of a 1440 px width; browser tests at 320, 360, 390, 430, landscape, tablet and two desktop sizes; 48 px targets, doubled text, a 40-character name, contrast and labels by axe; three directions built and compared | Human usability unverified. The hand-drawn SVG map is plainer than the painted isometric scene on the board |
+| Redesign (Direction C, "Map & Collect") | **Passed** against its measurable rules; visual quality is a judgement, see the board comparison | Compared with the three boards side by side, changed where it fell short, and compared again (`board-comparison.md`). Map share measured at 60.7% (with the tray) and 61.1% (with the invitation) of a 390×844 screen; browser tests at 320, 360, 390, 430, landscape, tablet and two desktop sizes; 48 px targets, doubled text, a 40-character name, contrast and labels by axe; three directions built and compared | Human usability unverified. The drawn map and cards are flat vector art; the boards are painted scenes |
 | Guest game | **Passed** | `npm run test:guest`: a fresh browser meets a cat, saves a sighting, does three tasks on three story days and reaches Neighbourhood Friend, with wrong answers earning nothing; isolation, reset, leave and expiry in database tests through the least-privileged role | Whether people find it engaging |
 | Member game (request, claim, answer, reject, approve by a different person, reversal) | **Passed** | Two-session browser test and the database tests of every rule | Use by a real neighbourhood |
 | Live scanner integration | **Passed** for the contract; unchanged model | The person's crop beside up to three candidates, enlargeable references, "None of these", manual search, never auto-confirmed, identity kept separate from saving; a browser sends fresh bytes and the reply follows the reference set | The finalist from the experiments is **not** wired in (see the next two rows) |
 | Accuracy improvement | **Experimental. Not demonstrated** | Seven experiments, one frozen finalist, one run on a fresh locked holdout. Right cat suggested 11 of 46 against 9 of 46; unknown cats shown a suggestion 0 of 36 against 2 of 36; both differences are within their uncertainty. One gain is clear of it: right cat in the first three before any rejection, 41 against 36 of 46 | The finalist highlighted nothing where the shipped rule highlighted 3 (all correct), so it is not shipped. Only 14 enrolled cats had two held-out photographs; the brief asked for 20 |
 | Model quality gates (80 / 10 / 90 / 60) | **Failed** for both the shipped pipeline and the finalist, except the unknown-cat gate | Shipped: 20% / 6% / 3 of 3 / 7%. Finalist: 24% / 0% / undefined / 0% | |
-| Local load | **@@LOADVERDICT@@** | @@LOADLINE@@ | It is an x64 laptop. This is not Oracle validation |
+| Local load | **Failed on one of three targets** | Two full runs on a production build, game on and game off, 25 December 2026: 0 failed requests of about 3,450 each; services 0.82 and 0.81 GiB (target under 8); API p95 149 and 237 ms (target under 500). **Warm scan p95 3.88 s and 3.15 s against a 3 s target.** The game made no measurable difference | It is an x64 laptop that was short of free memory. This is not Oracle validation, and the memory figure is a floor |
 | ARM64 | **Unverified** | Every native dependency publishes a linux-arm64 build | Nothing was installed or run on ARM64 |
 | Oracle Always Free eligibility | **Calculated, not checked against a tenancy** | Planned shape: one A1.Flex, 2 OCPU, 12 GB, 100 GB. A 31-day month is 1,488 of 1,500 OCPU-hours, 8,928 of 9,000 GB-hours, 100 of 200 GB; the preflight refuses anything over or unknown | No tenancy exists to read real figures from |
 | Deployment | **Blocked. Not deployed** | No Oracle account, and none was created | There is no live URL |
@@ -76,7 +76,7 @@ Requirement → where it is in the app → code → the check that proves it →
 | Three different navigable compositions, compared, one kept, prototypes removed | `/` (C); A and B archived | `directions/prototype-source.tar.gz` | measured in the browser | `directions/comparison.md` |
 | Entry: "Welcome!", one real portrait, "Play as guest", "Log in as caretaker" | `/sign-in` | `src/app/(auth)/sign-in/page.tsx` | e2e "entry screen: Welcome!, one photo, two ways in" | `after/390x844/01-login.png` |
 | Five destinations: Map, Collection, Scan, Community, Profile; old links still open | all | `src/components/Nav.tsx`, redirects in `src/app/(app)` | e2e "guest entry is one tap and lands on the Yishun map", "old addresses still open" | |
-| Map at least 60% of the phone screen unobscured, at least 70% of desktop width | `/` | `src/components/home/HomeScreen.tsx` | measured: 60.1% (returning), 60.9% (guest), 92.8% width; e2e "Home at phone size: the map dominates", "Home on a desktop (1440×900)" | `directions/measurements.json` |
+| Map at least 60% of the phone screen unobscured, at least 70% of desktop width | `/` | `src/components/home/HomeScreen.tsx` | measured: 60.7% (returning), 61.1% (new guest), over 80% of a 1440×900 screen open; e2e "Home at phone size: the map dominates", "Home on a desktop (1440×900)" | `directions/measurements.json` |
 | One guest invitation ("Meet Ginger"), fictional, never a route to a real cat | `/` → `/scan?meet=` | `CollectionTray` in `HomeScreen.tsx` | e2e "guest entry is one tap…", "guest game: from an empty browser…" | `after/390x844/02-home-invite.png` |
 | "Continue your collection" with a real earned card | `/` | same | e2e "the map's tray holds the member's own cards" | `after/390x844/20-home-continue.png` |
 | Photo pins; red rim and warning mark for a care need only; small ink stamp for a cat already met; unmet cats never highlighted | `/` | `src/components/home/YishunMap.tsx` | e2e "a marker shows the last feeding in one tap", "the map's tray holds…" (`data-met`) | |
@@ -124,7 +124,16 @@ Requirement → where it is in the app → code → the check that proves it →
 | 1,500 OCPU-hours, 9,000 GB-hours, 200 GB; no paid upgrade, trial-only dependency or metered fallback | `scripts/lib/oci-budget.ts` | unit `free-tier-allowance.test.ts`, `oci-preflight.test.ts` | `free-tier.md` |
 | Load: 30 warm scans, 10 visitors for 10 minutes with paired guest and caretaker scans; services under 8 GiB, API p95 under 500 ms, warm scan p95 under 3 s; game on and off | `scripts/load/run.ts` | unit `load-run.test.ts`; the runs below | `load/` |
 
-@@LOADTABLE@@
+| | Game on | Game off |
+|---|---:|---:|
+| File in `load/` | `2026-12-25T07-53-33Z.json` | `2026-12-25T08-07-31Z.json` |
+| Requests (failed) | 3,456 (0) | 3,453 (0) |
+| API p95 (target under 500 ms) | 149 ms: pass | 237 ms: pass |
+| Warm scan p50 / p95 (target p95 under 3 s) | 3.10 s / 3.88 s: **fail** | 2.34 s / 3.15 s: **fail** |
+| Peak memory, three services (target under 8 GiB) | 0.82 GiB: pass | 0.81 GiB: pass |
+
+x64 Windows laptop, short of free memory during both runs; the language and speech models were not loaded. The
+full table and how to read it are in `free-tier.md`, section 6. **Never Oracle validation.**
 
 ### 5. Finish
 
@@ -155,13 +164,19 @@ The browser tests were moved to the new screens and names. Where an assertion ch
 | Card links ("front-card", tray, album) | Named by the card inside them ("Ginger's card: Met") instead of a separate label ending "Open it" | axe: a control's spoken name must contain its visible words |
 | "guest scan with GUEST_SCAN=0…" | Was skipped; now runs for real in `npm run test:e2e:off` | A skipped test is not a pass |
 | "Home holds at …" | New soft check added this round: every pin must be tappable in the opening view | It found pins covered at 320 px and in landscape; both layouts were changed |
+| unit "keeps the centre over the drawn map and shows at most a bounded strip of plain lawn beyond it" | Was "never shows anything outside the drawn map" | The opening view must fit every pin clear of the header and the tray, which can need a strip of lawn beyond the drawing's edge. The strip is bounded and the old rule still holds wherever the map is larger than the screen |
+| Evidence screenshots and files written by the browser tests | A write that fails with a Windows file-lock error is tried again, up to four times | Three tests failed in one run only because another program held the previous screenshot for a moment. Any other failure still fails the test |
+| `eval/reid/tools/check-gates.ts` | Looks for the "Experimental" label on the Scan page (one constant in `src/lib/scanCopy.ts`) instead of the old Identify page | Identify became Scan; the old file is now a redirect |
 
 ## Known gaps
 
 - Human usability unverified.
-- The map is a hand-authored SVG of real Yishun geometry with drawn trees and blocks. It does not reach the
-  painted, isometric look of the board.
-- On the reference board the tray cards are larger; here they are smaller so that the map keeps 60% of the screen.
+- The map and the cards are hand-authored vector drawings over real Yishun geometry and unaltered photographs.
+  After the changes in `board-comparison.md` they follow the boards' composition, hierarchy and colour; they do not
+  reach the boards' painted, isometric illustration.
+- On the reference board the tray cards are about 110 px wide; here they are 92 px so that the map keeps 60% of
+  the screen.
+- The warm-scan target (p95 under 3 s) was missed on the laptop in both load runs. Nothing was tuned for it.
 - Recognition targets are missed (see the verdicts). The one supported gain, ordering by the head so that the
   right cat is in the first three more often, is not wired in: the database keeps one vector per reference
   photograph, and the head needs its own.

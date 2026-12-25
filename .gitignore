@@ -46,3 +46,6 @@ next-env.d.ts
 /playwright-report/
 /.models/
 !.env.example
+
+# side-by-side sheets that include the supplied reference boards (not part of the repository)
+/docs/evidence/v3/compare/

@@ -61,3 +61,8 @@ than on the reference board.
 
 `scripts/capture/directions.ts` drove the three directions and wrote `measurements.json`. It still measures C
 (`--only=c`); to measure A and B again, unpack `prototype-source.tar.gz` into the repository root first.
+
+Since this comparison, Direction C was changed again after it was put beside the reference boards
+(`../board-comparison.md`): the map draws large blocks and shelters while the town is in view, and the tray's
+cards are larger. Measured the same way afterwards: 60.7% open map with the tray and 61.1% with the invitation.
+The figures in the table above are the ones taken when the three directions were compared.

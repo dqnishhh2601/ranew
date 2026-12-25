@@ -89,7 +89,9 @@ const walk = (dir: string) => { for (const f of readdirSync(dir)) { const p = pa
 walk(path.join(ROOT, "src"));
 const text = (rel: string) => readFileSync(path.join(ROOT, rel), "utf8");
 if (!validated) {
-  check(/data-testid="identify-experimental"[^>]*>Experimental</.test(text("src/app/(app)/identify/page.tsx")), "a gate was missed, but the Identify page does not carry the Experimental label");
+  // Identify became Scan: the label is one constant (src/lib/scanCopy.ts) that the Scan page renders beside its heading.
+  check(/SCAN_STATUS_LABEL = "Experimental"/.test(text("src/lib/scanCopy.ts")) && /data-testid="identify-experimental"[^>]*>\{SCAN_STATUS_LABEL\}</.test(text("src/app/(app)/scan/page.tsx")),
+    "a gate was missed, but the Scan page does not carry the Experimental label");
   check(/experimental/i.test(text("src/server/features.ts")), "a gate was missed, but \"How Ranew helps\" does not call photo matching experimental");
   for (const p of sources) {
     const s = readFileSync(p, "utf8").split("\n").filter((l) => !l.trim().startsWith("//") && !l.trim().startsWith("*") && !l.trim().startsWith("/*")).join("\n");

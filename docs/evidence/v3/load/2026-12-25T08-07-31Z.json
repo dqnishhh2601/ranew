@@ -1,0 +1,1462 @@
+{
+  "tool": "scripts/load/run.ts",
+  "schema": 1,
+  "mode": "full",
+  "startedAt": "2026-12-25T08:07:31.261Z",
+  "finishedAt": "2026-12-25T08:19:24.477Z",
+  "evidence": {
+    "performanceEvidence": false,
+    "whyNot": [
+      "this machine is win32 x64: it is not the Oracle ARM64 host, so nothing here validates that host"
+    ]
+  },
+  "target": {
+    "baseUrl": "http://localhost:3200",
+    "sameMachineAsTool": true
+  },
+  "server": {
+    "commit": "1d4a134",
+    "uncommittedChanges": true,
+    "mode": "production",
+    "game": "off",
+    "gameOn": false,
+    "guestDemo": true,
+    "recognition": true,
+    "writingHelp": false
+  },
+  "git": {
+    "commit": "1d4a1342f77c2512a668cf327b02a44f6974e283",
+    "changedFiles": 148
+  },
+  "machine": {
+    "os": "Windows 11 Home (Windows_NT 10.0.26300)",
+    "platform": "win32",
+    "arch": "x64",
+    "cores": 12,
+    "cpuModel": "12th Gen Intel(R) Core(TM) i7-1255U",
+    "ramBytes": 16890978304,
+    "ramGiB": 15.7,
+    "node": "v24.20.0"
+  },
+  "plan": {
+    "minutes": 10,
+    "visitors": 10,
+    "caretakerVisitors": 5,
+    "guestVisitors": 5,
+    "warmScans": 30,
+    "sampleRounds": 2,
+    "pairEverySeconds": 15,
+    "pageEverySeconds": 8,
+    "pollEverySeconds": 3,
+    "healthEverySeconds": 10,
+    "rampSeconds": 10,
+    "timeoutSeconds": 60,
+    "personas": [
+      "ben",
+      "aisha",
+      "mei",
+      "chitra",
+      "devi"
+    ],
+    "photos": [
+      {
+        "file": "mochi_04.jpg",
+        "bytes": 91771
+      },
+      {
+        "file": "mochi_06.jpg",
+        "bytes": 125444
+      },
+      {
+        "file": "pepper_05.jpg",
+        "bytes": 191129
+      },
+      {
+        "file": "pepper_07.jpg",
+        "bytes": 192442
+      },
+      {
+        "file": "kaya_03.jpg",
+        "bytes": 131336
+      },
+      {
+        "file": "unknown_02.jpg",
+        "bytes": 131766
+      }
+    ],
+    "mixedSteps": {
+      "page": 748,
+      "revision": 1978,
+      "health": 595,
+      "pair": 40
+    },
+    "appLimits": {
+      "identifyPerAccountPer10Min": 15,
+      "guestScanPerGuestPer10Min": 6,
+      "guestScanSharedPerMinute": 20,
+      "guestScanConcurrency": 1
+    },
+    "caretakerScansPerAccountMax": 15,
+    "guestScansPerGuestMax": 8,
+    "guestScansExpectedLimited": 10
+  },
+  "counts": {
+    "requests": 3453,
+    "ok": 3443,
+    "limited": 10,
+    "failed": 0,
+    "errorRate": 0,
+    "skippedSteps": 3
+  },
+  "limited": {
+    "guest_scan_rate": 10,
+    "guest_scan_busy": 0,
+    "guest_scan_off": 0,
+    "account_rate_limited": 0,
+    "worker_busy": 0
+  },
+  "latencyMs": {
+    "api": {
+      "count": 2570,
+      "min": 17,
+      "p50": 91.3,
+      "p95": 236.5,
+      "p99": 439.1,
+      "max": 2735.4,
+      "mean": 117.7
+    },
+    "warmScan": {
+      "count": 30,
+      "min": 1769.7,
+      "p50": 2343.1,
+      "p95": 3151.4,
+      "p99": 3355.1,
+      "max": 3355.1,
+      "mean": 2466.5
+    },
+    "pages": {
+      "count": 748,
+      "min": 44.4,
+      "p50": 165,
+      "p95": 522.6,
+      "p99": 1112.9,
+      "max": 3140.3,
+      "mean": 219.1
+    },
+    "guestSampleScan": {
+      "count": 10,
+      "min": 2171.2,
+      "p50": 2913.3,
+      "p95": 5381.6,
+      "p99": 5381.6,
+      "max": 5381.6,
+      "mean": 3469.6
+    },
+    "mixedCaretakerScan": {
+      "count": 40,
+      "min": 2728.4,
+      "p50": 3820,
+      "p95": 8372,
+      "p99": 12375.8,
+      "max": 12375.8,
+      "mean": 4971.1
+    },
+    "mixedGuestScan": {
+      "count": 30,
+      "min": 2474.3,
+      "p50": 5018.5,
+      "p95": 8016.1,
+      "p99": 10154.1,
+      "max": 10154.1,
+      "mean": 5131.6
+    }
+  },
+  "firstScan": {
+    "ms": 3113,
+    "result": "no_match"
+  },
+  "scans": {
+    "statuses": {
+      "POST /api/identify (first, caretaker)": {
+        "no_match": 1
+      },
+      "POST /api/identify (warm, caretaker)": {
+        "no_match": 20,
+        "multiple_cats": 5,
+        "no_cat": 5
+      },
+      "POST /api/identify/example/[key] (guest sample)": {
+        "no_match": 6,
+        "candidates": 2,
+        "no_cat": 2
+      },
+      "POST /api/identify (mixed, guest)": {
+        "no_match": 20,
+        "multiple_cats": 5,
+        "no_cat": 5,
+        "guest_scan_rate": 10
+      },
+      "POST /api/identify (mixed, caretaker)": {
+        "no_match": 27,
+        "multiple_cats": 7,
+        "no_cat": 6
+      }
+    }
+  },
+  "routes": [
+    {
+      "route": "GET /",
+      "count": 187,
+      "ok": 187,
+      "expected": 0,
+      "errors": 0,
+      "errorRate": 0,
+      "statuses": {
+        "200": 187
+      },
+      "notes": {},
+      "latency": {
+        "count": 187,
+        "min": 62.5,
+        "p50": 180,
+        "p95": 534.6,
+        "p99": 1221.2,
+        "max": 1949.4,
+        "mean": 224.5
+      }
+    },
+    {
+      "route": "GET /api/health",
+      "count": 595,
+      "ok": 595,
+      "expected": 0,
+      "errors": 0,
+      "errorRate": 0,
+      "statuses": {
+        "200": 595
+      },
+      "notes": {},
+      "latency": {
+        "count": 595,
+        "min": 17,
+        "p50": 72.8,
+        "p95": 203,
+        "p99": 383.8,
+        "max": 2550.6,
+        "mean": 95.9
+      }
+    },
+    {
+      "route": "GET /api/health (setup)",
+      "count": 1,
+      "ok": 1,
+      "expected": 0,
+      "errors": 0,
+      "errorRate": 0,
+      "statuses": {
+        "200": 1
+      },
+      "notes": {},
+      "latency": {
+        "count": 1,
+        "min": 194.9,
+        "p50": 194.9,
+        "p95": 194.9,
+        "p99": 194.9,
+        "max": 194.9,
+        "mean": 194.9
+      }
+    },
+    {
+      "route": "GET /api/revision",
+      "count": 1975,
+      "ok": 1975,
+      "expected": 0,
+      "errors": 0,
+      "errorRate": 0,
+      "statuses": {
+        "200": 1975
+      },
+      "notes": {},
+      "latency": {
+        "count": 1975,
+        "min": 29.2,
+        "p50": 98.8,
+        "p95": 243.7,
+        "p99": 457,
+        "max": 2735.4,
+        "mean": 124.2
+      }
+    },
+    {
+      "route": "GET /cats",
+      "count": 186,
+      "ok": 186,
+      "expected": 0,
+      "errors": 0,
+      "errorRate": 0,
+      "statuses": {
+        "200": 186
+      },
+      "notes": {},
+      "latency": {
+        "count": 186,
+        "min": 50.4,
+        "p50": 168.9,
+        "p95": 515,
+        "p99": 1746.8,
+        "max": 2579,
+        "mean": 232.5
+      }
+    },
+    {
+      "route": "GET /collection",
+      "count": 188,
+      "ok": 188,
+      "expected": 0,
+      "errors": 0,
+      "errorRate": 0,
+      "statuses": {
+        "200": 188
+      },
+      "notes": {},
+      "latency": {
+        "count": 188,
+        "min": 44.4,
+        "p50": 145.6,
+        "p95": 392.7,
+        "p99": 944.8,
+        "max": 3140.3,
+        "mean": 197.3
+      }
+    },
+    {
+      "route": "GET /community",
+      "count": 187,
+      "ok": 187,
+      "expected": 0,
+      "errors": 0,
+      "errorRate": 0,
+      "statuses": {
+        "200": 187
+      },
+      "notes": {},
+      "latency": {
+        "count": 187,
+        "min": 55.8,
+        "p50": 165.2,
+        "p95": 579.6,
+        "p99": 1386.6,
+        "max": 2561.6,
+        "mean": 222.3
+      }
+    },
+    {
+      "route": "GET /demo-accounts (setup)",
+      "count": 1,
+      "ok": 1,
+      "expected": 0,
+      "errors": 0,
+      "errorRate": 0,
+      "statuses": {
+        "200": 1
+      },
+      "notes": {},
+      "latency": {
+        "count": 1,
+        "min": 194.3,
+        "p50": 194.3,
+        "p95": 194.3,
+        "p99": 194.3,
+        "max": 194.3,
+        "mean": 194.3
+      }
+    },
+    {
+      "route": "GET /sign-in (setup)",
+      "count": 1,
+      "ok": 1,
+      "expected": 0,
+      "errors": 0,
+      "errorRate": 0,
+      "statuses": {
+        "200": 1
+      },
+      "notes": {},
+      "latency": {
+        "count": 1,
+        "min": 90.6,
+        "p50": 90.6,
+        "p95": 90.6,
+        "p99": 90.6,
+        "max": 90.6,
+        "mean": 90.6
+      }
+    },
+    {
+      "route": "POST /api/identify (first, caretaker)",
+      "count": 1,
+      "ok": 1,
+      "expected": 0,
+      "errors": 0,
+      "errorRate": 0,
+      "statuses": {
+        "200": 1
+      },
+      "notes": {},
+      "latency": {
+        "count": 1,
+        "min": 3112.8,
+        "p50": 3112.8,
+        "p95": 3112.8,
+        "p99": 3112.8,
+        "max": 3112.8,
+        "mean": 3112.8
+      }
+    },
+    {
+      "route": "POST /api/identify (mixed, caretaker)",
+      "count": 40,
+      "ok": 40,
+      "expected": 0,
+      "errors": 0,
+      "errorRate": 0,
+      "statuses": {
+        "200": 40
+      },
+      "notes": {},
+      "latency": {
+        "count": 40,
+        "min": 2728.4,
+        "p50": 3820,
+        "p95": 8372,
+        "p99": 12375.8,
+        "max": 12375.8,
+        "mean": 4971.1
+      }
+    },
+    {
+      "route": "POST /api/identify (mixed, guest)",
+      "count": 40,
+      "ok": 30,
+      "expected": 10,
+      "errors": 0,
+      "errorRate": 0,
+      "statuses": {
+        "200": 30,
+        "429": 10
+      },
+      "notes": {
+        "guest_scan_rate": 10
+      },
+      "latency": {
+        "count": 40,
+        "min": 20,
+        "p50": 3479,
+        "p95": 7779.7,
+        "p99": 10154.1,
+        "max": 10154.1,
+        "mean": 3857.1
+      }
+    },
+    {
+      "route": "POST /api/identify (warm, caretaker)",
+      "count": 30,
+      "ok": 30,
+      "expected": 0,
+      "errors": 0,
+      "errorRate": 0,
+      "statuses": {
+        "200": 30
+      },
+      "notes": {},
+      "latency": {
+        "count": 30,
+        "min": 1769.7,
+        "p50": 2343.1,
+        "p95": 3151.4,
+        "p99": 3355.1,
+        "max": 3355.1,
+        "mean": 2466.5
+      }
+    },
+    {
+      "route": "POST /api/identify/example/[key] (guest sample)",
+      "count": 10,
+      "ok": 10,
+      "expected": 0,
+      "errors": 0,
+      "errorRate": 0,
+      "statuses": {
+        "200": 10
+      },
+      "notes": {},
+      "latency": {
+        "count": 10,
+        "min": 2171.2,
+        "p50": 2913.3,
+        "p95": 5381.6,
+        "p99": 5381.6,
+        "max": 5381.6,
+        "mean": 3469.6
+      }
+    },
+    {
+      "route": "POST sign-in (caretaker)",
+      "count": 5,
+      "ok": 5,
+      "expected": 0,
+      "errors": 0,
+      "errorRate": 0,
+      "statuses": {
+        "303": 5
+      },
+      "notes": {},
+      "latency": {
+        "count": 5,
+        "min": 20.6,
+        "p50": 23.3,
+        "p95": 92.8,
+        "p99": 92.8,
+        "max": 92.8,
+        "mean": 38.4
+      }
+    },
+    {
+      "route": "POST sign-in (guest)",
+      "count": 6,
+      "ok": 6,
+      "expected": 0,
+      "errors": 0,
+      "errorRate": 0,
+      "statuses": {
+        "303": 6
+      },
+      "notes": {},
+      "latency": {
+        "count": 6,
+        "min": 14.3,
+        "p50": 28.4,
+        "p95": 43.3,
+        "p99": 43.3,
+        "max": 43.3,
+        "mean": 29.7
+      }
+    }
+  ],
+  "memory": {
+    "sampled": true,
+    "method": "Windows working set per process (Get-CimInstance Win32_Process), services found by listening port (netstat -ano)",
+    "everySeconds": 5,
+    "samples": 117,
+    "portsFrom": {
+      "worker": "--worker-port",
+      "postgres": "DATABASE_URL_APP"
+    },
+    "host": {
+      "totalBytes": 16890978304,
+      "minFreeBytes": 411840512,
+      "minFreeGiB": 0.38
+    },
+    "services": [
+      {
+        "key": "web",
+        "label": "Node server (Next.js)",
+        "port": 3200,
+        "identifiedBy": "port",
+        "runtime": "node",
+        "processesMax": 1,
+        "peakBytes": 278122496,
+        "lastBytes": 225853440,
+        "peakMiB": 265,
+        "lastMiB": 215
+      },
+      {
+        "key": "worker",
+        "label": "AI worker",
+        "port": 8792,
+        "identifiedBy": "port",
+        "runtime": "node",
+        "processesMax": 2,
+        "peakBytes": 520548352,
+        "lastBytes": 241913856,
+        "peakMiB": 496,
+        "lastMiB": 231
+      },
+      {
+        "key": "postgres",
+        "label": "PostgreSQL",
+        "port": 54329,
+        "identifiedBy": "port",
+        "runtime": "postgres",
+        "processesMax": 21,
+        "peakBytes": 311820288,
+        "lastBytes": 178905088,
+        "peakMiB": 297,
+        "lastMiB": 171
+      }
+    ],
+    "peakTotalBytes": 874475520,
+    "peakTotalGiB": 0.814,
+    "peakTotalAtSeconds": 133.4,
+    "note": "Resident memory summed over each service's processes at one moment; the peak is the largest such sum. Shared pages are counted once per process, so PostgreSQL is overstated. Resident is not the same as needed: when the machine is short of free memory (host.minFreeBytes) the operating system trims idle processes and these figures fall.",
+    "seriesColumns": [
+      "seconds",
+      "web MiB",
+      "worker MiB",
+      "postgres MiB",
+      "total MiB"
+    ],
+    "seriesMiB": [
+      [
+        3.2,
+        124,
+        443,
+        73,
+        640
+      ],
+      [
+        8.9,
+        130,
+        460,
+        75,
+        665
+      ],
+      [
+        14.9,
+        131,
+        482,
+        75,
+        688
+      ],
+      [
+        20.4,
+        138,
+        488,
+        75,
+        701
+      ],
+      [
+        26.1,
+        135,
+        488,
+        75,
+        699
+      ],
+      [
+        34.7,
+        143,
+        496,
+        53,
+        692
+      ],
+      [
+        40.4,
+        140,
+        481,
+        53,
+        674
+      ],
+      [
+        48.2,
+        144,
+        491,
+        53,
+        689
+      ],
+      [
+        53.8,
+        147,
+        481,
+        53,
+        681
+      ],
+      [
+        61.1,
+        147,
+        487,
+        53,
+        687
+      ],
+      [
+        66.6,
+        147,
+        480,
+        53,
+        679
+      ],
+      [
+        72.3,
+        146,
+        471,
+        53,
+        670
+      ],
+      [
+        80.9,
+        151,
+        491,
+        53,
+        695
+      ],
+      [
+        86.6,
+        144,
+        496,
+        53,
+        694
+      ],
+      [
+        92.5,
+        135,
+        484,
+        53,
+        673
+      ],
+      [
+        99.9,
+        133,
+        482,
+        53,
+        668
+      ],
+      [
+        108.5,
+        136,
+        484,
+        53,
+        673
+      ],
+      [
+        115.5,
+        129,
+        494,
+        98,
+        721
+      ],
+      [
+        121.3,
+        151,
+        472,
+        146,
+        769
+      ],
+      [
+        127.8,
+        154,
+        482,
+        171,
+        806
+      ],
+      [
+        133.4,
+        156,
+        482,
+        196,
+        834
+      ],
+      [
+        139.2,
+        160,
+        471,
+        199,
+        830
+      ],
+      [
+        144.8,
+        156,
+        295,
+        198,
+        649
+      ],
+      [
+        150.4,
+        157,
+        295,
+        244,
+        696
+      ],
+      [
+        156.9,
+        159,
+        291,
+        246,
+        697
+      ],
+      [
+        162.5,
+        153,
+        291,
+        245,
+        690
+      ],
+      [
+        170,
+        187,
+        298,
+        245,
+        730
+      ],
+      [
+        175.7,
+        194,
+        296,
+        245,
+        735
+      ],
+      [
+        181.5,
+        201,
+        296,
+        247,
+        744
+      ],
+      [
+        191.6,
+        182,
+        293,
+        222,
+        698
+      ],
+      [
+        199.4,
+        197,
+        301,
+        246,
+        744
+      ],
+      [
+        206,
+        169,
+        267,
+        244,
+        679
+      ],
+      [
+        212,
+        181,
+        254,
+        235,
+        671
+      ],
+      [
+        218.3,
+        182,
+        251,
+        237,
+        670
+      ],
+      [
+        224,
+        184,
+        251,
+        234,
+        670
+      ],
+      [
+        230.3,
+        201,
+        267,
+        213,
+        681
+      ],
+      [
+        236.1,
+        210,
+        249,
+        235,
+        694
+      ],
+      [
+        241.8,
+        227,
+        248,
+        236,
+        712
+      ],
+      [
+        248,
+        238,
+        246,
+        236,
+        720
+      ],
+      [
+        253.7,
+        237,
+        240,
+        234,
+        710
+      ],
+      [
+        259.9,
+        246,
+        254,
+        235,
+        736
+      ],
+      [
+        268,
+        247,
+        259,
+        272,
+        778
+      ],
+      [
+        274.2,
+        255,
+        261,
+        282,
+        798
+      ],
+      [
+        279.6,
+        255,
+        242,
+        282,
+        779
+      ],
+      [
+        285.7,
+        259,
+        243,
+        297,
+        800
+      ],
+      [
+        291.4,
+        265,
+        258,
+        283,
+        807
+      ],
+      [
+        297.4,
+        260,
+        246,
+        292,
+        798
+      ],
+      [
+        303.7,
+        253,
+        247,
+        211,
+        711
+      ],
+      [
+        309.4,
+        258,
+        247,
+        223,
+        728
+      ],
+      [
+        315.2,
+        252,
+        247,
+        230,
+        729
+      ],
+      [
+        321.5,
+        256,
+        256,
+        242,
+        754
+      ],
+      [
+        327.3,
+        133,
+        256,
+        235,
+        623
+      ],
+      [
+        333.5,
+        168,
+        243,
+        242,
+        653
+      ],
+      [
+        338.9,
+        169,
+        256,
+        235,
+        659
+      ],
+      [
+        344.5,
+        169,
+        236,
+        235,
+        640
+      ],
+      [
+        350.6,
+        172,
+        257,
+        236,
+        665
+      ],
+      [
+        356,
+        172,
+        247,
+        237,
+        656
+      ],
+      [
+        361.9,
+        174,
+        256,
+        214,
+        644
+      ],
+      [
+        368,
+        173,
+        244,
+        215,
+        632
+      ],
+      [
+        373.5,
+        173,
+        244,
+        215,
+        632
+      ],
+      [
+        379.8,
+        181,
+        251,
+        239,
+        671
+      ],
+      [
+        385.3,
+        189,
+        246,
+        239,
+        674
+      ],
+      [
+        391,
+        195,
+        245,
+        239,
+        679
+      ],
+      [
+        397.4,
+        195,
+        257,
+        240,
+        692
+      ],
+      [
+        403,
+        195,
+        232,
+        240,
+        667
+      ],
+      [
+        409.3,
+        196,
+        243,
+        238,
+        677
+      ],
+      [
+        414.8,
+        197,
+        241,
+        238,
+        676
+      ],
+      [
+        420.4,
+        196,
+        241,
+        259,
+        696
+      ],
+      [
+        426.5,
+        175,
+        242,
+        260,
+        676
+      ],
+      [
+        432,
+        177,
+        242,
+        260,
+        679
+      ],
+      [
+        438.2,
+        202,
+        253,
+        260,
+        715
+      ],
+      [
+        444.5,
+        210,
+        253,
+        237,
+        700
+      ],
+      [
+        450.2,
+        216,
+        253,
+        218,
+        687
+      ],
+      [
+        456.4,
+        234,
+        248,
+        218,
+        700
+      ],
+      [
+        462.2,
+        234,
+        239,
+        218,
+        690
+      ],
+      [
+        468.3,
+        235,
+        247,
+        218,
+        700
+      ],
+      [
+        474.3,
+        235,
+        235,
+        218,
+        688
+      ],
+      [
+        480,
+        236,
+        219,
+        218,
+        673
+      ],
+      [
+        486.2,
+        235,
+        227,
+        237,
+        698
+      ],
+      [
+        491.9,
+        235,
+        234,
+        238,
+        707
+      ],
+      [
+        498.2,
+        227,
+        243,
+        229,
+        700
+      ],
+      [
+        505.1,
+        227,
+        230,
+        228,
+        685
+      ],
+      [
+        510.9,
+        230,
+        230,
+        230,
+        690
+      ],
+      [
+        517.5,
+        229,
+        245,
+        208,
+        681
+      ],
+      [
+        523.4,
+        229,
+        231,
+        208,
+        668
+      ],
+      [
+        529.8,
+        224,
+        238,
+        208,
+        670
+      ],
+      [
+        535.6,
+        225,
+        224,
+        209,
+        657
+      ],
+      [
+        541.4,
+        229,
+        224,
+        209,
+        661
+      ],
+      [
+        547.5,
+        225,
+        233,
+        210,
+        668
+      ],
+      [
+        553.3,
+        223,
+        223,
+        208,
+        653
+      ],
+      [
+        559.5,
+        224,
+        234,
+        208,
+        667
+      ],
+      [
+        565.6,
+        224,
+        223,
+        210,
+        658
+      ],
+      [
+        571.4,
+        225,
+        223,
+        210,
+        658
+      ],
+      [
+        576.9,
+        203,
+        233,
+        209,
+        645
+      ],
+      [
+        582.5,
+        204,
+        233,
+        230,
+        667
+      ],
+      [
+        589,
+        215,
+        242,
+        231,
+        688
+      ],
+      [
+        595.1,
+        209,
+        241,
+        208,
+        658
+      ],
+      [
+        600.8,
+        209,
+        241,
+        208,
+        658
+      ],
+      [
+        606.5,
+        214,
+        226,
+        208,
+        648
+      ],
+      [
+        612.3,
+        210,
+        225,
+        185,
+        621
+      ],
+      [
+        618.4,
+        212,
+        237,
+        187,
+        636
+      ],
+      [
+        624.1,
+        205,
+        213,
+        184,
+        603
+      ],
+      [
+        629.7,
+        192,
+        193,
+        180,
+        566
+      ],
+      [
+        635.7,
+        203,
+        216,
+        180,
+        600
+      ],
+      [
+        641.6,
+        206,
+        216,
+        181,
+        603
+      ],
+      [
+        647.9,
+        203,
+        218,
+        183,
+        605
+      ],
+      [
+        654.2,
+        203,
+        212,
+        182,
+        598
+      ],
+      [
+        660,
+        204,
+        212,
+        182,
+        598
+      ],
+      [
+        665.9,
+        206,
+        226,
+        183,
+        614
+      ],
+      [
+        671.6,
+        206,
+        226,
+        181,
+        613
+      ],
+      [
+        677.6,
+        205,
+        213,
+        182,
+        600
+      ],
+      [
+        683.5,
+        205,
+        215,
+        169,
+        589
+      ],
+      [
+        689.2,
+        205,
+        215,
+        169,
+        589
+      ],
+      [
+        695.2,
+        214,
+        215,
+        170,
+        600
+      ],
+      [
+        700.8,
+        214,
+        215,
+        170,
+        600
+      ],
+      [
+        706.5,
+        217,
+        215,
+        171,
+        603
+      ],
+      [
+        712.1,
+        215,
+        231,
+        171,
+        617
+      ]
+    ]
+  },
+  "targets": [
+    {
+      "name": "services peak resident memory",
+      "limit": "under 8 GiB",
+      "actual": "0.81 GiB",
+      "verdict": "pass"
+    },
+    {
+      "name": "API p95 (GET /api/health and GET /api/revision)",
+      "limit": "under 500 ms",
+      "actual": "236.5 ms over 2570 calls",
+      "verdict": "pass"
+    },
+    {
+      "name": "warm single-photo scan p95 (caretaker, one at a time)",
+      "limit": "under 3 s",
+      "actual": "3.15 s over 30 scans",
+      "verdict": "fail"
+    }
+  ],
+  "targetLimits": {
+    "servicesBytes": 8589934592,
+    "apiP95Ms": 500,
+    "warmScanP95Ms": 3000
+  },
+  "warnings": [
+    "3 scheduled steps were skipped because the same visitor's previous request of that kind (or the previous scan pair) had not finished: the server was slower than the schedule",
+    "this machine was short of memory during the run (as little as 0.38 GiB free of 15.7): the operating system trims resident pages from idle processes when that happens, so the resident figures may understate what the services need"
+  ],
+  "firstFailures": []
+}

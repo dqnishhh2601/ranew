@@ -150,8 +150,38 @@ targets (services under 8 GiB, API p95 under 500 ms, warm single-photo scan p95 
 `docs/evidence/v3/load/<UTC timestamp>.json`. Guest scans refused by the app's own limits are counted as
 "limited", separately from failures.
 
-**No full run has been made yet.** It is to be run against a production build; a second CPU-heavy job was
-running on the laptop when this was written, which would have distorted it.
+**Two full runs were made on 25 December 2026**, one with the game on and one with `FIELDBOOK=0`, each against a
+fresh production build (`next start`) with a freshly seeded demo database, the AI worker and PostgreSQL on the same
+laptop. Server build `1d4a134` plus the uncommitted fixes that became the next commit. Both are x64 Windows runs:
+**they are not Oracle validation**, and the script says so in its output and in each file.
+
+| | Game on | Game off |
+|---|---:|---:|
+| File in `docs/evidence/v3/load/` | `2026-12-25T07-53-33Z.json` | `2026-12-25T08-07-31Z.json` |
+| Requests (failed) | 3,456 (0) | 3,453 (0) |
+| Refused by the per-guest scan limit, as planned | 10 | 10 |
+| API p95, `/api/health` and `/api/revision` (target under 500 ms) | **149 ms: pass** | **237 ms: pass** |
+| Page loads p95 | 405 ms | 523 ms |
+| Warm single-photo scan, one at a time: p50 / p95 (target p95 under 3 s) | 3.10 s / **3.88 s: fail** | 2.34 s / **3.15 s: fail** |
+| Paired scans in the mixed phase, caretaker p95 / guest p95 | 6.68 s / 6.80 s | 8.37 s / 8.02 s |
+| Peak resident memory, three services together (target under 8 GiB) | **0.82 GiB: pass** | **0.81 GiB: pass** |
+| of which web server / AI worker / PostgreSQL | 275 / 389 / 273 MiB | 265 / 496 / 297 MiB |
+| Least free memory on the laptop during the run | 0.52 GiB of 15.7 | 0.38 GiB of 15.7 |
+
+How to read it:
+
+- **Memory and API latency meet their targets in both runs. The warm-scan target is missed in both** (3.88 s and
+  3.15 s against 3 s). A scan is one detection and one embedding on the CPU; nothing in it was tuned for this run,
+  because changing the image pipeline would change recognition results and would need its own evaluation.
+- **The game makes no measurable difference.** The two runs differ by less than they would from one run to the
+  next on this laptop (the game-on run was the faster one for API calls and the slower one for single scans).
+  The game adds no model call and no background work; a scan does the same thing with it on or off.
+- **The memory figure is a floor, not a ceiling.** The laptop was nearly out of free memory during both runs
+  (other programs were open), and Windows trims resident pages from idle processes when that happens. The planning
+  figure in section 5 (about 6.5 GiB with the language model loaded) is unchanged by this. The language model and
+  speech model were not loaded in these runs (`RANEW_MODELS` was `embed detect`).
+- In the game-off run three scheduled steps were skipped because the previous request of that kind had not
+  finished: the server was slower than the schedule at those moments.
 
 The script itself was checked with `--smoke` (a few scans, then a 30-second mixed phase with 2 visitors) against
 the development server on the laptop, twice. **These two runs show that the script works end to end. They are not

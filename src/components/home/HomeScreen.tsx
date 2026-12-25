@@ -165,21 +165,23 @@ export function HomeScreen({ data, variant }: { data: HomeData; variant: HomeVar
 
       {/* bottom: one row of care shortcuts, then either the collection tray or the chosen cat */}
       <div ref={bottom} className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex flex-col gap-2 px-3 pb-3 squat:right-auto squat:w-[21.5rem] squat:pb-2 lg:left-auto lg:w-[26rem] lg:pb-4 lg:pr-4">
-        {/* with very large text the two shortcuts stack instead of running off the edge */}
+        {/* Sized by the screen as well as by the text (min of a rem and a vw value): with very large text on a phone
+            these grow by about a third and stop, so the shortcuts and the tray cannot grow over the pins. They never
+            go under 48 px tall, and they still wrap if they must. */}
         <div className={cx("flex flex-wrap items-end justify-between gap-2", sheetOpen && "short:hidden squat:hidden", view === "list" && "hidden")}>
           <button type="button" aria-pressed={filter} disabled={data.needsHelp === 0 && !filter}
             onClick={() => go({ filter: filter ? null : "help", ...(selected && !selected.needsHelp ? { cat: null } : {}) }, "replace")}
             data-testid="needs-help-filter"
-            className={cx("pointer-events-auto flex min-h-12 items-center gap-2 rounded-full border px-4 text-base font-semibold shadow-[var(--shadow-float)] disabled:opacity-80",
+            className={cx("pointer-events-auto flex min-h-[max(48px,min(3rem,14vw))] items-center gap-2 rounded-full border px-[min(1rem,4vw)] text-[min(1rem,5vw)] font-semibold shadow-[var(--shadow-float)] disabled:opacity-80 lg:min-h-12 lg:px-4 lg:text-base",
               filter ? "border-ivory bg-ivory text-petrol-900" : "border-petrol-500 bg-petrol-900/95 text-ivory")}>
-            <AlertCircle className={cx("size-5", filter ? "text-[#b42318]" : "text-urgent")} aria-hidden="true" />
+            <AlertCircle className={cx("size-[1.25em]", filter ? "text-[#b42318]" : "text-urgent")} aria-hidden="true" />
             <span>Needs help</span>
-            <span className={cx("tabular flex h-6 min-w-6 items-center justify-center rounded-full px-1.5 text-sm", filter ? "bg-petrol-900 text-ivory" : "bg-ivory text-petrol-900")} data-testid="needs-help-count">{data.needsHelp}</span>
+            <span className={cx("tabular flex h-[1.5em] min-w-[1.5em] items-center justify-center rounded-full px-[0.375em] text-[0.875em]", filter ? "bg-petrol-900 text-ivory" : "bg-ivory text-petrol-900")} data-testid="needs-help-count">{data.needsHelp}</span>
             {filter ? <X className="size-4" aria-hidden="true" /> : null}
           </button>
           <Link href={reportHref} data-testid="home-report"
-            className="pointer-events-auto flex min-h-12 items-center gap-2 rounded-full border border-petrol-500 bg-petrol-900/95 px-4 text-base font-semibold text-ivory shadow-[var(--shadow-float)]">
-            <Flag className="size-5" aria-hidden="true" />Report
+            className="pointer-events-auto flex min-h-[max(48px,min(3rem,14vw))] items-center gap-2 rounded-full border border-petrol-500 bg-petrol-900/95 px-[min(1rem,4vw)] text-[min(1rem,5vw)] font-semibold text-ivory shadow-[var(--shadow-float)] lg:min-h-12 lg:px-4 lg:text-base">
+            <Flag className="size-[1.25em]" aria-hidden="true" />Report
           </Link>
         </div>
 
@@ -221,7 +223,7 @@ function CollectionTray({ data }: { data: HomeData }) {
     const invite = data.invite;
     // First run as a guest: one invitation, drawn as the card it will become, with a labelled way in.
     return invite ? (
-      <Link href={`/scan?meet=${invite.catId}`} data-testid="meet-invite" data-cat-name={invite.name} className="flex items-center gap-3.5 rounded-[1.5rem] px-3 py-2.5 short:gap-3 short:py-2">
+      <Link href={`/scan?meet=${invite.catId}`} data-testid="meet-invite" data-cat-name={invite.name} className="my-px flex items-center gap-3.5 rounded-[1.5rem] px-3 py-2.5 short:gap-3 short:py-2">
         <span className="block w-[min(5.5rem,22vw)] shrink-0 -rotate-3 short:w-14 lg:w-[6.5rem]" aria-hidden="true">
           <span className="block aspect-[3/4] overflow-hidden bg-ivory p-1" style={{ borderRadius: "50% 50% 9% 9% / 37.5% 37.5% 7% 7%", boxShadow: "0 8px 20px -8px rgb(0 0 0 / 0.7)" }}>
             <CatPortrait eager photoId={invite.photoId} name={invite.name} alt="" className="size-full [border-radius:50%_50%_6%_6%/39%_39%_5%_5%]" />
@@ -252,30 +254,30 @@ function CollectionTray({ data }: { data: HomeData }) {
   return (
     <div className="flex items-stretch gap-2.5 px-3 pb-2 pt-1.5 lg:pb-2.5 lg:pt-2" data-testid="collection-tray">
       {/* the label stands beside the cards, not above them, so the whole height of the tray goes to the cards */}
-      <div className="flex w-[7.25rem] shrink-0 flex-col justify-center max-[350px]:w-[5.75rem] lg:w-40">
-        <h2 className="font-display text-lg font-bold leading-[1.15] text-ivory max-[350px]:text-base lg:text-xl" data-testid="continue-collection">Continue your collection</h2>
+      <div className="flex w-[min(7.25rem,32vw)] shrink-0 flex-col justify-center lg:w-40">
+        <h2 className="font-display text-[min(1.125rem,5.2vw)] font-bold leading-[1.15] text-ivory [overflow-wrap:anywhere] max-[350px]:text-[min(1rem,5vw)] lg:text-xl" data-testid="continue-collection">Continue your collection</h2>
         {cards.length < 3 ? (
-          <Link href={latest.stage === "friend" ? "/collection" : `/collection/${latest.catId}`} className="inline-flex min-h-12 items-center text-sm font-semibold leading-tight text-gold underline underline-offset-4 [overflow-wrap:anywhere]" data-testid="tray-help">
+          <Link href={latest.stage === "friend" ? "/collection" : `/collection/${latest.catId}`} className="inline-flex min-h-[max(48px,min(3rem,14vw))] items-center text-[min(0.875rem,4.6vw)] font-semibold leading-tight text-gold underline underline-offset-4 [overflow-wrap:anywhere] lg:min-h-12 lg:text-sm" data-testid="tray-help">
             {latest.stage === "friend" ? "Open your collection" : `Help ${latest.name}`}
           </Link>
         ) : (
-          <Link href="/collection" className="inline-flex min-h-12 min-w-12 items-center whitespace-nowrap text-sm font-semibold text-gold underline underline-offset-4" data-testid="tray-all">All {cards.length}</Link>
+          <Link href="/collection" className="inline-flex min-h-[max(48px,min(3rem,14vw))] min-w-12 items-center whitespace-nowrap text-[min(0.875rem,4.6vw)] font-semibold text-gold underline underline-offset-4 lg:min-h-12 lg:text-sm" data-testid="tray-all">All {cards.length}</Link>
         )}
       </div>
       <ul data-scroll-x className="flex min-w-0 flex-1 items-stretch gap-2.5 overflow-x-auto pb-0.5 [scrollbar-width:none]">
         {cards.slice(0, 8).map((c) => (
-          <li key={c.catId} className="w-[5.75rem] shrink-0 max-[350px]:w-[4.75rem] short:w-[4.75rem] lg:w-[7.25rem]">
+          <li key={c.catId} className="w-[min(5.75rem,24vw)] shrink-0 short:w-[min(4.75rem,24vw)] lg:w-[7.25rem]">
             <Link href={`/collection/${c.catId}`} className="block rounded-[1.4rem]" data-testid={`tray-${c.name}`}>
               <CollectCard card={view(c)} />
             </Link>
           </li>
         ))}
         {/* the row always ends with the way to the next card: a scan of a cat you are with, never a named target */}
-        <li className="w-[5.75rem] shrink-0 max-[350px]:w-[4.75rem] short:w-[4.75rem] lg:w-[7.25rem]">
+        <li className="w-[min(5.75rem,24vw)] shrink-0 short:w-[min(4.75rem,24vw)] lg:w-[7.25rem]">
           <Link href="/scan" data-testid="tray-scan" className="flex aspect-[3/4] w-full flex-col items-center justify-center gap-1.5 border-2 border-dashed border-line px-2 text-center text-ivory hover:bg-cream-200"
             style={{ borderRadius: "50% 50% 9% 9% / 37.5% 37.5% 7% 7%" }}>
-            <span aria-hidden="true" className="flex size-11 items-center justify-center rounded-full bg-tangerine text-white max-[350px]:size-9 short:size-9"><Camera className="size-5" /></span>
-            <span className="font-display text-base font-semibold leading-tight max-[350px]:text-sm short:text-sm">Scan a cat</span>
+            <span aria-hidden="true" className="flex size-[min(2.75rem,11vw)] items-center justify-center rounded-full bg-tangerine text-white short:size-9"><Camera className="size-[45%]" /></span>
+            <span className="font-display text-[min(1rem,5.2vw)] font-semibold leading-tight short:text-sm">Scan a cat</span>
           </Link>
         </li>
       </ul>

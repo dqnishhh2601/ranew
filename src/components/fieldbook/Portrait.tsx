@@ -51,7 +51,7 @@ export function Portrait({ photoId, name, focus, size = "medium", className, who
         style={wide
           ? { aspectRatio: String(ratio), objectPosition: `${Math.round((focus?.x ?? 0.5) * 100)}% 50%`, maskImage: "linear-gradient(to bottom, transparent 0, #000 22%)", WebkitMaskImage: "linear-gradient(to bottom, transparent 0, #000 22%)" }
           : at}
-        className={cx("object-cover transition-opacity duration-200", wide ? "absolute inset-x-0 bottom-0 max-h-full min-h-[64%] w-full" : "size-full", ratio === null && "opacity-0")} />
+        className={cx("object-cover transition-opacity duration-200 motion-reduce:transition-none", wide ? "absolute inset-x-0 bottom-0 max-h-full min-h-[64%] w-full" : "size-full", ratio === null && "opacity-0")} />
     </div>
   );
 }
