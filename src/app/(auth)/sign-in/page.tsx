@@ -12,7 +12,8 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
   const sp = await searchParams;
   const viewer = await getViewer();
   if (viewer && !viewer.isGuest) redirect(viewer.membership ? "/" : "/join");
-  const login = sp.login === "1" || !!sp.expired || !!sp.reset;
+  // A session that ended may have been a guest's: that screen offers both ways back in, not only the caretaker form.
+  const login = sp.login === "1" || !!sp.reset;
   return (
     <>
       {/* One real photograph, in the same arched gold frame as a collection card. Upright phones get a taller cut. */}
@@ -31,7 +32,7 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
       <p className="mt-2 text-center text-lg text-muted">Meet the cats of Yishun.</p>
 
       <div className="mt-6 space-y-3">
-        {sp.expired ? <Notice tone="warning" title="Your session ended">Log in again to carry on.</Notice> : null}
+        {sp.expired ? <Notice tone="warning" title="Your session ended">{demoEnabled() ? "Play as guest or log in to carry on." : "Log in again to carry on."}</Notice> : null}
         {sp.signed_out ? <Notice tone="success">You&apos;re logged out. Nothing from your session is kept on this device.</Notice> : null}
         {sp.reset ? <Notice tone="success">Password updated. Log in with the new one.</Notice> : null}
         {sp.guest === "unavailable" ? <Notice tone="warning">Guest access isn&apos;t available right now. Try again in a few minutes.</Notice> : null}
