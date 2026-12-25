@@ -13,7 +13,6 @@ import { CatPortrait } from "../CatPortrait";
 import { cx } from "../ui";
 import { YishunTogether } from "@/components/fieldbook/YishunTogether";
 import { CollectCard } from "@/components/collect/CollectCard";
-import { chapterName } from "@/lib/fieldbook";
 import { CollapsedSheet, ReasonLine, SavedBar, SelectedSheet, type Saved } from "./CatSheet";
 import { YishunMap } from "./YishunMap";
 
@@ -251,34 +250,34 @@ function CollectionTray({ data }: { data: HomeData }) {
   const latest = cards[0];
   const view = (c: (typeof cards)[number]) => ({ id: c.catId, name: c.name, stage: c.stage, base: c.base, metOn: c.metOn, portraitPhotoId: c.photoId, portraitFocus: c.focus });
   return (
-    <div className="px-3 pb-2.5 pt-2" data-testid="collection-tray">
-      <h2 className="font-display text-base font-semibold leading-6 text-ivory lg:text-lg" data-testid="continue-collection">Continue your collection</h2>
-      <ul data-scroll-x className="-mx-1 flex items-stretch gap-2.5 overflow-x-auto px-1 pb-0.5 pt-1 [scrollbar-width:none]">
+    <div className="flex items-stretch gap-2.5 px-3 pb-2 pt-1.5 lg:pb-2.5 lg:pt-2" data-testid="collection-tray">
+      {/* the label stands beside the cards, not above them, so the whole height of the tray goes to the cards */}
+      <div className="flex w-[7.25rem] shrink-0 flex-col justify-center max-[350px]:w-[5.75rem] lg:w-40">
+        <h2 className="font-display text-lg font-bold leading-[1.15] text-ivory max-[350px]:text-base lg:text-xl" data-testid="continue-collection">Continue your collection</h2>
+        {cards.length < 3 ? (
+          <Link href={latest.stage === "friend" ? "/collection" : `/collection/${latest.catId}`} className="inline-flex min-h-12 items-center text-sm font-semibold leading-tight text-gold underline underline-offset-4 [overflow-wrap:anywhere]" data-testid="tray-help">
+            {latest.stage === "friend" ? "Open your collection" : `Help ${latest.name}`}
+          </Link>
+        ) : (
+          <Link href="/collection" className="inline-flex min-h-12 min-w-12 items-center whitespace-nowrap text-sm font-semibold text-gold underline underline-offset-4" data-testid="tray-all">All {cards.length}</Link>
+        )}
+      </div>
+      <ul data-scroll-x className="flex min-w-0 flex-1 items-stretch gap-2.5 overflow-x-auto pb-0.5 [scrollbar-width:none]">
         {cards.slice(0, 8).map((c) => (
-          <li key={c.catId} className="w-[4.75rem] shrink-0 lg:w-[6.5rem]">
+          <li key={c.catId} className="w-[5.75rem] shrink-0 max-[350px]:w-[4.75rem] short:w-[4.75rem] lg:w-[7.25rem]">
             <Link href={`/collection/${c.catId}`} className="block rounded-[1.4rem]" data-testid={`tray-${c.name}`}>
               <CollectCard card={view(c)} />
             </Link>
           </li>
         ))}
         {/* the row always ends with the way to the next card: a scan of a cat you are with, never a named target */}
-        <li className="w-[4.75rem] shrink-0 lg:w-[6.5rem]">
+        <li className="w-[5.75rem] shrink-0 max-[350px]:w-[4.75rem] short:w-[4.75rem] lg:w-[7.25rem]">
           <Link href="/scan" data-testid="tray-scan" className="flex aspect-[3/4] w-full flex-col items-center justify-center gap-1.5 border-2 border-dashed border-line px-2 text-center text-ivory hover:bg-cream-200"
             style={{ borderRadius: "50% 50% 9% 9% / 37.5% 37.5% 7% 7%" }}>
-            <span aria-hidden="true" className="flex size-9 items-center justify-center rounded-full bg-tangerine text-white lg:size-11"><Camera className="size-5" /></span>
-            <span className="font-display text-sm font-semibold leading-tight">Scan a cat</span>
+            <span aria-hidden="true" className="flex size-11 items-center justify-center rounded-full bg-tangerine text-white max-[350px]:size-9 short:size-9"><Camera className="size-5" /></span>
+            <span className="font-display text-base font-semibold leading-tight max-[350px]:text-sm short:text-sm">Scan a cat</span>
           </Link>
         </li>
-        {cards.length < 3 ? (
-          <li className="flex min-w-[8.5rem] flex-1 shrink-0 flex-col justify-center pl-1">
-            <span className="block font-display text-base font-semibold leading-tight text-ivory">{latest.name} · {chapterName(latest.stage, latest.base)}</span>
-            <Link href={latest.stage === "friend" ? "/collection" : `/collection/${latest.catId}`} className="inline-flex min-h-12 items-center text-sm font-semibold text-gold underline underline-offset-4" data-testid="tray-help">
-              {latest.stage === "friend" ? "Open your collection" : `Help ${latest.name} to grow this card`}
-            </Link>
-          </li>
-        ) : (
-          <li className="flex shrink-0 items-center pl-1"><Link href="/collection" className="inline-flex min-h-12 min-w-12 items-center justify-center whitespace-nowrap px-1 text-sm font-semibold text-gold underline underline-offset-4" data-testid="tray-all">All {cards.length}</Link></li>
-        )}
       </ul>
     </div>
   );

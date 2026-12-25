@@ -200,15 +200,18 @@ export function Art({ viewBox, className, children, preserve = "xMidYMid slice" 
  * The finished Yishun scene for a completed card, in the product's own colours: a warm evening sky with a low sun
  * and its rays in the crown of the arch, two blocks at the shoulders, and rain trees leaning in from both sides.
  * Drawn in a 300 × 400 box. The portrait is laid over the middle at full size, so all the detail is in the crown.
+ * `time="day"` is the same place earlier on: a clear morning sky, a pale sun and no rays, for a card that has
+ * started to grow but is not finished.
  */
-export function YishunBackdrop({ id = "rn" }: { id?: string }) {
+export function YishunBackdrop({ id = "rn", time = "evening" }: { id?: string; time?: "day" | "evening" }) {
+  const day = time === "day";
   return (
     <>
       <defs>
         <linearGradient id={`${id}-sky`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#1a4a46" />
-          <stop offset="0.22" stopColor="#2f6b63" />
-          <stop offset="0.42" stopColor="#f3c979" />
+          <stop offset="0" stopColor={day ? "#3f9fc4" : "#1a4a46"} />
+          <stop offset="0.22" stopColor={day ? "#7cc7de" : "#2f6b63"} />
+          <stop offset="0.42" stopColor={day ? "#c9ecf0" : "#f3c979"} />
           <stop offset="0.56" stopColor="#fdeecb" />
         </linearGradient>
         <radialGradient id={`${id}-glow`} cx="0.5" cy="0.5" r="0.5">
@@ -220,18 +223,32 @@ export function YishunBackdrop({ id = "rn" }: { id?: string }) {
       <rect width="300" height="400" fill={`url(#${id}-sky)`} />
       {/* sun and rays */}
       <g transform="translate(150 118)">
-        {Array.from({ length: 13 }, (_, i) => {
+        {day ? null : Array.from({ length: 13 }, (_, i) => {
           const a = (-90 + (i - 6) * 13) * Math.PI / 180;
           return <path key={i} d={`M${Math.cos(a) * 34} ${Math.sin(a) * 34} L${Math.cos(a) * 118} ${Math.sin(a) * 118}`} stroke="#ffe49a" strokeWidth={i % 2 ? 2 : 4} strokeLinecap="round" opacity={i % 2 ? 0.35 : 0.5} />;
         })}
-        <circle r="70" fill={`url(#${id}-glow)`} />
+        <circle r="70" fill={`url(#${id}-glow)`} opacity={day ? 0.7 : 1} />
         <circle r="26" fill="#fff3c4" />
       </g>
+      {day ? (
+        <g fill="#ffffff" opacity="0.9">
+          <path d="M64 62 a10 10 0 0 1 19 -4 a8 8 0 0 1 14 4 a7 7 0 0 1 -2 14 h-28 a7 7 0 0 1 -3 -14 Z" />
+          <path d="M206 44 a8 8 0 0 1 15 -3 a6.5 6.5 0 0 1 11 3 a6 6 0 0 1 -2 12 h-22 a6 6 0 0 1 -2 -12 Z" />
+        </g>
+      ) : null}
       {/* blocks at the shoulders, rain trees leaning in */}
       <Block x={-8} y={236} s={1.0} floors={14} tint={1} />
       <Block x={228} y={236} s={1.0} floors={16} />
       <Tree x={-34} y={196} s={1.45} tone={1} />
       <Tree x={248} y={200} s={1.3} />
+      {/* the middle distance: a sheltered walkway between the blocks, a lamp and low trees. A tall photograph
+          covers these; a wide one stands below them */}
+      <path d="M52 150 h196 v10 h-196 Z" fill="#4f9e4a" />
+      <Tree x={70} y={92} s={0.8} tone={2} />
+      <Shelter x={106} y={152} bays={3} s={0.98} />
+      <Lamp x={206} y={152} s={0.8} />
+      <Tree x={196} y={96} s={0.72} />
+      <Shrub x={92} y={136} s={0.7} />
       <Tree x={36} y={150} s={0.8} tone={2} />
       <Tree x={214} y={146} s={0.8} tone={1} />
       <rect y="236" width="300" height="164" fill="#3f8f4f" />

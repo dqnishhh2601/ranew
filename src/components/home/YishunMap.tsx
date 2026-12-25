@@ -10,14 +10,14 @@ import { MAP_H, MAP_W } from "@/lib/map/projection";
 import { clampView, fitZones, reveal, toScreen, zoomAt, type Size, type View, type ZoneGroup } from "@/lib/map/view";
 import { CatPortrait } from "../CatPortrait";
 import { cx } from "../ui";
-import { Block, Shelter, Tree } from "../art/scenery";
+import { Block, Lamp, Shelter, Shrub, Tree } from "../art/scenery";
 
 interface Geo {
   attribution: string;
   layers: Record<string, string>;
   labels: { t: string; x: number; y: number; a: number; kind: string; rank: number }[];
   /** Illustration only: where tree canopies are drawn, as x, y, radius triples (scripts/map/decorate.ts). */
-  deco?: { trees: number[] };
+  deco?: { trees: number[]; /** Large drawings as kind (0 blocks, 1 shelter), x, y triples. */ scenes?: number[] };
 }
 
 let geoPromise: Promise<Geo> | null = null;
@@ -32,7 +32,7 @@ function loadGeo(): Promise<Geo> {
 
 const VIEW_KEY = "ranew.map.view.v1";
 
-const LAND = "#b9dc8f";
+const LAND = "#a9d67f";
 
 function circles(trees: number[], dx: number, dy: number, k: number): string {
   let d = "";
@@ -43,80 +43,111 @@ function circles(trees: number[], dx: number, dy: number, k: number): string {
   return d;
 }
 
-/** Where the larger drawings stand, in map units. They mark kinds of place (homes, park, waterside), not addresses:
- *  none sits on a cat's area marker and none carries a number or a name. */
-const VIGNETTES: { kind: "blocks" | "pavilion" | "grove"; x: number; y: number; s: number }[] = [
-  { kind: "blocks", x: 262, y: 330, s: 0.62 },
-  { kind: "blocks", x: 520, y: 250, s: 0.56 },
-  { kind: "blocks", x: 352, y: 640, s: 0.6 },
-  { kind: "blocks", x: 742, y: 438, s: 0.56 },
-  { kind: "blocks", x: 150, y: 520, s: 0.5 },
-  { kind: "blocks", x: 610, y: 720, s: 0.52 },
-  { kind: "pavilion", x: 648, y: 590, s: 0.5 },
-  { kind: "pavilion", x: 430, y: 930, s: 0.5 },
-  { kind: "grove", x: 86, y: 300, s: 0.7 },
-  { kind: "grove", x: 842, y: 760, s: 0.7 },
-];
+const clamp01 = (n: number) => Math.max(0, Math.min(1, n));
 
-/** An illustrated Yishun: real roads, parks and water, drawn with lawn, rain trees, raised blocks and cream paths.
- *  Drawn once; panning and zooming only change the group's transform. */
-const Geography = memo(function Geography({ geo }: { geo: Geo }) {
+/** An illustrated Yishun: real roads, parks and water, drawn with lawn, rain trees and cream paths. While the whole
+ *  town is in view the roads are drawn as broad paths, the smallest streets and the building outlines are left out
+ *  and the canopies are larger, so it reads as a drawing of a neighbourhood and not as a street plan; closer in,
+ *  the real outlines take over. `k` is the zoom, rounded, so this redraws on a zoom step and never on a pan. */
+const Geography = memo(function Geography({ geo, k }: { geo: Geo; k: number }) {
   const L = geo.layers;
   const road = { fill: "none", strokeLinecap: "round", strokeLinejoin: "round" } as const;
-  const trees = geo.deco?.trees ?? [];
+  const trees = geo.deco?.trees;
+  const grow = Math.round(Math.max(1, Math.min(1.9, 1.05 / k)) * 5) / 5;
+  const canopy = useMemo(() => (trees?.length ? [circles(trees, 1.8 * grow, 2.6 * grow, grow), circles(trees, 0, 0, grow), circles(trees, -1.6 * grow, -1.8 * grow, 0.62 * grow), circles(trees, -2.4 * grow, -2.8 * grow, 0.3 * grow)] : null), [trees, grow]);
+  const px = (n: number, least: number) => Math.max(least, n / k); // at least `n` screen pixels wide
+  const outlines = clamp01((k - 1.5) / 0.5), lanes = clamp01((k - 0.8) / 0.3) * 0.75;
   return (
     <>
-      <path d={L.green} fill="#84c264" />
-      <path d={L.wood} fill="#58a44f" />
+      <path d={L.green} fill="#7cc05c" />
+      <path d={L.wood} fill="#4f9e4a" />
       <path d={L.water} fill="#2f9d9e" />
-      <path d={L.water} fill="none" stroke="#8fd8d2" strokeWidth={2.4} strokeLinejoin="round" opacity={0.9} />
-      <path d={L.stream} {...road} stroke="#2f9d9e" strokeWidth={3} />
-      <path d={L.minor} {...road} stroke="#f6eccb" strokeWidth={1.8} opacity={0.75} />
-      <path d={L.mid} {...road} stroke="#cdb884" strokeWidth={4.8} />
-      <path d={L.mid} {...road} stroke="#fbf1d0" strokeWidth={3.4} />
-      <path d={L.major} {...road} stroke="#d9c38b" strokeWidth={6.6} />
-      <path d={L.major} {...road} stroke="#fff5d6" strokeWidth={4.8} />
-      <path d={L.motorway} {...road} stroke="#e7b872" strokeWidth={7} />
-      <path d={L.motorway} {...road} stroke="#ffe2ad" strokeWidth={4.6} />
-      <path d={L.rail} fill="none" stroke="#4d6b63" strokeWidth={1.8} strokeDasharray="7 5" />
-      {/* blocks: a shaded side, then the roof, so they stand up from the lawn */}
-      <path d={L.building} fill="#c98f67" transform="translate(1.6 2.2)" />
-      <path d={L.building} fill="#fdf0d5" />
-      {trees.length ? (
+      <path d={L.water} fill="none" stroke="#8fd8d2" strokeWidth={px(2.2, 2.4)} strokeLinejoin="round" opacity={0.9} />
+      <path d={L.stream} {...road} stroke="#2f9d9e" strokeWidth={px(2.4, 3)} />
+      {lanes ? <path d={L.minor} {...road} stroke="#f6eccb" strokeWidth={1.8} opacity={lanes} /> : null}
+      <path d={L.mid} {...road} stroke="#c9b27c" strokeWidth={px(3.6, 4.8)} />
+      <path d={L.mid} {...road} stroke="#fbf1d0" strokeWidth={px(2.6, 3.4)} />
+      <path d={L.major} {...road} stroke="#cfb679" strokeWidth={px(6.4, 6.6)} />
+      <path d={L.major} {...road} stroke="#fff5d6" strokeWidth={px(4.8, 4.8)} />
+      <path d={L.motorway} {...road} stroke="#e7b872" strokeWidth={px(6.6, 7)} />
+      <path d={L.motorway} {...road} stroke="#ffe2ad" strokeWidth={px(4.6, 4.6)} />
+      <path d={L.rail} fill="none" stroke="#4d6b63" strokeWidth={px(1.4, 1.8)} strokeDasharray="7 5" />
+      {outlines ? (
+        <g opacity={outlines}>
+          {/* blocks: a shaded side, then the roof, so they stand up from the lawn */}
+          <path d={L.building} fill="#c98f67" transform="translate(1.6 2.2)" />
+          <path d={L.building} fill="#fdf0d5" />
+        </g>
+      ) : null}
+      {canopy ? (
         <>
-          <path d={circles(trees, 1.8, 2.6, 1)} fill="#1c5f38" opacity={0.55} />
-          <path d={circles(trees, 0, 0, 1)} fill="#2f8a4a" />
-          <path d={circles(trees, -1.6, -1.8, 0.62)} fill="#5cb35a" />
-          <path d={circles(trees, -2.4, -2.8, 0.3)} fill="#93d477" />
+          <path d={canopy[0]} fill="#1c5f38" opacity={0.55} />
+          <path d={canopy[1]} fill="#2f8a4a" />
+          <path d={canopy[2]} fill="#5cb35a" />
+          <path d={canopy[3]} fill="#93d477" />
         </>
       ) : null}
-      {VIGNETTES.map((v, i) => (
-        <g key={i} transform={`translate(${v.x} ${v.y}) scale(${v.s})`}>
-          <ellipse cx="60" cy="4" rx="78" ry="12" fill="#1c5f38" opacity="0.25" />
-          {v.kind === "blocks" ? (
-            <>
-              <Block x={52} y={-6} s={0.9} floors={9} tint={1} />
-              <Block x={-14} y={4} floors={12} />
-              <Tree x={70} y={-58} s={0.9} />
-              <Tree x={-52} y={-52} s={0.8} tone={1} />
-            </>
-          ) : v.kind === "pavilion" ? (
-            <>
-              <Tree x={-40} y={-62} s={0.95} tone={2} />
-              <Shelter x={0} y={0} bays={3} />
-              <Tree x={84} y={-56} s={0.85} />
-            </>
-          ) : (
-            <>
-              <Tree x={-30} y={-70} s={1.05} tone={1} />
-              <Tree x={22} y={-78} s={1.2} />
-              <Tree x={78} y={-66} s={0.95} tone={2} />
-            </>
-          )}
-        </g>
-      ))}
     </>
   );
+});
+
+/** The large drawings: clusters of slab blocks where the town is most built up and shelters by the water
+ *  (positions from scripts/map/decorate.ts). They keep about the same size on screen while the town is in view and
+ *  fade out once the map is close enough for the real outlines to read. They mark kinds of place, not addresses:
+ *  none carries a number or a name, and none is placed from anything known about a cat. */
+const Scenes = memo(function Scenes({ scenes, k }: { scenes: number[]; k: number }) {
+  const fade = clamp01((2.1 - k) / 0.5);
+  if (!fade) return null;
+  const s = Math.min(1.5, 0.58 / k);
+  const out: React.ReactNode[] = [];
+  for (let i = 0; i < scenes.length; i += 3) {
+    const n = i / 3, v = n % 4;
+    out.push(
+      <g key={i} transform={`translate(${scenes[i + 1]} ${scenes[i + 2]}) scale(${s})`}>
+        <ellipse cx="0" cy="6" rx={scenes[i] ? 76 : 92} ry="13" fill="#1c5f38" opacity="0.28" />
+        {scenes[i] === 1 ? (
+          <>
+            <Tree x={-98} y={-62} s={0.95} tone={2} />
+            <Shelter x={-45} y={2} bays={3} />
+            <Lamp x={52} y={4} s={0.9} />
+            <Tree x={56} y={-58} s={0.85} tone={v === 1 ? 1 : 0} />
+            <Shrub x={-64} y={-10} s={0.8} />
+          </>
+        ) : v === 0 ? (
+          <>
+            <Tree x={-104} y={-66} s={0.9} tone={1} />
+            <Block x={-6} y={-8} s={0.9} floors={9} tint={1} />
+            <Block x={-72} y={4} floors={12} />
+            <Tree x={44} y={-50} s={0.9} />
+            <Shrub x={-30} y={-8} s={0.8} />
+          </>
+        ) : v === 1 ? (
+          <>
+            <Block x={-78} y={-10} s={0.9} floors={8} />
+            <Tree x={-112} y={-52} s={0.8} tone={2} />
+            <Block x={-18} y={4} floors={11} tint={1} />
+            <Tree x={54} y={-62} s={0.95} tone={1} />
+          </>
+        ) : v === 2 ? (
+          <>
+            <Tree x={30} y={-84} s={1.05} />
+            <Block x={-88} y={-6} s={0.85} floors={10} tint={1} />
+            <Block x={-28} y={6} s={0.95} floors={7} />
+            <Tree x={-124} y={-48} s={0.75} tone={1} />
+            <Shrub x={46} y={-10} s={0.9} />
+          </>
+        ) : (
+          <>
+            <Block x={-40} y={-12} s={0.85} floors={13} />
+            <Tree x={-96} y={-60} s={0.95} tone={2} />
+            <Block x={-92} y={6} s={0.8} floors={6} tint={1} />
+            <Tree x={36} y={-56} s={0.9} tone={1} />
+          </>
+        )}
+      </g>,
+    );
+  }
+  return <g opacity={fade}>{out}</g>;
 });
 
 /** How far a pin reaches above and below the point it stands on (photo, name plate, tip). */
@@ -295,13 +326,14 @@ export function YishunMap({ groups, selectedId, selectedZoneId, onSelectCat, onO
       onKeyDown={onKeyDown}
       data-testid="yishun-map"
       data-scroll-x
-      className="relative h-full w-full touch-none select-none overflow-hidden bg-[#b9dc8f]"
+      className="relative h-full w-full touch-none select-none overflow-hidden bg-[#a9d67f]"
     >
       {ready && geo ? (
         <svg width={size.w} height={size.h} aria-hidden="true" className="absolute inset-0 block" data-testid="map-geography">
           <g transform={`translate(${size.w / 2 - view.x * view.k} ${size.h / 2 - view.y * view.k}) scale(${view.k})`}>
             <rect x={-600} y={-600} width={MAP_W + 1200} height={MAP_H + 1200} fill={LAND} />
-            <Geography geo={geo} />
+            <Geography geo={geo} k={Math.round(view.k * 10) / 10} />
+            {geo.deco?.scenes ? <Scenes scenes={geo.deco.scenes} k={Math.round(view.k * 10) / 10} /> : null}
           </g>
         </svg>
       ) : null}

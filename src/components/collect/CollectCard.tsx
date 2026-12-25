@@ -1,14 +1,18 @@
+"use client";
 // The collectible card. Three stages that differ in composition, not in a badge:
 //   met      an ivory arch around the photograph, an ivory name plate and the first-encounter stamp
-//   helping  a layered gold frame, hibiscus and leaves growing up both lower corners, a petrol name plate
-//   friend   the same frame with a beaded inner line, and a finished Yishun scene (evening sun, blocks, rain trees) in
-//            the crown of the arch, with foliage overlapping the foot of the photograph
-// The photograph is always the cat's current approved portrait, uncropped by any decoration that could hide
-// markings: ornaments sit on the frame and the corners. Everything else is authored SVG and CSS.
+//   helping  a layered gold frame and a petrol name plate; the photograph becomes a window in a drawn Yishun in
+//            morning light (blocks, rain trees, clouds), with hibiscus and leaves over its lower corners
+//   friend   the same frame with a beaded inner line, the scene at evening with a low sun and its rays, and
+//            fuller foliage
+// The photograph is always the cat's current approved portrait and is never retouched: a wide photograph gets a
+// wide window that shows all of it, an upright one a tall arch, and ornaments sit on the frame and the corners
+// where they cannot hide markings. Everything else is authored SVG and CSS.
+import { useState } from "react";
 import { cx } from "@/components/ui";
 import { chapterName, stampDate, type BaseMark, type Stage } from "@/lib/fieldbook";
 import { Portrait } from "@/components/fieldbook/Portrait";
-import { ART, Art, BotanicalCorner, Crest, Glint, Leaf, Sprig, StampRound, YishunBackdrop } from "@/components/art/scenery";
+import { ART, Art, BotanicalCorner, Crest, Glint, Sprig, StampRound, YishunBackdrop } from "@/components/art/scenery";
 
 export interface CollectCardView {
   id: string;
@@ -33,23 +37,31 @@ export function CollectCard({ card, reveal = false, className, as: As = "figure"
   const chapter = chapterName(stage, base) ?? "";
   const gold = stage !== "met";
   const uid = `st-${card.id.slice(0, 8)}-${stage}`;
-  const photoInset = gold ? "4.6cqw 4.6cqw 21% 4.6cqw" : "3.2cqw 3.2cqw 21% 3.2cqw";
+  const scene = stage === "helping" ? "day" : stage === "friend" ? "evening" : null;
+  // A wide photograph (a cat lying down) gets a wide window standing on the name plate, sized to show all of it,
+  // and the drawn neighbourhood fills the crown above. An upright photograph keeps the tall arched window.
+  const [ratio, setRatio] = useState<number | null>(null);
+  const wide = scene && ratio !== null && ratio > 1.15;
+  const side = stage === "friend" ? 7.5 : 6.5;
+  const windowTop = wide ? Math.min(42, 100 - 21 - ((100 - 2 * side) * 0.75) / Math.min(ratio, 1.8)) : stage === "friend" ? 18 : 14;
   return (
     <As data-testid="fieldbook-card" data-stage={stage} data-base={base ?? "none"}
       aria-label={As === "div" ? undefined : `${card.name}'s card: ${chapter}`}
       className={cx("cc @container relative isolate m-0 aspect-[3/4] w-full select-none", reveal && "cc-reveal", className)}>
       <CardStyles />
       <div className="absolute inset-0 overflow-hidden" style={{ borderRadius: ARCH, background: gold ? ART.petrol : ART.ivory, boxShadow: "0 2px 4px rgb(0 0 0 / 0.35), 0 14px 30px -10px rgb(0 0 0 / 0.65)" }}>
-        {stage === "friend" ? (
-          <Art viewBox="0 0 300 400" className="cc-scene absolute inset-0 size-full"><YishunBackdrop id={uid} /></Art>
+        {/* once a card has grown, the cat is shown in its neighbourhood: a drawn Yishun behind the photograph,
+            in morning light at first and with an evening sun when the card is complete */}
+        {scene ? (
+          <Art viewBox="0 0 300 400" className="cc-scene absolute inset-0 size-full"><YishunBackdrop id={uid} time={scene} /></Art>
         ) : null}
 
-        {/* the photograph: the same size at every stage, so the cat never gets smaller as the card grows */}
+        {/* the photograph: the whole face of a first card, a window in the scene once the card has grown */}
         <div className="cc-photo absolute overflow-hidden"
-          style={stage === "friend"
-            ? { inset: "19% 7.5% 21% 7.5%", borderRadius: "50% 50% 4% 4% / 40% 40% 4% 4%", boxShadow: `0 0 0 1cqw ${ART.gold}, 0 0 0 1.5cqw #7a5a12, 0 0.6cqw 3cqw 1.5cqw rgb(0 0 0 / 0.35)` }
-            : { inset: photoInset, borderRadius: "50% 50% 3% 3% / 44% 44% 3% 3%" }}>
-          <Portrait photoId={card.portraitPhotoId} name={card.name} focus={card.portraitFocus} className="size-full" />
+          style={scene
+            ? { inset: `${windowTop}% ${side}% 21% ${side}%`, borderRadius: wide ? "9% 9% 3% 3% / 13% 13% 4% 4%" : "50% 50% 4% 4% / 40% 40% 4% 4%", boxShadow: `0 0 0 1cqw ${ART.gold}, 0 0 0 1.5cqw #7a5a12, 0 0.6cqw 3cqw 1.5cqw rgb(0 0 0 / 0.35)` }
+            : { inset: "3.2cqw 3.2cqw 21% 3.2cqw", borderRadius: "50% 50% 3% 3% / 44% 44% 3% 3%" }}>
+          <Portrait whole={!scene} onRatio={setRatio} photoId={card.portraitPhotoId} name={card.name} focus={wide ? null : card.portraitFocus} className="size-full" />
         </div>
 
         {/* name plate */}
@@ -72,27 +84,11 @@ export function CollectCard({ card, reveal = false, className, as: As = "figure"
           </p>
         </div>
         {/* growth: leaves and flowers on the frame and the corners, never across the face */}
-        {stage === "helping" ? (
+        {/* growth: leaves and hibiscus over the foot of the photograph, so the cat sits in the scene; never across the face */}
+        {scene ? (
           <>
-            <Art viewBox="0 0 150 150" className="cc-grow absolute bottom-[15%] left-[-4%] w-[36%]" preserve="xMinYMax meet"><BotanicalCorner /></Art>
-            <Art viewBox="0 0 150 150" className="cc-grow absolute bottom-[15%] right-[-4%] w-[36%] -scale-x-100" preserve="xMinYMax meet"><BotanicalCorner /></Art>
-            <Art viewBox="0 0 120 120" className="cc-grow absolute left-[-2%] top-[6%] w-[34%]" preserve="xMinYMin meet">
-              <Leaf x={2} y={92} s={1.9} rotate={-66} fill={ART.leafDark} vein="#0f4a2a" />
-              <Leaf x={8} y={100} s={1.6} rotate={-36} fill={ART.leaf} />
-              <Leaf x={0} y={78} s={1.4} rotate={-92} fill={ART.leafMid} vein={ART.leaf} />
-            </Art>
-            <Art viewBox="0 0 120 120" className="cc-grow absolute right-[-2%] top-[6%] w-[34%] -scale-x-100" preserve="xMinYMin meet">
-              <Leaf x={2} y={92} s={1.9} rotate={-66} fill={ART.leaf} />
-              <Leaf x={8} y={100} s={1.6} rotate={-36} fill={ART.leafDark} vein="#0f4a2a" />
-              <Leaf x={0} y={78} s={1.4} rotate={-92} fill={ART.leafMid} vein={ART.leaf} />
-            </Art>
-          </>
-        ) : null}
-        {stage === "friend" ? (
-          <>
-            {/* foliage overlaps the foot of the photograph, so the cat sits in the scene instead of on top of it */}
-            <Art viewBox="0 0 150 150" className="cc-grow absolute bottom-[17%] left-[-5%] w-[40%]" preserve="xMinYMax meet"><BotanicalCorner rich /></Art>
-            <Art viewBox="0 0 150 150" className="cc-grow absolute bottom-[17%] right-[-5%] w-[40%] -scale-x-100" preserve="xMinYMax meet"><BotanicalCorner rich /></Art>
+            <Art viewBox="0 0 150 150" className={cx("cc-grow absolute left-[-5%]", stage === "friend" ? "bottom-[17%] w-[44%]" : "bottom-[17%] w-[38%]")} preserve="xMinYMax meet"><BotanicalCorner rich={stage === "friend"} /></Art>
+            <Art viewBox="0 0 150 150" className={cx("cc-grow absolute right-[-5%] -scale-x-100", stage === "friend" ? "bottom-[17%] w-[44%]" : "bottom-[17%] w-[38%]")} preserve="xMinYMax meet"><BotanicalCorner rich={stage === "friend"} /></Art>
           </>
         ) : null}
       </div>

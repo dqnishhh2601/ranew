@@ -36,11 +36,16 @@ export function Reveal({ card, base, line, children, quiet }: {
       <CardStyles />
       <h1 id="reveal-title" tabIndex={-1} className="whitespace-nowrap px-11 font-display text-[1.5rem] font-bold leading-[3rem] text-ink outline-none min-[380px]:text-[1.625rem]">{chapterName(card.stage, base)}</h1>
       {/* on a short phone the card is smaller, so the way on stays on the screen with it */}
-      <div className="relative mx-auto mt-3 w-full max-w-[19rem] short:mt-1 short:max-w-[11.5rem]">
+      {/* the card is as large as the screen allows while the line and the way on stay on the screen with it */}
+      <div className="relative mx-auto mt-3 w-full short:mt-1" style={{ maxWidth: "max(11.5rem, min(21rem, calc((100dvh - 25.5rem) * 0.75)))" }}>
         {card.stage !== "met" ? (
-          <Art viewBox="0 0 300 60" preserve="xMidYMid meet" className="pointer-events-none absolute -top-5 left-0 z-10 w-full">
-            <Glint x={22} y={36} s={1.3} /><Glint x={280} y={22} s={1.6} /><Glint x={236} y={48} s={0.8} />
-          </Art>
+          <>
+            <div aria-hidden="true" className="pointer-events-none absolute -inset-x-10 -inset-y-6" style={{ background: "radial-gradient(closest-side, rgb(233 180 76 / 0.34), rgb(233 180 76 / 0.12) 55%, transparent 78%)" }} />
+            <Art viewBox="0 0 300 400" preserve="xMidYMid meet" className="pointer-events-none absolute -inset-x-6 -top-5 bottom-0 z-10 overflow-visible">
+              <Glint x={14} y={52} s={1.5} /><Glint x={288} y={30} s={1.9} /><Glint x={250} y={70} s={0.8} />
+              <Glint x={-6} y={196} s={1.1} /><Glint x={306} y={232} s={1.3} /><Glint x={8} y={330} s={0.8} /><Glint x={296} y={352} s={0.9} />
+            </Art>
+          </>
         ) : null}
         <CollectCard as="div" card={card} reveal />
       </div>

@@ -496,7 +496,7 @@ export function ScanFlow({ guest, upload, samples, cats, meet, place }: {
     : res.status === "no_references" ? "No reference photos yet"
     : res.status === "no_cat" ? "We couldn't find a cat in this photo"
     : res.status === "multiple_cats" ? "More than one cat in this photo" : "Photo matching isn't available";
-  const about = scripted ? "A scripted first encounter with a fictional cat, so you can see how collecting works. It is not a recognition result: no matching ran."
+  const about = scripted ? "A scripted first encounter with a fictional cat. It is not a recognition result: no matching ran."
     : res.status === "candidates" ? "A suggestion from photo similarity, not an identification. Compare the markings before you choose."
     : res.status === "no_match" ? (shown.length ? "Nothing looked close enough to suggest. These are only the nearest in appearance; if this cat is new here, all of them are different cats." : "Nothing looked close enough to suggest. This may be a cat nobody has added yet.")
     : res.status === "no_references" ? "Nobody has saved a confirmed photo of a cat here yet, so there's nothing to compare with."
@@ -564,7 +564,7 @@ export function ScanFlow({ guest, upload, samples, cats, meet, place }: {
         <p className="mt-1 text-muted">{about}</p>
         {!scripted ? res.warnings.map((w) => <div key={w} className="mt-3"><Notice tone="warning">{WARNING_TEXT[w]}</Notice></div>) : null}
 
-        {scripted?.markings ? <p className="mt-3" data-testid="scripted-markings"><span className="font-semibold">{scripted.name}&apos;s profile says: </span>{scripted.markings}</p> : null}
+        {scripted?.markings ? <p className="mt-2" data-testid="scripted-markings"><span className="font-semibold">Profile: </span>{scripted.markings}</p> : null}
 
         {shown.length > 1 ? (
           <div role="group" aria-label={res.status === "candidates" ? "Possible matches" : "Similar-looking cats, not matches"} className="mt-3 flex gap-2" data-testid={res.status === "candidates" ? "scan-candidates" : "identify-similar"}>

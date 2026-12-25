@@ -96,7 +96,7 @@ export default async function CollectionPage({ searchParams }: { searchParams: P
         {front ? (
           <div data-testid="fieldbook-album">
             {/* on a short phone the front card is smaller, so the way on from it stays on the screen */}
-            <div className="relative mx-auto w-full max-w-[19rem] short:max-w-[11.5rem]">
+            <div className="relative mx-auto w-full max-w-[20.5rem] short:max-w-[11.5rem]">
               <LeafSpray className="-left-[4.5rem] top-6" />
               <LeafSpray className="-right-[4.5rem] top-24" flip />
               <Link href={`/collection/${front.catId}`} className="relative block rounded-[2rem]" data-testid="front-card">
@@ -193,10 +193,10 @@ export default async function CollectionPage({ searchParams }: { searchParams: P
 
 /** A spray of leaves in the page margin beside the front card. Decoration only; it sits behind everything. */
 function LeafSpray({ className, flip }: { className?: string; flip?: boolean }) {
-  const tones = ["#1d5a45", "#24704f", "#17493b", "#2b7d57", "#1d5a45", "#24704f"];
+  const tones = ["#2a7a55", "#35935f", "#1f6048", "#3aa066", "#2a7a55", "#35935f"];
   return (
-    <svg viewBox="0 0 120 300" aria-hidden="true" focusable="false" className={`pointer-events-none absolute h-[19rem] w-[7.5rem] opacity-80 ${flip ? "-scale-x-100" : ""} ${className ?? ""}`}>
-      <path d="M96 296 C70 230 62 150 84 20" fill="none" stroke="#24704f" strokeWidth="3" strokeLinecap="round" />
+    <svg viewBox="0 0 120 300" aria-hidden="true" focusable="false" className={`pointer-events-none absolute h-[19rem] w-[7.5rem] opacity-90 ${flip ? "-scale-x-100" : ""} ${className ?? ""}`}>
+      <path d="M96 296 C70 230 62 150 84 20" fill="none" stroke="#35935f" strokeWidth="3" strokeLinecap="round" />
       {tones.map((t, i) => {
         const y = 250 - i * 42, side = i % 2 ? 1 : -1, x = 80 - i * 1.5;
         return <path key={i} d={`M${x} ${y} q${side * 34} ${-34} ${side * 62} ${-22} q${-side * 14} ${34} ${-side * 62} ${22} Z`} fill={t} />;

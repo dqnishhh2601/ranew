@@ -33,7 +33,7 @@ function box(ring: Pt[]) {
 }
 function rng(seed: number) { return () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }; }
 
-export function decorate(geo: { width: number; height: number; layers: Record<string, string>; deco?: unknown }) {
+export function decorate(geo: { width: number; height: number; layers: Record<string, string>; deco?: { trees: number[]; scenes?: number[] } }) {
   const rand = rng(20261225);
   const water = parseRings(geo.layers.water).map((r) => ({ r, b: box(r) }));
   const wet = (p: Pt) => water.some(({ r, b }) => p[0] >= b.x0 && p[0] <= b.x1 && p[1] >= b.y0 && p[1] <= b.y1 && inside(p, r));
@@ -56,7 +56,56 @@ export function decorate(geo: { width: number; height: number; layers: Record<st
   sample(geo.layers.green, 21, 5.5, 9, 0.62);     // parks: open lawn between the trees
   // far trees first, so nearer canopies overlap the ones behind them
   const order = Array.from({ length: trees.length / 3 }, (_, i) => i).sort((a, b) => trees[a * 3 + 1] - trees[b * 3 + 1]);
-  geo.deco = { trees: order.flatMap((i) => [trees[i * 3], trees[i * 3 + 1], trees[i * 3 + 2]]) };
+
+  // Where the large drawings stand when the whole town is in view: clusters of slab blocks where the real map has
+  // the most building floor area, and a shelter beside the larger pieces of water. They show what kind of place an
+  // area is; they are worked out from buildings and water only, carry no number or name, and are spaced so that
+  // lawn and roads stay visible between them.
+  const cell = 50;
+  const dense = new Map<string, { x: number; y: number; a: number }>();
+  for (const ring of parseRings(geo.layers.building)) {
+    let a = 0, cx = 0, cy = 0;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const f = ring[j][0] * ring[i][1] - ring[i][0] * ring[j][1];
+      a += f; cx += (ring[j][0] + ring[i][0]) * f; cy += (ring[j][1] + ring[i][1]) * f;
+    }
+    if (Math.abs(a) < 4) continue;
+    cx /= 3 * a; cy /= 3 * a;
+    const key = `${Math.floor(cx / cell)},${Math.floor(cy / cell)}`;
+    const c = dense.get(key) ?? { x: 0, y: 0, a: 0 };
+    const w = Math.abs(a) / 2;
+    c.x += cx * w; c.y += cy * w; c.a += w;
+    dense.set(key, c);
+  }
+  const scenes: { k: number; x: number; y: number }[] = [];
+  const clear = (x: number, y: number, gap: number) => scenes.every((s) => Math.hypot(s.x - x, (s.y - y) * 1.15) >= gap);
+  for (const c of [...dense.values()].sort((p, q) => q.a - p.a)) {
+    const x = c.x / c.a, y = c.y / c.a;
+    if (c.a < 120 || x < 20 || y < 40 || x > geo.width - 20 || y > geo.height - 10) continue;
+    if (wet([x, y]) || !clear(x, y, 150)) continue;
+    scenes.push({ k: 0, x, y });
+  }
+  const shore: { x: number; y: number; n: number }[] = [];
+  for (let y = 60; y < geo.height - 30; y += 30) {
+    for (let x = 30; x < geo.width - 30; x += 30) {
+      if (wet([x, y])) continue;
+      let n = 0;
+      for (let t = 0; t < 8; t++) if (wet([x + Math.cos((t * Math.PI) / 4) * 34, y + Math.sin((t * Math.PI) / 4) * 34])) n++;
+      if (n >= 2 && n <= 5) shore.push({ x, y, n });
+    }
+  }
+  let shelters = 0;
+  for (const c of shore.sort((p, q) => q.n - p.n || p.y - q.y || p.x - q.x)) {
+    if (shelters >= 7) break;
+    if (!clear(c.x, c.y, 120)) continue;
+    scenes.push({ k: 1, x: c.x, y: c.y });
+    shelters++;
+  }
+  scenes.sort((p, q) => p.y - q.y); // far ones first, so nearer drawings overlap the ones behind
+  geo.deco = {
+    trees: order.flatMap((i) => [trees[i * 3], trees[i * 3 + 1], trees[i * 3 + 2]]),
+    scenes: scenes.flatMap((s) => [s.k, Math.round(s.x), Math.round(s.y)]),
+  };
   return trees.length / 3;
 }
 
@@ -64,5 +113,5 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.met
   const geo = JSON.parse(readFileSync(OUT, "utf8"));
   const n = decorate(geo);
   writeFileSync(OUT, JSON.stringify(geo));
-  console.log(`[map] ${n} tree canopies placed; ${(JSON.stringify(geo).length / 1024).toFixed(0)} KB`);
+  console.log(`[map] ${n} tree canopies and ${(geo.deco?.scenes?.length ?? 0) / 3} large drawings placed; ${(JSON.stringify(geo).length / 1024).toFixed(0)} KB`);
 }

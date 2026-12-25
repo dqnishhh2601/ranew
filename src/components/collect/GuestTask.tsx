@@ -8,9 +8,9 @@ import { useRouter } from "next/navigation";
 import { CheckCircle2, CircleAlert, ShieldCheck } from "lucide-react";
 import { guestNextDayAction, guestTaskAnswerAction } from "@/app/actions/guestGame";
 import { Button, LinkButton, Notice, cx } from "@/components/ui";
-import type { BaseMark } from "@/lib/fieldbook";
+import { chapterName, type BaseMark } from "@/lib/fieldbook";
 import { GUEST_TASK_KIND_LABEL, GUEST_TASK_UNAVAILABLE_LINE, storyDayLabel, type GuestTaskResult, type GuestTaskUnavailable, type GuestTaskView } from "@/lib/guestGame";
-import type { CollectCardView } from "./CollectCard";
+import { CollectCard, type CollectCardView } from "./CollectCard";
 import { FictionTag, StepBar } from "./bits";
 import { Reveal } from "./Reveal";
 
@@ -151,7 +151,23 @@ export function GuestTask({ task: offered, unavailable, day, canAdvance, card, b
         <span>{GUEST_TASK_KIND_LABEL[task.kind]} · task {task.seq} of 3</span>
         <span>{storyDayLabel(task.storyDay)}</span>
       </p>
-      <h1 ref={focus} className="mt-2 text-center font-display text-[1.75rem] font-bold leading-tight [overflow-wrap:anywhere]">{task.title}</h1>
+      {/* what is at stake, shown with the card itself: which of the three tasks this is and what it does to the card */}
+      <div className="mt-3 flex items-center gap-3.5 rounded-[1.5rem] border border-line bg-surface p-3" data-testid="task-stake">
+        <div className="w-[4.5rem] shrink-0"><CollectCard as="div" card={card} /></div>
+        <div className="min-w-0 flex-1">
+          <ol className="flex gap-1.5" aria-hidden="true">
+            {[1, 2, 3].map((n) => (
+              <li key={n} className={cx("h-2.5 flex-1 rounded-full", n < task.seq ? "bg-gold" : n === task.seq ? "bg-tangerine" : "bg-cream-300")} />
+            ))}
+          </ol>
+          <p className="mt-2 font-display text-lg font-semibold leading-tight">
+            {task.seq === 1 ? `Answer well and ${card.name}'s card becomes a ${chapterName("helping", base)} card.`
+              : task.seq === 2 ? `Two of three. ${card.name}'s card is finished on the third.`
+              : `Answer well and ${card.name}'s card becomes a ${chapterName("friend", base)} card.`}
+          </p>
+        </div>
+      </div>
+      <h1 ref={focus} className="mt-4 text-center font-display text-[1.75rem] font-bold leading-tight [overflow-wrap:anywhere]">{task.title}</h1>
       <p className="mt-2">{task.intro}</p>
 
       <ul className="mt-4 space-y-2" aria-label="What you have to go on">
