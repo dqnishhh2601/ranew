@@ -30,8 +30,9 @@ What the holdout supports beyond its uncertainty, and what it does not:
   first three for 89% of known queries with the head) but telling an enrolled cat from an unknown look-alike.
 
 F1 runs the same models as the shipped pipeline; its own steps measure 0.2 ms (head), about 2 ms (decision) and
-37 ms (quality check) on a busy laptop (section B3, `latency.json`). It is delivered behind a switch that is off by
-default. Recommendation: keep the shipped pipeline active; treat F1 as an experimental option whose thresholds need
+37 ms (quality check) on a busy laptop (section B3, `latency.json`). It is delivered as a tested module with written steps for
+switching it on and off (`eval/reid/v2/integration/INTEGRATION.md`); **the app does not import it**, so the running
+scanner is the shipped pipeline, unchanged. Recommendation: keep the shipped pipeline active; treat F1 as an experimental option whose thresholds need
 one more independent check before it replaces anything.
 
 ## Order of work, with times (UTC)
