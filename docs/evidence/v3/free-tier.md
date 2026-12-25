@@ -135,7 +135,7 @@ processes.
 | A paid domain, a CDN, a map or tile service, hosted fonts, hosted monitoring | external cost or dependency | runbook sections 2 and 14: only free ways to name the site are considered (none tried yet); the map is one static file built from OpenStreetMap data; fonts are bundled; monitoring is `ops.sh status` |
 | Artificial activity to avoid idle reclamation | it would misuse the free service | runbook section 9 |
 
-## 6. Load and memory: how the evidence will be taken
+## 6. Load and memory: how the evidence is taken, and the two runs
 
 ```
 npx tsx scripts/load/run.ts                                 # 10 visitors for 10 minutes against http://localhost:3200
@@ -178,7 +178,7 @@ How to read it:
   The game adds no model call and no background work; a scan does the same thing with it on or off.
 - **The memory figure is a floor, not a ceiling.** The laptop was nearly out of free memory during both runs
   (other programs were open), and Windows trims resident pages from idle processes when that happens. The planning
-  figure in section 5 (about 6.5 GiB with the language model loaded) is unchanged by this. The language model and
+  figure in section 4 (about 6.5 GiB with the language model loaded) is unchanged by this. The language model and
   speech model were not loaded in these runs (`RANEW_MODELS` was `embed detect`).
 - In the game-off run three scheduled steps were skipped because the previous request of that kind had not
   finished: the server was slower than the schedule at those moments.
