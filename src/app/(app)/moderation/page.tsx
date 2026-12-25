@@ -65,7 +65,7 @@ export default async function ModerationPage({ searchParams }: { searchParams: P
         <nav aria-label="Filter reports" className="mb-3 flex flex-wrap gap-2" data-testid="report-filters">
           {FILTERS.map(([value, label]) => (
             <Link key={value} href={value ? `/moderation?reports=${value}` : "/moderation"} scroll={false} aria-current={filter === value ? "true" : undefined}
-              className={`inline-flex min-h-12 shrink-0 items-center rounded-full px-4 text-[0.95rem] font-semibold ring-1 ring-inset ${filter === value ? "bg-cocoa-900 text-cream-50 ring-cocoa-900" : "bg-white text-cocoa-700 ring-cream-300"}`}>
+              className={`inline-flex min-h-12 shrink-0 items-center rounded-full px-4 text-[0.95rem] font-semibold ring-1 ring-inset ${filter === value ? "bg-cocoa-900 text-cream-50 ring-cocoa-900" : "bg-surface text-cocoa-700 ring-cream-300"}`}>
               {label}&nbsp;<span className={filter === value ? "text-cream-200" : "text-cocoa-500"}>{count(value)}</span>
             </Link>
           ))}
@@ -75,7 +75,7 @@ export default async function ModerationPage({ searchParams }: { searchParams: P
         <ul className="space-y-3" aria-labelledby="mod-reports" data-testid="report-queue">
           {shown.map((r) => (
             <li key={r.id}>
-              <Link href={`/moderation/reports/${r.id}`} className="block rounded-[var(--radius-card)] bg-white p-4 border border-hairline hover:bg-cream-100">
+              <Link href={`/moderation/reports/${r.id}`} className="block rounded-[var(--radius-card)] bg-surface p-4 border border-hairline hover:bg-cream-100">
                 <span className="flex flex-wrap items-center gap-1.5"><ReportStatusChip status={r.status} /><ReportTypeChip type={r.type} urgency={r.urgency} />{r.mine ? <Chip className="bg-cream-200 text-cocoa-700">You sent this</Chip> : null}</span>
                 <span className="mt-2 block [overflow-wrap:anywhere]">{r.excerpt}{r.excerpt.length >= 140 ? "…" : ""}</span>
                 <span className="mt-1 block text-sm text-cocoa-700">{r.catName ? `${r.catName} · ` : ""}Sent {formatWhen(new Date(r.submittedAt), now, m.timeZone)} · <span data-testid="report-age">{formatAgo(new Date(r.submittedAt), now)}</span></span>
@@ -88,7 +88,7 @@ export default async function ModerationPage({ searchParams }: { searchParams: P
         <details className="mt-3">
           <summary className="min-h-12 cursor-pointer py-3 font-semibold text-ember-700">Closed reports ({closed.length})</summary>
           <ul className="space-y-2">
-            {closed.map((r) => <li key={r.id}><Link href={`/moderation/reports/${r.id}`} className="block rounded-2xl bg-white p-3 ring-1 ring-cream-200 hover:bg-cream-100">{r.excerpt}<span className="block text-sm text-cocoa-700">Closed {formatWhen(new Date(r.statusChangedAt), now, m.timeZone)}</span></Link></li>)}
+            {closed.map((r) => <li key={r.id}><Link href={`/moderation/reports/${r.id}`} className="block rounded-2xl bg-surface p-3 ring-1 ring-cream-200 hover:bg-cream-100">{r.excerpt}<span className="block text-sm text-cocoa-700">Closed {formatWhen(new Date(r.statusChangedAt), now, m.timeZone)}</span></Link></li>)}
           </ul>
         </details>
       ) : null}
@@ -97,7 +97,7 @@ export default async function ModerationPage({ searchParams }: { searchParams: P
       {data.held.length === 0 ? <p className="text-cocoa-700">No photos are waiting for review.</p> : (
         <ul className="space-y-3" aria-labelledby="mod-photos" data-testid="held-photos">
           {data.held.map((p) => (
-            <Card as="li" key={p.id} className="bg-white">
+            <Card as="li" key={p.id} className="bg-surface">
               <div className="flex gap-3">
                 <CatPortrait photoId={p.id} name={p.catName ?? "a cat"} className="size-24 shrink-0 rounded-2xl" />
                 <div className="min-w-0">
@@ -116,7 +116,7 @@ export default async function ModerationPage({ searchParams }: { searchParams: P
       {data.requests.length === 0 ? <p className="text-cocoa-700">Nobody is waiting.</p> : (
         <ul className="space-y-3" aria-labelledby="mod-verify" data-testid="verification-requests">
           {data.requests.map((r) => (
-            <Card as="li" key={r.id} className="bg-white">
+            <Card as="li" key={r.id} className="bg-surface">
               <p className="font-semibold">{r.name} <span className="font-normal text-cocoa-700">· asked {formatWhen(new Date(r.createdAt), now, m.timeZone)}</span></p>
               {r.note ? <p className="text-cocoa-700 [overflow-wrap:anywhere]">“{r.note}”</p> : null}
               {r.mine ? <p className="mt-2 text-cocoa-700">This is your own request. Another moderator has to decide it.</p> : <VerificationDecision requestId={r.id} name={r.name} />}
@@ -126,7 +126,7 @@ export default async function ModerationPage({ searchParams }: { searchParams: P
       )}
 
       <SectionTitle id="mod-members">Members</SectionTitle>
-      <ul className="divide-y divide-cream-200 rounded-[var(--radius-card)] bg-white px-4 ring-1 ring-cream-200" aria-labelledby="mod-members" data-testid="member-list">
+      <ul className="divide-y divide-cream-200 rounded-[var(--radius-card)] bg-surface px-4 ring-1 ring-cream-200" aria-labelledby="mod-members" data-testid="member-list">
         {data.people.map((p) => (
           <li key={p.membershipId} className="py-3">
             <p className="flex flex-wrap items-center gap-1.5"><span className="font-semibold">{p.name}{p.me ? " (you)" : ""}</span>
@@ -138,7 +138,7 @@ export default async function ModerationPage({ searchParams }: { searchParams: P
       </ul>
 
       <SectionTitle>Requests for help</SectionTitle>
-      <Card className="bg-white">
+      <Card className="bg-surface">
         <p className="text-cocoa-700">Ask neighbours for a small, specific job (a profile detail, a check on a cat), then confirm the answers. Nobody can confirm their own.</p>
         <div className="mt-3 flex flex-wrap gap-2">
           <LinkButton href="/tasks/review" tone="secondary">{data.toReview ? `Review answers (${data.toReview})` : "Review answers"}</LinkButton>
@@ -147,7 +147,7 @@ export default async function ModerationPage({ searchParams }: { searchParams: P
       </Card>
 
       <SectionTitle>Duplicate cats</SectionTitle>
-      <Card className="bg-white">
+      <Card className="bg-surface">
         <p className="text-cocoa-700">If two profiles turn out to be the same cat, merge them. History, photos and follow-ups move to the profile you keep.</p>
         <LinkButton href="/moderation/merge" tone="secondary" className="mt-3"><GitMerge className="size-5" aria-hidden="true" />Merge two profiles</LinkButton>
       </Card>
@@ -162,7 +162,7 @@ export default async function ModerationPage({ searchParams }: { searchParams: P
       <SectionTitle>Usage, last 30 days</SectionTitle>
       {data.metrics.length === 0 ? <p className="text-cocoa-700">No activity counted yet.</p> : (
         <ul className="grid grid-cols-2 gap-2 text-sm">
-          {data.metrics.map((x) => <li key={x.name} className="rounded-2xl bg-white p-3 ring-1 ring-cream-200"><span className="block font-semibold">{METRIC_LABELS[x.name] ?? x.name.replace(/_/g, " ")}</span>{x.events} event{x.events === 1 ? "" : "s"} · {x.people} {x.people === 1 ? "person" : "people"}</li>)}
+          {data.metrics.map((x) => <li key={x.name} className="rounded-2xl bg-surface p-3 ring-1 ring-cream-200"><span className="block font-semibold">{METRIC_LABELS[x.name] ?? x.name.replace(/_/g, " ")}</span>{x.events} event{x.events === 1 ? "" : "s"} · {x.people} {x.people === 1 ? "person" : "people"}</li>)}
         </ul>
       )}
       <p className="mt-2 text-sm text-cocoa-500">Counts only — no content. Private reports are not counted here.</p>

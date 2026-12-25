@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // local working data (database files, model cache, scratch scripts); never part of the source
+    ".data/**",
   ]),
 ]);
 

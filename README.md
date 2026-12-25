@@ -10,13 +10,13 @@ Built for ForgeHacks, December 2026 — AI for Social Good track.
 
 | | |
 |---|---|
-| **Map (Home)** | The street layout of Yishun with each cat's face in the **broad area where it was last seen**, never an exact spot. One "Needs help" filter with a count; a photo strip in the same order; one bottom sheet. Tap a cat: when it was last seen, last fed and by whom, and the one reason it needs a check. Feed or Sighting saves in two taps. A List view shows the same thing without the map. |
-| **Guest demo** | "Continue as guest" opens the fictional Yishun record in one tap, with no account. A guest can try practice logs that only they can see and that are deleted when the guest session ends; they cannot upload, report, edit or moderate, and the database (not just the screen) enforces that. |
+| **Map (Home)** | An illustrated Yishun drawn from real street geometry, with each cat's photo pin in the **broad area where it was last seen**, never an exact spot, and no street names. A gold rim is a cat; a red rim with a warning badge means a care need and nothing else; a small ink stamp marks a cat you have already met. One "Needs help" filter with a count, and one tray at the bottom: an invitation to a first sample encounter for a new guest, "Continue your collection" for a returning player. Tap a cat: when it was last seen, last fed and by whom, and the one reason it needs a check. Feed, Sighting or Report in two taps. A List view shows the same thing without the map. Navigation is Map, Collection, Scan, Community, Profile. |
+| **Guest game** | "Play as guest" opens a fictional Yishun in one tap, with no account. The whole game is playable: a scripted first encounter (labelled as scripted), a saved sighting that creates a private "Met" card, then three short interactive tasks on three simulated story days that grow the card to "Helping Hand" and "Neighbourhood Friend". The review after each task is acted out and says so. Progress is kept on the server for that browser for up to seven days, can be reset or left with a confirmation, and never reaches a real neighbourhood, a member's cards or the shared record; the database enforces that, not just the screen. A guest can also scan their own photo against the demo cats only; the photo is not kept. |
 | **Needs help** | Fixed rules, the same on every screen: a check someone asked for, no confirmed sighting in 72 hours, or no feed logged by midday. Food left without seeing the cat never counts as a sighting. |
 | **Follow-ups** | "She's limping" becomes an open item one neighbour can pick up ("I'll check"). The map sheet says who has it. |
-| **Identify** | Find a cat by name or markings, or try matching a photo against the neighbourhood's own confirmed photos. **Photo matching is experimental**: tested once on 166 photographs of cats it had never seen, it missed three of its four release targets (it offered the true cat for 17 of 73 photos of known cats, and wrongly offered a match for 10 of 93 unknown cats). So the app offers a "possible match" only above a strict threshold, otherwise says "No clear match" and lists the nearest cats as "similar-looking, not a match" for a person to compare. Nothing is saved or linked until you confirm. Guests try it on prepared example photos; the matching runs for real. Results and limits: [`docs/evidence/reid/`](docs/evidence/reid/). |
+| **Scan** | Opens on the camera and photo choices, with finding a cat by name or markings as the alternative. A photo is matched on the server against the neighbourhood's own confirmed photos and shown beside up to three candidates with reference photos you can enlarge, and "None of these". Choosing which cat it is and saving a sighting are separate steps, and nothing is ever confirmed automatically. **Photo matching is experimental.** In two separate tests on cats it had never seen, the matcher that is switched on offered the right cat for 26 of 119 photos of known cats and wrongly offered a match for 12 of 129 unknown cats; the project's targets are 80% and 10%. A second round of seven experiments produced a candidate that ranks better before rejection but was not confirmed better on a fresh holdout, so it is not switched on. Results and limits: [`docs/evidence/reid-v2/report.md`](docs/evidence/reid-v2/report.md) and [`docs/evidence/reid/report.md`](docs/evidence/reid/report.md). |
 | **Smart log** | Type or say "Fed Mochi half a can, she's limping" and get an editable draft, made by fixed rules. Speech is transcribed on the server. |
-| **Fieldbook** | A private keepsake card for each cat you have met. It grows only when a moderator has asked for a small job and a *different* person confirms it was done. Ordinary feeding earns nothing; there are no points, streaks, rarity or leaderboards. A member can hide it; an operator can switch it off (`FIELDBOOK=0`) and care logging is unchanged. See [`docs/fieldbook.md`](docs/fieldbook.md). |
+| **Collection** | A private card for each cat you have met, in three stages with their own artwork: Met, Helping Hand, Neighbourhood Friend. A member's card grows only when a moderator has asked for a small job and a *different* person confirms it was done, on three different days for the last stage. Ordinary feeding earns nothing; there are no points, streaks, rarity, percentages or leaderboards, and cats you have not met are never shown as targets. "All cats" is a separate directory. A member can switch to care-only mode; an operator can switch the game off (`FIELDBOOK=0`) and care logging is unchanged. See [`docs/fieldbook.md`](docs/fieldbook.md). |
 | **Photos** | A neighbourhood feed, or a cat's gallery only. Uploads are re-encoded with all metadata stripped; photos with a detected person are not shared; one flag hides a photo until a moderator looks. Whoever added a cat can adjust its portrait crop. |
 | **Report a concern** | Private to the reporter and the neighbourhood's moderators. Ranew never contacts authorities. |
 | **Moderation** | Report workflow with reasons and audit, caretaker verification (no self-approval), photo review, duplicate merge, hiding a cat from the map, requests for help and their review. |
@@ -34,7 +34,11 @@ npm run db:seed        # loads the fictional demo neighbourhood (uses the models
 npm run dev            # http://localhost:3000  (app + database + inference worker)
 ```
 
-Open the app and tap **Continue as guest** to look around the fictional Yishun record.
+Open the app and tap **Play as guest**. On the map, tap **Say hello** on the "Meet Ginger" invitation, then
+**Yes, this is Ginger**, then **Confirm sighting**: that is the first card. **Help Ginger** opens the first of three
+short tasks; each right answer shows a (labelled) simulated review and the card's new artwork, and **Go to story
+day 2 (simulated)** moves the demo story on. The game is on unless `FIELDBOOK=0`; `GET /api/health` reports the
+running build.
 
 For team testing there are six fictional accounts (Aisha: verified caretaker; Ben: new neighbour; Mei: moderator
 and verified; Chitra, Devi, Omar: permission edge cases). They appear at `/demo-accounts` only when
@@ -48,7 +52,7 @@ Without the models the app still works: every AI feature falls back to its manua
 
 | Command | What it does |
 |---|---|
-| `npm run verify` | **The one release check.** Types, lint, unit and database tests, photo and map checks, the recognition gates, a production build, the bundle scan and the browser tests. Writes `docs/evidence/release/verify.json` and fails if any step failed or did not run. |
+| `npm run verify` | **The one release check.** Types, lint, unit and database tests, photo and map checks, the recognition gates, a production build, the bundle scan, the browser tests in two engines and the switched-off regression. Writes `docs/evidence/release/verify.json` and fails if any step failed or did not run. |
 | `npm run lint` · `npm run typecheck` | ESLint · TypeScript strict |
 | `npm test` | Unit tests and database tests (real PostgreSQL, real row-level security, ordinary user credentials) |
 | `npx playwright install chromium webkit` then `npm run build && npm run test:e2e` | Browser tests against a production build with its own freshly seeded database and real local models: the full suite on Chromium, then the `@webkit` subset on WebKit. `npm run e2e:summary` writes the result table to `docs/evidence/e2e-summary.json` |
@@ -57,6 +61,11 @@ Without the models the app still works: every AI feature falls back to its manua
 | `npm run scan:bundle` | Checks everything the browser can download for secrets and server-only strings |
 | `npm run oci:preflight -- <plan.json>` | Adds up a planned Oracle Always Free deployment against the monthly allowances and refuses if anything would be chargeable or unknown. See [`docs/deploy-oracle.md`](docs/deploy-oracle.md). |
 | `npm run loadtest` | Ten simulated visitors for ten minutes against a running server; reports percentiles and errors |
+| `npm run load` | The fuller load run: 30+ warm scans, then ten visitors for ten minutes with paired guest and caretaker scans, memory sampled per service, checked against the three targets. `npm run load -- --smoke <url>` is a one-minute wiring check and is never performance evidence |
+| `npm run test:guest` | Guest acceptance from an empty browser: first encounter, sighting, three tasks, all three card stages, persistence, isolation, reset and leave |
+| `npm run test:e2e:off` | The switched-off regression, also the last browser step of `npm run verify`: entry, Home, core care and community again with `FIELDBOOK=0`, then guest uploads with `GUEST_SCAN=0`. Starts its own server; the normal preview is never switched off |
+| `npm run eval:reid:v2` | Checks the second-round recognition code against the numbers the evaluation produced. Reproducing the whole evaluation is described in section 9 of `docs/evidence/reid-v2/report.md` |
+| `npm run capture:after` | Walks the whole guest game against a running app and saves a screenshot at every step |
 | `npm run map:fetch` · `map:build` | Rebuild the Yishun drawing from an OpenStreetMap extract |
 | `npm run admin -- …` | Operator tasks: create a neighbourhood, issue an invite, appoint a moderator |
 
@@ -89,7 +98,9 @@ The brief suggested Supabase (Auth, Storage, pgvector). This machine had no Dock
 | File | What it shows |
 |---|---|
 | [`docs/release-checklist.md`](docs/release-checklist.md) | **Start here.** Every release requirement → route, files, test command, actual result, evidence, status (Passed / Failed / Blocked / Unverified / Experimental) |
-| [`docs/design/home-decision.md`](docs/design/home-decision.md) | The two Home compositions that were built, side by side, and why one was kept |
+| [`docs/evidence/v3/README.md`](docs/evidence/v3/README.md) | **The Map & Collect round.** Verdicts, requirement ledger, before and after screenshots, the three compared directions, the guest game, recognition round two, free-tier ledger and load |
+| [`docs/evidence/reid-v2/report.md`](docs/evidence/reid-v2/report.md) | Recognition round two: audit, a fresh locked holdout, seven experiments, one frozen finalist, and why it is not switched on |
+| [`docs/design/home-decision.md`](docs/design/home-decision.md) | The two Home compositions that were built in the previous round, side by side, and why one was kept |
 | [`docs/evidence/reid/`](docs/evidence/reid/) | Recognition: dataset, split, frozen thresholds, results on unseen photos, failure cases, limits |
 | [`docs/fieldbook.md`](docs/fieldbook.md) | Fieldbook rules as implemented, the safety reasoning, and the pilot plan (not started) |
 | [`docs/deploy-oracle.md`](docs/deploy-oracle.md) | Oracle Always Free deployment: budget arithmetic, scripts, what has and has not been run |
@@ -113,4 +124,4 @@ The brief suggested Supabase (Auth, Storage, pgvector). This machine had no Dock
 
 ## Licence and credits
 
-Demo photographs are from Wikimedia Commons under CC0, CC BY and CC BY-SA licences; per-file credits are in [`assets/cats/ATTRIBUTION.md`](assets/cats/ATTRIBUTION.md). Three photographs (the welcome picture and the portraits used for Ginger, Oreo and Kopi) were supplied by the team; **the team must confirm it holds the rights before any public release** ([`assets/team/manifest.json`](assets/team/manifest.json)). The pictured animals illustrate fictional records: nothing in the app claims they are strays, live in Yishun, are lost or are unwell. The map is drawn from © OpenStreetMap contributors' data under the Open Database Licence. The heading typeface is Bricolage Grotesque (SIL Open Font Licence), served from this app. Models are Apache-2.0 / MIT open weights, downloaded unmodified. No licence has been chosen for the project's own code yet — that is a decision for the team.
+Demo photographs are from Wikimedia Commons under CC0, CC BY and CC BY-SA licences; per-file credits are in [`assets/cats/ATTRIBUTION.md`](assets/cats/ATTRIBUTION.md). Three photographs (the welcome picture and the portraits used for Ginger, Oreo and Kopi) were supplied by the team; **the team must confirm it holds the rights before any public release** ([`assets/team/manifest.json`](assets/team/manifest.json)). The pictured animals illustrate fictional records: nothing in the app claims they are strays, live in Yishun, are lost or are unwell. The map is drawn from © OpenStreetMap contributors' data under the Open Database Licence. The heading typeface is Fredoka (SIL Open Font Licence), served from this app. Models are Apache-2.0 / MIT open weights, downloaded unmodified. No licence has been chosen for the project's own code yet — that is a decision for the team.

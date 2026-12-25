@@ -42,21 +42,23 @@ export interface View {
 
 export interface Size { w: number; h: number }
 
-/** Zoom is restricted: never further out than the drawn map, never closer than about a kilometre across a phone. */
+/** How much further out than "the drawing fills the screen" the map may go. Pins are large and the floating panels
+ *  cover the edges, so a tall phone needs a little more room to show every area at once; the lawn simply continues. */
+export const ZOOM_OUT_ROOM = 0.72;
+
+/** Zoom is restricted: only a little further out than the drawn map, never closer than about a kilometre across a phone. */
 export function zoomLimits(size: Size): { min: number; max: number } {
-  const min = Math.max(size.w / MAP_W, size.h / MAP_H);
-  return { min, max: Math.max(min * 1.5, 1.35) };
+  const cover = Math.max(size.w / MAP_W, size.h / MAP_H);
+  return { min: cover * ZOOM_OUT_ROOM, max: Math.max(cover * 1.5, 1.35) };
 }
 
 export function clampView(v: View, size: Size): View {
   const { min, max } = zoomLimits(size);
   const k = Math.min(max, Math.max(min, v.k));
   const halfW = size.w / 2 / k, halfH = size.h / 2 / k;
-  return {
-    k,
-    x: Math.min(MAP_W - halfW, Math.max(halfW, v.x)),
-    y: Math.min(MAP_H - halfH, Math.max(halfH, v.y)),
-  };
+  // The centre stays over the drawing; when the screen shows more than the whole drawing, the drawing is centred.
+  const span = (half: number, full: number, at: number) => (half * 2 >= full ? full / 2 : Math.min(full - half, Math.max(half, at)));
+  return { k, x: span(halfW, MAP_W, v.x), y: span(halfH, MAP_H, v.y) };
 }
 
 /** Screen space kept clear around the fitted zones: the chips at the top, a marker's label below it, the zoom buttons. */
@@ -87,13 +89,15 @@ export function zoomAt(v: View, size: Size, factor: number, at: { left: number; 
 }
 
 /** Pan just enough to bring a zone inside the comfortable part of the viewport (so a selected marker is never at the edge). */
-export function reveal(v: View, size: Size, p: { x: number; y: number }, margin = { x: 48, top: 78, bottom: 124 }): View {
+export function reveal(v: View, size: Size, p: { x: number; y: number }, margin = { x: 48, top: 78, bottom: 124 },
+  shape: { above: number; below: number } = { above: 48, below: 60 }): View {
   const s = toScreen(p, v, size);
   // on a very short map the margins give way, so the marker itself always ends up fully on screen
-  // (48 above the centre holds the photo, its ring and the attention badge; 60 below holds the name label)
-  const room = Math.max(0, size.h - 108);
+  // (`shape` is how far the marker reaches above and below its point: a centred face with a label under it by
+  // default, or a pin standing on its point)
+  const room = Math.max(0, size.h - shape.above - shape.below);
   const total = margin.top + margin.bottom;
-  if (total > room) margin = { x: margin.x, top: 48 + (margin.top - 48) * room / total, bottom: 60 + (margin.bottom - 60) * room / total };
+  if (total > room) margin = { x: margin.x, top: shape.above + (margin.top - shape.above) * room / total, bottom: shape.below + (margin.bottom - shape.below) * room / total };
   let dx = 0, dy = 0;
   if (s.left < margin.x) dx = s.left - margin.x;
   else if (s.left > size.w - margin.x) dx = s.left - (size.w - margin.x);

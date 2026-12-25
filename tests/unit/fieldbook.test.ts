@@ -35,12 +35,12 @@ describe("stages", () => {
     expect(baseMark({ met: true, days: 3 })).toBe("met");                          // a sighting always wins over Introduced
   });
   it("names the chapters exactly", () => {
-    expect(CHAPTER).toEqual({ met: "First hello", helping: "A helping hand", friend: "Neighbourhood friend" });
+    expect(CHAPTER).toEqual({ met: "Met", helping: "Helping Hand", friend: "Neighbourhood Friend" });
     expect(chapterName("browse", null)).toBeNull();
-    expect(chapterName("met", "met")).toBe("First hello");
-    expect(chapterName("helping", "met")).toBe("A helping hand");
-    expect(chapterName("helping", "introduced")).toBe("A helping hand · Introduced");
-    expect(chapterName("friend", "introduced")).toBe("Neighbourhood friend · Introduced");
+    expect(chapterName("met", "met")).toBe("Met");
+    expect(chapterName("helping", "met")).toBe("Helping Hand");
+    expect(chapterName("helping", "introduced")).toBe("Helping Hand · Introduced");
+    expect(chapterName("friend", "introduced")).toBe("Neighbourhood Friend · Introduced");
   });
   it("keeps hidden and merged profiles quiet", () => {
     expect(celebrates({ catState: "active", mapHidden: false, stage: "met" })).toBe(true);
@@ -216,6 +216,8 @@ describe("the screens themselves", () => {
   });
   const ui = [
     ...walk(path.join(ROOT, "src", "components", "fieldbook")),
+    ...walk(path.join(ROOT, "src", "components", "collect")),
+    ...walk(path.join(ROOT, "src", "app", "(app)", "collection")),
     ...walk(path.join(ROOT, "src", "app", "(app)", "me", "fieldbook")),
     ...walk(path.join(ROOT, "src", "app", "(app)", "tasks")),
   ];
@@ -251,18 +253,30 @@ describe("the screens themselves", () => {
     expect(s).not.toMatch(/role="(dialog|alertdialog)"|aria-modal|<dialog/);
   });
   it("the reveal is 250 to 450 ms and switches off for reduced motion", () => {
-    const s = read(path.join(ROOT, "src", "components", "fieldbook", "art.tsx"));
-    const durations = [...s.matchAll(/animation:\s*fb-[a-z]+\s+(\d+)ms/g)].map((m) => Number(m[1]));
-    expect(durations.length).toBeGreaterThanOrEqual(3);
-    for (const d of durations) expect(d >= 250 && d <= 450, `${d}ms`).toBe(true);
-    expect(s).toMatch(/@media \(prefers-reduced-motion: reduce\)\s*\{[^}]*animation: none !important/);
-    // the finished state is the resting state: the animations only use `both`/forwards fills from a keyframed start
-    expect(s).not.toMatch(/animation-iteration-count|infinite/);
+    // the stamp toast's artwork and the collectible card's reveal follow the same rule
+    for (const [file, prefix] of [["fieldbook/art.tsx", "fb"], ["collect/CollectCard.tsx", "cc"]] as const) {
+      const s = read(path.join(ROOT, "src", "components", ...file.split("/")));
+      const durations = [...s.matchAll(new RegExp(`animation:\\s*${prefix}-[a-z]+\\s+(\\d+)ms`, "g"))].map((m) => Number(m[1]));
+      expect(durations.length, file).toBeGreaterThanOrEqual(3);
+      for (const d of durations) expect(d >= 250 && d <= 450, `${file} ${d}ms`).toBe(true);
+      expect(s, file).toMatch(/@media \(prefers-reduced-motion: reduce\)\s*\{[^}]*animation: none !important/);
+      // the finished state is the resting state: the animations only use `both`/forwards fills from a keyframed start
+      expect(s, file).not.toMatch(/animation-iteration-count|infinite/);
+    }
   });
-  it("the guest sample is labelled and keeps everything in the browser", () => {
-    const s = code(path.join(ROOT, "src", "components", "fieldbook", "SampleReplay.tsx"));
-    expect(s).toContain("Sample — not saved");
-    expect(s).not.toMatch(/@\/app\/actions|fetch\(|localStorage|sessionStorage|indexedDB|document\.cookie/);
+  it("the scripted first encounter is labelled, and a guest's progress is never kept in the browser", () => {
+    // The old browser-only sample was replaced by a real guest game kept on the server. What must still hold:
+    // the scripted encounter says it is scripted, it never reports a recognition status, and no game screen
+    // stores progress, stages or answers in browser storage.
+    const scan = code(path.join(ROOT, "src", "components", "scan", "ScanFlow.tsx"));
+    expect(scan).toContain("Scripted sample · not a recognition result");
+    expect(scan).toMatch(/data-status=\{scripted \? "scripted" :/);
+    expect(scan).toMatch(/confirmIdentity\(scripted \? null : res/);
+    for (const p of [...walk(path.join(ROOT, "src", "components", "collect")), path.join(ROOT, "src", "components", "scan", "ScanFlow.tsx")]) {
+      expect(code(p), rel(p)).not.toMatch(/localStorage|sessionStorage|indexedDB|document\.cookie/);
+    }
+    const task = code(path.join(ROOT, "src", "components", "collect", "GuestTask.tsx"));
+    expect(task).toContain("Simulated review");
   });
   it("the game never appears in the report or concern screens", () => {
     const report = [

@@ -1,0 +1,289 @@
+{
+ "generated_at": "2026-12-24T19:12:58.915Z",
+ "runtime": {
+  "node": "v24.20.0",
+  "platform": "win32/x64",
+  "@huggingface/transformers": "4.3.2",
+  "onnxruntime-node": "1.30.0",
+  "sharp": "0.35.6"
+ },
+ "hashes": {
+  "code_and_config": {
+   "worker/models.ts": {
+    "sha256": "eb07ff680446bdf9a2d7e58082c35202ba182144fc9aab3ed0bbd8b782a2ea84",
+    "bytes": 13087
+   },
+   "src/lib/identify.ts": {
+    "sha256": "ac92df9feda90a216d3235ab08abf52f2d678d18194079b9279d8e4de0b21bbc",
+    "bytes": 3066
+   },
+   "src/server/ai/identify.ts": {
+    "sha256": "5ba90d5d7917609abf400fafab5248b3172a49c8c5891db524fe38a26172b0ac",
+    "bytes": 9869
+   },
+   "src/server/images.ts": {
+    "sha256": "5ba834d202b996db5ed83ced3083f57c57c631b682e14fa7b90f3a310e7d6fd6",
+    "bytes": 5556
+   },
+   "db/migrations/0009_identify_reference_cap.sql": {
+    "sha256": "d08f6391992e32ea7e0d9ce3f7f0e58473dfc02a74dd4d45b297cf766adad2d8",
+    "bytes": 1774
+   },
+   "eval/reid/lib/runtime.ts": {
+    "sha256": "ffce9d202357942b9cfeb64e0dba94f5d974e32b007feeafd4e35eefae9a26e4",
+    "bytes": 5086
+   },
+   "eval/reid/lib/metrics.ts": {
+    "sha256": "b9d1509f4a26a8d96c7ce01a4bcd3e3329425306a1f430035e787c1bdf11f44f",
+    "bytes": 12136
+   },
+   "eval/reid/frozen.json": {
+    "sha256": "e0ebc5b8e8fee30af08739ff6d6158a74c8f0e151fe50827b4fbfce00cebf5f0",
+    "bytes": 15736
+   },
+   "eval/reid/manifests/manifest.dev.json": {
+    "sha256": "902abf124a52210b9faafb0245bbd6096384146bd86d4ef6384d614ca05089f9",
+    "bytes": 186604
+   },
+   "eval/reid/manifests/manifest.final.json": {
+    "sha256": "2752a5e63addec564dac473c260a410843795b34fc92f6c03ddff378846b6ce2",
+    "bytes": 180277
+   },
+   "eval/reid/sessions.manual.json": {
+    "sha256": "40e588fc2a994bb3c494d0b09021c39bdced5701f5bfb8ee1deedd2e4d0ab698",
+    "bytes": 9928
+   },
+   "package-lock.json": {
+    "sha256": "f1c7cf202ceeff87f307c441303bc644062e8d078c0e0cbee3bdfaf7d1c1aab9",
+    "bytes": 318235
+   }
+  },
+  "model_files": {
+   "eval copy Xenova/dinov2-small onnx/model.onnx": {
+    "sha256": "83141175ec78b4ff9a2bb58a4c7c264ba0054d1c2e122e5a8114b79a8d4179ea",
+    "bytes": 88459888
+   },
+   "app copy  Xenova/dinov2-small onnx/model.onnx": {
+    "sha256": "83141175ec78b4ff9a2bb58a4c7c264ba0054d1c2e122e5a8114b79a8d4179ea",
+    "bytes": 88459888
+   },
+   "eval copy Xenova/dinov2-small preprocessor_config.json": {
+    "sha256": "14e780d86fa1861f8751f868d7f45425b5feb55c38ca26f152ca5097ab30f828",
+    "bytes": 436
+   },
+   "app copy  Xenova/dinov2-small preprocessor_config.json": {
+    "sha256": "14e780d86fa1861f8751f868d7f45425b5feb55c38ca26f152ca5097ab30f828",
+    "bytes": 436
+   },
+   "eval copy Xenova/yolos-tiny onnx/model.onnx": {
+    "sha256": "0dbdd37573fb6b6ed836aa980ab729c81b659deec900799f37b6a09a57762e88",
+    "bytes": 26227993
+   },
+   "app copy  Xenova/yolos-tiny onnx/model.onnx": {
+    "sha256": "0dbdd37573fb6b6ed836aa980ab729c81b659deec900799f37b6a09a57762e88",
+    "bytes": 26227993
+   }
+  },
+  "frozen_json_names": {
+   "encoder_sha256": "83141175ec78b4ff9a2bb58a4c7c264ba0054d1c2e122e5a8114b79a8d4179ea",
+   "detector_sha256": "0dbdd37573fb6b6ed836aa980ab729c81b659deec900799f37b6a09a57762e88",
+   "final_manifest_sha256": "2752a5e63addec564dac473c260a410843795b34fc92f6c03ddff378846b6ce2",
+   "dev_manifest_sha256": "902abf124a52210b9faafb0245bbd6096384146bd86d4ef6384d614ca05089f9"
+  }
+ },
+ "shipped_settings": {
+  "model_tag": "dinov2-small.fp32.cls.catcrop-v3",
+  "model_id": "Xenova/dinov2-small",
+  "dtype": "fp32",
+  "identify": {
+   "floor": 0.815,
+   "strong": 0.85,
+   "margin": 0.05,
+   "maxCandidates": 3
+  },
+  "references_per_cat": 3,
+  "encoder_preprocessing": {
+   "crop_size": {
+    "height": 224,
+    "width": 224
+   },
+   "do_center_crop": true,
+   "do_convert_rgb": true,
+   "do_normalize": true,
+   "do_rescale": true,
+   "do_resize": true,
+   "image_mean": [
+    0.485,
+    0.456,
+    0.406
+   ],
+   "image_processor_type": "BitImageProcessor",
+   "image_std": [
+    0.229,
+    0.224,
+    0.225
+   ],
+   "resample": 3,
+   "rescale_factor": 0.00392156862745098,
+   "size": {
+    "shortest_edge": 256
+   }
+  }
+ },
+ "reproduction": {
+  "what": "the frozen 'secondary' configuration of the first evaluation = the shipped encoder, cap 3, thresholds 0.815/0.85/0.05, recomputed here from cached vectors with src/lib/identify.ts",
+  "final_partition": {
+   "gallery_identities": 84,
+   "references_admitted": 248,
+   "counts": {
+    "known": 73,
+    "unknown": 93,
+    "raw_top1": 51,
+    "raw_top3": 65,
+    "shown_top1": 17,
+    "shown_top3": 17,
+    "known_nothing_shown": 54,
+    "known_wrong_only": 2,
+    "accepted_known": 6,
+    "accepted_known_correct": 6,
+    "unknown_any_suggestion": 10,
+    "accepted_unknown": 3
+   },
+   "rates": {
+    "raw_top1": 0.6986301369863014,
+    "raw_top3": 0.8904109589041096,
+    "known_top3_after_abstention": 0.2328767123287671,
+    "known_top1_after_abstention": 0.2328767123287671,
+    "unknown_false_suggestion_rate": 0.10752688172043011,
+    "accepted_top1_precision": 1,
+    "known_coverage": 0.0821917808219178,
+    "accepted_precision_open_set": 0.6666666666666666,
+    "unknown_accepted_rate": 0.03225806451612903
+   }
+  },
+  "development_partition": {
+   "gallery_identities": 87,
+   "references_admitted": 258,
+   "counts": {
+    "known": 75,
+    "unknown": 93,
+    "raw_top1": 50,
+    "raw_top3": 66,
+    "shown_top1": 17,
+    "shown_top3": 17,
+    "known_nothing_shown": 56,
+    "known_wrong_only": 2,
+    "accepted_known": 5,
+    "accepted_known_correct": 5,
+    "unknown_any_suggestion": 4,
+    "accepted_unknown": 0
+   },
+   "rates": {
+    "raw_top1": 0.6666666666666666,
+    "raw_top3": 0.88,
+    "known_top3_after_abstention": 0.22666666666666666,
+    "known_top1_after_abstention": 0.22666666666666666,
+    "unknown_false_suggestion_rate": 0.043010752688172046,
+    "accepted_top1_precision": 1,
+    "known_coverage": 0.06666666666666667,
+    "accepted_precision_open_set": 1,
+    "unknown_accepted_rate": 0
+   }
+  },
+  "claimed_headline": {
+   "raw_top1": 51,
+   "raw_top3": 65,
+   "shown_top3": 17,
+   "unknown_any_suggestion": 10,
+   "accepted_known": 6,
+   "accepted_known_correct": 6,
+   "known": 73,
+   "unknown": 93
+  },
+  "headline_reproduced_exactly": true
+ },
+ "end_to_end_parity": {
+  "photographs_rerun_from_raw_file": 24,
+  "used_crop": 23,
+  "min_cosine_fresh_vs_cached": 0.999991,
+  "mean_cosine_fresh_vs_cached": 0.999999,
+  "fresh_vector_norm_min_max": [
+   1,
+   1
+  ],
+  "cached_vector_norm_min_max": [
+   0.99999,
+   1.00001
+  ],
+  "note": "cached vectors are rounded to 5 decimals"
+ },
+ "probes": {
+  "channel_order": {
+   "sharp_raw_of_pure_red_first_pixel": [
+    254,
+    0,
+    0
+   ],
+   "cosine_rgb_vs_bgr_copy": 0.9336,
+   "verdict": "RGB reaches the processor (ImageNet mean/std are in RGB order); a BGR copy changes the vector, so a swap would not go unnoticed"
+  },
+  "orientation": {
+   "cosine_upright_vs_sideways_file_with_exif_tag": 0.9972,
+   "cosine_upright_vs_sideways_file_without_tag": 0.8114,
+   "exif_left_after_sanitise": false,
+   "verdict": "sanitiseImage applies EXIF orientation before the encoder; without it the vector would differ"
+  },
+  "resize": {
+   "rule": "resize shortest edge 256 (bicubic) then centre crop 224",
+   "photographs_measured": 401,
+   "share_of_crop_area_not_seen_by_encoder": {
+    "median": 0.426,
+    "p90": 0.582,
+    "max": 0.773
+   },
+   "verdict": "not a bug, but a real loss: an elongated cat box loses its two ends to the centre crop. Tested as variant B1 'crop padded to square'."
+  },
+  "normalisation": {
+   "verdict": "every vector is L2-normalised once (worker l2()); cosine = dot product; no double normalisation and no mean removal in the shipped path"
+  },
+  "feature_output": {
+   "cosine_cls_vs_mean_of_patches_same_image": 0.6247,
+   "verdict": "the app reads token 0 (CLS) of last_hidden_state; the patch mean is a different vector and carries a different version tag"
+  },
+  "determinism": {
+   "cosine_same_input_twice": 1
+  },
+  "mixed_versions": {
+   "findings": [
+    "api.match_refs filters on model_version and dims, so vectors from another version are never compared.",
+    "MODELS.embed.version is a fixed string: setting the EMBED_MODEL environment variable changes the model but not the tag. With that variable set, new vectors would be stored under the old tag. Not triggered in this repository (the variable is unset); the tag should be derived from the model id.",
+    "The tag does not record whether the cat crop or the whole frame was embedded (no cat found, or 'compare anyway'). Both land under one tag. In the evaluation the whole frame was used for the no-cat photographs listed below.",
+    "A user-picked box is cropped with a 6% pad, then the detector runs again and crops with an 8% margin: a second, slightly different crop geometry under the same tag."
+   ],
+   "final_partition_detector": {
+    "reference": {
+     "photographs": 621,
+     "no_cat_whole_frame_used": 6
+    },
+    "query": {
+     "photographs": 73,
+     "no_cat_whole_frame_used": 2
+    },
+    "unknown_query": {
+     "photographs": 93,
+     "no_cat_whole_frame_used": 1
+    }
+   }
+  }
+ },
+ "identical_settings_gallery_queries": {
+  "answer": "Partly.",
+  "same": "The five accuracy figures quoted for the shipped configuration (raw top-3 65/73, 17/73, 10/93, 6/6, 6/73) come from one run, one gallery (84 identities, at most 3 references each, 248 photographs) and one query set (73 known, 93 unknown), with the shipped thresholds. They are reproduced exactly above.",
+  "different": [
+   "Which three references: the evaluation admitted references in turn from different capture sessions (manifest 'order', which needs session labels). The app's SQL takes the three OLDEST approved references. The two are not the same gallery. Variant B2 measures the difference.",
+   "The evaluation always compares: whole frame when no cat is found, the most confident box when there are several. The app returns 'no cat' or asks the person to pick.",
+   "The 3.35 s warm p95 is from a separate load test of the whole web request (docs/release-checklist.md R-O4, scripts/loadtest.ts), not from the recognition evaluation, whose own timing (one process, shared machine) was a 4.3 s median for sanitise + detect + crop + embed.",
+   "The 'primary' configuration of the first report (mean-centred vector, cap 5, floor 0.715) is a different setting from the shipped one; its numbers (15/73, 13 accepted) must not be mixed with the shipped ones."
+  ]
+ }
+}

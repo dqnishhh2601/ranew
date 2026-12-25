@@ -59,7 +59,7 @@ export default async function MyReportPage({ params, searchParams }: { params: P
       <SectionTitle>Updates from moderators</SectionTitle>
       {r.updates_list.length === 0 ? <p className="text-cocoa-700">No updates yet.</p> : (
         <ul className="space-y-2" data-testid="report-updates">
-          {r.updates_list.map((u, i) => <li key={i} className="rounded-2xl bg-white p-3 ring-1 ring-cream-200"><p className="[overflow-wrap:anywhere]">{u.body}</p><p className="mt-1 text-sm text-cocoa-700">{formatWhen(new Date(u.at), now, tz)}</p></li>)}
+          {r.updates_list.map((u, i) => <li key={i} className="rounded-2xl bg-surface p-3 ring-1 ring-cream-200"><p className="[overflow-wrap:anywhere]">{u.body}</p><p className="mt-1 text-sm text-cocoa-700">{formatWhen(new Date(u.at), now, tz)}</p></li>)}
         </ul>
       )}
       <LinkButton href="/me/reports" tone="secondary" className="mt-6">All my reports</LinkButton>

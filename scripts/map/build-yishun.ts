@@ -3,6 +3,7 @@
 //   npm run map:build   turns it into public/map/yishun.json (merged, simplified vector paths in map units)
 // The output holds geography only: blocks, streets, parks, water, the rail line and a few public place names.
 // It contains nothing about cats. Data © OpenStreetMap contributors, ODbL — attribution is shown on the map.
+import { decorate } from "./decorate";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { MAP_BOUNDS, MAP_H, MAP_W, project } from "../../src/lib/map/projection";
@@ -194,8 +195,11 @@ function main() {
     layers: Object.fromEntries(Object.entries(L).map(([k, v]) => [k, v.join("")])),
     labels: kept,
   };
+  // tree canopies for the parks and woodland: drawn decoration placed by a fixed seed, so the file is reproducible
+  const trees = decorate(out as Parameters<typeof decorate>[0]);
   mkdirSync(path.dirname(OUT), { recursive: true });
   writeFileSync(OUT, JSON.stringify(out));
+  console.log(`placed ${trees} tree canopies`);
   const kb = (s: string) => Math.round(Buffer.byteLength(s) / 1024);
   console.log(`wrote public/map/yishun.json (${kb(JSON.stringify(out))} kB): ` +
     Object.entries(L).map(([k, v]) => `${k} ${v.length}`).join(", ") + `; ${kept.length} labels; OSM base ${out.osm_base}`);

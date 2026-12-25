@@ -56,7 +56,7 @@ export default async function LogPage({ params }: { params: Promise<{ id: string
           {revisions.map((r, i) => {
             const b = r.before as { amount?: number | null; unit?: Unit | null; note?: string | null; occurred_at?: string };
             return (
-              <li key={i} className="rounded-2xl bg-white p-3 ring-1 ring-cream-200">
+              <li key={i} className="rounded-2xl bg-surface p-3 ring-1 ring-cream-200">
                 <p className="font-semibold">{r.action === "correct" ? "Corrected" : r.action === "void" ? "Removed" : "Restored"} by {r.editedByName} · {formatWhen(new Date(r.editedAt), now, m.timeZone)}</p>
                 {r.reason ? <p className="text-cocoa-700 [overflow-wrap:anywhere]">Reason: {r.reason}</p> : null}
                 {r.action === "correct" ? (

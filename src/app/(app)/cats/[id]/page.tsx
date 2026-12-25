@@ -78,7 +78,7 @@ export default async function CatPage({ params, searchParams }: { params: Promis
       {sp.merged ? <Notice tone="success" className="mb-4" title="Profiles merged">History, photos and follow-ups from the duplicate are now here. The old link redirects to this page.</Notice> : null}
       {sp.merged_from ? <Notice tone="info" className="mb-4">That profile was merged into this one. The old link now leads here.</Notice> : null}
 
-      <header className="overflow-hidden rounded-[var(--radius-card)] border border-hairline bg-white">
+      <header className="overflow-hidden rounded-[var(--radius-card)] border border-hairline bg-surface">
         <CatPortrait eager photoId={cat.portraitPhotoId} name={cat.name} size="full" className="aspect-[4/3] w-full sm:aspect-[16/9]" />
         <div className="p-4">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
@@ -184,7 +184,7 @@ export default async function CatPage({ params, searchParams }: { params: Promis
 
       {data.fieldbook ? (
         <p className="mt-6">
-          <Link href={`/me/fieldbook/${data.fieldbook.catId}`} data-testid="fieldbook-link" className="inline-flex min-h-12 items-center gap-2 font-semibold text-terracotta underline underline-offset-4">
+          <Link href={`/collection/${data.fieldbook.catId}`} data-testid="fieldbook-link" className="inline-flex min-h-12 items-center gap-2 font-semibold text-terracotta underline underline-offset-4">
             <BookOpen className="size-5" aria-hidden="true" />{data.fieldbook.chapter ? `Your Fieldbook card: ${data.fieldbook.chapter}` : "Fieldbook"}
           </Link>
         </p>
@@ -206,7 +206,7 @@ export default async function CatPage({ params, searchParams }: { params: Promis
 
 function Last({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
-    <div className="rounded-2xl bg-white p-3 ring-1 ring-cream-200">
+    <div className="rounded-2xl bg-surface p-3 ring-1 ring-cream-200">
       <dt className="text-sm font-semibold text-cocoa-500">{label}</dt>
       <dd className="font-semibold leading-snug text-cocoa-900">{value}</dd>
       {sub ? <dd className="text-sm text-cocoa-700">{sub}</dd> : null}

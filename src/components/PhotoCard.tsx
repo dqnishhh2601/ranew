@@ -75,7 +75,7 @@ export function PhotoCard({ photo, mine, when }: { photo: PhotoItem; mine: boole
   if (gone) return <li><Notice tone="success">{gone}</Notice></li>;
 
   return (
-    <li className="overflow-hidden rounded-[var(--radius-card)] border border-hairline bg-white" data-testid="photo-card">
+    <li className="overflow-hidden rounded-[var(--radius-card)] border border-hairline bg-surface" data-testid="photo-card">
       <CatPortrait photoId={photo.id} name={photo.catName ?? "a cat"} size="full" className="aspect-[4/3] w-full" alt={photo.caption ? `${photo.catName}: ${photo.caption}` : `Photo of ${photo.catName}`} />
       <div className="p-3">
         <div className="flex items-start justify-between gap-2">
@@ -85,7 +85,7 @@ export function PhotoCard({ photo, mine, when }: { photo: PhotoItem; mine: boole
             <p className="text-sm text-cocoa-700">{mine ? "You" : photo.ownerName} · {when}</p>
           </div>
           <button type="button" onClick={() => void like()} aria-pressed={liked} aria-label={liked ? `Unlike. ${likes} likes` : `Like. ${likes} likes`} data-testid="like-button"
-            className={cx("inline-flex min-h-12 min-w-16 shrink-0 items-center justify-center gap-1.5 rounded-2xl px-3 font-semibold ring-1 ring-inset", liked ? "bg-ember-600 text-white ring-ember-700" : "bg-white text-cocoa-900 ring-cream-300")}>
+            className={cx("inline-flex min-h-12 min-w-16 shrink-0 items-center justify-center gap-1.5 rounded-2xl px-3 font-semibold ring-1 ring-inset", liked ? "bg-ember-600 text-white ring-ember-700" : "bg-surface text-cocoa-900 ring-cream-300")}>
             <Heart className={cx("size-5", liked && "fill-current")} aria-hidden="true" /><span data-testid="like-count">{likes}</span>
           </button>
         </div>

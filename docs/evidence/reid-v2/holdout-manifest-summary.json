@@ -1,0 +1,188 @@
+{
+ "locked_at": "2026-12-24T19:24:08.855Z",
+ "manifest": "eval/reid/v2/manifests/manifest.holdout.json",
+ "manifest_sha256": "12d24bfbbeeb64d720389f553f4897f564d4c2ef6951ac45f7571e1e067f2081",
+ "sessions_file_sha256": "6d116d8f66a9aeae016f4242d6fe1b8c9e247638e092693d45e095ca505a9b9c",
+ "statement": "Written once, before any model (detector, encoder, face cascade, local descriptor) was run on any holdout photograph. Until eval/reid/v2/frozen-v2.json exists and names this sha256, every v2 script that reads holdout photographs refuses to run (eval/reid/v2/lib/lock.ts).",
+ "summary": {
+  "identities": {
+   "enrolled": 22,
+   "enrolled_with_2_or_more_queries": 14,
+   "distractor": 56,
+   "unknown": 36,
+   "gallery": 78
+  },
+  "photographs": {
+   "references": 555,
+   "known_queries": 46,
+   "unknown_queries": 36
+  },
+  "session_source": {
+   "manual review": 44,
+   "automatic (single burst)": 34
+  },
+  "targets": {
+   "enrolled_with_2_or_more_queries": {
+    "target": 20,
+    "obtained": 14
+   },
+   "unknown_identities": {
+    "target": 30,
+    "obtained": 36
+   }
+  },
+  "excluded": [
+   {
+    "id": "0314",
+    "reason": "label conflict found by the duplicate audit: two of its photographs are near-identical (pHash/dHash distance 0-2 of 64) to photographs filed under 0317; excluded from every role, not viewed"
+   },
+   {
+    "id": "0317",
+    "reason": "label conflict with 0314 (see above); excluded from every role, not viewed"
+   },
+   {
+    "id": "0337",
+    "reason": "one photograph is near-identical (distance 0) to development photograph 0335/0335_002.jpg, so the cat may already be in the development pool under another number; excluded from every role, not viewed"
+   }
+  ],
+  "exact_copies_dropped": {
+   "0337/0337_013.jpg": "exact copy of 0337/0337_002.jpg",
+   "0465/0465_004.jpg": "exact copy of 0465/0465_003.jpg"
+  },
+  "borderline_pairs_crossing_the_split": 16,
+  "enrolled_identities": [
+   {
+    "id": "0006",
+    "sessions": 2,
+    "references": 8,
+    "queries": 1
+   },
+   {
+    "id": "0011",
+    "sessions": 2,
+    "references": 8,
+    "queries": 1
+   },
+   {
+    "id": "0016",
+    "sessions": 2,
+    "references": 8,
+    "queries": 1
+   },
+   {
+    "id": "0209",
+    "sessions": 2,
+    "references": 3,
+    "queries": 1
+   },
+   {
+    "id": "0281",
+    "sessions": 2,
+    "references": 8,
+    "queries": 1
+   },
+   {
+    "id": "0283",
+    "sessions": 6,
+    "references": 7,
+    "queries": 3
+   },
+   {
+    "id": "0284",
+    "sessions": 4,
+    "references": 8,
+    "queries": 2
+   },
+   {
+    "id": "0300",
+    "sessions": 2,
+    "references": 1,
+    "queries": 1
+   },
+   {
+    "id": "0302",
+    "sessions": 4,
+    "references": 2,
+    "queries": 2
+   },
+   {
+    "id": "0331",
+    "sessions": 5,
+    "references": 2,
+    "queries": 3
+   },
+   {
+    "id": "0350",
+    "sessions": 2,
+    "references": 7,
+    "queries": 1
+   },
+   {
+    "id": "0352",
+    "sessions": 3,
+    "references": 1,
+    "queries": 2
+   },
+   {
+    "id": "0356",
+    "sessions": 5,
+    "references": 5,
+    "queries": 3
+   },
+   {
+    "id": "0361",
+    "sessions": 5,
+    "references": 2,
+    "queries": 3
+   },
+   {
+    "id": "0381",
+    "sessions": 2,
+    "references": 1,
+    "queries": 1
+   },
+   {
+    "id": "0384",
+    "sessions": 6,
+    "references": 8,
+    "queries": 3
+   },
+   {
+    "id": "0400",
+    "sessions": 5,
+    "references": 8,
+    "queries": 3
+   },
+   {
+    "id": "0416",
+    "sessions": 3,
+    "references": 2,
+    "queries": 2
+   },
+   {
+    "id": "0427",
+    "sessions": 10,
+    "references": 8,
+    "queries": 4
+   },
+   {
+    "id": "0464",
+    "sessions": 4,
+    "references": 8,
+    "queries": 2
+   },
+   {
+    "id": "0465",
+    "sessions": 3,
+    "references": 1,
+    "queries": 2
+   },
+   {
+    "id": "0467",
+    "sessions": 11,
+    "references": 6,
+    "queries": 4
+   }
+  ]
+ }
+}

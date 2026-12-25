@@ -62,7 +62,7 @@ export function CatFilters({ counts }: { counts: Record<string, number> }) {
           return (
             <button key={f.value} type="button" aria-pressed={active} onClick={() => { clearTimeout(timer.current); push({ q: q.trim(), status: f.value }); }}
               className={cx("min-h-12 shrink-0 rounded-full px-4 text-[0.95rem] font-semibold ring-1 ring-inset",
-                active ? "bg-cocoa-900 text-cream-50 ring-cocoa-900" : "bg-white text-cocoa-700 ring-cream-300")}>
+                active ? "bg-cocoa-900 text-cream-50 ring-cocoa-900" : "bg-surface text-cocoa-700 ring-cream-300")}>
               {f.label} <span className={active ? "text-cream-200" : "text-cocoa-500"}>{counts[f.value || "all"] ?? 0}</span>
             </button>
           );

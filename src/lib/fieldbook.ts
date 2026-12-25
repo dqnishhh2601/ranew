@@ -60,9 +60,9 @@ export function baseMark(input: { met: boolean; days: number }): BaseMark {
 }
 
 export const CHAPTER: Record<Exclude<Stage, "browse">, string> = {
-  met: "First hello",
-  helping: "A helping hand",
-  friend: "Neighbourhood friend",
+  met: "Met",
+  helping: "Helping Hand",
+  friend: "Neighbourhood Friend",
 };
 
 export function chapterName(stage: Stage, base: BaseMark): string | null {

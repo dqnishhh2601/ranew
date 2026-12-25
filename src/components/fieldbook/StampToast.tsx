@@ -21,7 +21,7 @@ export function StampToast({ catId, name, className, onDismiss }: { catId: strin
       <StampMark date="" className="fb-stamp w-16 shrink-0" />
       <div className="min-w-0 flex-1">
         <p className="font-display text-lg font-semibold leading-tight [overflow-wrap:anywhere]">You met {name}!</p>
-        <Link href={`/me/fieldbook/${catId}?from=stamp`} className="inline-flex min-h-12 items-center font-semibold text-terracotta underline underline-offset-4">View card</Link>
+        <Link href={`/collection/${catId}?from=stamp`} className="inline-flex min-h-12 items-center font-semibold text-terracotta underline underline-offset-4">View card</Link>
       </div>
       <button type="button" aria-label="Dismiss" onClick={() => { setOpen(false); onDismiss?.(); }}
         className="flex size-12 shrink-0 items-center justify-center rounded-full text-ink hover:bg-apricot">

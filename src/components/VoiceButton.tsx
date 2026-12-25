@@ -136,7 +136,7 @@ export function VoiceButton({ onText, onMessage, disabled }: { onText: (text: st
       <button type="button" disabled={disabled || phase === "asking" || phase === "working"} data-testid="voice-button"
         onClick={() => (recording ? rec.current?.stop() : void start())} aria-pressed={recording}
         className={cx("inline-flex min-h-12 items-center gap-2 rounded-2xl px-4 font-semibold ring-1 ring-inset disabled:opacity-60",
-          recording ? "bg-alert-700 text-white ring-alert-700" : "bg-white text-cocoa-900 ring-cream-300 hover:bg-cream-100")}>
+          recording ? "bg-alert-700 text-white ring-alert-700" : "bg-surface text-cocoa-900 ring-cream-300 hover:bg-cream-100")}>
         {recording ? <Square className="size-5" aria-hidden="true" /> : <Mic className="size-5" aria-hidden="true" />}
         {recording ? "Stop" : phase === "working" ? "Transcribing…" : phase === "asking" ? "Waiting for microphone…" : "Speak"}
       </button>

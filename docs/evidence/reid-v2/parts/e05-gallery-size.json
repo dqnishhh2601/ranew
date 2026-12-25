@@ -1,0 +1,352 @@
+{
+ "unknown_budget": 0.0753,
+ "draws_per_half": 300,
+ "note": "rates are pooled over draws and halves; thresholds are those of the full gallery and are not re-tuned per size",
+ "base": {
+  "fixed_at_full_gallery": {
+   "best_score_threshold": 0.8147,
+   "margin_threshold": 0.0762,
+   "show_model_weights_score_margin_bias": [
+    7.7648,
+    15.6433,
+    -6.9467
+   ],
+   "model_threshold": 0.2168,
+   "floored": {
+    "2.0": [
+     0.7995,
+     -0.0445
+    ],
+    "3.0": [
+     0.7816,
+     -0.0353
+    ]
+   }
+  },
+  "sizes": {
+   "6": {
+    "gallery_identities": 6,
+    "random_top1": 0.1667,
+    "random_top3": 0.5,
+    "raw_top1": 0.9267,
+    "raw_top3": 0.9968,
+    "known_queries_per_draw_mean": 17.9,
+    "gates": {
+     "shipped_floor": {
+      "true_known_suggestion_rate": 0.2255,
+      "unknown_false_suggestion_rate": 0.0056
+     },
+     "score_gate": {
+      "true_known_suggestion_rate": 0.2334,
+      "unknown_false_suggestion_rate": 0.0056
+     },
+     "margin_gate": {
+      "true_known_suggestion_rate": 0.7371,
+      "unknown_false_suggestion_rate": 0.4389
+     },
+     "model_gate": {
+      "true_known_suggestion_rate": 0.6768,
+      "unknown_false_suggestion_rate": 0.2168
+     },
+     "floor2.0_model_gate": {
+      "true_known_suggestion_rate": 0.2524,
+      "unknown_false_suggestion_rate": 0.012
+     },
+     "floor3.0_model_gate": {
+      "true_known_suggestion_rate": 0.3331,
+      "unknown_false_suggestion_rate": 0.0238
+     }
+    }
+   },
+   "20": {
+    "gallery_identities": 20,
+    "random_top1": 0.05,
+    "random_top3": 0.15,
+    "raw_top1": 0.844,
+    "raw_top3": 0.97,
+    "known_queries_per_draw_mean": 17.9,
+    "gates": {
+     "shipped_floor": {
+      "true_known_suggestion_rate": 0.2255,
+      "unknown_false_suggestion_rate": 0.022
+     },
+     "score_gate": {
+      "true_known_suggestion_rate": 0.2349,
+      "unknown_false_suggestion_rate": 0.0234
+     },
+     "margin_gate": {
+      "true_known_suggestion_rate": 0.5519,
+      "unknown_false_suggestion_rate": 0.232
+     },
+     "model_gate": {
+      "true_known_suggestion_rate": 0.5332,
+      "unknown_false_suggestion_rate": 0.1421
+     },
+     "floor2.0_model_gate": {
+      "true_known_suggestion_rate": 0.2523,
+      "unknown_false_suggestion_rate": 0.0348
+     },
+     "floor3.0_model_gate": {
+      "true_known_suggestion_rate": 0.3271,
+      "unknown_false_suggestion_rate": 0.0548
+     }
+    }
+   },
+   "50": {
+    "gallery_identities": 50,
+    "random_top1": 0.02,
+    "random_top3": 0.06,
+    "raw_top1": 0.746,
+    "raw_top3": 0.9143,
+    "known_queries_per_draw_mean": 43.0,
+    "gates": {
+     "shipped_floor": {
+      "true_known_suggestion_rate": 0.2291,
+      "unknown_false_suggestion_rate": 0.0496
+     },
+     "score_gate": {
+      "true_known_suggestion_rate": 0.2434,
+      "unknown_false_suggestion_rate": 0.053
+     },
+     "margin_gate": {
+      "true_known_suggestion_rate": 0.3919,
+      "unknown_false_suggestion_rate": 0.1215
+     },
+     "model_gate": {
+      "true_known_suggestion_rate": 0.4016,
+      "unknown_false_suggestion_rate": 0.0939
+     },
+     "floor2.0_model_gate": {
+      "true_known_suggestion_rate": 0.2509,
+      "unknown_false_suggestion_rate": 0.0616
+     },
+     "floor3.0_model_gate": {
+      "true_known_suggestion_rate": 0.3143,
+      "unknown_false_suggestion_rate": 0.0773
+     }
+    }
+   },
+   "full": {
+    "gallery_identities": 85.5,
+    "random_top1": 0.0117,
+    "random_top3": 0.0351,
+    "raw_top1": 0.6824,
+    "raw_top3": 0.8851,
+    "known_queries_per_draw_mean": 74.0,
+    "gates": {
+     "shipped_floor": {
+      "true_known_suggestion_rate": 0.2297,
+      "unknown_false_suggestion_rate": 0.0753
+     },
+     "score_gate": {
+      "true_known_suggestion_rate": 0.25,
+      "unknown_false_suggestion_rate": 0.0806
+     },
+     "margin_gate": {
+      "true_known_suggestion_rate": 0.3108,
+      "unknown_false_suggestion_rate": 0.0806
+     },
+     "model_gate": {
+      "true_known_suggestion_rate": 0.3243,
+      "unknown_false_suggestion_rate": 0.0753
+     },
+     "floor2.0_model_gate": {
+      "true_known_suggestion_rate": 0.2432,
+      "unknown_false_suggestion_rate": 0.0753
+     },
+     "floor3.0_model_gate": {
+      "true_known_suggestion_rate": 0.2973,
+      "unknown_false_suggestion_rate": 0.0753
+     }
+    }
+   }
+  },
+  "reading": "each gate: true known suggestion rate / unknown false suggestion rate"
+ },
+ "head": {
+  "fixed_at_full_gallery": {
+   "best_score_threshold": 0.5811,
+   "margin_threshold": 0.1352,
+   "show_model_weights_score_margin_bias": [
+    4.3947,
+    9.0149,
+    -3.2026
+   ],
+   "model_threshold": 0.3586,
+   "floored": {
+    "2.0": [
+     0.5422,
+     0.1128
+    ],
+    "3.0": [
+     0.5124,
+     0.3291
+    ]
+   }
+  },
+  "sizes": {
+   "6": {
+    "gallery_identities": 6,
+    "random_top1": 0.1667,
+    "random_top3": 0.5,
+    "raw_top1": 0.9558,
+    "raw_top3": 0.9993,
+    "known_queries_per_draw_mean": 17.9,
+    "gates": {
+     "shipped_floor": {
+      "true_known_suggestion_rate": 0.0209,
+      "unknown_false_suggestion_rate": 0.0
+     },
+     "score_gate": {
+      "true_known_suggestion_rate": 0.3018,
+      "unknown_false_suggestion_rate": 0.0014
+     },
+     "margin_gate": {
+      "true_known_suggestion_rate": 0.76,
+      "unknown_false_suggestion_rate": 0.3086
+     },
+     "model_gate": {
+      "true_known_suggestion_rate": 0.7089,
+      "unknown_false_suggestion_rate": 0.1277
+     },
+     "floor2.0_model_gate": {
+      "true_known_suggestion_rate": 0.4206,
+      "unknown_false_suggestion_rate": 0.0079
+     },
+     "floor3.0_model_gate": {
+      "true_known_suggestion_rate": 0.4782,
+      "unknown_false_suggestion_rate": 0.0148
+     }
+    }
+   },
+   "20": {
+    "gallery_identities": 20,
+    "random_top1": 0.05,
+    "random_top3": 0.15,
+    "raw_top1": 0.9192,
+    "raw_top3": 0.9918,
+    "known_queries_per_draw_mean": 17.9,
+    "gates": {
+     "shipped_floor": {
+      "true_known_suggestion_rate": 0.0209,
+      "unknown_false_suggestion_rate": 0.0
+     },
+     "score_gate": {
+      "true_known_suggestion_rate": 0.3018,
+      "unknown_false_suggestion_rate": 0.0264
+     },
+     "margin_gate": {
+      "true_known_suggestion_rate": 0.6031,
+      "unknown_false_suggestion_rate": 0.1843
+     },
+     "model_gate": {
+      "true_known_suggestion_rate": 0.5542,
+      "unknown_false_suggestion_rate": 0.1058
+     },
+     "floor2.0_model_gate": {
+      "true_known_suggestion_rate": 0.4116,
+      "unknown_false_suggestion_rate": 0.0425
+     },
+     "floor3.0_model_gate": {
+      "true_known_suggestion_rate": 0.4453,
+      "unknown_false_suggestion_rate": 0.0546
+     }
+    }
+   },
+   "50": {
+    "gallery_identities": 50,
+    "random_top1": 0.02,
+    "random_top3": 0.06,
+    "raw_top1": 0.8565,
+    "raw_top3": 0.958,
+    "known_queries_per_draw_mean": 43.0,
+    "gates": {
+     "shipped_floor": {
+      "true_known_suggestion_rate": 0.0202,
+      "unknown_false_suggestion_rate": 0.0
+     },
+     "score_gate": {
+      "true_known_suggestion_rate": 0.3055,
+      "unknown_false_suggestion_rate": 0.0554
+     },
+     "margin_gate": {
+      "true_known_suggestion_rate": 0.4093,
+      "unknown_false_suggestion_rate": 0.1039
+     },
+     "model_gate": {
+      "true_known_suggestion_rate": 0.4326,
+      "unknown_false_suggestion_rate": 0.0871
+     },
+     "floor2.0_model_gate": {
+      "true_known_suggestion_rate": 0.3924,
+      "unknown_false_suggestion_rate": 0.0693
+     },
+     "floor3.0_model_gate": {
+      "true_known_suggestion_rate": 0.4028,
+      "unknown_false_suggestion_rate": 0.076
+     }
+    }
+   },
+   "full": {
+    "gallery_identities": 85.5,
+    "random_top1": 0.0117,
+    "random_top3": 0.0351,
+    "raw_top1": 0.8108,
+    "raw_top3": 0.9257,
+    "known_queries_per_draw_mean": 74.0,
+    "gates": {
+     "shipped_floor": {
+      "true_known_suggestion_rate": 0.0203,
+      "unknown_false_suggestion_rate": 0.0
+     },
+     "score_gate": {
+      "true_known_suggestion_rate": 0.3108,
+      "unknown_false_suggestion_rate": 0.0806
+     },
+     "margin_gate": {
+      "true_known_suggestion_rate": 0.3108,
+      "unknown_false_suggestion_rate": 0.0806
+     },
+     "model_gate": {
+      "true_known_suggestion_rate": 0.3784,
+      "unknown_false_suggestion_rate": 0.0806
+     },
+     "floor2.0_model_gate": {
+      "true_known_suggestion_rate": 0.3784,
+      "unknown_false_suggestion_rate": 0.0806
+     },
+     "floor3.0_model_gate": {
+      "true_known_suggestion_rate": 0.3784,
+      "unknown_false_suggestion_rate": 0.0806
+     }
+    }
+   }
+  },
+  "reading": "each gate: true known suggestion rate / unknown false suggestion rate"
+ },
+ "stress_merged_development_gallery_baseline_representation": {
+  "gallery_identities": 171,
+  "reference_photographs": 506,
+  "random_top1": 0.0058,
+  "random_top3": 0.0175,
+  "counts": {
+   "known": 148,
+   "unknown": 186,
+   "top1": 87,
+   "top3": 113,
+   "shipped_floor.true": 34,
+   "shipped_floor.unknown": 26,
+   "score_gate.true": 37,
+   "score_gate.unknown": 27,
+   "margin_gate.true": 28,
+   "margin_gate.unknown": 12,
+   "model_gate.true": 37,
+   "model_gate.unknown": 18,
+   "floor2.0_model_gate.true": 36,
+   "floor2.0_model_gate.unknown": 20,
+   "floor3.0_model_gate.true": 40,
+   "floor3.0_model_gate.unknown": 24
+  },
+  "note": "thresholds and model kept from the per-half galleries (about 85 cats); '<gate>.true' = known queries with the right cat among the suggestions, '<gate>.unknown' = unknown queries shown any suggestion"
+ }
+}

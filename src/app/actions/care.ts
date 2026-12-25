@@ -1,5 +1,6 @@
 "use server";
 import { newStampsForLogs } from "@/server/domain/fieldbook";
+import { guestNewCards } from "@/server/domain/guestGame";
 import { features } from "@/server/features";
 import { z } from "zod";
 import { AppError, fail, type ActionResult } from "@/lib/errors";
@@ -39,7 +40,11 @@ function parse<T>(schema: z.ZodType<T>, input: unknown): T {
   return r.data;
 }
 
-/** Save a care log (one row per action, all or nothing). Safe to retry with the same requestId. */
+/**
+ * Save a care log (one row per action, all or nothing). Safe to retry with the same requestId.
+ * `newStamps`: for a member, the cats whose first-sighting stamp this save earned. For a guest (`practice: true`),
+ * the demo cats whose private guest card this save earned.
+ */
 export async function logCareAction(input: CareSubmissionInput): Promise<ActionResult<{ logIds: string[]; followUpId: string | null; logs: { id: string; version: number; eventType: string }[]; practice: boolean; newStamps: { catId: string; name: string }[] }>> {
   try {
     const s = parse(submissionSchema, input);
@@ -66,8 +71,12 @@ export async function logCareAction(input: CareSubmissionInput): Promise<ActionR
         const existing = await tx.one<{ id: string }>("select id from public.follow_ups where origin_log_id = any($1) limit 1", [rows.map((r) => r.id)]);
         followUpId = existing?.id ?? (await openFollowUp(tx, { catId: s.catId, category: s.followUp.category, note: s.followUp.note, originLogId: rows[0].id }));
       }
-      // Fieldbook: did this save record the member's first own sighting of the cat? Never for guests, never when the game is off.
-      const newStamps = viewer.isGuest || !features().fieldbook ? [] : await newStampsForLogs(tx, rows.map((r) => r.id), { concern: !!followUpId }).catch(() => []);
+      // Fieldbook: did this save record the member's first own sighting of the cat? Never when the game is off.
+      // A guest's practice save reports the private demo card it earned instead (the guest game, never a member stamp).
+      const ids = rows.map((r) => r.id);
+      const newStamps = !features().fieldbook ? []
+        : viewer.isGuest ? await guestNewCards(tx, ids).catch(() => [])
+        : await newStampsForLogs(tx, ids, { concern: !!followUpId }).catch(() => []);
       return { logIds: rows.map((r) => r.id), followUpId, logs: rows.map((r) => ({ id: r.id, version: r.version, eventType: r.eventType })), practice: viewer.isGuest, newStamps };
     });
     return { ok: true, data };

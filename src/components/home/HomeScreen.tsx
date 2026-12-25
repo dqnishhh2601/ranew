@@ -1,16 +1,19 @@
 "use client";
-// Map-first Home. One screen, four parts: a header with Map / List, the map (or the list), a strip of faces that
-// stays in step with the map, and one bottom sheet. The selected cat lives in the address (?cat=…), so the
-// browser's Back button closes the sheet and a reload keeps the selection.
+// Map-first Home, "Map & Collect". The illustrated map fills the screen. Over its edges float: the place name and
+// Map / List at the top; and at the bottom one row of care shortcuts and one panel, which is the viewer's
+// collection tray until a cat is chosen and that cat's care sheet afterwards. The selected cat lives in the address
+// (?cat=…), so the browser's Back button closes the sheet and a reload keeps the selection.
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
-import { AlertCircle, X } from "lucide-react";
+import { AlertCircle, ArrowRight, Camera, Flag, UserRound, X } from "lucide-react";
 import type { HomeCat, HomeData } from "@/lib/home";
 import { groupByZone } from "@/lib/map/view";
 import { CatPortrait } from "../CatPortrait";
 import { cx } from "../ui";
 import { YishunTogether } from "@/components/fieldbook/YishunTogether";
+import { CollectCard } from "@/components/collect/CollectCard";
+import { chapterName } from "@/lib/fieldbook";
 import { CollapsedSheet, ReasonLine, SavedBar, SelectedSheet, type Saved } from "./CatSheet";
 import { YishunMap } from "./YishunMap";
 
@@ -100,84 +103,183 @@ export function HomeScreen({ data, variant }: { data: HomeData; variant: HomeVar
   const mapZone = selected?.zoneId ?? openGroup?.zone.id ?? null;
   const index = selected ? cats.findIndex((c) => c.id === selected.id) : -1;
 
+  // The map runs under the floating header and tray, so it is told how much of itself they cover: a selected
+  // pin is kept in the clear part, and "show all cats" fits into it.
+  const top = useRef<HTMLDivElement>(null);
+  const bottom = useRef<HTMLDivElement>(null);
+  const [insets, setInsets] = useState({ top: 96, bottom: 150, side: false });
+  useEffect(() => {
+    const sideways = window.matchMedia("(orientation: landscape) and (max-height: 540px)");
+    const measure = () => {
+      // A phone on its side: the header and the panel share a column on the left and the map is the box beside it,
+      // so nothing floats over the map and it has nothing to keep clear of.
+      const side = sideways.matches;
+      const t = side ? 0 : Math.round(top.current?.getBoundingClientRect().bottom ?? 96);
+      const b = side ? 0 : Math.round(bottom.current?.offsetHeight ?? 150);
+      setInsets((prev) => (prev.top === t && prev.bottom === b && prev.side === side ? prev : { top: t, bottom: b, side }));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    if (top.current) ro.observe(top.current);
+    if (bottom.current) ro.observe(bottom.current);
+    sideways.addEventListener("change", measure);
+    return () => { ro.disconnect(); sideways.removeEventListener("change", measure); };
+  }, []);
+
+  const panel = "pointer-events-auto rounded-[1.5rem] border border-petrol-700 bg-petrol-900/95 shadow-[var(--shadow-float)] backdrop-blur-sm";
+
   return (
     <div data-bleed data-testid="home" data-variant={variant}
-      /* Normally exactly one screen tall: nothing scrolls and the map takes what is left. If the content cannot fit
-         (very large text, a very small window) the page grows and scrolls as a whole, clear of the bottom bar,
-         rather than squeezing the sheet. Side-by-side layouts keep a fixed height and scroll the panel instead. */
-      className="wide:grid wide:h-[calc(100dvh-var(--nav-h))] wide:min-h-0 wide:grid-cols-[minmax(0,1fr)_23rem] wide:grid-rows-[auto_auto_minmax(0,1fr)] wide:pb-0 flex min-h-dvh flex-col bg-paper pb-[var(--nav-h)] lg:h-dvh">
-      {/* On a short phone a cat's sheet needs the room: the page header steps aside until the sheet is closed
-          (the sheet names the cat and carries "Demo data"), so the map keeps enough height to show the chosen portrait. */}
-      <header className={cx("safe-top wide:col-start-2 wide:row-start-1 flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 px-4 pb-1.5 pt-2", sheetOpen && "short:sr-only")}>
-        <div className="min-w-[7rem] flex-1">
-          <h1 className="font-display text-[1.75rem] font-extrabold leading-none text-ink">{data.neighbourhood}</h1>
-          {data.isDemo ? <p className="mt-0.5 text-sm text-muted">Demo data{data.isGuest ? " · Guest" : ""}</p> : null}
+      /* One screen: the map fills it, and everything else floats over the map's edges. The bottom bar (phones) or
+         the side rail (wide screens) is outside this box. */
+      className="on-petrol relative h-[calc(100dvh-var(--nav-h))] min-h-[22rem] overflow-hidden bg-petrol-900 lg:h-dvh">
+      <div className="absolute inset-0 squat:left-[21.5rem]">
+        {view === "map" ? (
+          <YishunMap groups={groups} selectedId={selected?.id ?? null} selectedZoneId={mapZone} onSelectCat={selectCat} onOpenZone={openZone} compact={sheetOpen}
+            insets={insets} onOpenList={() => go({ view: "list" }, "replace")} />
+        ) : (
+          <CatList cats={cats} data={data} selectedId={selected?.id ?? null} onSelect={selectCat} filter={filter} />
+        )}
+      </div>
+
+      {/* top: where you are, and Map / List. A soft shade keeps the ivory title readable over the lawn. */}
+      {view === "map" ? <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-petrol-950/85 via-petrol-950/35 to-transparent squat:hidden" /> : null}
+      <header ref={top} className={cx("safe-top pointer-events-none absolute inset-x-0 top-0 z-30 flex items-start gap-3 px-4 pt-3 squat:right-auto squat:w-[21.5rem] squat:pt-2", sheetOpen && "short:sr-only squat:sr-only")}>
+        <div className="min-w-0 flex-1">
+          <h1 className="font-display text-[2.5rem] font-bold leading-none text-ivory [text-shadow:0_2px_0_rgb(7_29_30/0.55)] squat:text-[1.75rem]">{data.neighbourhood}</h1>
+          <p className="mt-1.5 inline-flex squat:mt-0.5 max-w-full items-center gap-1.5 rounded-full border border-petrol-500 bg-petrol-900/90 px-2.5 py-1 text-sm font-semibold leading-tight text-ivory" data-testid="home-mode">
+            <UserRound className="size-4 shrink-0" aria-hidden="true" />
+            <span className="truncate">{data.isGuest ? "Guest · fictional demo" : data.isDemo ? "Demo data" : "Caretaker"}</span>
+          </p>
         </div>
         {/* On the shortest phones the header steps aside while a sheet is open. The page title stays available to
             screen readers; the switch is removed entirely so that focus never lands on something invisible. */}
-        <div role="group" aria-label="Show cats as" className={cx("flex shrink-0 rounded-xl border border-line p-0.5", sheetOpen && "short:hidden")}>
+        <div role="group" aria-label="Show cats as" className={cx("pointer-events-auto flex shrink-0 rounded-full border border-petrol-500 bg-petrol-900/95 p-0.5 shadow-[var(--shadow-float)]", sheetOpen && "short:hidden")}>
           {(["map", "list"] as const).map((v) => (
             <button key={v} type="button" aria-pressed={view === v} onClick={() => go({ view: v === "list" ? "list" : null }, "replace")}
-              className={cx("min-h-12 min-w-14 rounded-[0.6rem] px-3 text-base font-semibold", view === v ? "bg-ink text-paper" : "text-ink hover:bg-cream-100")}>
+              className={cx("min-h-12 min-w-14 rounded-full px-3.5 text-base font-semibold", view === v ? "bg-ivory text-petrol-900" : "text-ivory hover:bg-petrol-800")}>
               {v === "map" ? "Map" : "List"}
             </button>
           ))}
         </div>
       </header>
 
-      <div className="wide:col-start-1 wide:row-span-3 wide:row-start-1 wide:min-h-0 relative min-h-24 flex-1 wide:border-r wide:border-hairline">
-        <div className="absolute inset-0">
-        {view === "map" ? (
-          <YishunMap groups={groups} selectedId={selected?.id ?? null} selectedZoneId={mapZone} onSelectCat={selectCat} onOpenZone={openZone} compact={sheetOpen}
-            onOpenList={() => go({ view: "list" }, "replace")} />
-        ) : (
-          <CatList cats={cats} data={data} selectedId={selected?.id ?? null} onSelect={selectCat} filter={filter} />
-        )}
+      {/* bottom: one row of care shortcuts, then either the collection tray or the chosen cat */}
+      <div ref={bottom} className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex flex-col gap-2 px-3 pb-3 squat:right-auto squat:w-[21.5rem] squat:pb-2 lg:left-auto lg:w-[26rem] lg:pb-4 lg:pr-4">
+        {/* with very large text the two shortcuts stack instead of running off the edge */}
+        <div className={cx("flex flex-wrap items-end justify-between gap-2", sheetOpen && "short:hidden squat:hidden", view === "list" && "hidden")}>
+          <button type="button" aria-pressed={filter} disabled={data.needsHelp === 0 && !filter}
+            onClick={() => go({ filter: filter ? null : "help", ...(selected && !selected.needsHelp ? { cat: null } : {}) }, "replace")}
+            data-testid="needs-help-filter"
+            className={cx("pointer-events-auto flex min-h-12 items-center gap-2 rounded-full border px-4 text-base font-semibold shadow-[var(--shadow-float)] disabled:opacity-80",
+              filter ? "border-ivory bg-ivory text-petrol-900" : "border-petrol-500 bg-petrol-900/95 text-ivory")}>
+            <AlertCircle className={cx("size-5", filter ? "text-[#b42318]" : "text-urgent")} aria-hidden="true" />
+            <span>Needs help</span>
+            <span className={cx("tabular flex h-6 min-w-6 items-center justify-center rounded-full px-1.5 text-sm", filter ? "bg-petrol-900 text-ivory" : "bg-ivory text-petrol-900")} data-testid="needs-help-count">{data.needsHelp}</span>
+            {filter ? <X className="size-4" aria-hidden="true" /> : null}
+          </button>
+          <Link href={reportHref} data-testid="home-report"
+            className="pointer-events-auto flex min-h-12 items-center gap-2 rounded-full border border-petrol-500 bg-petrol-900/95 px-4 text-base font-semibold text-ivory shadow-[var(--shadow-float)]">
+            <Flag className="size-5" aria-hidden="true" />Report
+          </Link>
         </div>
-        <button type="button" aria-pressed={filter} disabled={data.needsHelp === 0 && !filter}
-          onClick={() => go({ filter: filter ? null : "help", ...(selected && !selected.needsHelp ? { cat: null } : {}) }, "replace")}
-          data-testid="needs-help-filter"
-          className={cx("absolute z-30 flex min-h-12 items-center gap-2 rounded-full border px-4 text-base font-semibold shadow-[var(--shadow-float)] disabled:opacity-70",
-            view === "map" ? "bottom-3 left-3" : "right-3 top-3",
-            filter ? "border-ink bg-ink text-paper" : "border-line bg-paper text-ink")}>
-          <AlertCircle className={cx("size-5", filter ? "text-paper" : "text-urgent")} aria-hidden="true" />
-          <span className={cx(sheetOpen && view === "map" && "short:sr-only")}>Needs help</span>
-          <span className={cx("tabular flex h-6 min-w-6 items-center justify-center rounded-full px-1.5 text-sm", filter ? "bg-paper text-ink" : "bg-ink text-paper")} data-testid="needs-help-count">{data.needsHelp}</span>
-          {filter ? <X className="size-4" aria-hidden="true" /> : null}
-        </button>
-      </div>
 
-      {variant === "a" && view === "map" ? (
-        <PhotoStrip cats={cats} selectedId={selected?.id ?? null} onSelect={selectCat} hideWhenShort={sheetOpen} />
-      ) : null}
-
-      <section aria-label={selected ? `${selected.name}` : openGroup ? `Cats around ${openGroup.zone.name}` : "Summary"}
-        className="wide:col-start-2 wide:row-start-3 wide:min-h-0 wide:overflow-y-auto wide:border-t-0 shrink-0 border-t border-line bg-paper" data-testid="sheet">
-        {saved ? <SavedBar key={saved.logs[0]?.id ?? saved.text} saved={saved} onDone={() => setSaved(null)} /> : null}
-        {selected ? (
-          <SelectedSheet key={selected.id} cat={selected} data={data} onClose={close} headingRef={heading} onSaved={setSaved}
-            onStep={variant === "b" ? step : undefined} position={variant === "b" && index >= 0 ? `${index + 1} of ${cats.length}` : undefined} />
-        ) : openGroup ? (
-          <div className="px-4 pb-2 pt-2" data-testid="zone-sheet">
-            <div className="flex items-center gap-2">
-              <h2 ref={heading} tabIndex={-1} className="min-w-0 flex-1 font-display text-xl font-bold text-ink outline-none">
-                {openGroup.zone.name} · {openGroup.cats.length} cats
-              </h2>
-              <button type="button" onClick={close} aria-label="Close" className="-mr-2 flex size-12 items-center justify-center rounded-xl hover:bg-cream-100"><X className="size-5" aria-hidden="true" /></button>
+        <section aria-label={selected ? `${selected.name}` : openGroup ? `Cats around ${openGroup.zone.name}` : data.game ? "Your collection" : "Summary"}
+          className={cx(panel, "max-h-[min(70dvh,34rem)] overflow-y-auto overscroll-contain squat:max-h-[calc(100dvh-var(--nav-h)-1rem)]")} data-testid="sheet">
+          {saved ? <SavedBar key={saved.logs[0]?.id ?? saved.text} saved={saved} onDone={() => setSaved(null)} /> : null}
+          {selected ? (
+            <SelectedSheet key={selected.id} cat={selected} data={data} onClose={close} headingRef={heading} onSaved={setSaved}
+              onStep={variant === "b" ? step : undefined} position={variant === "b" && index >= 0 ? `${index + 1} of ${cats.length}` : undefined} />
+          ) : openGroup ? (
+            <div className="px-4 pb-2 pt-2" data-testid="zone-sheet">
+              <div className="flex items-center gap-2">
+                <h2 ref={heading} tabIndex={-1} className="min-w-0 flex-1 font-display text-xl font-bold text-ink outline-none">
+                  {openGroup.zone.name} · {openGroup.cats.length} cats
+                </h2>
+                <button type="button" onClick={close} aria-label="Close" className="-mr-2 flex size-12 items-center justify-center rounded-full hover:bg-cream-100"><X className="size-5" aria-hidden="true" /></button>
+              </div>
+              <p className="text-sm text-muted">Last seen around here. Approximate area, not an exact spot.{data.isDemo ? <span className="hidden short:inline"> Demo data.</span> : null}</p>
+              <ul className="mt-1 max-h-[34dvh] divide-y divide-hairline overflow-y-auto">
+                {openGroup.cats.map((c) => <li key={c.id}><CatRow cat={c} onSelect={selectCat} /></li>)}
+              </ul>
             </div>
-            <p className="text-sm text-muted">Last seen around here. Approximate area, not an exact spot.{data.isDemo ? <span className="hidden short:inline"> Demo data.</span> : null}</p>
-            <ul className="mt-1 max-h-[34dvh] divide-y divide-hairline overflow-y-auto">
-              {openGroup.cats.map((c) => <li key={c.id}><CatRow cat={c} onSelect={selectCat} /></li>)}
-            </ul>
-          </div>
+          ) : data.game ? (
+            <CollectionTray data={data} />
+          ) : (
+            <CollapsedSheet data={data} first={firstHelp} onSelect={selectCat} />
+          )}
+        </section>
+      </div>
+    </div>
+  );
+}
+
+/** The lower edge of the map: the viewer's own cards, or one way to begin. It never points at a real cat the viewer
+ *  has not met: a guest is offered a fictional sample, a member is offered the camera. */
+function CollectionTray({ data }: { data: HomeData }) {
+  const cards = data.collection;
+  if (!cards.length) {
+    const invite = data.invite;
+    // First run as a guest: one invitation, drawn as the card it will become, with a labelled way in.
+    return invite ? (
+      <Link href={`/scan?meet=${invite.catId}`} data-testid="meet-invite" data-cat-name={invite.name} className="flex items-center gap-3.5 rounded-[1.5rem] px-3 py-2.5 short:gap-3 short:py-2">
+        <span className="block w-[min(5.5rem,22vw)] shrink-0 -rotate-3 short:w-14 lg:w-[6.5rem]" aria-hidden="true">
+          <span className="block aspect-[3/4] overflow-hidden bg-ivory p-1" style={{ borderRadius: "50% 50% 9% 9% / 37.5% 37.5% 7% 7%", boxShadow: "0 8px 20px -8px rgb(0 0 0 / 0.7)" }}>
+            <CatPortrait eager photoId={invite.photoId} name={invite.name} alt="" className="size-full [border-radius:50%_50%_6%_6%/39%_39%_5%_5%]" />
+          </span>
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block font-display text-sm font-semibold uppercase tracking-[0.1em] text-gold">Fictional sample<span className="max-[350px]:sr-only"> · no camera</span></span>
+          <span className="block font-display text-[1.75rem] font-bold leading-tight text-ivory [overflow-wrap:anywhere] max-[350px]:text-[1.4rem] short:text-[1.4rem]">Meet {invite.name}</span>
+          <span className="mt-1.5 inline-flex min-h-11 items-center gap-1.5 rounded-full bg-tangerine px-5 font-display text-[1.1875rem] font-bold text-white shadow-[inset_0_-2px_0_rgb(0_0_0/0.18)] short:hidden">Say hello<ArrowRight className="size-5" strokeWidth={2.6} aria-hidden="true" /></span>
+        </span>
+        {/* on a short phone the invitation is one slim row, so the map keeps room for its pins */}
+        <span className="hidden size-12 shrink-0 items-center justify-center rounded-full bg-tangerine text-white shadow-[inset_0_-2px_0_rgb(0_0_0/0.18)] short:flex">
+          <ArrowRight className="size-6" strokeWidth={2.6} aria-hidden="true" /><span className="sr-only">Say hello</span>
+        </span>
+      </Link>
+    ) : (
+      <Link href="/scan" data-testid="start-collection" className="flex min-h-[5.5rem] items-center gap-3 rounded-[1.5rem] p-3 pl-4">
+        <span className="min-w-0 flex-1">
+          <span className="block font-display text-xl font-bold leading-tight text-ivory">Start your collection</span>
+          <span className="block text-sm leading-snug text-mist">A card appears the first time you save a sighting of a cat you have seen yourself.</span>
+        </span>
+        <span aria-hidden="true" className="flex size-12 shrink-0 items-center justify-center rounded-full bg-tangerine text-white"><Camera className="size-6" /></span>
+      </Link>
+    );
+  }
+  const latest = cards[0];
+  const view = (c: (typeof cards)[number]) => ({ id: c.catId, name: c.name, stage: c.stage, base: c.base, metOn: c.metOn, portraitPhotoId: c.photoId, portraitFocus: c.focus });
+  return (
+    <div className="px-3 pb-2.5 pt-2" data-testid="collection-tray">
+      <h2 className="font-display text-base font-semibold leading-6 text-ivory lg:text-lg" data-testid="continue-collection">Continue your collection</h2>
+      <ul data-scroll-x className="-mx-1 flex items-stretch gap-2.5 overflow-x-auto px-1 pb-0.5 pt-1 [scrollbar-width:none]">
+        {cards.slice(0, 8).map((c) => (
+          <li key={c.catId} className="w-[4.75rem] shrink-0 lg:w-[6.5rem]">
+            <Link href={`/collection/${c.catId}`} className="block rounded-[1.4rem]" data-testid={`tray-${c.name}`}>
+              <CollectCard card={view(c)} />
+            </Link>
+          </li>
+        ))}
+        {/* the row always ends with the way to the next card: a scan of a cat you are with, never a named target */}
+        <li className="w-[4.75rem] shrink-0 lg:w-[6.5rem]">
+          <Link href="/scan" data-testid="tray-scan" className="flex aspect-[3/4] w-full flex-col items-center justify-center gap-1.5 border-2 border-dashed border-line px-2 text-center text-ivory hover:bg-cream-200"
+            style={{ borderRadius: "50% 50% 9% 9% / 37.5% 37.5% 7% 7%" }}>
+            <span aria-hidden="true" className="flex size-9 items-center justify-center rounded-full bg-tangerine text-white lg:size-11"><Camera className="size-5" /></span>
+            <span className="font-display text-sm font-semibold leading-tight">Scan a cat</span>
+          </Link>
+        </li>
+        {cards.length < 3 ? (
+          <li className="flex min-w-[8.5rem] flex-1 shrink-0 flex-col justify-center pl-1">
+            <span className="block font-display text-base font-semibold leading-tight text-ivory">{latest.name} · {chapterName(latest.stage, latest.base)}</span>
+            <Link href={latest.stage === "friend" ? "/collection" : `/collection/${latest.catId}`} className="inline-flex min-h-12 items-center text-sm font-semibold text-gold underline underline-offset-4" data-testid="tray-help">
+              {latest.stage === "friend" ? "Open your collection" : `Help ${latest.name} to grow this card`}
+            </Link>
+          </li>
         ) : (
-          <>
-            <CollapsedSheet data={data} first={firstHelp} onSelect={selectCat} reportHref={reportHref} />
-            {/* a desktop side panel has room the phone sheet does not: show what neighbours did lately */}
-            {view === "map" ? <RecentActivity data={data} className="hidden px-4 pb-4 lg:block" /> : null}
-          </>
+          <li className="flex shrink-0 items-center pl-1"><Link href="/collection" className="inline-flex min-h-12 min-w-12 items-center justify-center whitespace-nowrap px-1 text-sm font-semibold text-gold underline underline-offset-4" data-testid="tray-all">All {cards.length}</Link></li>
         )}
-      </section>
+      </ul>
     </div>
   );
 }
@@ -202,8 +304,8 @@ function CatRow({ cat, onSelect, selected, showArea }: { cat: HomeCat; onSelect:
 
 function CatList({ cats, data, selectedId, onSelect, filter }: { cats: HomeCat[]; data: HomeData; selectedId: string | null; onSelect: (id: string) => void; filter: boolean }) {
   return (
-    <div className="h-full overflow-y-auto px-4 pb-4 pt-3" data-testid="home-list">
-      <h2 className="flex min-h-12 items-center pr-44 font-display text-xl font-bold text-ink">{filter ? "Cats that need a check" : "All cats"}</h2>
+    <div className="mx-auto h-full max-w-2xl overflow-y-auto px-4 pb-40 pt-[calc(6.75rem+env(safe-area-inset-top))]" data-testid="home-list">
+      <h2 className="flex min-h-12 items-center font-display text-xl font-bold text-ink">{filter ? "Cats that need a check" : "All cats"}</h2>
       {cats.length === 0 ? (
         <p className="py-6 text-muted">{filter ? "No cats need a check right now." : "No cats here yet."}</p>
       ) : (
@@ -234,40 +336,5 @@ function RecentActivity({ data, className }: { data: HomeData; className?: strin
         ))}
       </ul>
     </div>
-  );
-}
-
-function PhotoStrip({ cats, selectedId, onSelect, hideWhenShort }: { cats: HomeCat[]; selectedId: string | null; onSelect: (id: string) => void; hideWhenShort: boolean }) {
-  const list = useRef<HTMLUListElement>(null);
-  // Keep the strip in step with the map: a cat chosen on the map scrolls into view here.
-  useEffect(() => {
-    if (!selectedId) return;
-    const el = list.current?.querySelector<HTMLElement>(`[data-cat="${selectedId}"]`);
-    el?.scrollIntoView({ block: "nearest", inline: "center", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  }, [selectedId]);
-  return (
-    <nav aria-label="Cats" className={cx("wide:col-start-2 wide:row-start-2 shrink-0 border-t border-hairline bg-paper", hideWhenShort && "short:hidden squat:hidden")} data-testid="photo-strip">
-      {cats.length === 0 ? <p className="px-4 py-3 text-muted">No cats to show.</p> : (
-        <ul ref={list} data-scroll-x className="wide:flex-wrap squat:flex-nowrap flex gap-1 overflow-x-auto px-3 py-1.5 [scrollbar-width:none]">
-          {cats.map((c) => {
-            const on = c.id === selectedId;
-            return (
-              <li key={c.id} className="shrink-0">
-                <button type="button" data-cat={c.id} onClick={() => onSelect(c.id)} aria-pressed={on} data-testid={`strip-${c.name}`}
-                  aria-label={`${c.name}${c.needsHelp && c.reason ? `, needs a check: ${c.reason}` : ""}${c.onMap ? "" : `, ${c.areaNote ?? "Area unknown"}`}`}
-                  className="flex w-[4.25rem] flex-col items-center gap-1 rounded-xl px-1 pb-0.5 pt-1.5">
-                  <span className={cx("relative block size-12 rounded-full",
-                    on ? "shadow-[0_0_0_2px_#fffaf2,0_0_0_5px_#302720]" : c.needsHelp ? "shadow-[0_0_0_2px_#fffaf2,0_0_0_4px_#b42318]" : "shadow-[0_0_0_1px_#877262]")}>
-                    <CatPortrait eager photoId={c.photoId} name={c.name} alt="" className="size-full rounded-full" />
-                    {c.needsHelp ? <span aria-hidden="true" className="absolute -right-1 -top-1 flex size-[1.125rem] items-center justify-center rounded-full bg-urgent text-xs font-bold leading-none text-white ring-2 ring-paper">!</span> : null}
-                  </span>
-                  <span className={cx("w-full truncate text-center text-sm leading-tight", on ? "font-bold text-ink" : "text-ink")}>{c.name}</span>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      )}
-    </nav>
   );
 }

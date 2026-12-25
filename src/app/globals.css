@@ -1,10 +1,11 @@
 @import "tailwindcss";
-@import "@fontsource-variable/bricolage-grotesque/wght.css";
+@import "@fontsource-variable/fredoka/wght.css";
 
-/* Ranew • Yishun. Warm paper, ink type, one terracotta action per view, red only where a cat needs a check.
-   Park green and water belong to the map. Measured contrast for every pair is in docs/design/critique-before.md
-   and docs/evidence/accessibility.md. The older token names (cream, cocoa, ember…) are kept as aliases onto
-   the same palette so every screen shares one set of colours. */
+/* Ranew • Yishun, "Map & Collect". A petrol-green frame, warm ivory paper and tangerine actions.
+   Game screens (map chrome, Scan, Collection, cards) sit directly on petrol; care screens are ivory sheets laid on
+   it, so forms and records keep dark type on a light page. Red is kept for a cat that needs a check. Gold belongs to
+   frames and stamps. Measured contrast for each pair is in docs/evidence/accessibility.md. The older token names
+   (cream, cocoa, ember…) are aliases onto the same palette so every screen shares one set of colours. */
 /* Side-by-side layout: desktop, and phones held sideways (where a stacked layout would leave no room for the map). */
 @custom-variant wide {
   @media (min-width: 64rem) { @slot; }
@@ -20,57 +21,109 @@
 }
 
 @theme {
-  --color-paper: #fffaf2;
-  --color-ink: #302720;
-  --color-terracotta: #a43f20;      /* primary action; white text 6.3:1 */
-  --color-terracotta-deep: #8a3319; /* pressed */
-  --color-apricot: #ffd4ae;         /* selection tint, always with ink text */
-  --color-park: #c8ddbb;
-  --color-water: #bbdde4;
-  --color-urgent: #b42318;          /* needs-help badge (white on it 6.6:1) and error text */
-  --color-muted: #665347;           /* secondary text: 7.0:1 on paper */
-  --color-line: #877262;            /* control borders: 4.4:1 on paper, 3.1:1 or better on every tint */
-  --color-hairline: #e6d9c5;        /* list separators (decorative) */
+  --color-petrol-950: #071d1e;      /* bottom bar, deepest frame */
+  --color-petrol-900: #0d2b2b;      /* the frame behind everything; ivory on it 13.9:1 */
+  --color-petrol-800: #14403d;      /* raised panel on petrol; ivory on it 10.6:1 */
+  --color-petrol-700: #1a4a46;      /* borders and pressed panels on petrol */
+  --color-petrol-500: #2f6b63;
+  --color-ivory: #fdf6e4;
+  --color-ivory-200: #f3e6c4;       /* name plates */
+  --color-mist: #b7cbc0;            /* secondary text on petrol: 8.8:1 */
+  --color-gold: #e9b44c;            /* frames, rims, stamps on petrol: 7.9:1 */
+  --color-gold-deep: #b8861f;
+  --color-tangerine: #e8630a;       /* the one primary action. White on it is 3.4:1, so its label is always bold and 19px or larger */
+  --color-tangerine-bright: #f47a1f;/* decoration only: rims, the Scan button glow, icons on petrol (5.5:1) */
+  --color-tangerine-deep: #c94a05;  /* pressed */
 
-  --color-cream-50: #fffaf2;
-  --color-cream-100: #f8efe0;
-  --color-cream-200: #efe2cc;
-  --color-cream-300: #e6d9c5;
-  --color-apricot-100: #ffe8d2;
-  --color-apricot-200: #ffd4ae;
-  --color-apricot-300: #f4b787;
-  --color-apricot-400: #c97a45;
-  --color-ember-600: #a43f20;
-  --color-ember-700: #8a3319;
-  --color-ember-800: #6f2812;
-  --color-cocoa-500: #665347;
-  --color-cocoa-700: #4a3b31;
-  --color-cocoa-900: #302720;
-  --color-sage-100: #e4eedd;
-  --color-sage-200: #c8ddbb;
-  --color-sage-700: #35542f;
-  --color-dusk-100: #ddeef2;
-  --color-dusk-700: #2c4f59;
+  --color-paper: #fdf6e4;
+  --color-surface: #ffffff;         /* cards and fields on paper */
+  --color-ink: #10292a;
+  --color-terracotta: #b8430f;      /* text links and small accents on paper: 5.1:1 */
+  --color-terracotta-deep: #96360b;
+  --color-apricot: #ffd9b0;         /* selection tint, always with ink text */
+  --color-park: #8fc46f;
+  --color-water: #4fb3b0;
+  --color-urgent: #b42318;          /* needs-help badge (white on it 6.6:1) and error text */
+  --color-muted: #4f625c;           /* secondary text: 6.0:1 on paper */
+  --color-line: #6d8078;            /* control borders */
+  --color-hairline: #e7dcc0;        /* list separators (decorative) */
+
+  --color-cream-50: #fdf6e4;
+  --color-cream-100: #f7ecd2;
+  --color-cream-200: #efe1bf;
+  --color-cream-300: #e7dcc0;
+  --color-apricot-100: #ffe9d0;
+  --color-apricot-200: #ffd9b0;
+  --color-apricot-300: #f6b77f;
+  --color-apricot-400: #cf7a3a;
+  --color-ember-600: #b8430f;
+  --color-ember-700: #96360b;
+  --color-ember-800: #742907;
+  --color-cocoa-500: #4f625c;
+  --color-cocoa-700: #2e4642;
+  --color-cocoa-900: #10292a;
+  --color-sage-100: #e2efd9;
+  --color-sage-200: #c4dfb4;
+  --color-sage-700: #2d5a34;
+  --color-dusk-100: #d9eeee;
+  --color-dusk-700: #1f5257;
   --color-alert-100: #fce4e0;
   --color-alert-700: #b42318;
 
-  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fredoka Variable", ui-rounded, "Nunito", system-ui, sans-serif;
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
 
-  --radius-card: 1rem;
-  /* Elevation is reserved for things that float over the map: the sheet and the map controls. */
-  --shadow-card: 0 0 0 1px rgb(48 39 32 / 0.06);
-  --shadow-float: 0 1px 2px rgb(48 39 32 / 0.16), 0 8px 24px -8px rgb(48 39 32 / 0.28);
+  --radius-card: 1.25rem;
+  --shadow-card: 0 0 0 1px rgb(16 41 42 / 0.07);
+  --shadow-float: 0 2px 4px rgb(3 20 20 / 0.25), 0 12px 28px -8px rgb(3 20 20 / 0.45);
+}
+
+/* Anything inside .on-petrol is drawn on the dark frame: the same components, with their colours swapped so that
+   "ink on paper" becomes ivory on petrol. Tints become deep versions of themselves and keep ivory text readable. */
+.on-petrol, [data-petrol] {
+  color: var(--color-ivory);
+  color-scheme: dark;                /* native radios, scrollbars and pickers follow the petrol frame */
+  accent-color: var(--color-tangerine);
+  --color-paper: #0d2b2b;
+  --color-surface: #14403d;
+  --color-ink: #fdf6e4;
+  --color-muted: #b7cbc0;
+  --color-line: #7fa197;
+  --color-hairline: #1f514c;
+  --color-terracotta: #ffb27a;      /* text links on petrol: 8.6:1 */
+  --color-terracotta-deep: #ffc79e;
+  --color-apricot: #7a3a0c;
+  --color-urgent: #ff9a8b;          /* error and needs-help text on petrol: 7.3:1 */
+  --color-cream-50: #0d2b2b;
+  --color-cream-100: #14403d;
+  --color-cream-200: #1a4a46;
+  --color-cream-300: #1f514c;
+  --color-apricot-100: #4a2a12;
+  --color-apricot-200: #7a3a0c;
+  --color-apricot-300: #a8551c;
+  --color-ember-600: #ffb27a;       /* the same link colours as terracotta, for screens that use the older names */
+  --color-ember-700: #ffb27a;
+  --color-ember-800: #ffc79e;
+  --color-cocoa-500: #b7cbc0;
+  --color-cocoa-700: #d5e0d6;
+  --color-cocoa-900: #fdf6e4;
+  --color-sage-100: #17463a;
+  --color-sage-200: #2a6a52;
+  --color-sage-700: #a9e0b4;
+  --color-dusk-100: #143f49;
+  --color-dusk-700: #a6dfe6;
+  --color-alert-100: #4c1c17;
+  --color-alert-700: #ff9a8b;
 }
 
 :root {
   color-scheme: light;
   /* One shared height for whatever is fixed to the bottom of the screen, so nothing hides behind it. */
-  --nav-h: calc(4rem + env(safe-area-inset-bottom));
+  --nav-h: calc(4.5rem + env(safe-area-inset-bottom));
 }
 
 html {
-  background: var(--color-paper);
+  background: var(--color-petrol-900);
   -webkit-text-size-adjust: 100%;
   scroll-padding-bottom: 9rem;
 }
@@ -80,7 +133,7 @@ body {
   font-family: var(--font-sans);
   font-size: 1rem;
   line-height: 1.5;
-  background: var(--color-paper);
+  background: var(--color-petrol-900);
   min-height: 100dvh;
 }
 
@@ -97,11 +150,11 @@ fieldset { min-width: 0; }
 
 h1, h2, h3, .font-display {
   font-family: var(--font-display);
-  font-variation-settings: "opsz" 24, "wdth" 92;
-  letter-spacing: -0.012em;
+  letter-spacing: -0.005em;
 }
 
-/* Focus: an ink ring with a paper gap, so it reads on paper, tints, photos and the terracotta button alike. */
+/* Focus: a ring in the text colour with a gap in the page colour, so it reads on ivory, petrol, photos and the
+   tangerine button alike. */
 :focus-visible {
   outline: 3px solid var(--color-ink);
   outline-offset: 2px;
@@ -110,12 +163,32 @@ h1, h2, h3, .font-display {
 }
 
 /* Form text is never below 16px, so iOS does not zoom the page on focus. */
-input, select, textarea, button {
-  font: inherit;
+/* In the base layer, so that size and weight utilities on a button still apply. */
+@layer base {
+  input, select, textarea, button { font: inherit; }
 }
 input, select, textarea {
   font-size: 1rem;
 }
+
+/* The ivory sheet that ordinary pages are written on. Pages that draw on the frame themselves (the map, and the
+   game screens marked data-petrol) switch it off. */
+.sheet {
+  color-scheme: light;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  min-height: calc(100dvh - 0.5rem - env(safe-area-inset-top));
+  border-radius: 1.75rem 1.75rem 0 0;
+  padding: 1.25rem 1rem calc(var(--nav-h) + 2.5rem);
+}
+@media (min-width: 40rem) { .sheet { padding-inline: 1.5rem; } }
+@media (min-width: 64rem) {
+  .sheet { min-height: calc(100dvh - 3rem); border-radius: 1.75rem; padding-bottom: 3rem; }
+}
+.sheet:has([data-bleed]), .sheet:has([data-petrol]) {
+  background: transparent; color: inherit; min-height: 0; border-radius: 0; padding: 0;
+}
+.on-petrol:where(main) { color: var(--color-ivory); }
 
 .safe-bottom {
   padding-bottom: max(0.75rem, env(safe-area-inset-bottom));

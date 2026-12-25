@@ -70,7 +70,7 @@ export function BioEditor({ cat, facts, canApprove }: { cat: { id: string; name:
         {facts.length ? (
           <ul className="mt-2 space-y-1.5" data-testid="bio-facts">
             {facts.map((f) => (
-              <li key={f.ref} className={`rounded-2xl px-3 py-2 ring-1 ring-inset ${refs.has(f.ref) ? "bg-sage-100 ring-sage-200" : "bg-white ring-cream-300"}`}>
+              <li key={f.ref} className={`rounded-2xl px-3 py-2 ring-1 ring-inset ${refs.has(f.ref) ? "bg-sage-100 ring-sage-200" : "bg-surface ring-cream-300"}`}>
                 <span className="text-sm font-semibold text-cocoa-700">{f.label}{refs.has(f.ref) ? " · used in this bio" : ""}</span>
                 <span className="block [overflow-wrap:anywhere]">{f.text}</span>
               </li>

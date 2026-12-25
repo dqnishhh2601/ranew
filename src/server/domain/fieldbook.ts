@@ -36,14 +36,15 @@ export async function setFieldbookEnabled(tx: Tx, enabled: boolean, reason: stri
 
 // ───────────────────────── cards ─────────────────────────
 
-type CardRow = {
+/** One row of api.fieldbook_cards. api.guest_cards returns the same columns, so the guest game shares this mapper. */
+export type CardRow = {
   cat_id: string; name: string; cat_state: "active" | "merged"; map_hidden: boolean; portrait_photo_id: string | null;
   portrait_focal: { card?: { x: number; y: number } } | null; coat: string | null; markings: string | null; fact: string | null;
   story: string | null; met: boolean; met_on: Date | string | null; stamp_id: string | null; contributions: number;
   first_helped_on: Date | string | null; last_helped_on: Date | string | null; pending: number; stage: Stage;
 };
 
-function toCard(r: CardRow): FieldbookCardData {
+export function toCard(r: CardRow): FieldbookCardData {
   return {
     catId: r.cat_id, name: r.name, catState: r.cat_state, mapHidden: r.map_hidden, portraitPhotoId: r.portrait_photo_id,
     portraitFocus: r.portrait_focal?.card ?? null, coat: r.coat, markings: r.markings, fact: r.fact, story: r.story,

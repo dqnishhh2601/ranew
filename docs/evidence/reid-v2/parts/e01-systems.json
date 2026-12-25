@@ -1,0 +1,3516 @@
+{
+ "what": "B0–B3 on the pooled development queries (old 'dev' and 'final' partitions, each scored against its own gallery)",
+ "unknown_budget": {
+  "rule": "the shipped configuration's unknown false-suggestion rate on the pooled development unknown queries",
+  "value": 0.0753,
+  "counts": [
+   14,
+   186
+  ]
+ },
+ "shipped_thresholds": {
+  "floor": 0.815,
+  "strong": 0.85,
+  "margin": 0.05
+ },
+ "shipped_counts_on_development": {
+  "known": 148,
+  "unknown": 186,
+  "raw_top1": 101,
+  "raw_top3": 131,
+  "shown_true": 34,
+  "shown_top1_true": 34,
+  "known_nothing_shown": 110,
+  "known_wrong_only": 4,
+  "accepted_known": 11,
+  "accepted_known_correct": 11,
+  "unknown_any_suggestion": 14,
+  "accepted_unknown": 3,
+  "candidates_shown_total": 60,
+  "queries_shown_any": 52
+ },
+ "shipped_rates_on_development": {
+  "raw_top1": 0.6824,
+  "raw_top3": 0.8851,
+  "known_true_suggestion_rate": 0.2297,
+  "unknown_false_suggestion_rate": 0.0753,
+  "accepted_top1_precision": 0.7857,
+  "accepted_top1_precision_known_only": 1.0,
+  "accepted_known_coverage": 0.0743,
+  "accepted_correct_coverage": 0.0743,
+  "unknown_accepted_rate": 0.0161,
+  "mean_candidates_when_shown": 1.1538
+ },
+ "head": {
+  "default": {
+   "lam": 1.0,
+   "m": 64
+  },
+  "definition": "eval/reid/v2/lib/head.py",
+  "cross_fitting": "the head applied to one development half is fitted on the photographs of the other half only"
+ },
+ "random_top_k_baseline": {
+  "dev": {
+   "gallery_identities": 87,
+   "top1": 0.0115,
+   "top3": 0.0345
+  },
+  "final": {
+   "gallery_identities": 84,
+   "top1": 0.0119,
+   "top3": 0.0357
+  }
+ },
+ "rows": [
+  {
+   "id": "B0",
+   "label": "Frozen baseline: DINOv2-small CLS on the cat crop, three references in capture-session order, nearest reference",
+   "note": null,
+   "queries": {
+    "known": 148,
+    "unknown": 186,
+    "same_queries_as_baseline_row": true
+   },
+   "raw": {
+    "top1": 101,
+    "top3": 131,
+    "known": 148
+   },
+   "at_shipped_thresholds": {
+    "counts": {
+     "shown_true": 34,
+     "unknown_any_suggestion": 14,
+     "accepted_known": 11,
+     "accepted_known_correct": 11,
+     "accepted_unknown": 3
+    },
+    "note": "only comparable between rows whose scores are DINOv2 cosines without a head"
+   },
+   "at_unknown_budget_in_sample": {
+    "threshold": 0.8147,
+    "true_known_suggestions": 35,
+    "rate": 0.2365,
+    "ci95_identity_bootstrap": [
+     0.1159,
+     0.3265
+    ],
+    "gate_rule_true_known_suggestions": 37,
+    "gate_rule_rate": 0.25
+   },
+   "auroc_best_score_known_in_top3_vs_unknown": 0.6849,
+   "auroc_margin_top1_correct_vs_rest": 0.7775,
+   "paired_vs_baseline_row": {
+    "raw_top1": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "share_better": 0.0,
+     "share_worse": 0.0
+    },
+    "raw_top3": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "share_better": 0.0,
+     "share_worse": 0.0
+    },
+    "recall_at_budget": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "share_better": 0.0,
+     "share_worse": 0.0
+    }
+   },
+   "cross_validated_at_budget": {
+    "counts_summed_over_test_halves": {
+     "known": 2956,
+     "unknown": 3720,
+     "raw_top1": 2001,
+     "raw_top3": 2601,
+     "shown_true": 640,
+     "shown_top1_true": 640,
+     "known_nothing_shown": 2250,
+     "known_wrong_only": 66,
+     "accepted_known": 72,
+     "accepted_known_correct": 71,
+     "unknown_any_suggestion": 328,
+     "accepted_unknown": 28,
+     "candidates_shown_total": 1181,
+     "queries_shown_any": 1034
+    },
+    "rates": {
+     "raw_top1": 0.6769,
+     "raw_top3": 0.8799,
+     "known_true_suggestion_rate": 0.2165,
+     "unknown_false_suggestion_rate": 0.0882,
+     "accepted_top1_precision": 0.71,
+     "accepted_top1_precision_known_only": 0.9861,
+     "accepted_known_coverage": 0.0244,
+     "accepted_correct_coverage": 0.024,
+     "unknown_accepted_rate": 0.0075,
+     "mean_candidates_when_shown": 1.1422
+    },
+    "thresholds_median": {
+     "floor": 0.815,
+     "strong": 0.89,
+     "margin": 0.1
+    },
+    "floor_iqr": [
+     0.81,
+     0.82
+    ],
+    "splits_with_no_accept_rule": 3
+   }
+  },
+  {
+   "id": "B0-first3",
+   "label": "Same, but the three references that come first by file name (nearest stand-in for the app's 'oldest three approved')",
+   "note": null,
+   "queries": {
+    "known": 148,
+    "unknown": 186,
+    "same_queries_as_baseline_row": true
+   },
+   "raw": {
+    "top1": 98,
+    "top3": 132,
+    "known": 148
+   },
+   "at_shipped_thresholds": {
+    "counts": {
+     "shown_true": 23,
+     "unknown_any_suggestion": 15,
+     "accepted_known": 10,
+     "accepted_known_correct": 9,
+     "accepted_unknown": 2
+    },
+    "note": "only comparable between rows whose scores are DINOv2 cosines without a head"
+   },
+   "at_unknown_budget_in_sample": {
+    "threshold": 0.8162,
+    "true_known_suggestions": 23,
+    "rate": 0.1554,
+    "ci95_identity_bootstrap": [
+     0.0662,
+     0.2671
+    ],
+    "gate_rule_true_known_suggestions": 26,
+    "gate_rule_rate": 0.1757
+   },
+   "auroc_best_score_known_in_top3_vs_unknown": 0.6552,
+   "auroc_margin_top1_correct_vs_rest": 0.7562,
+   "paired_vs_baseline_row": {
+    "raw_top1": {
+     "ci95": [
+      -0.1057,
+      0.063
+     ],
+     "share_better": 0.299,
+     "share_worse": 0.649
+    },
+    "raw_top3": {
+     "ci95": [
+      -0.035,
+      0.0479
+     ],
+     "share_better": 0.556,
+     "share_worse": 0.331
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.1491,
+      0.0146
+     ],
+     "share_better": 0.049,
+     "share_worse": 0.926
+    }
+   },
+   "cross_validated_at_budget": {
+    "counts_summed_over_test_halves": {
+     "known": 2956,
+     "unknown": 3720,
+     "raw_top1": 1934,
+     "raw_top3": 2641,
+     "shown_true": 463,
+     "shown_top1_true": 453,
+     "known_nothing_shown": 2423,
+     "known_wrong_only": 70,
+     "accepted_known": 62,
+     "accepted_known_correct": 47,
+     "unknown_any_suggestion": 323,
+     "accepted_unknown": 11,
+     "candidates_shown_total": 972,
+     "queries_shown_any": 856
+    },
+    "rates": {
+     "raw_top1": 0.6543,
+     "raw_top3": 0.8934,
+     "known_true_suggestion_rate": 0.1566,
+     "unknown_false_suggestion_rate": 0.0868,
+     "accepted_top1_precision": 0.6438,
+     "accepted_top1_precision_known_only": 0.7581,
+     "accepted_known_coverage": 0.021,
+     "accepted_correct_coverage": 0.0159,
+     "unknown_accepted_rate": 0.003,
+     "mean_candidates_when_shown": 1.1355
+    },
+    "thresholds_median": {
+     "floor": 0.815,
+     "strong": 0.885,
+     "margin": 0.1
+    },
+    "floor_iqr": [
+     0.81,
+     0.825
+    ],
+    "splits_with_no_accept_rule": 6
+   }
+  },
+  {
+   "id": "B0-colour-histogram",
+   "label": "Colour-histogram baseline (no learned model)",
+   "note": null,
+   "queries": {
+    "known": 148,
+    "unknown": 186,
+    "same_queries_as_baseline_row": true
+   },
+   "raw": {
+    "top1": 21,
+    "top3": 51,
+    "known": 148
+   },
+   "at_shipped_thresholds": {
+    "counts": {
+     "shown_true": 32,
+     "unknown_any_suggestion": 140,
+     "accepted_known": 4,
+     "accepted_known_correct": 0,
+     "accepted_unknown": 5
+    },
+    "note": "only comparable between rows whose scores are DINOv2 cosines without a head"
+   },
+   "at_unknown_budget_in_sample": {
+    "threshold": 0.9139,
+    "true_known_suggestions": 3,
+    "rate": 0.0203,
+    "ci95_identity_bootstrap": [
+     0.0,
+     0.053
+    ],
+    "gate_rule_true_known_suggestions": 6,
+    "gate_rule_rate": 0.0405
+   },
+   "auroc_best_score_known_in_top3_vs_unknown": 0.4915,
+   "auroc_margin_top1_correct_vs_rest": 0.6107,
+   "paired_vs_baseline_row": {
+    "raw_top1": {
+     "ci95": [
+      -0.6507,
+      -0.415
+     ],
+     "share_better": 0.0,
+     "share_worse": 1.0
+    },
+    "raw_top3": {
+     "ci95": [
+      -0.6387,
+      -0.4466
+     ],
+     "share_better": 0.0,
+     "share_worse": 1.0
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.3,
+      -0.0961
+     ],
+     "share_better": 0.0,
+     "share_worse": 1.0
+    }
+   }
+  },
+  {
+   "id": "B1-full-frame",
+   "label": "Whole frame, no crop",
+   "note": null,
+   "queries": {
+    "known": 148,
+    "unknown": 186,
+    "same_queries_as_baseline_row": true
+   },
+   "raw": {
+    "top1": 109,
+    "top3": 128,
+    "known": 148
+   },
+   "at_shipped_thresholds": {
+    "counts": {
+     "shown_true": 23,
+     "unknown_any_suggestion": 9,
+     "accepted_known": 11,
+     "accepted_known_correct": 11,
+     "accepted_unknown": 1
+    },
+    "note": "only comparable between rows whose scores are DINOv2 cosines without a head"
+   },
+   "at_unknown_budget_in_sample": {
+    "threshold": 0.8077,
+    "true_known_suggestions": 28,
+    "rate": 0.1892,
+    "ci95_identity_bootstrap": [
+     0.1095,
+     0.3405
+    ],
+    "gate_rule_true_known_suggestions": 29,
+    "gate_rule_rate": 0.1959
+   },
+   "auroc_best_score_known_in_top3_vs_unknown": 0.6872,
+   "auroc_margin_top1_correct_vs_rest": 0.7712,
+   "paired_vs_baseline_row": {
+    "raw_top1": {
+     "ci95": [
+      -0.0184,
+      0.1329
+     ],
+     "share_better": 0.91,
+     "share_worse": 0.067
+    },
+    "raw_top3": {
+     "ci95": [
+      -0.0764,
+      0.0272
+     ],
+     "share_better": 0.177,
+     "share_worse": 0.731
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.1086,
+      0.1007
+     ],
+     "share_better": 0.424,
+     "share_worse": 0.512
+    }
+   }
+  },
+  {
+   "id": "B1-letterbox",
+   "label": "Cat crop letterboxed to the square input (nothing cut off) instead of the processor's centre crop",
+   "note": null,
+   "queries": {
+    "known": 148,
+    "unknown": 186,
+    "same_queries_as_baseline_row": true
+   },
+   "raw": {
+    "top1": 100,
+    "top3": 123,
+    "known": 148
+   },
+   "at_shipped_thresholds": {
+    "counts": {
+     "shown_true": 28,
+     "unknown_any_suggestion": 14,
+     "accepted_known": 7,
+     "accepted_known_correct": 6,
+     "accepted_unknown": 3
+    },
+    "note": "only comparable between rows whose scores are DINOv2 cosines without a head"
+   },
+   "at_unknown_budget_in_sample": {
+    "threshold": 0.8127,
+    "true_known_suggestions": 30,
+    "rate": 0.2027,
+    "ci95_identity_bootstrap": [
+     0.0854,
+     0.2955
+    ],
+    "gate_rule_true_known_suggestions": 32,
+    "gate_rule_rate": 0.2162
+   },
+   "auroc_best_score_known_in_top3_vs_unknown": 0.7087,
+   "auroc_margin_top1_correct_vs_rest": 0.7731,
+   "paired_vs_baseline_row": {
+    "raw_top1": {
+     "ci95": [
+      -0.0823,
+      0.0662
+     ],
+     "share_better": 0.374,
+     "share_worse": 0.547
+    },
+    "raw_top3": {
+     "ci95": [
+      -0.1291,
+      0.0133
+     ],
+     "share_better": 0.047,
+     "share_worse": 0.927
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.1184,
+      0.047
+     ],
+     "share_better": 0.201,
+     "share_worse": 0.759
+    }
+   }
+  },
+  {
+   "id": "B1-crop+letterbox",
+   "label": "Centre-cropped and letterboxed views together (two encoder passes per photograph)",
+   "note": null,
+   "queries": {
+    "known": 148,
+    "unknown": 186,
+    "same_queries_as_baseline_row": true
+   },
+   "raw": {
+    "top1": 101,
+    "top3": 126,
+    "known": 148
+   },
+   "at_shipped_thresholds": {
+    "counts": {
+     "shown_true": 28,
+     "unknown_any_suggestion": 12,
+     "accepted_known": 8,
+     "accepted_known_correct": 8,
+     "accepted_unknown": 4
+    },
+    "note": "only comparable between rows whose scores are DINOv2 cosines without a head"
+   },
+   "at_unknown_budget_in_sample": {
+    "threshold": 0.8109,
+    "true_known_suggestions": 30,
+    "rate": 0.2027,
+    "ci95_identity_bootstrap": [
+     0.1042,
+     0.3099
+    ],
+    "gate_rule_true_known_suggestions": 33,
+    "gate_rule_rate": 0.223
+   },
+   "auroc_best_score_known_in_top3_vs_unknown": 0.692,
+   "auroc_margin_top1_correct_vs_rest": 0.7988,
+   "paired_vs_baseline_row": {
+    "raw_top1": {
+     "ci95": [
+      -0.0641,
+      0.0556
+     ],
+     "share_better": 0.469,
+     "share_worse": 0.462
+    },
+    "raw_top3": {
+     "ci95": [
+      -0.0857,
+      0.0075
+     ],
+     "share_better": 0.06,
+     "share_worse": 0.9
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.0828,
+      0.0519
+     ],
+     "share_better": 0.263,
+     "share_worse": 0.653
+    }
+   }
+  },
+  {
+   "id": "B1-face-or-crop",
+   "label": "Face/head crop from an OpenCV cat-face cascade where one is found, otherwise the cat crop",
+   "note": null,
+   "queries": {
+    "known": 148,
+    "unknown": 186,
+    "same_queries_as_baseline_row": true
+   },
+   "raw": {
+    "top1": 108,
+    "top3": 129,
+    "known": 148
+   },
+   "at_shipped_thresholds": {
+    "counts": {
+     "shown_true": 57,
+     "unknown_any_suggestion": 29,
+     "accepted_known": 24,
+     "accepted_known_correct": 24,
+     "accepted_unknown": 4
+    },
+    "note": "only comparable between rows whose scores are DINOv2 cosines without a head"
+   },
+   "at_unknown_budget_in_sample": {
+    "threshold": 0.8348,
+    "true_known_suggestions": 39,
+    "rate": 0.2635,
+    "ci95_identity_bootstrap": [
+     0.1474,
+     0.3542
+    ],
+    "gate_rule_true_known_suggestions": 41,
+    "gate_rule_rate": 0.277
+   },
+   "auroc_best_score_known_in_top3_vs_unknown": 0.7037,
+   "auroc_margin_top1_correct_vs_rest": 0.7862,
+   "paired_vs_baseline_row": {
+    "raw_top1": {
+     "ci95": [
+      -0.0205,
+      0.1216
+     ],
+     "share_better": 0.892,
+     "share_worse": 0.076
+    },
+    "raw_top3": {
+     "ci95": [
+      -0.0608,
+      0.035
+     ],
+     "share_better": 0.246,
+     "share_worse": 0.661
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.0639,
+      0.1549
+     ],
+     "share_better": 0.777,
+     "share_worse": 0.185
+    }
+   }
+  },
+  {
+   "id": "B1-crop+face",
+   "label": "Cat crop together with the face crop (the cat crop stands in when no face is found)",
+   "note": null,
+   "queries": {
+    "known": 148,
+    "unknown": 186,
+    "same_queries_as_baseline_row": true
+   },
+   "raw": {
+    "top1": 108,
+    "top3": 126,
+    "known": 148
+   },
+   "at_shipped_thresholds": {
+    "counts": {
+     "shown_true": 39,
+     "unknown_any_suggestion": 15,
+     "accepted_known": 14,
+     "accepted_known_correct": 14,
+     "accepted_unknown": 2
+    },
+    "note": "only comparable between rows whose scores are DINOv2 cosines without a head"
+   },
+   "at_unknown_budget_in_sample": {
+    "threshold": 0.8166,
+    "true_known_suggestions": 38,
+    "rate": 0.2568,
+    "ci95_identity_bootstrap": [
+     0.1391,
+     0.3431
+    ],
+    "gate_rule_true_known_suggestions": 39,
+    "gate_rule_rate": 0.2635
+   },
+   "auroc_best_score_known_in_top3_vs_unknown": 0.695,
+   "auroc_margin_top1_correct_vs_rest": 0.7793,
+   "paired_vs_baseline_row": {
+    "raw_top1": {
+     "ci95": [
+      -0.0131,
+      0.1103
+     ],
+     "share_better": 0.927,
+     "share_worse": 0.046
+    },
+    "raw_top3": {
+     "ci95": [
+      -0.0839,
+      0.0138
+     ],
+     "share_better": 0.077,
+     "share_worse": 0.887
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.0516,
+      0.0909
+     ],
+     "share_better": 0.761,
+     "share_worse": 0.179
+    }
+   }
+  },
+  {
+   "id": "B2-random3",
+   "label": "Three references at random (seeded)",
+   "note": null,
+   "queries": {
+    "known": 148,
+    "unknown": 186,
+    "same_queries_as_baseline_row": true
+   },
+   "raw": {
+    "top1": 95,
+    "top3": 118,
+    "known": 148
+   },
+   "at_shipped_thresholds": {
+    "counts": {
+     "shown_true": 35,
+     "unknown_any_suggestion": 16,
+     "accepted_known": 8,
+     "accepted_known_correct": 7,
+     "accepted_unknown": 2
+    },
+    "note": "only comparable between rows whose scores are DINOv2 cosines without a head"
+   },
+   "at_unknown_budget_in_sample": {
+    "threshold": 0.8204,
+    "true_known_suggestions": 31,
+    "rate": 0.2095,
+    "ci95_identity_bootstrap": [
+     0.1312,
+     0.3239
+    ],
+    "gate_rule_true_known_suggestions": 32,
+    "gate_rule_rate": 0.2162
+   },
+   "auroc_best_score_known_in_top3_vs_unknown": 0.6954,
+   "auroc_margin_top1_correct_vs_rest": 0.7665,
+   "paired_vs_baseline_row": {
+    "raw_top1": {
+     "ci95": [
+      -0.1014,
+      0.0145
+     ],
+     "share_better": 0.064,
+     "share_worse": 0.892
+    },
+    "raw_top3": {
+     "ci95": [
+      -0.1533,
+      -0.029
+     ],
+     "share_better": 0.001,
+     "share_worse": 0.999
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.073,
+      0.0897
+     ],
+     "share_better": 0.478,
+     "share_worse": 0.434
+    }
+   }
+  },
+  {
+   "id": "B2-diverse3",
+   "label": "Three references by farthest-point choice on the stored vectors (needs no label)",
+   "note": null,
+   "queries": {
+    "known": 148,
+    "unknown": 186,
+    "same_queries_as_baseline_row": true
+   },
+   "raw": {
+    "top1": 95,
+    "top3": 129,
+    "known": 148
+   },
+   "at_shipped_thresholds": {
+    "counts": {
+     "shown_true": 25,
+     "unknown_any_suggestion": 14,
+     "accepted_known": 8,
+     "accepted_known_correct": 7,
+     "accepted_unknown": 2
+    },
+    "note": "only comparable between rows whose scores are DINOv2 cosines without a head"
+   },
+   "at_unknown_budget_in_sample": {
+    "threshold": 0.8147,
+    "true_known_suggestions": 25,
+    "rate": 0.1689,
+    "ci95_identity_bootstrap": [
+     0.0719,
+     0.2581
+    ],
+    "gate_rule_true_known_suggestions": 27,
+    "gate_rule_rate": 0.1824
+   },
+   "auroc_best_score_known_in_top3_vs_unknown": 0.6704,
+   "auroc_margin_top1_correct_vs_rest": 0.7528,
+   "paired_vs_baseline_row": {
+    "raw_top1": {
+     "ci95": [
+      -0.1225,
+      0.0446
+     ],
+     "share_better": 0.154,
+     "share_worse": 0.809
+    },
+    "raw_top3": {
+     "ci95": [
+      -0.0567,
+      0.0265
+     ],
+     "share_better": 0.245,
+     "share_worse": 0.653
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.1311,
+      0.027
+     ],
+     "share_better": 0.087,
+     "share_worse": 0.882
+    }
+   },
+   "cross_validated_at_budget": {
+    "counts_summed_over_test_halves": {
+     "known": 2956,
+     "unknown": 3720,
+     "raw_top1": 1859,
+     "raw_top3": 2558,
+     "shown_true": 453,
+     "shown_top1_true": 453,
+     "known_nothing_shown": 2431,
+     "known_wrong_only": 72,
+     "accepted_known": 42,
+     "accepted_known_correct": 35,
+     "unknown_any_suggestion": 291,
+     "accepted_unknown": 16,
+     "candidates_shown_total": 906,
+     "queries_shown_any": 816
+    },
+    "rates": {
+     "raw_top1": 0.6289,
+     "raw_top3": 0.8654,
+     "known_true_suggestion_rate": 0.1532,
+     "unknown_false_suggestion_rate": 0.0782,
+     "accepted_top1_precision": 0.6034,
+     "accepted_top1_precision_known_only": 0.8333,
+     "accepted_known_coverage": 0.0142,
+     "accepted_correct_coverage": 0.0118,
+     "unknown_accepted_rate": 0.0043,
+     "mean_candidates_when_shown": 1.1103
+    },
+    "thresholds_median": {
+     "floor": 0.815,
+     "strong": 0.895,
+     "margin": 0.1
+    },
+    "floor_iqr": [
+     0.815,
+     0.825
+    ],
+    "splits_with_no_accept_rule": 10
+   }
+  },
+  {
+   "id": "B2-first3-top2mean",
+   "label": "First three by file name, mean of best two",
+   "note": null,
+   "queries": {
+    "known": 148,
+    "unknown": 186,
+    "same_queries_as_baseline_row": true
+   },
+   "raw": {
+    "top1": 95,
+    "top3": 118,
+    "known": 148
+   },
+   "at_shipped_thresholds": {
+    "counts": {
+     "shown_true": 13,
+     "unknown_any_suggestion": 10,
+     "accepted_known": 5,
+     "accepted_known_correct": 5,
+     "accepted_unknown": 1
+    },
+    "note": "only comparable between rows whose scores are DINOv2 cosines without a head"
+   },
+   "at_unknown_budget_in_sample": {
+    "threshold": 0.8003,
+    "true_known_suggestions": 21,
+    "rate": 0.1419,
+    "ci95_identity_bootstrap": [
+     0.0571,
+     0.2323
+    ],
+    "gate_rule_true_known_suggestions": 22,
+    "gate_rule_rate": 0.1486
+   },
+   "auroc_best_score_known_in_top3_vs_unknown": 0.6415,
+   "auroc_margin_top1_correct_vs_rest": 0.7425,
+   "paired_vs_baseline_row": {
+    "raw_top1": {
+     "ci95": [
+      -0.1087,
+      0.0334
+     ],
+     "share_better": 0.104,
+     "share_worse": 0.865
+    },
+    "raw_top3": {
+     "ci95": [
+      -0.1487,
+      -0.0325
+     ],
+     "share_better": 0.0,
+     "share_worse": 0.999
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.1678,
+      0.0
+     ],
+     "share_better": 0.02,
+     "share_worse": 0.965
+    }
+   }
+  },
+  {
+   "id": "B2-session3-top2mean",
+   "label": "Session-order three, mean of best two",
+   "note": null,
+   "queries": {
+    "known": 148,
+    "unknown": 186,
+    "same_queries_as_baseline_row": true
+   },
+   "raw": {
+    "top1": 102,
+    "top3": 123,
+    "known": 148
+   },
+   "at_shipped_thresholds": {
+    "counts": {
+     "shown_true": 22,
+     "unknown_any_suggestion": 7,
+     "accepted_known": 6,
+     "accepted_known_correct": 6,
+     "accepted_unknown": 2
+    },
+    "note": "only comparable between rows whose scores are DINOv2 cosines without a head"
+   },
+   "at_unknown_budget_in_sample": {
+    "threshold": 0.7993,
+    "true_known_suggestions": 29,
+    "rate": 0.1959,
+    "ci95_identity_bootstrap": [
+     0.1139,
+     0.2786
+    ],
+    "gate_rule_true_known_suggestions": 30,
+    "gate_rule_rate": 0.2027
+   },
+   "auroc_best_score_known_in_top3_vs_unknown": 0.6548,
+   "auroc_margin_top1_correct_vs_rest": 0.7481,
+   "paired_vs_baseline_row": {
+    "raw_top1": {
+     "ci95": [
+      -0.0403,
+      0.056
+     ],
+     "share_better": 0.576,
+     "share_worse": 0.312
+    },
+    "raw_top3": {
+     "ci95": [
+      -0.1088,
+      -0.0065
+     ],
+     "share_better": 0.011,
+     "share_worse": 0.979
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.0855,
+      0.0527
+     ],
+     "share_better": 0.261,
+     "share_worse": 0.699
+    }
+   }
+  },
+  {
+   "id": "B2-diverse3-top2mean",
+   "label": "Diverse three, mean of best two",
+   "note": null,
+   "queries": {
+    "known": 148,
+    "unknown": 186,
+    "same_queries_as_baseline_row": true
+   },
+   "raw": {
+    "top1": 89,
+    "top3": 117,
+    "known": 148
+   },
+   "at_shipped_thresholds": {
+    "counts": {
+     "shown_true": 11,
+     "unknown_any_suggestion": 7,
+     "accepted_known": 5,
+     "accepted_known_correct": 4,
+     "accepted_unknown": 1
+    },
+    "note": "only comparable between rows whose scores are DINOv2 cosines without a head"
+   },
+   "at_unknown_budget_in_sample": {
+    "threshold": 0.7912,
+    "true_known_suggestions": 21,
+    "rate": 0.1419,
+    "ci95_identity_bootstrap": [
+     0.0588,
+     0.2313
+    ],
+    "gate_rule_true_known_suggestions": 23,
+    "gate_rule_rate": 0.1554
+   },
+   "auroc_best_score_known_in_top3_vs_unknown": 0.64,
+   "auroc_margin_top1_correct_vs_rest": 0.799,
+   "paired_vs_baseline_row": {
+    "raw_top1": {
+     "ci95": [
+      -0.1704,
+      0.0
+     ],
+     "share_better": 0.023,
+     "share_worse": 0.962
+    },
+    "raw_top3": {
+     "ci95": [
+      -0.1677,
+      -0.0272
+     ],
+     "share_better": 0.001,
+     "share_worse": 0.998
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.1643,
+      0.0069
+     ],
+     "share_better": 0.032,
+     "share_worse": 0.952
+    }
+   }
+  },
+  {
+   "id": "B2-view-aware",
+   "label": "Session-order three; face-to-face cosine averaged in where both photographs show a detected face",
+   "note": null,
+   "queries": {
+    "known": 148,
+    "unknown": 186,
+    "same_queries_as_baseline_row": true
+   },
+   "raw": {
+    "top1": 107,
+    "top3": 128,
+    "known": 148
+   },
+   "at_shipped_thresholds": {
+    "counts": {
+     "shown_true": 42,
+     "unknown_any_suggestion": 16,
+     "accepted_known": 15,
+     "accepted_known_correct": 15,
+     "accepted_unknown": 2
+    },
+    "note": "only comparable between rows whose scores are DINOv2 cosines without a head"
+   },
+   "at_unknown_budget_in_sample": {
+    "threshold": 0.8222,
+    "true_known_suggestions": 34,
+    "rate": 0.2297,
+    "ci95_identity_bootstrap": [
+     0.1429,
+     0.3624
+    ],
+    "gate_rule_true_known_suggestions": 35,
+    "gate_rule_rate": 0.2365
+   },
+   "auroc_best_score_known_in_top3_vs_unknown": 0.712,
+   "auroc_margin_top1_correct_vs_rest": 0.783,
+   "paired_vs_baseline_row": {
+    "raw_top1": {
+     "ci95": [
+      0.0065,
+      0.0839
+     ],
+     "share_better": 0.981,
+     "share_worse": 0.006
+    },
+    "raw_top3": {
+     "ci95": [
+      -0.0629,
+      0.0155
+     ],
+     "share_better": 0.116,
+     "share_worse": 0.8
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.0455,
+      0.0867
+     ],
+     "share_better": 0.8,
+     "share_worse": 0.161
+    }
+   }
+  },
+  {
+   "id": "B2-cap5-session",
+   "label": "UNEQUAL CAP (five references, session order): for scale only",
+   "note": null,
+   "queries": {
+    "known": 148,
+    "unknown": 186,
+    "same_queries_as_baseline_row": true
+   },
+   "raw": {
+    "top1": 105,
+    "top3": 131,
+    "known": 148
+   },
+   "at_shipped_thresholds": {
+    "counts": {
+     "shown_true": 41,
+     "unknown_any_suggestion": 20,
+     "accepted_known": 14,
+     "accepted_known_correct": 13,
+     "accepted_unknown": 3
+    },
+    "note": "only comparable between rows whose scores are DINOv2 cosines without a head"
+   },
+   "at_unknown_budget_in_sample": {
+    "threshold": 0.8249,
+    "true_known_suggestions": 29,
+    "rate": 0.1959,
+    "ci95_identity_bootstrap": [
+     0.1037,
+     0.3431
+    ],
+    "gate_rule_true_known_suggestions": 30,
+    "gate_rule_rate": 0.2027
+   },
+   "auroc_best_score_known_in_top3_vs_unknown": 0.7033,
+   "auroc_margin_top1_correct_vs_rest": 0.7767,
+   "paired_vs_baseline_row": {
+    "raw_top1": {
+     "ci95": [
+      -0.0211,
+      0.087
+     ],
+     "share_better": 0.801,
+     "share_worse": 0.126
+    },
+    "raw_top3": {
+     "ci95": [
+      -0.0265,
+      0.0278
+     ],
+     "share_better": 0.41,
+     "share_worse": 0.355
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.0903,
+      0.0662
+     ],
+     "share_better": 0.454,
+     "share_worse": 0.464
+    }
+   }
+  },
+  {
+   "id": "B2-all-pooled",
+   "label": "UNEQUAL CAP (every pooled reference, up to eight): for scale only",
+   "note": null,
+   "queries": {
+    "known": 148,
+    "unknown": 186,
+    "same_queries_as_baseline_row": true
+   },
+   "raw": {
+    "top1": 105,
+    "top3": 127,
+    "known": 148
+   },
+   "at_shipped_thresholds": {
+    "counts": {
+     "shown_true": 46,
+     "unknown_any_suggestion": 22,
+     "accepted_known": 14,
+     "accepted_known_correct": 13,
+     "accepted_unknown": 3
+    },
+    "note": "only comparable between rows whose scores are DINOv2 cosines without a head"
+   },
+   "at_unknown_budget_in_sample": {
+    "threshold": 0.8266,
+    "true_known_suggestions": 33,
+    "rate": 0.223,
+    "ci95_identity_bootstrap": [
+     0.1095,
+     0.351
+    ],
+    "gate_rule_true_known_suggestions": 34,
+    "gate_rule_rate": 0.2297
+   },
+   "auroc_best_score_known_in_top3_vs_unknown": 0.7125,
+   "auroc_margin_top1_correct_vs_rest": 0.77,
+   "paired_vs_baseline_row": {
+    "raw_top1": {
+     "ci95": [
+      -0.0145,
+      0.0833
+     ],
+     "share_better": 0.829,
+     "share_worse": 0.11
+    },
+    "raw_top3": {
+     "ci95": [
+      -0.0645,
+      0.0116
+     ],
+     "share_better": 0.055,
+     "share_worse": 0.876
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.0786,
+      0.0834
+     ],
+     "share_better": 0.525,
+     "share_worse": 0.411
+    }
+   }
+  },
+  {
+   "id": "H-head",
+   "label": "B0 + nuisance-attenuation head fitted on the OTHER development half",
+   "note": null,
+   "queries": {
+    "known": 148,
+    "unknown": 186,
+    "same_queries_as_baseline_row": true
+   },
+   "raw": {
+    "top1": 120,
+    "top3": 137,
+    "known": 148
+   },
+   "at_shipped_thresholds": {
+    "counts": {
+     "shown_true": 3,
+     "unknown_any_suggestion": 0,
+     "accepted_known": 0,
+     "accepted_known_correct": 0,
+     "accepted_unknown": 0
+    },
+    "note": "only comparable between rows whose scores are DINOv2 cosines without a head"
+   },
+   "at_unknown_budget_in_sample": {
+    "threshold": 0.5811,
+    "true_known_suggestions": 45,
+    "rate": 0.3041,
+    "ci95_identity_bootstrap": [
+     0.1486,
+     0.4236
+    ],
+    "gate_rule_true_known_suggestions": 46,
+    "gate_rule_rate": 0.3108
+   },
+   "auroc_best_score_known_in_top3_vs_unknown": 0.7311,
+   "auroc_margin_top1_correct_vs_rest": 0.7881,
+   "paired_vs_baseline_row": {
+    "raw_top1": {
+     "ci95": [
+      0.0467,
+      0.2192
+     ],
+     "share_better": 1.0,
+     "share_worse": 0.0
+    },
+    "raw_top3": {
+     "ci95": [
+      0.0,
+      0.0844
+     ],
+     "share_better": 0.963,
+     "share_worse": 0.024
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.0568,
+      0.1987
+     ],
+     "share_better": 0.855,
+     "share_worse": 0.12
+    }
+   },
+   "cross_validated_at_budget": {
+    "counts_summed_over_test_halves": {
+     "known": 2956,
+     "unknown": 3720,
+     "raw_top1": 2386,
+     "raw_top3": 2724,
+     "shown_true": 872,
+     "shown_top1_true": 871,
+     "known_nothing_shown": 2061,
+     "known_wrong_only": 23,
+     "accepted_known": 229,
+     "accepted_known_correct": 227,
+     "unknown_any_suggestion": 330,
+     "accepted_unknown": 37,
+     "candidates_shown_total": 1592,
+     "queries_shown_any": 1225
+    },
+    "rates": {
+     "raw_top1": 0.8072,
+     "raw_top3": 0.9215,
+     "known_true_suggestion_rate": 0.295,
+     "unknown_false_suggestion_rate": 0.0887,
+     "accepted_top1_precision": 0.8534,
+     "accepted_top1_precision_known_only": 0.9913,
+     "accepted_known_coverage": 0.0775,
+     "accepted_correct_coverage": 0.0768,
+     "unknown_accepted_rate": 0.0099,
+     "mean_candidates_when_shown": 1.2996
+    },
+    "thresholds_median": {
+     "floor": 0.585,
+     "strong": 0.75,
+     "margin": 0.08
+    },
+    "floor_iqr": [
+     0.575,
+     0.595
+    ],
+    "splits_with_no_accept_rule": 0
+   }
+  },
+  {
+   "id": "H-head-first3",
+   "label": "Head, first three by file name",
+   "note": null,
+   "queries": {
+    "known": 148,
+    "unknown": 186,
+    "same_queries_as_baseline_row": true
+   },
+   "raw": {
+    "top1": 121,
+    "top3": 138,
+    "known": 148
+   },
+   "at_shipped_thresholds": {
+    "counts": {
+     "shown_true": 1,
+     "unknown_any_suggestion": 0,
+     "accepted_known": 0,
+     "accepted_known_correct": 0,
+     "accepted_unknown": 0
+    },
+    "note": "only comparable between rows whose scores are DINOv2 cosines without a head"
+   },
+   "at_unknown_budget_in_sample": {
+    "threshold": 0.5754,
+    "true_known_suggestions": 45,
+    "rate": 0.3041,
+    "ci95_identity_bootstrap": [
+     0.1494,
+     0.415
+    ],
+    "gate_rule_true_known_suggestions": 47,
+    "gate_rule_rate": 0.3176
+   },
+   "auroc_best_score_known_in_top3_vs_unknown": 0.7295,
+   "auroc_margin_top1_correct_vs_rest": 0.7969,
+   "paired_vs_baseline_row": {
+    "raw_top1": {
+     "ci95": [
+      0.0577,
+      0.2199
+     ],
+     "share_better": 1.0,
+     "share_worse": 0.0
+    },
+    "raw_top3": {
+     "ci95": [
+      -0.0066,
+      0.1062
+     ],
+     "share_better": 0.948,
+     "share_worse": 0.029
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.0608,
+      0.2072
+     ],
+     "share_better": 0.868,
+     "share_worse": 0.114
+    }
+   },
+   "paired_vs_head_row": {
+    "raw_top1": {
+     "ci95": [
+      -0.0588,
+      0.0758
+     ],
+     "share_better": 0.538,
+     "share_worse": 0.39
+    },
+    "raw_top3": {
+     "ci95": [
+      -0.0282,
+      0.0411
+     ],
+     "share_better": 0.556,
+     "share_worse": 0.287
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.0734,
+      0.0933
+     ],
+     "share_better": 0.529,
+     "share_worse": 0.397
+    }
+   },
+   "cross_validated_at_budget": {
+    "counts_summed_over_test_halves": {
+     "known": 2956,
+     "unknown": 3720,
+     "raw_top1": 2376,
+     "raw_top3": 2742,
+     "shown_true": 882,
+     "shown_top1_true": 848,
+     "known_nothing_shown": 2029,
+     "known_wrong_only": 45,
+     "accepted_known": 181,
+     "accepted_known_correct": 173,
+     "unknown_any_suggestion": 320,
+     "accepted_unknown": 31,
+     "candidates_shown_total": 1632,
+     "queries_shown_any": 1247
+    },
+    "rates": {
+     "raw_top1": 0.8038,
+     "raw_top3": 0.9276,
+     "known_true_suggestion_rate": 0.2984,
+     "unknown_false_suggestion_rate": 0.086,
+     "accepted_top1_precision": 0.816,
+     "accepted_top1_precision_known_only": 0.9558,
+     "accepted_known_coverage": 0.0612,
+     "accepted_correct_coverage": 0.0585,
+     "unknown_accepted_rate": 0.0083,
+     "mean_candidates_when_shown": 1.3087
+    },
+    "thresholds_median": {
+     "floor": 0.58,
+     "strong": 0.76,
+     "margin": 0.06
+    },
+    "floor_iqr": [
+     0.57,
+     0.58
+    ],
+    "splits_with_no_accept_rule": 1
+   }
+  },
+  {
+   "id": "H-head-diverse3",
+   "label": "Head, diverse three (chosen on the head's vectors)",
+   "note": null,
+   "queries": {
+    "known": 148,
+    "unknown": 186,
+    "same_queries_as_baseline_row": true
+   },
+   "raw": {
+    "top1": 114,
+    "top3": 140,
+    "known": 148
+   },
+   "at_shipped_thresholds": {
+    "counts": {
+     "shown_true": 1,
+     "unknown_any_suggestion": 0,
+     "accepted_known": 0,
+     "accepted_known_correct": 0,
+     "accepted_unknown": 0
+    },
+    "note": "only comparable between rows whose scores are DINOv2 cosines without a head"
+   },
+   "at_unknown_budget_in_sample": {
+    "threshold": 0.5913,
+    "true_known_suggestions": 43,
+    "rate": 0.2905,
+    "ci95_identity_bootstrap": [
+     0.142,
+     0.4314
+    ],
+    "gate_rule_true_known_suggestions": 45,
+    "gate_rule_rate": 0.3041
+   },
+   "auroc_best_score_known_in_top3_vs_unknown": 0.7322,
+   "auroc_margin_top1_correct_vs_rest": 0.8052,
+   "paired_vs_baseline_row": {
+    "raw_top1": {
+     "ci95": [
+      0.0061,
+      0.1655
+     ],
+     "share_better": 0.975,
+     "share_worse": 0.013
+    },
+    "raw_top3": {
+     "ci95": [
+      0.013,
+      0.1074
+     ],
+     "share_better": 0.988,
+     "share_worse": 0.004
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.0597,
+      0.213
+     ],
+     "share_better": 0.849,
+     "share_worse": 0.133
+    }
+   },
+   "paired_vs_head_row": {
+    "raw_top1": {
+     "ci95": [
+      -0.1063,
+      0.0274
+     ],
+     "share_better": 0.106,
+     "share_worse": 0.845
+    },
+    "raw_top3": {
+     "ci95": [
+      -0.007,
+      0.0483
+     ],
+     "share_better": 0.886,
+     "share_worse": 0.048
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.076,
+      0.0696
+     ],
+     "share_better": 0.491,
+     "share_worse": 0.399
+    }
+   },
+   "cross_validated_at_budget": {
+    "counts_summed_over_test_halves": {
+     "known": 2956,
+     "unknown": 3720,
+     "raw_top1": 2260,
+     "raw_top3": 2791,
+     "shown_true": 860,
+     "shown_top1_true": 842,
+     "known_nothing_shown": 2051,
+     "known_wrong_only": 45,
+     "accepted_known": 224,
+     "accepted_known_correct": 218,
+     "unknown_any_suggestion": 323,
+     "accepted_unknown": 34,
+     "candidates_shown_total": 1567,
+     "queries_shown_any": 1228
+    },
+    "rates": {
+     "raw_top1": 0.7645,
+     "raw_top3": 0.9442,
+     "known_true_suggestion_rate": 0.2909,
+     "unknown_false_suggestion_rate": 0.0868,
+     "accepted_top1_precision": 0.845,
+     "accepted_top1_precision_known_only": 0.9732,
+     "accepted_known_coverage": 0.0758,
+     "accepted_correct_coverage": 0.0737,
+     "unknown_accepted_rate": 0.0091,
+     "mean_candidates_when_shown": 1.2761
+    },
+    "thresholds_median": {
+     "floor": 0.595,
+     "strong": 0.75,
+     "margin": 0.1
+    },
+    "floor_iqr": [
+     0.58,
+     0.6
+    ],
+    "splits_with_no_accept_rule": 1
+   }
+  },
+  {
+   "id": "H-head-top2mean",
+   "label": "Head, session three, mean of best two",
+   "note": null,
+   "queries": {
+    "known": 148,
+    "unknown": 186,
+    "same_queries_as_baseline_row": true
+   },
+   "raw": {
+    "top1": 117,
+    "top3": 134,
+    "known": 148
+   },
+   "at_shipped_thresholds": {
+    "counts": {
+     "shown_true": 0,
+     "unknown_any_suggestion": 0,
+     "accepted_known": 0,
+     "accepted_known_correct": 0,
+     "accepted_unknown": 0
+    },
+    "note": "only comparable between rows whose scores are DINOv2 cosines without a head"
+   },
+   "at_unknown_budget_in_sample": {
+    "threshold": 0.5604,
+    "true_known_suggestions": 39,
+    "rate": 0.2635,
+    "ci95_identity_bootstrap": [
+     0.1437,
+     0.3934
+    ],
+    "gate_rule_true_known_suggestions": 41,
+    "gate_rule_rate": 0.277
+   },
+   "auroc_best_score_known_in_top3_vs_unknown": 0.7057,
+   "auroc_margin_top1_correct_vs_rest": 0.7789,
+   "paired_vs_baseline_row": {
+    "raw_top1": {
+     "ci95": [
+      0.046,
+      0.1753
+     ],
+     "share_better": 1.0,
+     "share_worse": 0.0
+    },
+    "raw_top3": {
+     "ci95": [
+      -0.0221,
+      0.0621
+     ],
+     "share_better": 0.771,
+     "share_worse": 0.146
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.063,
+      0.1742
+     ],
+     "share_better": 0.804,
+     "share_worse": 0.163
+    }
+   },
+   "paired_vs_head_row": {
+    "raw_top1": {
+     "ci95": [
+      -0.0867,
+      0.0438
+     ],
+     "share_better": 0.256,
+     "share_worse": 0.667
+    },
+    "raw_top3": {
+     "ci95": [
+      -0.0429,
+      0.0
+     ],
+     "share_better": 0.0,
+     "share_worse": 0.953
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.0769,
+      0.0432
+     ],
+     "share_better": 0.24,
+     "share_worse": 0.704
+    }
+   }
+  },
+  {
+   "id": "H-head-letterbox",
+   "label": "Head on the letterboxed view",
+   "note": null,
+   "queries": {
+    "known": 148,
+    "unknown": 186,
+    "same_queries_as_baseline_row": true
+   },
+   "raw": {
+    "top1": 111,
+    "top3": 134,
+    "known": 148
+   },
+   "at_shipped_thresholds": {
+    "counts": {
+     "shown_true": 1,
+     "unknown_any_suggestion": 0,
+     "accepted_known": 1,
+     "accepted_known_correct": 1,
+     "accepted_unknown": 0
+    },
+    "note": "only comparable between rows whose scores are DINOv2 cosines without a head"
+   },
+   "at_unknown_budget_in_sample": {
+    "threshold": 0.5774,
+    "true_known_suggestions": 39,
+    "rate": 0.2635,
+    "ci95_identity_bootstrap": [
+     0.1517,
+     0.3972
+    ],
+    "gate_rule_true_known_suggestions": 40,
+    "gate_rule_rate": 0.2703
+   },
+   "auroc_best_score_known_in_top3_vs_unknown": 0.7431,
+   "auroc_margin_top1_correct_vs_rest": 0.8221,
+   "paired_vs_baseline_row": {
+    "raw_top1": {
+     "ci95": [
+      0.0061,
+      0.1369
+     ],
+     "share_better": 0.975,
+     "share_worse": 0.016
+    },
+    "raw_top3": {
+     "ci95": [
+      -0.0467,
+      0.0806
+     ],
+     "share_better": 0.719,
+     "share_worse": 0.215
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.0604,
+      0.1854
+     ],
+     "share_better": 0.776,
+     "share_worse": 0.183
+    }
+   },
+   "paired_vs_head_row": {
+    "raw_top1": {
+     "ci95": [
+      -0.1333,
+      0.0139
+     ],
+     "share_better": 0.055,
+     "share_worse": 0.927
+    },
+    "raw_top3": {
+     "ci95": [
+      -0.0719,
+      0.0214
+     ],
+     "share_better": 0.146,
+     "share_worse": 0.759
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.1015,
+      0.0667
+     ],
+     "share_better": 0.292,
+     "share_worse": 0.659
+    }
+   }
+  },
+  {
+   "id": "H-head-crop+letterbox",
+   "label": "Head on both views (two encoder passes)",
+   "note": null,
+   "queries": {
+    "known": 148,
+    "unknown": 186,
+    "same_queries_as_baseline_row": true
+   },
+   "raw": {
+    "top1": 119,
+    "top3": 139,
+    "known": 148
+   },
+   "at_shipped_thresholds": {
+    "counts": {
+     "shown_true": 1,
+     "unknown_any_suggestion": 0,
+     "accepted_known": 0,
+     "accepted_known_correct": 0,
+     "accepted_unknown": 0
+    },
+    "note": "only comparable between rows whose scores are DINOv2 cosines without a head"
+   },
+   "at_unknown_budget_in_sample": {
+    "threshold": 0.5683,
+    "true_known_suggestions": 43,
+    "rate": 0.2905,
+    "ci95_identity_bootstrap": [
+     0.1519,
+     0.4481
+    ],
+    "gate_rule_true_known_suggestions": 44,
+    "gate_rule_rate": 0.2973
+   },
+   "auroc_best_score_known_in_top3_vs_unknown": 0.7371,
+   "auroc_margin_top1_correct_vs_rest": 0.8125,
+   "paired_vs_baseline_row": {
+    "raw_top1": {
+     "ci95": [
+      0.0512,
+      0.1987
+     ],
+     "share_better": 1.0,
+     "share_worse": 0.0
+    },
+    "raw_top3": {
+     "ci95": [
+      0.0065,
+      0.1049
+     ],
+     "share_better": 0.978,
+     "share_worse": 0.011
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.0556,
+      0.2125
+     ],
+     "share_better": 0.834,
+     "share_worse": 0.141
+    }
+   },
+   "paired_vs_head_row": {
+    "raw_top1": {
+     "ci95": [
+      -0.0637,
+      0.0544
+     ],
+     "share_better": 0.339,
+     "share_worse": 0.557
+    },
+    "raw_top3": {
+     "ci95": [
+      -0.0148,
+      0.044
+     ],
+     "share_better": 0.746,
+     "share_worse": 0.149
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.0725,
+      0.0816
+     ],
+     "share_better": 0.475,
+     "share_worse": 0.465
+    }
+   },
+   "cross_validated_at_budget": {
+    "counts_summed_over_test_halves": {
+     "known": 2956,
+     "unknown": 3720,
+     "raw_top1": 2364,
+     "raw_top3": 2763,
+     "shown_true": 845,
+     "shown_top1_true": 830,
+     "known_nothing_shown": 2076,
+     "known_wrong_only": 35,
+     "accepted_known": 213,
+     "accepted_known_correct": 210,
+     "unknown_any_suggestion": 327,
+     "accepted_unknown": 36,
+     "candidates_shown_total": 1597,
+     "queries_shown_any": 1207
+    },
+    "rates": {
+     "raw_top1": 0.7997,
+     "raw_top3": 0.9347,
+     "known_true_suggestion_rate": 0.2859,
+     "unknown_false_suggestion_rate": 0.0879,
+     "accepted_top1_precision": 0.8434,
+     "accepted_top1_precision_known_only": 0.9859,
+     "accepted_known_coverage": 0.0721,
+     "accepted_correct_coverage": 0.071,
+     "unknown_accepted_rate": 0.0097,
+     "mean_candidates_when_shown": 1.3231
+    },
+    "thresholds_median": {
+     "floor": 0.57,
+     "strong": 0.725,
+     "margin": 0.04
+    },
+    "floor_iqr": [
+     0.565,
+     0.58
+    ],
+    "splits_with_no_accept_rule": 0
+   }
+  },
+  {
+   "id": "H-head-crop+face",
+   "label": "Head on cat crop + face crop",
+   "note": null,
+   "queries": {
+    "known": 148,
+    "unknown": 186,
+    "same_queries_as_baseline_row": true
+   },
+   "raw": {
+    "top1": 121,
+    "top3": 137,
+    "known": 148
+   },
+   "at_shipped_thresholds": {
+    "counts": {
+     "shown_true": 3,
+     "unknown_any_suggestion": 0,
+     "accepted_known": 0,
+     "accepted_known_correct": 0,
+     "accepted_unknown": 0
+    },
+    "note": "only comparable between rows whose scores are DINOv2 cosines without a head"
+   },
+   "at_unknown_budget_in_sample": {
+    "threshold": 0.5861,
+    "true_known_suggestions": 47,
+    "rate": 0.3176,
+    "ci95_identity_bootstrap": [
+     0.1712,
+     0.4686
+    ],
+    "gate_rule_true_known_suggestions": 48,
+    "gate_rule_rate": 0.3243
+   },
+   "auroc_best_score_known_in_top3_vs_unknown": 0.7474,
+   "auroc_margin_top1_correct_vs_rest": 0.8279,
+   "paired_vs_baseline_row": {
+    "raw_top1": {
+     "ci95": [
+      0.0647,
+      0.2143
+     ],
+     "share_better": 0.999,
+     "share_worse": 0.0
+    },
+    "raw_top3": {
+     "ci95": [
+      -0.0061,
+      0.0855
+     ],
+     "share_better": 0.946,
+     "share_worse": 0.026
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.0284,
+      0.2639
+     ],
+     "share_better": 0.918,
+     "share_worse": 0.063
+    }
+   },
+   "paired_vs_head_row": {
+    "raw_top1": {
+     "ci95": [
+      -0.0387,
+      0.0533
+     ],
+     "share_better": 0.576,
+     "share_worse": 0.3
+    },
+    "raw_top3": {
+     "ci95": [
+      -0.0258,
+      0.0269
+     ],
+     "share_better": 0.425,
+     "share_worse": 0.393
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.0553,
+      0.1402
+     ],
+     "share_better": 0.769,
+     "share_worse": 0.173
+    }
+   }
+  },
+  {
+   "id": "H-head-lam0.3",
+   "label": "Head with shrinkage 0.3 instead of 1.0",
+   "note": null,
+   "queries": {
+    "known": 148,
+    "unknown": 186,
+    "same_queries_as_baseline_row": true
+   },
+   "raw": {
+    "top1": 116,
+    "top3": 135,
+    "known": 148
+   },
+   "at_shipped_thresholds": {
+    "counts": {
+     "shown_true": 2,
+     "unknown_any_suggestion": 0,
+     "accepted_known": 0,
+     "accepted_known_correct": 0,
+     "accepted_unknown": 0
+    },
+    "note": "only comparable between rows whose scores are DINOv2 cosines without a head"
+   },
+   "at_unknown_budget_in_sample": {
+    "threshold": 0.572,
+    "true_known_suggestions": 40,
+    "rate": 0.2703,
+    "ci95_identity_bootstrap": [
+     0.1321,
+     0.4308
+    ],
+    "gate_rule_true_known_suggestions": 41,
+    "gate_rule_rate": 0.277
+   },
+   "auroc_best_score_known_in_top3_vs_unknown": 0.7319,
+   "auroc_margin_top1_correct_vs_rest": 0.7952,
+   "paired_vs_baseline_row": {
+    "raw_top1": {
+     "ci95": [
+      0.0219,
+      0.1867
+     ],
+     "share_better": 0.994,
+     "share_worse": 0.003
+    },
+    "raw_top3": {
+     "ci95": [
+      -0.0147,
+      0.0724
+     ],
+     "share_better": 0.843,
+     "share_worse": 0.09
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.0626,
+      0.2163
+     ],
+     "share_better": 0.797,
+     "share_worse": 0.175
+    }
+   },
+   "paired_vs_head_row": {
+    "raw_top1": {
+     "ci95": [
+      -0.0552,
+      -0.0065
+     ],
+     "share_better": 0.0,
+     "share_worse": 0.987
+    },
+    "raw_top3": {
+     "ci95": [
+      -0.0357,
+      0.0
+     ],
+     "share_better": 0.0,
+     "share_worse": 0.874
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.0658,
+      0.0608
+     ],
+     "share_better": 0.476,
+     "share_worse": 0.435
+    }
+   }
+  },
+  {
+   "id": "H-head-lam3.0",
+   "label": "Head with shrinkage 3.0 instead of 1.0",
+   "note": null,
+   "queries": {
+    "known": 148,
+    "unknown": 186,
+    "same_queries_as_baseline_row": true
+   },
+   "raw": {
+    "top1": 118,
+    "top3": 138,
+    "known": 148
+   },
+   "at_shipped_thresholds": {
+    "counts": {
+     "shown_true": 6,
+     "unknown_any_suggestion": 0,
+     "accepted_known": 0,
+     "accepted_known_correct": 0,
+     "accepted_unknown": 0
+    },
+    "note": "only comparable between rows whose scores are DINOv2 cosines without a head"
+   },
+   "at_unknown_budget_in_sample": {
+    "threshold": 0.6221,
+    "true_known_suggestions": 40,
+    "rate": 0.2703,
+    "ci95_identity_bootstrap": [
+     0.162,
+     0.3946
+    ],
+    "gate_rule_true_known_suggestions": 41,
+    "gate_rule_rate": 0.277
+   },
+   "auroc_best_score_known_in_top3_vs_unknown": 0.7252,
+   "auroc_margin_top1_correct_vs_rest": 0.7867,
+   "paired_vs_baseline_row": {
+    "raw_top1": {
+     "ci95": [
+      0.0516,
+      0.1958
+     ],
+     "share_better": 1.0,
+     "share_worse": 0.0
+    },
+    "raw_top3": {
+     "ci95": [
+      0.0,
+      0.0959
+     ],
+     "share_better": 0.974,
+     "share_worse": 0.009
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.0403,
+      0.1818
+     ],
+     "share_better": 0.851,
+     "share_worse": 0.122
+    }
+   },
+   "paired_vs_head_row": {
+    "raw_top1": {
+     "ci95": [
+      -0.056,
+      0.0299
+     ],
+     "share_better": 0.229,
+     "share_worse": 0.658
+    },
+    "raw_top3": {
+     "ci95": [
+      -0.0144,
+      0.0284
+     ],
+     "share_better": 0.613,
+     "share_worse": 0.174
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.0793,
+      0.0734
+     ],
+     "share_better": 0.318,
+     "share_worse": 0.606
+    }
+   }
+  },
+  {
+   "id": "H-head-m32",
+   "label": "Head that attenuates only the 32 strongest within-identity directions (the default is 64)",
+   "note": null,
+   "queries": {
+    "known": 148,
+    "unknown": 186,
+    "same_queries_as_baseline_row": true
+   },
+   "raw": {
+    "top1": 117,
+    "top3": 136,
+    "known": 148
+   },
+   "at_shipped_thresholds": {
+    "counts": {
+     "shown_true": 4,
+     "unknown_any_suggestion": 0,
+     "accepted_known": 0,
+     "accepted_known_correct": 0,
+     "accepted_unknown": 0
+    },
+    "note": "only comparable between rows whose scores are DINOv2 cosines without a head"
+   },
+   "at_unknown_budget_in_sample": {
+    "threshold": 0.6041,
+    "true_known_suggestions": 48,
+    "rate": 0.3243,
+    "ci95_identity_bootstrap": [
+     0.1224,
+     0.463
+    ],
+    "gate_rule_true_known_suggestions": 49,
+    "gate_rule_rate": 0.3311
+   },
+   "auroc_best_score_known_in_top3_vs_unknown": 0.7336,
+   "auroc_margin_top1_correct_vs_rest": 0.7818,
+   "paired_vs_baseline_row": {
+    "raw_top1": {
+     "ci95": [
+      0.0329,
+      0.1957
+     ],
+     "share_better": 0.995,
+     "share_worse": 0.002
+    },
+    "raw_top3": {
+     "ci95": [
+      -0.0068,
+      0.0769
+     ],
+     "share_better": 0.936,
+     "share_worse": 0.037
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.0851,
+      0.2369
+     ],
+     "share_better": 0.843,
+     "share_worse": 0.136
+    }
+   },
+   "paired_vs_head_row": {
+    "raw_top1": {
+     "ci95": [
+      -0.0537,
+      0.0137
+     ],
+     "share_better": 0.078,
+     "share_worse": 0.829
+    },
+    "raw_top3": {
+     "ci95": [
+      -0.0224,
+      0.0
+     ],
+     "share_better": 0.0,
+     "share_worse": 0.631
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.0645,
+      0.0891
+     ],
+     "share_better": 0.638,
+     "share_worse": 0.295
+    }
+   }
+  },
+  {
+   "id": "H-head-m128",
+   "label": "Head that attenuates only the 128 strongest within-identity directions (the default is 64)",
+   "note": null,
+   "queries": {
+    "known": 148,
+    "unknown": 186,
+    "same_queries_as_baseline_row": true
+   },
+   "raw": {
+    "top1": 120,
+    "top3": 138,
+    "known": 148
+   },
+   "at_shipped_thresholds": {
+    "counts": {
+     "shown_true": 3,
+     "unknown_any_suggestion": 0,
+     "accepted_known": 0,
+     "accepted_known_correct": 0,
+     "accepted_unknown": 0
+    },
+    "note": "only comparable between rows whose scores are DINOv2 cosines without a head"
+   },
+   "at_unknown_budget_in_sample": {
+    "threshold": 0.5899,
+    "true_known_suggestions": 42,
+    "rate": 0.2838,
+    "ci95_identity_bootstrap": [
+     0.1538,
+     0.4085
+    ],
+    "gate_rule_true_known_suggestions": 43,
+    "gate_rule_rate": 0.2905
+   },
+   "auroc_best_score_known_in_top3_vs_unknown": 0.7266,
+   "auroc_margin_top1_correct_vs_rest": 0.7912,
+   "paired_vs_baseline_row": {
+    "raw_top1": {
+     "ci95": [
+      0.0625,
+      0.2109
+     ],
+     "share_better": 1.0,
+     "share_worse": 0.0
+    },
+    "raw_top3": {
+     "ci95": [
+      0.0061,
+      0.0921
+     ],
+     "share_better": 0.975,
+     "share_worse": 0.01
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.0556,
+      0.1862
+     ],
+     "share_better": 0.827,
+     "share_worse": 0.148
+    }
+   },
+   "paired_vs_head_row": {
+    "raw_top1": {
+     "ci95": [
+      -0.0272,
+      0.028
+     ],
+     "share_better": 0.395,
+     "share_worse": 0.43
+    },
+    "raw_top3": {
+     "ci95": [
+      0.0,
+      0.0208
+     ],
+     "share_better": 0.65,
+     "share_worse": 0.0
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.0617,
+      0.0476
+     ],
+     "share_better": 0.233,
+     "share_worse": 0.658
+    }
+   }
+  },
+  {
+   "id": "H-head-m192",
+   "label": "Head that attenuates only the 192 strongest within-identity directions (the default is 64)",
+   "note": null,
+   "queries": {
+    "known": 148,
+    "unknown": 186,
+    "same_queries_as_baseline_row": true
+   },
+   "raw": {
+    "top1": 119,
+    "top3": 136,
+    "known": 148
+   },
+   "at_shipped_thresholds": {
+    "counts": {
+     "shown_true": 3,
+     "unknown_any_suggestion": 0,
+     "accepted_known": 0,
+     "accepted_known_correct": 0,
+     "accepted_unknown": 0
+    },
+    "note": "only comparable between rows whose scores are DINOv2 cosines without a head"
+   },
+   "at_unknown_budget_in_sample": {
+    "threshold": 0.5927,
+    "true_known_suggestions": 43,
+    "rate": 0.2905,
+    "ci95_identity_bootstrap": [
+     0.1617,
+     0.4107
+    ],
+    "gate_rule_true_known_suggestions": 44,
+    "gate_rule_rate": 0.2973
+   },
+   "auroc_best_score_known_in_top3_vs_unknown": 0.731,
+   "auroc_margin_top1_correct_vs_rest": 0.8028,
+   "paired_vs_baseline_row": {
+    "raw_top1": {
+     "ci95": [
+      0.0604,
+      0.1986
+     ],
+     "share_better": 1.0,
+     "share_worse": 0.0
+    },
+    "raw_top3": {
+     "ci95": [
+      -0.0068,
+      0.0779
+     ],
+     "share_better": 0.938,
+     "share_worse": 0.038
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.0411,
+      0.1892
+     ],
+     "share_better": 0.882,
+     "share_worse": 0.099
+    }
+   },
+   "paired_vs_head_row": {
+    "raw_top1": {
+     "ci95": [
+      -0.0378,
+      0.0216
+     ],
+     "share_better": 0.27,
+     "share_worse": 0.575
+    },
+    "raw_top3": {
+     "ci95": [
+      -0.0213,
+      0.0
+     ],
+     "share_better": 0.0,
+     "share_worse": 0.626
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.0455,
+      0.0544
+     ],
+     "share_better": 0.382,
+     "share_worse": 0.476
+    }
+   }
+  },
+  {
+   "id": "H-head-mfull",
+   "label": "Head that attenuates all 384 within-identity directions (the default is 64)",
+   "note": null,
+   "queries": {
+    "known": 148,
+    "unknown": 186,
+    "same_queries_as_baseline_row": true
+   },
+   "raw": {
+    "top1": 119,
+    "top3": 137,
+    "known": 148
+   },
+   "at_shipped_thresholds": {
+    "counts": {
+     "shown_true": 3,
+     "unknown_any_suggestion": 0,
+     "accepted_known": 0,
+     "accepted_known_correct": 0,
+     "accepted_unknown": 0
+    },
+    "note": "only comparable between rows whose scores are DINOv2 cosines without a head"
+   },
+   "at_unknown_budget_in_sample": {
+    "threshold": 0.5949,
+    "true_known_suggestions": 43,
+    "rate": 0.2905,
+    "ci95_identity_bootstrap": [
+     0.1622,
+     0.4085
+    ],
+    "gate_rule_true_known_suggestions": 44,
+    "gate_rule_rate": 0.2973
+   },
+   "auroc_best_score_known_in_top3_vs_unknown": 0.7275,
+   "auroc_margin_top1_correct_vs_rest": 0.801,
+   "paired_vs_baseline_row": {
+    "raw_top1": {
+     "ci95": [
+      0.0616,
+      0.1948
+     ],
+     "share_better": 1.0,
+     "share_worse": 0.0
+    },
+    "raw_top3": {
+     "ci95": [
+      -0.0066,
+      0.0909
+     ],
+     "share_better": 0.947,
+     "share_worse": 0.031
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.0408,
+      0.1892
+     ],
+     "share_better": 0.873,
+     "share_worse": 0.104
+    }
+   },
+   "paired_vs_head_row": {
+    "raw_top1": {
+     "ci95": [
+      -0.036,
+      0.0246
+     ],
+     "share_better": 0.265,
+     "share_worse": 0.594
+    },
+    "raw_top3": {
+     "ci95": [
+      -0.02,
+      0.0191
+     ],
+     "share_better": 0.347,
+     "share_worse": 0.336
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.0504,
+      0.06
+     ],
+     "share_better": 0.333,
+     "share_worse": 0.53
+    }
+   }
+  },
+  {
+   "id": "H-head-patchmean",
+   "label": "Head on the mean of patch tokens instead of the CLS token",
+   "note": null,
+   "queries": {
+    "known": 148,
+    "unknown": 186,
+    "same_queries_as_baseline_row": true
+   },
+   "raw": {
+    "top1": 64,
+    "top3": 105,
+    "known": 148
+   },
+   "at_shipped_thresholds": {
+    "counts": {
+     "shown_true": 0,
+     "unknown_any_suggestion": 0,
+     "accepted_known": 0,
+     "accepted_known_correct": 0,
+     "accepted_unknown": 0
+    },
+    "note": "only comparable between rows whose scores are DINOv2 cosines without a head"
+   },
+   "at_unknown_budget_in_sample": {
+    "threshold": 0.5633,
+    "true_known_suggestions": 16,
+    "rate": 0.1081,
+    "ci95_identity_bootstrap": [
+     0.036,
+     0.2134
+    ],
+    "gate_rule_true_known_suggestions": 17,
+    "gate_rule_rate": 0.1149
+   },
+   "auroc_best_score_known_in_top3_vs_unknown": 0.5982,
+   "auroc_margin_top1_correct_vs_rest": 0.7394,
+   "paired_vs_baseline_row": {
+    "raw_top1": {
+     "ci95": [
+      -0.3526,
+      -0.1513
+     ],
+     "share_better": 0.0,
+     "share_worse": 1.0
+    },
+    "raw_top3": {
+     "ci95": [
+      -0.2625,
+      -0.0933
+     ],
+     "share_better": 0.0,
+     "share_worse": 1.0
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.2113,
+      0.0128
+     ],
+     "share_better": 0.035,
+     "share_worse": 0.954
+    }
+   },
+   "paired_vs_head_row": {
+    "raw_top1": {
+     "ci95": [
+      -0.4685,
+      -0.2835
+     ],
+     "share_better": 0.0,
+     "share_worse": 1.0
+    },
+    "raw_top3": {
+     "ci95": [
+      -0.2961,
+      -0.1382
+     ],
+     "share_better": 0.0,
+     "share_worse": 1.0
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.2778,
+      -0.062
+     ],
+     "share_better": 0.001,
+     "share_worse": 0.999
+    }
+   }
+  },
+  {
+   "id": "B3-dinov2-small-q8",
+   "label": "DINOv2-small, published 8-bit quantised ONNX (first development half only: round-one cache)",
+   "note": null,
+   "queries": {
+    "known": 75,
+    "unknown": 93,
+    "same_queries_as_baseline_row": false
+   },
+   "raw": {
+    "top1": 51,
+    "top3": 67,
+    "known": 75
+   },
+   "at_shipped_thresholds": {
+    "counts": {
+     "shown_true": 12,
+     "unknown_any_suggestion": 4,
+     "accepted_known": 2,
+     "accepted_known_correct": 2,
+     "accepted_unknown": 1
+    },
+    "note": "only comparable between rows whose scores are DINOv2 cosines without a head"
+   },
+   "at_unknown_budget_in_sample": {
+    "threshold": 0.7974,
+    "true_known_suggestions": 19,
+    "rate": 0.2533,
+    "ci95_identity_bootstrap": [
+     0.1066,
+     0.3926
+    ],
+    "gate_rule_true_known_suggestions": 20,
+    "gate_rule_rate": 0.2667
+   },
+   "auroc_best_score_known_in_top3_vs_unknown": 0.6758,
+   "auroc_margin_top1_correct_vs_rest": 0.7392,
+   "paired_vs_baseline_row": {
+    "raw_top1": {
+     "ci95": [
+      -0.0714,
+      0.0864
+     ],
+     "share_better": 0.626,
+     "share_worse": 0.261
+    },
+    "raw_top3": {
+     "ci95": [
+      -0.0294,
+      0.058
+     ],
+     "share_better": 0.606,
+     "share_worse": 0.194
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.1112,
+      0.08
+     ],
+     "share_better": 0.456,
+     "share_worse": 0.333
+    }
+   },
+   "baseline_on_same_queries": {
+    "top1": 50,
+    "top3": 66,
+    "true_known_suggestions_at_budget": 18
+   }
+  },
+  {
+   "id": "B3-clip-b32",
+   "label": "CLIP ViT-B/32 (round one; first half only; not re-run)",
+   "note": null,
+   "queries": {
+    "known": 75,
+    "unknown": 93,
+    "same_queries_as_baseline_row": false
+   },
+   "raw": {
+    "top1": 29,
+    "top3": 45,
+    "known": 75
+   },
+   "at_shipped_thresholds": {
+    "counts": {
+     "shown_true": 43,
+     "unknown_any_suggestion": 91,
+     "accepted_known": 2,
+     "accepted_known_correct": 2,
+     "accepted_unknown": 0
+    },
+    "note": "only comparable between rows whose scores are DINOv2 cosines without a head"
+   },
+   "at_unknown_budget_in_sample": {
+    "threshold": 0.9381,
+    "true_known_suggestions": 1,
+    "rate": 0.0133,
+    "ci95_identity_bootstrap": [
+     0.0,
+     0.0429
+    ],
+    "gate_rule_true_known_suggestions": 1,
+    "gate_rule_rate": 0.0133
+   },
+   "auroc_best_score_known_in_top3_vs_unknown": 0.449,
+   "auroc_margin_top1_correct_vs_rest": 0.7477,
+   "paired_vs_baseline_row": {
+    "raw_top1": {
+     "ci95": [
+      -0.4167,
+      -0.1392
+     ],
+     "share_better": 0.0,
+     "share_worse": 1.0
+    },
+    "raw_top3": {
+     "ci95": [
+      -0.3847,
+      -0.1667
+     ],
+     "share_better": 0.0,
+     "share_worse": 1.0
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.3553,
+      -0.1053
+     ],
+     "share_better": 0.0,
+     "share_worse": 0.999
+    }
+   },
+   "baseline_on_same_queries": {
+    "top1": 50,
+    "top3": 66,
+    "true_known_suggestions_at_budget": 18
+   }
+  },
+  {
+   "id": "B3-mobilenetv4",
+   "label": "MobileNetV4-conv-small (round one; first half only; not re-run)",
+   "note": null,
+   "queries": {
+    "known": 75,
+    "unknown": 93,
+    "same_queries_as_baseline_row": false
+   },
+   "raw": {
+    "top1": 28,
+    "top3": 41,
+    "known": 75
+   },
+   "at_shipped_thresholds": {
+    "counts": {
+     "shown_true": 3,
+     "unknown_any_suggestion": 4,
+     "accepted_known": 1,
+     "accepted_known_correct": 1,
+     "accepted_unknown": 1
+    },
+    "note": "only comparable between rows whose scores are DINOv2 cosines without a head"
+   },
+   "at_unknown_budget_in_sample": {
+    "threshold": 0.7987,
+    "true_known_suggestions": 4,
+    "rate": 0.0533,
+    "ci95_identity_bootstrap": [
+     0.0,
+     0.1299
+    ],
+    "gate_rule_true_known_suggestions": 4,
+    "gate_rule_rate": 0.0533
+   },
+   "auroc_best_score_known_in_top3_vs_unknown": 0.4687,
+   "auroc_margin_top1_correct_vs_rest": 0.8977,
+   "paired_vs_baseline_row": {
+    "raw_top1": {
+     "ci95": [
+      -0.4232,
+      -0.1666
+     ],
+     "share_better": 0.0,
+     "share_worse": 1.0
+    },
+    "raw_top3": {
+     "ci95": [
+      -0.4658,
+      -0.2059
+     ],
+     "share_better": 0.0,
+     "share_worse": 1.0
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.2958,
+      -0.0972
+     ],
+     "share_better": 0.002,
+     "share_worse": 0.997
+    }
+   },
+   "baseline_on_same_queries": {
+    "top1": 50,
+    "top3": 66,
+    "true_known_suggestions_at_budget": 18
+   }
+  },
+  {
+   "id": "B3-dinov2-base",
+   "label": "DINOv2-base (ViT-B/14, 768-d), session three",
+   "note": null,
+   "queries": {
+    "known": 148,
+    "unknown": 186,
+    "same_queries_as_baseline_row": true
+   },
+   "raw": {
+    "top1": 114,
+    "top3": 134,
+    "known": 148
+   },
+   "at_shipped_thresholds": {
+    "counts": {
+     "shown_true": 53,
+     "unknown_any_suggestion": 24,
+     "accepted_known": 22,
+     "accepted_known_correct": 22,
+     "accepted_unknown": 6
+    },
+    "note": "only comparable between rows whose scores are DINOv2 cosines without a head"
+   },
+   "at_unknown_budget_in_sample": {
+    "threshold": 0.8204,
+    "true_known_suggestions": 49,
+    "rate": 0.3311,
+    "ci95_identity_bootstrap": [
+     0.1854,
+     0.4343
+    ],
+    "gate_rule_true_known_suggestions": 50,
+    "gate_rule_rate": 0.3378
+   },
+   "auroc_best_score_known_in_top3_vs_unknown": 0.7075,
+   "auroc_margin_top1_correct_vs_rest": 0.8045,
+   "paired_vs_baseline_row": {
+    "raw_top1": {
+     "ci95": [
+      0.0274,
+      0.1489
+     ],
+     "share_better": 0.998,
+     "share_worse": 0.001
+    },
+    "raw_top3": {
+     "ci95": [
+      -0.0417,
+      0.0811
+     ],
+     "share_better": 0.703,
+     "share_worse": 0.23
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.0002,
+      0.2076
+     ],
+     "share_better": 0.961,
+     "share_worse": 0.025
+    }
+   },
+   "paired_vs_head_row": {
+    "raw_top1": {
+     "ci95": [
+      -0.1141,
+      0.029
+     ],
+     "share_better": 0.126,
+     "share_worse": 0.831
+    },
+    "raw_top3": {
+     "ci95": [
+      -0.0694,
+      0.025
+     ],
+     "share_better": 0.166,
+     "share_worse": 0.751
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.0904,
+      0.1555
+     ],
+     "share_better": 0.664,
+     "share_worse": 0.301
+    }
+   },
+   "cross_validated_at_budget": {
+    "counts_summed_over_test_halves": {
+     "known": 2956,
+     "unknown": 3720,
+     "raw_top1": 2292,
+     "raw_top3": 2670,
+     "shown_true": 880,
+     "shown_top1_true": 879,
+     "known_nothing_shown": 2032,
+     "known_wrong_only": 44,
+     "accepted_known": 226,
+     "accepted_known_correct": 225,
+     "unknown_any_suggestion": 274,
+     "accepted_unknown": 45,
+     "candidates_shown_total": 1320,
+     "queries_shown_any": 1198
+    },
+    "rates": {
+     "raw_top1": 0.7754,
+     "raw_top3": 0.9032,
+     "known_true_suggestion_rate": 0.2977,
+     "unknown_false_suggestion_rate": 0.0737,
+     "accepted_top1_precision": 0.8303,
+     "accepted_top1_precision_known_only": 0.9956,
+     "accepted_known_coverage": 0.0765,
+     "accepted_correct_coverage": 0.0761,
+     "unknown_accepted_rate": 0.0121,
+     "mean_candidates_when_shown": 1.1018
+    },
+    "thresholds_median": {
+     "floor": 0.825,
+     "strong": 0.865,
+     "margin": 0.02
+    },
+    "floor_iqr": [
+     0.82,
+     0.825
+    ],
+    "splits_with_no_accept_rule": 1
+   }
+  },
+  {
+   "id": "B3-dinov2-base-first3",
+   "label": "DINOv2-base (ViT-B/14, 768-d), first three by file name",
+   "note": null,
+   "queries": {
+    "known": 148,
+    "unknown": 186,
+    "same_queries_as_baseline_row": true
+   },
+   "raw": {
+    "top1": 117,
+    "top3": 135,
+    "known": 148
+   },
+   "at_shipped_thresholds": {
+    "counts": {
+     "shown_true": 45,
+     "unknown_any_suggestion": 22,
+     "accepted_known": 15,
+     "accepted_known_correct": 15,
+     "accepted_unknown": 4
+    },
+    "note": "only comparable between rows whose scores are DINOv2 cosines without a head"
+   },
+   "at_unknown_budget_in_sample": {
+    "threshold": 0.8236,
+    "true_known_suggestions": 37,
+    "rate": 0.25,
+    "ci95_identity_bootstrap": [
+     0.132,
+     0.3733
+    ],
+    "gate_rule_true_known_suggestions": 39,
+    "gate_rule_rate": 0.2635
+   },
+   "auroc_best_score_known_in_top3_vs_unknown": 0.6941,
+   "auroc_margin_top1_correct_vs_rest": 0.7835,
+   "paired_vs_baseline_row": {
+    "raw_top1": {
+     "ci95": [
+      0.0325,
+      0.1776
+     ],
+     "share_better": 0.998,
+     "share_worse": 0.0
+    },
+    "raw_top3": {
+     "ci95": [
+      -0.0452,
+      0.0959
+     ],
+     "share_better": 0.75,
+     "share_worse": 0.202
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.0817,
+      0.1429
+     ],
+     "share_better": 0.656,
+     "share_worse": 0.303
+    }
+   },
+   "paired_vs_head_row": {
+    "raw_top1": {
+     "ci95": [
+      -0.0981,
+      0.0641
+     ],
+     "share_better": 0.297,
+     "share_worse": 0.657
+    },
+    "raw_top3": {
+     "ci95": [
+      -0.0685,
+      0.04
+     ],
+     "share_better": 0.273,
+     "share_worse": 0.621
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.1701,
+      0.0738
+     ],
+     "share_better": 0.211,
+     "share_worse": 0.747
+    }
+   }
+  },
+  {
+   "id": "B3-dinov2-base-head",
+   "label": "DINOv2-base (ViT-B/14, 768-d) + head (cross-fitted)",
+   "note": null,
+   "queries": {
+    "known": 148,
+    "unknown": 186,
+    "same_queries_as_baseline_row": true
+   },
+   "raw": {
+    "top1": 125,
+    "top3": 141,
+    "known": 148
+   },
+   "at_shipped_thresholds": {
+    "counts": {
+     "shown_true": 11,
+     "unknown_any_suggestion": 0,
+     "accepted_known": 5,
+     "accepted_known_correct": 5,
+     "accepted_unknown": 0
+    },
+    "note": "only comparable between rows whose scores are DINOv2 cosines without a head"
+   },
+   "at_unknown_budget_in_sample": {
+    "threshold": 0.6279,
+    "true_known_suggestions": 43,
+    "rate": 0.2905,
+    "ci95_identity_bootstrap": [
+     0.1565,
+     0.4218
+    ],
+    "gate_rule_true_known_suggestions": 44,
+    "gate_rule_rate": 0.2973
+   },
+   "auroc_best_score_known_in_top3_vs_unknown": 0.727,
+   "auroc_margin_top1_correct_vs_rest": 0.7895,
+   "paired_vs_baseline_row": {
+    "raw_top1": {
+     "ci95": [
+      0.0878,
+      0.2449
+     ],
+     "share_better": 1.0,
+     "share_worse": 0.0
+    },
+    "raw_top3": {
+     "ci95": [
+      0.0207,
+      0.1165
+     ],
+     "share_better": 1.0,
+     "share_worse": 0.0
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.0704,
+      0.2084
+     ],
+     "share_better": 0.833,
+     "share_worse": 0.139
+    }
+   },
+   "paired_vs_head_row": {
+    "raw_top1": {
+     "ci95": [
+      -0.0284,
+      0.1
+     ],
+     "share_better": 0.808,
+     "share_worse": 0.143
+    },
+    "raw_top3": {
+     "ci95": [
+      0.0,
+      0.06
+     ],
+     "share_better": 0.945,
+     "share_worse": 0.021
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.0981,
+      0.1088
+     ],
+     "share_better": 0.464,
+     "share_worse": 0.473
+    }
+   },
+   "cross_validated_at_budget": {
+    "counts_summed_over_test_halves": {
+     "known": 2956,
+     "unknown": 3720,
+     "raw_top1": 2476,
+     "raw_top3": 2802,
+     "shown_true": 802,
+     "shown_top1_true": 802,
+     "known_nothing_shown": 2136,
+     "known_wrong_only": 18,
+     "accepted_known": 329,
+     "accepted_known_correct": 329,
+     "unknown_any_suggestion": 302,
+     "accepted_unknown": 43,
+     "candidates_shown_total": 1431,
+     "queries_shown_any": 1122
+    },
+    "rates": {
+     "raw_top1": 0.8376,
+     "raw_top3": 0.9479,
+     "known_true_suggestion_rate": 0.2713,
+     "unknown_false_suggestion_rate": 0.0812,
+     "accepted_top1_precision": 0.8844,
+     "accepted_top1_precision_known_only": 1.0,
+     "accepted_known_coverage": 0.1113,
+     "accepted_correct_coverage": 0.1113,
+     "unknown_accepted_rate": 0.0116,
+     "mean_candidates_when_shown": 1.2754
+    },
+    "thresholds_median": {
+     "floor": 0.63,
+     "strong": 0.77,
+     "margin": 0.04
+    },
+    "floor_iqr": [
+     0.615,
+     0.655
+    ],
+    "splits_with_no_accept_rule": 0
+   }
+  },
+  {
+   "id": "B3-siglip-base",
+   "label": "SigLIP-base patch16-224 vision tower (768-d pooled), session three",
+   "note": null,
+   "queries": {
+    "known": 148,
+    "unknown": 186,
+    "same_queries_as_baseline_row": true
+   },
+   "raw": {
+    "top1": 72,
+    "top3": 99,
+    "known": 148
+   },
+   "at_shipped_thresholds": {
+    "counts": {
+     "shown_true": 97,
+     "unknown_any_suggestion": 184,
+     "accepted_known": 8,
+     "accepted_known_correct": 8,
+     "accepted_unknown": 2
+    },
+    "note": "only comparable between rows whose scores are DINOv2 cosines without a head"
+   },
+   "at_unknown_budget_in_sample": {
+    "threshold": 0.9527,
+    "true_known_suggestions": 6,
+    "rate": 0.0405,
+    "ci95_identity_bootstrap": [
+     0.0064,
+     0.0805
+    ],
+    "gate_rule_true_known_suggestions": 6,
+    "gate_rule_rate": 0.0405
+   },
+   "auroc_best_score_known_in_top3_vs_unknown": 0.4651,
+   "auroc_margin_top1_correct_vs_rest": 0.8306,
+   "paired_vs_baseline_row": {
+    "raw_top1": {
+     "ci95": [
+      -0.303,
+      -0.0833
+     ],
+     "share_better": 0.0,
+     "share_worse": 1.0
+    },
+    "raw_top3": {
+     "ci95": [
+      -0.3014,
+      -0.1338
+     ],
+     "share_better": 0.0,
+     "share_worse": 1.0
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.2761,
+      -0.08
+     ],
+     "share_better": 0.0,
+     "share_worse": 1.0
+    }
+   },
+   "paired_vs_head_row": {
+    "raw_top1": {
+     "ci95": [
+      -0.4138,
+      -0.2307
+     ],
+     "share_better": 0.0,
+     "share_worse": 1.0
+    },
+    "raw_top3": {
+     "ci95": [
+      -0.3493,
+      -0.1712
+     ],
+     "share_better": 0.0,
+     "share_worse": 1.0
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.3793,
+      -0.111
+     ],
+     "share_better": 0.0,
+     "share_worse": 1.0
+    }
+   },
+   "cross_validated_at_budget": {
+    "counts_summed_over_test_halves": {
+     "known": 2956,
+     "unknown": 3720,
+     "raw_top1": 1458,
+     "raw_top3": 1969,
+     "shown_true": 81,
+     "shown_top1_true": 81,
+     "known_nothing_shown": 2875,
+     "known_wrong_only": 0,
+     "accepted_known": 0,
+     "accepted_known_correct": 0,
+     "unknown_any_suggestion": 245,
+     "accepted_unknown": 0,
+     "candidates_shown_total": 479,
+     "queries_shown_any": 326
+    },
+    "rates": {
+     "raw_top1": 0.4932,
+     "raw_top3": 0.6661,
+     "known_true_suggestion_rate": 0.0274,
+     "unknown_false_suggestion_rate": 0.0659,
+     "accepted_top1_precision": null,
+     "accepted_top1_precision_known_only": null,
+     "accepted_known_coverage": 0.0,
+     "accepted_correct_coverage": 0.0,
+     "unknown_accepted_rate": 0.0,
+     "mean_candidates_when_shown": 1.4693
+    },
+    "thresholds_median": {
+     "floor": 0.955,
+     "strong": 9.0,
+     "margin": 0.1
+    },
+    "floor_iqr": [
+     0.955,
+     0.955
+    ],
+    "splits_with_no_accept_rule": 40
+   }
+  },
+  {
+   "id": "B3-siglip-base-first3",
+   "label": "SigLIP-base patch16-224 vision tower (768-d pooled), first three by file name",
+   "note": null,
+   "queries": {
+    "known": 148,
+    "unknown": 186,
+    "same_queries_as_baseline_row": true
+   },
+   "raw": {
+    "top1": 70,
+    "top3": 97,
+    "known": 148
+   },
+   "at_shipped_thresholds": {
+    "counts": {
+     "shown_true": 95,
+     "unknown_any_suggestion": 184,
+     "accepted_known": 8,
+     "accepted_known_correct": 7,
+     "accepted_unknown": 3
+    },
+    "note": "only comparable between rows whose scores are DINOv2 cosines without a head"
+   },
+   "at_unknown_budget_in_sample": {
+    "threshold": 0.9549,
+    "true_known_suggestions": 2,
+    "rate": 0.0135,
+    "ci95_identity_bootstrap": [
+     0.0,
+     0.0526
+    ],
+    "gate_rule_true_known_suggestions": 2,
+    "gate_rule_rate": 0.0135
+   },
+   "auroc_best_score_known_in_top3_vs_unknown": 0.4742,
+   "auroc_margin_top1_correct_vs_rest": 0.8038,
+   "paired_vs_baseline_row": {
+    "raw_top1": {
+     "ci95": [
+      -0.3147,
+      -0.0973
+     ],
+     "share_better": 0.001,
+     "share_worse": 0.999
+    },
+    "raw_top3": {
+     "ci95": [
+      -0.32,
+      -0.1418
+     ],
+     "share_better": 0.0,
+     "share_worse": 1.0
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.3026,
+      -0.1019
+     ],
+     "share_better": 0.0,
+     "share_worse": 1.0
+    }
+   },
+   "paired_vs_head_row": {
+    "raw_top1": {
+     "ci95": [
+      -0.4295,
+      -0.2307
+     ],
+     "share_better": 0.0,
+     "share_worse": 1.0
+    },
+    "raw_top3": {
+     "ci95": [
+      -0.3567,
+      -0.1847
+     ],
+     "share_better": 0.0,
+     "share_worse": 1.0
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.4122,
+      -0.1275
+     ],
+     "share_better": 0.0,
+     "share_worse": 1.0
+    }
+   }
+  },
+  {
+   "id": "B3-siglip-base-head",
+   "label": "SigLIP-base patch16-224 vision tower (768-d pooled) + head (cross-fitted)",
+   "note": null,
+   "queries": {
+    "known": 148,
+    "unknown": 186,
+    "same_queries_as_baseline_row": true
+   },
+   "raw": {
+    "top1": 96,
+    "top3": 121,
+    "known": 148
+   },
+   "at_shipped_thresholds": {
+    "counts": {
+     "shown_true": 0,
+     "unknown_any_suggestion": 0,
+     "accepted_known": 0,
+     "accepted_known_correct": 0,
+     "accepted_unknown": 0
+    },
+    "note": "only comparable between rows whose scores are DINOv2 cosines without a head"
+   },
+   "at_unknown_budget_in_sample": {
+    "threshold": 0.5988,
+    "true_known_suggestions": 23,
+    "rate": 0.1554,
+    "ci95_identity_bootstrap": [
+     0.0649,
+     0.2534
+    ],
+    "gate_rule_true_known_suggestions": 23,
+    "gate_rule_rate": 0.1554
+   },
+   "auroc_best_score_known_in_top3_vs_unknown": 0.5908,
+   "auroc_margin_top1_correct_vs_rest": 0.785,
+   "paired_vs_baseline_row": {
+    "raw_top1": {
+     "ci95": [
+      -0.1241,
+      0.0609
+     ],
+     "share_better": 0.218,
+     "share_worse": 0.741
+    },
+    "raw_top3": {
+     "ci95": [
+      -0.1234,
+      -0.019
+     ],
+     "share_better": 0.002,
+     "share_worse": 0.992
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.1739,
+      0.0581
+     ],
+     "share_better": 0.152,
+     "share_worse": 0.814
+    }
+   },
+   "paired_vs_head_row": {
+    "raw_top1": {
+     "ci95": [
+      -0.2547,
+      -0.0735
+     ],
+     "share_better": 0.0,
+     "share_worse": 1.0
+    },
+    "raw_top3": {
+     "ci95": [
+      -0.1677,
+      -0.0555
+     ],
+     "share_better": 0.0,
+     "share_worse": 1.0
+    },
+    "recall_at_budget": {
+     "ci95": [
+      -0.2357,
+      -0.0207
+     ],
+     "share_better": 0.006,
+     "share_worse": 0.991
+    }
+   },
+   "cross_validated_at_budget": {
+    "counts_summed_over_test_halves": {
+     "known": 2956,
+     "unknown": 3720,
+     "raw_top1": 1918,
+     "raw_top3": 2412,
+     "shown_true": 438,
+     "shown_top1_true": 438,
+     "known_nothing_shown": 2518,
+     "known_wrong_only": 0,
+     "accepted_known": 34,
+     "accepted_known_correct": 34,
+     "unknown_any_suggestion": 324,
+     "accepted_unknown": 25,
+     "candidates_shown_total": 944,
+     "queries_shown_any": 762
+    },
+    "rates": {
+     "raw_top1": 0.6488,
+     "raw_top3": 0.816,
+     "known_true_suggestion_rate": 0.1482,
+     "unknown_false_suggestion_rate": 0.0871,
+     "accepted_top1_precision": 0.5763,
+     "accepted_top1_precision_known_only": 1.0,
+     "accepted_known_coverage": 0.0115,
+     "accepted_correct_coverage": 0.0115,
+     "unknown_accepted_rate": 0.0067,
+     "mean_candidates_when_shown": 1.2388
+    },
+    "thresholds_median": {
+     "floor": 0.595,
+     "strong": 0.8,
+     "margin": 0.1
+    },
+    "floor_iqr": [
+     0.5762499999999999,
+     0.615
+    ],
+    "splits_with_no_accept_rule": 15
+   }
+  },
+  {
+   "id": "B3-dinov2-reg-small",
+   "label": "DINOv2-small with registers",
+   "not_run": "no cached vectors: see report (compute limit on the shared machine)"
+  }
+ ]
+}

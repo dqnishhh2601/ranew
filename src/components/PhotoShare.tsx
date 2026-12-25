@@ -114,7 +114,7 @@ export function PhotoShare({ cats, initialCatId }: { cats: { id: string; name: s
           </Select>
         </Field>
         <input ref={input} type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" tabIndex={-1} aria-hidden="true" data-testid="photo-file" onChange={(e) => { setFile(e.target.files?.[0] ?? null); setError(null); }} />
-        <button type="button" onClick={() => input.current?.click()} className="flex min-h-24 w-full flex-col items-center justify-center gap-1 rounded-[var(--radius-card)] border-2 border-dashed border-apricot-300 bg-white p-4 font-semibold hover:bg-cream-100">
+        <button type="button" onClick={() => input.current?.click()} className="flex min-h-24 w-full flex-col items-center justify-center gap-1 rounded-[var(--radius-card)] border-2 border-dashed border-apricot-300 bg-surface p-4 font-semibold hover:bg-cream-100">
           <ImagePlus className="size-7 text-ember-700" aria-hidden="true" />{file ? <span className="[overflow-wrap:anywhere]">{file.name}</span> : "Choose a photo"}
         </button>
         <Notice tone="info">Keep people, door numbers, car plates and street signs out of the frame. Location data is removed from every upload.</Notice>
@@ -143,7 +143,7 @@ export function PhotoShare({ cats, initialCatId }: { cats: { id: string; name: s
           <p className="mb-2 text-sm font-semibold text-cocoa-700">Ideas — tap one to use it, then edit freely</p>
           <div className="flex flex-col gap-2">
             {suggestions.map((s) => (
-              <button key={s.text} type="button" onClick={() => { setCaption(s.text); setPicked(s); }} className="min-h-12 rounded-2xl bg-white px-3 py-2 text-left border border-line hover:bg-cream-100">
+              <button key={s.text} type="button" onClick={() => { setCaption(s.text); setPicked(s); }} className="min-h-12 rounded-2xl bg-surface px-3 py-2 text-left border border-line hover:bg-cream-100">
                 {s.text} <span className="text-sm text-cocoa-500">· {s.source === "ai" ? "suggested by the model on Ranew's server" : "standard wording"}</span>
               </button>
             ))}
@@ -157,7 +157,7 @@ export function PhotoShare({ cats, initialCatId }: { cats: { id: string; name: s
         <legend className="mb-2 font-semibold">Where should it appear?</legend>
         <div className="grid gap-2">
           {([["feed", "Photo feed and gallery", `Neighbours see it in Photos and on ${draft.catName}'s profile.`], ["gallery", "Gallery only", `Only on ${draft.catName}'s profile, not in the Photos feed.`]] as const).map(([value, title, text]) => (
-            <label key={value} className={cx("flex min-h-12 cursor-pointer items-start gap-3 rounded-2xl p-3 ring-1 ring-inset", where === value ? "bg-apricot-50 ring-apricot-300" : "bg-white ring-cream-300")}>
+            <label key={value} className={cx("flex min-h-12 cursor-pointer items-start gap-3 rounded-2xl p-3 ring-1 ring-inset", where === value ? "bg-apricot-50 ring-apricot-300" : "bg-surface ring-cream-300")}>
               <input type="radio" name="photo-where" value={value} checked={where === value} onChange={() => setWhere(value)} className="mt-0.5 size-6 shrink-0 accent-[var(--color-ember-600)]" data-testid={`photo-where-${value}`} />
               <span><span className="block font-semibold">{title}</span><span className="block text-cocoa-700">{text}</span></span>
             </label>

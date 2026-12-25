@@ -12,9 +12,9 @@ migration `db/migrations/0007_fieldbook.sql` is the authority and this file is w
 | Chapter | How it starts | What the card looks like |
 | --- | --- | --- |
 | (no card) | Looking at any profile | Nothing is locked. Care details and the profile are the same for everyone. |
-| First hello | The member's first **saved, direct sighting** of that cat | Plain paper card, the cat's approved portrait, a small round "Yishun" date mark, one approved fact |
-| A helping hand | One or two **confirmed** helper requests for that cat, on different local days | The same card with a hand-drawn border in ink: flat block, rain tree, pond, covered walkway, void-deck pillars. The reason is written underneath. |
-| Neighbourhood friend | Confirmed help on **three different Singapore dates** | The border filled in as a finished scene, the portrait under an arch, and the cat's approved story (or, if none is approved, only what the profile records) |
+| Met | The member's first **saved, direct sighting** of that cat | An ivory arched card around the cat's approved portrait, an ivory name plate, and a round ink "Yishun · Met" stamp with the date |
+| Helping Hand | One or two **confirmed** helper requests for that cat, on different local days | The same portrait at the same size in a layered gold frame, hibiscus and leaves growing up the lower corners, a petrol name plate. The reason is written underneath. |
+| Neighbourhood Friend | Confirmed help on **three different Singapore dates** | The gold frame with a beaded inner line and a finished Yishun scene in the crown of the arch (evening sun, blocks, rain trees), foliage at the foot of the photograph, and the cat's approved story (or, if none is approved, only what the profile records). "How this card grew" shows the earlier artwork side by side. |
 
 A member who has never seen the cat can still reach every chapter through requests that can be done from
 home. Their card carries a lettered **Introduced** tag instead of the round mark. The round "met" mark is
@@ -25,7 +25,7 @@ album shows only cards that exist.
 
 ## 2. What counts, exactly
 
-**First hello (the stamp).** A care log that is all of: written by the member through the ordinary save
+**Met (the stamp).** A care log that is all of: written by the member through the ordinary save
 path; `event_type = 'seen'` or `directly_seen = true`; not voided; not a guest practice log; not demo seed
 history; for an active cat that is not kept off the map. The first such log earns one stamp. How the cat
 was found (Identify, search, a typed sentence, voice) makes no difference: only the explicit save counts,
@@ -52,15 +52,15 @@ Card stage for one member and one cat. It is recomputed from valid records on ev
 
 ```
                       first saved direct sighting
-        (no card) ───────────────────────────────▶ First hello                 [mark: Met]
+        (no card) ───────────────────────────────▶ Met                 [mark: Met]
             │                                          │
             │ 1st confirmed day                        │ 1st confirmed day
             ▼                                          ▼
-   A helping hand [Introduced] ── own sighting ──▶ A helping hand [Met]
+   Helping Hand [Introduced] ── own sighting ──▶ Helping Hand [Met]
             │  (2nd confirmed day: no visible change)  │
             │ 3rd confirmed day                        │ 3rd confirmed day
             ▼                                          ▼
- Neighbourhood friend [Introduced] ─ own sighting ─▶ Neighbourhood friend [Met]
+ Neighbourhood Friend [Introduced] ─ own sighting ─▶ Neighbourhood Friend [Met]
 
  Every arrow also runs backwards, at once, when its record stops being valid:
    sighting voided or corrected away · stamp removed by the member · stamp invalidated by a moderator
@@ -172,14 +172,14 @@ picture are the mitigations. This is stated here rather than engineered away.
 
 ## 8. Wiring
 
-Fieldbook owns its own screens (`/me/fieldbook`, `/me/fieldbook/[catId]`, `/tasks`, `/tasks/[id]`,
+Fieldbook owns its own screens (`/collection`, `/collection/[catId]`, `/tasks`, `/tasks/[id]`,
 `/tasks/new`, `/tasks/review`). It touches the rest of the app at five points, each one reader call:
 
 | Where | Call | Renders |
 | --- | --- | --- |
 | After a care save, same transaction | `newStampsForLogs(tx, logIds, { concern })` | `<StampToasts stamps={…} />` |
 | The page a save redirects to | `freshStamp(tx, catId)` | `<StampToast catId name />` |
-| A cat's profile | `cardSummary(tx, catId)` | a text link to `/me/fieldbook/<catId>` |
+| A cat's profile | `cardSummary(tx, catId)` | a text link to `/collection/<catId>` |
 | Home, expanded sheet | `yishunTogether(tx)` | `<YishunTogether data={…} place={…} />` |
 | Moderation | `pendingReviewCount(tx)` | a link to `/tasks/review` |
 
@@ -281,3 +281,29 @@ npx playwright test e2e/06-fieldbook.spec.ts        # written, not yet run
 
 The database suite drives every rule as a signed-in person through the ordinary runtime role, against a
 real PostgreSQL database. Results are summarised in `docs/evidence/release/fieldbook/test-summary.md`.
+
+## 12. The guest game (Map & Collect round)
+
+A guest has no account and belongs to no real neighbourhood, so none of the member rules above can run for
+them. Migration `db/migrations/0010_guest_game.sql` gives guests their own, separate copy of the game inside
+the fictional demo. The member tables are not touched by it.
+
+| Rule | How it is enforced |
+| --- | --- |
+| A card appears only after a saved sighting | A database trigger on the guest's own direct sighting in the demo sandbox creates the "Met" card. Choosing a cat on Scan, a scan result, a sample or a photo creates nothing. A second sighting changes nothing. |
+| One piece of help per cat per story day | `api.guest_task_attempt` records at most one credit per cat per simulated story day; a second task that day is refused with `done_today`. |
+| Three stages | One credit gives Helping Hand; credits on three different story days give Neighbourhood Friend. The stage is computed in the database from the credits; nothing sent by the browser is trusted. |
+| A task is a question, not a button | Each task shows fictional notes and asks for a judgement. The answer is checked on the server against a key the browser never receives. A wrong answer earns nothing, explains why, and can be tried again. |
+| The review is acted out, and says so | After a right answer the screen shows "Simulated review" by "Mei, demo moderator (simulated)". No person reviewed anything and the screen says that in a real neighbourhood a different person would. |
+| Story days are simulated | "Go to story day N (simulated)" moves that guest's own story clock, up to day 30. It is not a timer and nothing is lost by waiting. |
+| Kept, then deleted | Progress is stored for that guest session for up to seven days (`GUEST_TTL_HOURS`, capped at 168) and removed with it. "Start again" and "Leave the demo" on Profile each ask first. |
+| No bleed | Every guest row is keyed to the guest's own session. Another guest, and every member, sees none of it; a member who opens a guest help address is sent to the member page. Guest sightings, credits and reviews never count towards member cards, requests, the weekly list or the shared record. |
+| Scanning as a guest | "Try a sample" runs the real matcher on prepared photos the matcher was never shown (two known cats, an unknown cat, a look-alike, a photo with no cat). "Scan a photo" matches the guest's own upload against the demo cats only; the photo is not stored. Limits: `GUEST_SCAN_PER_10MIN` (6), `GUEST_SCAN_PER_DAY` (30), `GUEST_SCAN_SHARED_PER_MIN` (20), one at a time; `GUEST_SCAN=0` switches guest uploads off and the screen says so instead of showing a result. The first encounter from Home is scripted and labelled "Scripted sample · not a recognition result". |
+
+Tests: `tests/db/guest-game.test.ts`, `tests/db/guest-scan.test.ts`, `tests/db/guest.test.ts`,
+`tests/unit/guest-game.test.ts`, and the browser acceptance run `npm run test:guest`
+(`e2e/10-guest-game.spec.ts`).
+
+Known limits: each guest scan leaves a rate-limit timestamp and a content-free run record;
+`api.guest_scan_admit` takes no lock, so with several server processes the limits can be exceeded slightly;
+no person outside the team has played it.

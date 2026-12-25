@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { HomeCat, HomeZone } from "@/lib/home";
 import { MAP_BOUNDS, MAP_H, MAP_W, insideMap, project } from "@/lib/map/projection";
-import { clampView, fitZones, groupByZone, reveal, toScreen, zoomAt, zoomLimits } from "@/lib/map/view";
+import { clampView, fitZones, groupByZone, reveal, toScreen, zoomAt, zoomLimits, ZOOM_OUT_ROOM } from "@/lib/map/view";
 
 const zones: HomeZone[] = [
   { id: "park", name: "Yishun Park", x: 675, y: 512 },
@@ -58,16 +58,29 @@ describe("markers by broad zone", () => {
 
 describe("viewport", () => {
   const phone = { w: 390, h: 420 };
-  it("never shows anything outside the drawn map", () => {
+  it("keeps the centre over the drawn map and shows at most a bounded strip of plain lawn beyond it", () => {
+    // The rule changed with the full-bleed map: large pins and floating panels need a little more room, so the view may
+    // zoom out to ZOOM_OUT_ROOM of "the drawing fills the screen". What must still hold: the zoom stays in its limits,
+    // the centre never leaves the drawing, and the part of the screen beyond the drawing is bounded by that room.
     for (const v of [{ k: 0.01, x: -500, y: -500 }, { k: 9, x: 5000, y: 5000 }, { k: 0.6, x: 0, y: MAP_H }]) {
       const c = clampView(v, phone);
       const { min, max } = zoomLimits(phone);
       expect(c.k).toBeGreaterThanOrEqual(min);
       expect(c.k).toBeLessThanOrEqual(max);
-      expect(c.x - phone.w / 2 / c.k).toBeGreaterThanOrEqual(-1e-6);
-      expect(c.x + phone.w / 2 / c.k).toBeLessThanOrEqual(MAP_W + 1e-6);
-      expect(c.y - phone.h / 2 / c.k).toBeGreaterThanOrEqual(-1e-6);
-      expect(c.y + phone.h / 2 / c.k).toBeLessThanOrEqual(MAP_H + 1e-6);
+      expect(c.x).toBeGreaterThanOrEqual(0);
+      expect(c.x).toBeLessThanOrEqual(MAP_W);
+      expect(c.y).toBeGreaterThanOrEqual(0);
+      expect(c.y).toBeLessThanOrEqual(MAP_H);
+      const beyondX = Math.max(0, phone.w / c.k - MAP_W), beyondY = Math.max(0, phone.h / c.k - MAP_H);
+      expect(beyondX / (phone.w / c.k)).toBeLessThanOrEqual(1 - ZOOM_OUT_ROOM + 1e-6);
+      expect(beyondY / (phone.h / c.k)).toBeLessThanOrEqual(1 - ZOOM_OUT_ROOM + 1e-6);
+      // at or beyond "the drawing fills the screen" nothing outside the drawing is shown, as before
+      if (c.k >= min / ZOOM_OUT_ROOM - 1e-9) {
+        expect(c.x - phone.w / 2 / c.k).toBeGreaterThanOrEqual(-1e-6);
+        expect(c.x + phone.w / 2 / c.k).toBeLessThanOrEqual(MAP_W + 1e-6);
+        expect(c.y - phone.h / 2 / c.k).toBeGreaterThanOrEqual(-1e-6);
+        expect(c.y + phone.h / 2 / c.k).toBeLessThanOrEqual(MAP_H + 1e-6);
+      }
     }
   });
   it("the opening view has every zone on screen at 320, 390 and 430 wide", () => {

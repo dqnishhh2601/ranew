@@ -1,0 +1,327 @@
+{
+ "frozen_at": "2026-12-24T21:13:35.892Z",
+ "status": "FROZEN before any model was run on a holdout photograph. Nothing below may change; anything tried after the holdout is opened is exploratory and is labelled so.",
+ "holdout_manifest_sha256": "12d24bfbbeeb64d720389f553f4897f564d4c2ef6951ac45f7571e1e067f2081",
+ "holdout_locked_at": "2026-12-24T19:24:08.855Z",
+ "development_pool": {
+  "halves": [
+   "dev",
+   "final"
+  ],
+  "known_queries": 148,
+  "unknown_queries": 186,
+  "manifests_sha256": {
+   "dev": "902abf124a52210b9faafb0245bbd6096384146bd86d4ef6384d614ca05089f9",
+   "final": "2752a5e63addec564dac473c260a410843795b34fc92f6c03ddff378846b6ce2"
+  }
+ },
+ "unknown_budget": {
+  "value": 0.0753,
+  "rule": "the shipped configuration's unknown false-suggestion rate on the pooled development unknown queries",
+  "counts": [
+   14,
+   186
+  ]
+ },
+ "shared_pipeline": {
+  "sanitise": "src/server/images.ts sanitiseImage(buffer, { maxEdge: 1280 }): rotate by EXIF, strip metadata, re-encode JPEG",
+  "detector": "worker/models.ts: YOLOS-tiny on a copy with longest edge 512, cat boxes with score >= 0.6, non-maximum suppression, most confident box, margin 0.08; whole frame when no cat is found (the evaluation still compares; the app answers 'no cat found')",
+  "encoder": {
+   "repo": "Xenova/dinov2-small",
+   "file": "onnx/model.onnx",
+   "dtype": "fp32",
+   "sha256": "83141175ec78b4ff9a2bb58a4c7c264ba0054d1c2e122e5a8114b79a8d4179ea",
+   "licence": "Apache-2.0",
+   "input": "processor: resize shortest side to 256 (bicubic), centre crop 224, ImageNet normalisation, RGB",
+   "feature": "CLS token of last_hidden_state, L2-normalised (384 numbers)"
+  },
+  "gallery": {
+   "references_per_cat": 3,
+   "aggregation": "nearest reference (maximum cosine over the cat's admitted references)"
+  }
+ },
+ "baseline": {
+  "name": "B0: the shipped pipeline",
+  "representation": "encoder vector as is",
+  "decision": {
+   "rule": "src/lib/identify.ts rankCandidates()",
+   "floor": 0.815,
+   "strong": 0.85,
+   "margin": 0.05,
+   "maxCandidates": 3
+  },
+  "development_counts_at_shipped_thresholds": {
+   "known": 148,
+   "unknown": 186,
+   "raw_top1": 101,
+   "raw_top3": 131,
+   "shown_true": 34,
+   "shown_top1_true": 34,
+   "known_nothing_shown": 110,
+   "known_wrong_only": 4,
+   "accepted_known": 11,
+   "accepted_known_correct": 11,
+   "unknown_any_suggestion": 14,
+   "accepted_unknown": 3,
+   "candidates_shown_total": 60,
+   "queries_shown_any": 52
+  }
+ },
+ "finalist": {
+  "name": "F1",
+  "status": "primary",
+  "representation": {
+   "head": {
+    "file": "eval/reid/v2/integration/head-v2.json",
+    "sha256": "471dea1acc3cdc2adf0707e5fa7aaeac975d30189dbc2fb6448eaf6db4910120",
+    "lam": 1.0,
+    "m": 64,
+    "dims": 384,
+    "photographs": 816,
+    "photographs_in_identities_with_2_or_more": 723,
+    "identities_with_2_or_more": 87,
+    "identities": 180,
+    "mean_within_identity_variance": 0.00046205149497472695,
+    "apply": "y = (x − mean) − Σ_i (1 − gain_i)·((x − mean)·direction_i)·direction_i, then L2-normalise (lib/head.py apply_head; integration/head.ts applyHead)",
+    "fitted_on": "the first development half only (816 photographs of 180 identities, identity labels only)",
+    "why_first_half": "the decision thresholds below were set on scores produced by heads fitted on ONE half and applied to the other. Scores drift lower as a head is fitted on more photographs (measured before the freeze: the unknown-score threshold fell from 0.620 to 0.581 as the fitting set grew from 409 to 816 photographs), so a head fitted on both halves would not match its thresholds. The head that ships is therefore one of the two heads whose scores were calibrated."
+   }
+  },
+  "decision": {
+   "similarity_floor": 0.5124,
+   "show": {
+    "features": [
+     "s1",
+     "margin"
+    ],
+    "weights": [
+     4.3947,
+     9.01492
+    ],
+    "bias": -3.20261
+   },
+   "show_threshold": 0.36,
+   "accept": {
+    "features": [
+     "s1",
+     "margin"
+    ],
+    "weights": [
+     5.06311,
+     12.08336
+    ],
+    "bias": -4.04822
+   },
+   "accept_threshold": 2.5813,
+   "max_candidates": 3,
+   "inputs": {
+    "s1": "best cat's score",
+    "margin": "its lead over the best other cat",
+    "first_inliers": "log(1 + ORB inliers with the first candidate's references)"
+   }
+  },
+  "decision_rule": [
+   "cannot_assess: no cat found, or the quality rule refuses the photograph (quality_limits)",
+   "no_clear_match: best score below similarity_floor, or show score below show_threshold",
+   "possible: otherwise; up to three cats whose own score reaches similarity_floor are listed as possible candidates",
+   "suggested: as 'possible', and the accept score reaches accept_threshold: the first candidate is highlighted"
+  ],
+  "scores_are_not_probabilities": "show and accept are weighted sums compared with thresholds; they are never shown to a person",
+  "development_out_of_fold": {
+   "counts": {
+    "known": 148,
+    "unknown": 186,
+    "raw_top1": 120,
+    "raw_top3": 137,
+    "shown_true": 50,
+    "shown_top1_true": 50,
+    "known_nothing_shown": 97,
+    "known_wrong_only": 1,
+    "accepted_known": 11,
+    "accepted_known_correct": 11,
+    "unknown_any_suggestion": 14,
+    "accepted_unknown": 0,
+    "candidates_shown_total": 87,
+    "queries_shown_any": 65
+   },
+   "rates": {
+    "raw_top1": 0.8108,
+    "raw_top3": 0.9257,
+    "known_true_suggestion_rate": 0.3378,
+    "unknown_false_suggestion_rate": 0.0753,
+    "accepted_top1_precision": 1.0,
+    "accepted_top1_precision_known_only": 1.0,
+    "accepted_known_coverage": 0.0743,
+    "accepted_correct_coverage": 0.0743,
+    "unknown_accepted_rate": 0.0,
+    "mean_candidates_when_shown": 1.3385
+   }
+  },
+  "highlight_calibration": {
+   "min_precision": 1.0,
+   "stable": true,
+   "meaning": "lowest accept threshold whose highlighted set reaches min_precision on out-of-fold development scores (unknown cats counted as errors) there and at every stricter threshold with five or more highlighted decisions",
+   "development_warning": "in the three-way Monte-Carlo estimate no calibration rule reached 0.90 precision on unseen identities (0.87); the highlight is frozen at the strictest rule and is NOT expected to meet the 0.90 target"
+  }
+ },
+ "secondary_system": {
+  "name": "F2",
+  "status": "experimental: needs an OpenCV build in the worker and stored ORB descriptors for each reference; frozen and run on the holdout alongside F1, never as the primary comparison",
+  "representation": "as F1",
+  "local_evidence": {
+   "what": "ORB keypoints on the cat crop, ratio test, RANSAC similarity transform; the best inlier count between the photograph and the (up to three) references of the FIRST candidate; input = log(1 + inliers)",
+   "max_edge": 384,
+   "nfeatures": 800,
+   "ratio": 0.8,
+   "ransac_px": 6.0,
+   "min_keypoints": 40,
+   "min_matches": 8
+  },
+  "decision": {
+   "similarity_floor": 0.5124,
+   "show": {
+    "features": [
+     "s1",
+     "margin",
+     "first_inliers"
+    ],
+    "weights": [
+     3.82157,
+     6.93713,
+     1.3408
+    ],
+    "bias": -5.39269
+   },
+   "show_threshold": 0.0951,
+   "accept": {
+    "features": [
+     "s1",
+     "margin",
+     "first_inliers"
+    ],
+    "weights": [
+     4.61222,
+     9.9001,
+     1.75
+    ],
+    "bias": -7.1287
+   },
+   "accept_threshold": 3.6773,
+   "max_candidates": 3,
+   "inputs": {
+    "s1": "best cat's score",
+    "margin": "its lead over the best other cat",
+    "first_inliers": "log(1 + ORB inliers with the first candidate's references)"
+   }
+  },
+  "development_out_of_fold": {
+   "counts": {
+    "known": 148,
+    "unknown": 186,
+    "raw_top1": 120,
+    "raw_top3": 137,
+    "shown_true": 58,
+    "shown_top1_true": 58,
+    "known_nothing_shown": 90,
+    "known_wrong_only": 0,
+    "accepted_known": 12,
+    "accepted_known_correct": 12,
+    "unknown_any_suggestion": 14,
+    "accepted_unknown": 0,
+    "candidates_shown_total": 95,
+    "queries_shown_any": 72
+   },
+   "rates": {
+    "raw_top1": 0.8108,
+    "raw_top3": 0.9257,
+    "known_true_suggestion_rate": 0.3919,
+    "unknown_false_suggestion_rate": 0.0753,
+    "accepted_top1_precision": 1.0,
+    "accepted_top1_precision_known_only": 1.0,
+    "accepted_known_coverage": 0.0811,
+    "accepted_correct_coverage": 0.0811,
+    "unknown_accepted_rate": 0.0,
+    "mean_candidates_when_shown": 1.3194
+   }
+  }
+ },
+ "quality_limits": {
+  "minSubjectShortSide": 96,
+  "minRelSharp": 0.012,
+  "minFrameP95": 70,
+  "maxFrameP5": 170,
+  "adviseSubjectShortSide": 240,
+  "adviseRelSharp": 0.03
+ },
+ "holdout_protocol": {
+  "run_once": "baseline, F1 and F2 are each run once on the holdout by h11-holdout.py; the output is written with a timestamp and never regenerated with different settings",
+  "primary_comparison": "baseline at its shipped thresholds against F1 at the thresholds above, on the same holdout queries and the same gallery photographs: three references per cat in capture-session order (the first evaluation's order). Primary metric: true known suggestions after rejection / all known queries, read together with unknown queries shown any suggestion / all unknown queries.",
+  "comparable_unknown_budget": "because frozen thresholds need not land on the same unknown rate, each system's gate is ALSO re-thresholded on the holdout unknown queries so that at most the baseline's observed unknown rate passes (and again at 10%); this uses holdout unknown scores and is labelled as a matched-budget comparison, not as a deployable setting",
+  "improvement_is_supported_when": "the 95% paired identity-bootstrap interval (4,000 resamples; known and unknown identities resampled separately) of F1 − baseline in the true-known-suggestion rate at the matched budget lies above zero; otherwise the result is reported as a point estimate only",
+  "secondary": [
+   "the same comparison with the three references that come first by file name (stand-in for the app's 'oldest three approved')",
+   "F2",
+   "raw top-1 and top-3",
+   "galleries of 6 cats (300 draws)",
+   "a stress gallery: holdout gallery plus all 171 development identities as distractors",
+   "a random top-k baseline"
+  ],
+  "project_targets": {
+   "true known suggestions / known": ">= 0.80",
+   "unknown queries shown any suggestion / unknown": "<= 0.10",
+   "highlighted correct / all highlighted (unknown cats included)": ">= 0.90; undefined when nothing is highlighted",
+   "highlighted known / known": ">= 0.60"
+  },
+  "bootstrap": {
+   "unit": "identity",
+   "resamples": 4000,
+   "seeds": {
+    "intervals": 20261225,
+    "paired": 20261226
+   }
+  }
+ },
+ "code_sha256": {
+  "eval/reid/v2/lib/core.py": "f2ccaf6422cacdcf6e0cbc8d6c50e8008b74052824788c8a548db5d03e4900df",
+  "eval/reid/v2/lib/decision.py": "22ba7a038dd6347b2c0a16014e39e0149c87679180bbe4e4a80c293c4df222ad",
+  "eval/reid/v2/lib/embed.ts": "5058baa4c467ee3c0b016f11a1298706e7bee730de06b2424d6ca1174a2cdfad",
+  "eval/reid/v2/lib/encoders2.ts": "620078386b427dfe45477b732f6834ca43a617aadd24be0f9471ad740a839fa0",
+  "eval/reid/v2/lib/fast.py": "79f787d8ea197b17c0b358f1b6e2f63f3ac89cdb6dfcd594d5e04954d47f2552",
+  "eval/reid/v2/lib/finalist.py": "454426cabf001748f74ef45e0185fe1df652e5bc88bd95296da08c5995899f19",
+  "eval/reid/v2/lib/head.py": "07e9b46f7f87d870e6b507d8deeca811328e57de7ce60c192be23378baa752ba",
+  "eval/reid/v2/lib/limits.py": "c4d27e7636a6600badf4bea634547b6be405f9b766ad8db5191176b60a616730",
+  "eval/reid/v2/lib/local.py": "f77d7c8796ea0cdbeae0f669d6d51f4d5e0db77ed896f05543b0c62619f88ef4",
+  "eval/reid/v2/lib/lock.ts": "4f9fee9f5d03404eb5b576337a1b5881ea31114b362a2c55ff9523257394603b",
+  "eval/reid/v2/lib/paths.ts": "097a32c402dc686b705af92232add2f644d7708db7a9564b72bcaa7281e57b30",
+  "eval/reid/v2/lib/protocol2.py": "e6e6dffcf2cb2952ace03b304b210d77807d98a56f8e5c409f0b0eec851f27ea",
+  "eval/reid/v2/lib/pyenv.py": "cf8abd0ef06333f16264d00262d29892e4cf10304b961e6756fa9346ecfeee0b",
+  "eval/reid/v2/lib/systems.py": "39a8efda8a9a6784f587182ef3fbf56095ee7262a3e9ea80d5b527c75cf3deac",
+  "eval/reid/v2/lib/views.ts": "99f782127ef36c3d27071c213b63c0030931efb597bed0e87acac33775babcd4",
+  "eval/reid/v2/a01-audit.ts": "b6f6312cb2822970fe7649dd23a33f40981fa8504d6cf25daf2f038fc26b2137",
+  "eval/reid/v2/b1-face.py": "ac1b57d964cbe075b27a00021c55daf374573467596c2bbe84076988d762e9b8",
+  "eval/reid/v2/b1-quality.ts": "e0ed892dce322917b17cf13b707c3a77f071093064975796a79cabe2f892d136",
+  "eval/reid/v2/d01-embed.ts": "a95a91fa2f0e4334b2ca250d29d37e3661ea6b39dad499ff6d5b4babcaf98968",
+  "eval/reid/v2/e01-systems.py": "dda9797e3db921d447117448367774b1de6222de03bd4efc16015bb130189ef9",
+  "eval/reid/v2/e02-rerank.py": "8847d41c0159b07b75d193dc7ada224707c01c8dd2612ca49e1d94fed3de1dd5",
+  "eval/reid/v2/e03-decision.py": "fc27b7805c62f61cb931fa37fcfddb15b11c4cb54484eb5aefed9e43d3b26a8f",
+  "eval/reid/v2/e04-second-photo.py": "621db6fff20b6a0a8203b4153583a2b71889a289fb8e603b0f136afe5c808c70",
+  "eval/reid/v2/e05-gallery-size.py": "0af3e9f89ba0544572eb6906b8eab9b34588a3e20f5fc3128adc80f0f0fba1f7",
+  "eval/reid/v2/e06-failures.py": "7e74f1ccfda34a8a5c889689fdc767429e0071f4e7260a5a9b9e769c83346ee8",
+  "eval/reid/v2/e07-latency.ts": "2694daf4065dbced91bf0d5a544ee8ba079a10d7112e0b76aa72419ba3c54af7",
+  "eval/reid/v2/e08-finalist.py": "3a64272524acc4175bf011ea2a19ab738b40ba7c967b89cca075b218fe7ab30b",
+  "eval/reid/v2/f01-freeze.py": "f6d572598336740bdfa1eeddef0a18e59be3cc350921a23a9abe4b15cd46c8b7",
+  "eval/reid/v2/f02-constants.py": "bb9a08b0d0a42dd65b6f6ff9f44213bf9b086b905ca00fbb1b9955c852706495",
+  "eval/reid/v2/f03-parity.py": "08de6980845ef68868d720bd1c93e4f6cbf30d904901ed0cec1906ed83bba88f",
+  "eval/reid/v2/h01-sample-ingest.ts": "286805e98e2b8cbf3dbb534b2980d1c6d216884122f470320b47fb2aea52508d",
+  "eval/reid/v2/h02-audit.ts": "ea9df69a7f17a1ae3bc436db188ea3ab145db28226395d4c932add4c52f8cf6f",
+  "eval/reid/v2/h03-split.ts": "10b476d9fbcb3a77a0e60337cc3b8a8b75c33b0056d7bf3d687ddb3507cb1968",
+  "eval/reid/v2/h10-prepare.ts": "7d624ce776aabbbd5ffb5373675d029ab3eb7c912faec698e9d47e068f71e69a",
+  "eval/reid/v2/h11-holdout.py": "d737ebf08901132ed5a9de0f83322833c36901eebcbd7954eb117c9eed59297c",
+  "eval/reid/v2/m01-models.ts": "95a16d2b741225f90d87bf92cfb17181d05f94a4bc84afa1508d7f0bc0e375af",
+  "src/lib/identify.ts": "ac92df9feda90a216d3235ab08abf52f2d678d18194079b9279d8e4de0b21bbc",
+  "src/server/ai/identify.ts": "aa7ca9c25156a01a45d3cc22fcfc268e3601b70916235791d929266b493a2f13",
+  "src/server/images.ts": "5ba834d202b996db5ed83ced3083f57c57c631b682e14fa7b90f3a310e7d6fd6",
+  "worker/models.ts": "eb07ff680446bdf9a2d7e58082c35202ba182144fc9aab3ed0bbd8b782a2ea84"
+ },
+ "development_evidence": "docs/evidence/reid-v2/parts/*.json (e01 … e08); selection rule in eval/reid/v2/lib/protocol2.py"
+}

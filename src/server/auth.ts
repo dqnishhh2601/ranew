@@ -99,14 +99,23 @@ export function personaLoginEnabled(): boolean {
   return demoEnabled() && process.env.DEMO_PERSONA_LOGIN === "1";
 }
 
+/** A guest and its sandbox live for seven days unless GUEST_TTL_HOURS says less. The database caps it at 168 hours too. */
+export const GUEST_TTL_HOURS = 168;
+export function guestTtlHours(): number {
+  const n = Number(process.env.GUEST_TTL_HOURS ?? GUEST_TTL_HOURS);
+  return Math.min(GUEST_TTL_HOURS, Math.max(1, Number.isFinite(n) ? Math.floor(n) : GUEST_TTL_HOURS));
+}
+
 /**
  * Guest: a server-issued, expiring identity confined by the database to the fictional Yishun data, with a
  * private sandbox for practice logs. Nothing a guest does is visible to anyone else or ever becomes a real record.
+ * The returned `expiresAt` is the database's own expiry for the guest. The session cookie is set to expire at that
+ * same moment (see guestAction), so the cookie, the session and the sandbox all end together.
  */
 export async function guestSignIn(): Promise<Session> {
   if (!demoEnabled()) throw new AppError("forbidden", "Guest access is switched off here.");
   const token = newToken();
-  const ttl = Math.min(48, Math.max(1, Number(process.env.GUEST_TTL_HOURS ?? 6)));
+  const ttl = guestTtlHours();
   const maxLive = Math.max(1, Number(process.env.GUEST_MAX_LIVE ?? 300));
   const row = await withAuth((tx) => tx.one<{ exp: Date | null }>("select auth.create_guest($1, $2, $3) as exp", [sha256(token), ttl, maxLive]));
   if (!row?.exp) throw new AppError("unavailable", "The demo is busy or not loaded right now. Try again in a few minutes.");

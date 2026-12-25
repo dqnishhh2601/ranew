@@ -15,17 +15,20 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
   const login = sp.login === "1" || !!sp.expired || !!sp.reset;
   return (
     <>
-      {/* Upright phones get a taller cut of the same photo, so the picture fills the screen above the buttons. */}
-      <picture className={login ? "block" : "block min-h-40 flex-1 basis-40 portrait:max-h-[30rem]"}>
-        {login ? null : <source media="(orientation: portrait)" type="image/webp" srcSet="/entry/hero-tall-640.webp 640w, /entry/hero-tall-1080.webp 1080w" sizes="(min-width: 28rem) 26rem, 100vw" />}
-        {login ? null : <source media="(orientation: portrait)" srcSet="/entry/hero-tall-640.jpg 640w, /entry/hero-tall-1080.jpg 1080w" sizes="(min-width: 28rem) 26rem, 100vw" />}
-        <source type="image/webp" srcSet="/entry/hero-828.webp 828w, /entry/hero-1500.webp 1500w" sizes="(min-width: 28rem) 26rem, 100vw" />
-        <img src="/entry/hero-828.jpg" srcSet="/entry/hero-828.jpg 828w, /entry/hero-1500.jpg 1500w" sizes="(min-width: 28rem) 26rem, 100vw"
-          width={828} height={466} alt="A ginger cat resting on a corridor floor behind railings" fetchPriority="high"
-          className={login ? "aspect-[16/9] w-full rounded-2xl bg-cream-200 object-cover" : "size-full rounded-2xl bg-cream-200 object-cover object-[50%_42%]"} />
-      </picture>
-      <h1 className="mt-6 text-[2.5rem] font-extrabold leading-none text-ink">Welcome!</h1>
-      <p className="mt-2 text-lg text-muted">Meet the cats of Yishun.</p>
+      {/* One real photograph, in the same arched gold frame as a collection card. Upright phones get a taller cut. */}
+      <div className={login ? "mx-auto w-40" : "mx-auto flex min-h-44 w-full max-w-[19rem] flex-1 basis-44 portrait:max-h-[27rem]"}>
+        <picture className="block size-full overflow-hidden bg-petrol-800 shadow-[0_0_0_3px_#e9b44c,0_0_0_7px_#0d2b2b,0_0_0_9px_#b8861f,0_18px_36px_rgb(0_0_0/0.4)]"
+          style={{ borderRadius: "50% 50% 7% 7% / 37.5% 37.5% 5.25% 5.25%" }}>
+          {login ? null : <source media="(orientation: portrait)" type="image/webp" srcSet="/entry/hero-tall-640.webp 640w, /entry/hero-tall-1080.webp 1080w" sizes="(min-width: 28rem) 19rem, 80vw" />}
+          {login ? null : <source media="(orientation: portrait)" srcSet="/entry/hero-tall-640.jpg 640w, /entry/hero-tall-1080.jpg 1080w" sizes="(min-width: 28rem) 19rem, 80vw" />}
+          <source type="image/webp" srcSet="/entry/hero-828.webp 828w, /entry/hero-1500.webp 1500w" sizes="(min-width: 28rem) 19rem, 80vw" />
+          <img src="/entry/hero-828.jpg" srcSet="/entry/hero-828.jpg 828w, /entry/hero-1500.jpg 1500w" sizes="(min-width: 28rem) 19rem, 80vw"
+            width={828} height={466} alt="A ginger cat resting on a corridor floor behind railings" fetchPriority="high"
+            className={login ? "aspect-[4/5] w-full object-cover" : "size-full object-cover object-[50%_42%]"} />
+        </picture>
+      </div>
+      <h1 className="mt-7 text-center font-display text-[2.75rem] font-bold leading-none text-ink">Welcome!</h1>
+      <p className="mt-2 text-center text-lg text-muted">Meet the cats of Yishun.</p>
 
       <div className="mt-6 space-y-3">
         {sp.expired ? <Notice tone="warning" title="Your session ended">Log in again to carry on.</Notice> : null}
@@ -41,15 +44,16 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
           </section>
         ) : (
           <>
-            <LinkButton href="/sign-in?login=1" className="w-full">Log in as caretaker</LinkButton>
             {demoEnabled() ? (
               <form action={guestAction}>
-                <button type="submit" className="flex min-h-12 w-full items-center justify-center gap-3 rounded-xl border border-line bg-paper px-5 text-base font-semibold text-ink hover:bg-cream-100">
-                  Continue as guest
-                  <span className="text-sm font-normal text-muted">Demo</span>
+                <button type="submit" data-testid="play-as-guest"
+                  className="flex min-h-14 w-full items-center justify-center rounded-full bg-tangerine px-5 text-[1.1875rem] font-bold text-white shadow-[inset_0_-2px_0_rgb(0_0_0/0.18)] hover:bg-tangerine-deep">
+                  {viewer?.isGuest ? "Continue as guest" : "Play as guest"}
                 </button>
+                <p className="mt-2 text-center text-sm text-muted" data-testid="guest-fiction-note">No account needed. A fictional demo: made-up cats and neighbours, kept in this browser for up to seven days.</p>
               </form>
             ) : null}
+            <LinkButton href="/sign-in?login=1" tone={demoEnabled() ? "secondary" : "primary"} className="w-full">Log in as caretaker</LinkButton>
           </>
         )}
       </div>

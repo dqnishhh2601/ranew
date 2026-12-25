@@ -1,0 +1,113 @@
+{
+ "measured_at": "2026-12-24T21:48:37.489Z",
+ "machine": "shared Windows laptop, Intel i7-1255U (10 cores), other sessions' builds running throughout; onnxruntime-node CPU provider through @huggingface/transformers",
+ "how": "one process per encoder; 12 development cat crops × 3 timed passes after one warm-up pass; medians; peak_rss_mib is process.resourceUsage().maxRSS of that process (Node, sharp, onnxruntime and the model together)",
+ "encoders": [
+  {
+   "encoder": "dinov2-small.fp32",
+   "load_ms": 2235,
+   "embed_ms_median": 944.7,
+   "embed_ms_p10": 625.7,
+   "embed_ms_p90": 1959.6,
+   "timings": 36,
+   "rss_before_load_mib": 247,
+   "peak_rss_mib": 450,
+   "file": "Xenova/dinov2-small/onnx/model.onnx",
+   "model_mib": 84.4,
+   "licence": "Apache-2.0",
+   "dims": 384
+  },
+  {
+   "encoder": "dinov2-small.q8",
+   "load_ms": 2156,
+   "embed_ms_median": 930.5,
+   "embed_ms_p10": 481.2,
+   "embed_ms_p90": 1860.6,
+   "timings": 36,
+   "rss_before_load_mib": 239,
+   "peak_rss_mib": 389,
+   "file": "Xenova/dinov2-small/onnx/model_quantized.onnx",
+   "model_mib": 23.3,
+   "licence": "Apache-2.0",
+   "dims": 384
+  },
+  {
+   "encoder": "dinov2-base.fp32",
+   "load_ms": 4794,
+   "embed_ms_median": 2166.9,
+   "embed_ms_p10": 1513.6,
+   "embed_ms_p90": 2642.1,
+   "timings": 36,
+   "rss_before_load_mib": 243,
+   "peak_rss_mib": 668,
+   "file": "Xenova/dinov2-base/onnx/model.onnx",
+   "model_mib": 330.5,
+   "licence": "Apache-2.0",
+   "dims": 768
+  },
+  {
+   "encoder": "dinov2-base.q8",
+   "load_ms": 1995,
+   "embed_ms_median": 2214.9,
+   "embed_ms_p10": 1298.5,
+   "embed_ms_p90": 3520.8,
+   "timings": 36,
+   "rss_before_load_mib": 244,
+   "peak_rss_mib": 449,
+   "file": "Xenova/dinov2-base/onnx/model_quantized.onnx",
+   "model_mib": 86.8,
+   "licence": "Apache-2.0",
+   "dims": 768
+  },
+  {
+   "encoder": "dinov2-reg-small.fp32",
+   "load_ms": 2017,
+   "embed_ms_median": 1072.2,
+   "embed_ms_p10": 740.4,
+   "embed_ms_p90": 1683,
+   "timings": 36,
+   "rss_before_load_mib": 246,
+   "peak_rss_mib": 464,
+   "file": "onnx-community/dinov2-with-registers-small/onnx/model.onnx",
+   "model_mib": 84.4,
+   "licence": "Apache-2.0",
+   "dims": 384
+  },
+  {
+   "encoder": "siglip-base.fp32",
+   "load_ms": 4122,
+   "embed_ms_median": 1346,
+   "embed_ms_p10": 959.5,
+   "embed_ms_p90": 1927.4,
+   "timings": 36,
+   "rss_before_load_mib": 245,
+   "peak_rss_mib": 682,
+   "file": "Xenova/siglip-base-patch16-224/onnx/vision_model.onnx",
+   "model_mib": 354.6,
+   "licence": "Apache-2.0",
+   "dims": 768
+  },
+  {
+   "encoder": "siglip-base.q8",
+   "load_ms": 1942,
+   "embed_ms_median": 1214.4,
+   "embed_ms_p10": 817,
+   "embed_ms_p90": 1700.7,
+   "timings": 36,
+   "rss_before_load_mib": 239,
+   "peak_rss_mib": 451,
+   "file": "Xenova/siglip-base-patch16-224/onnx/vision_model_quantized.onnx",
+   "model_mib": 94.9,
+   "licence": "Apache-2.0",
+   "dims": 768
+  }
+ ],
+ "finalist_extra_steps": {
+  "head_apply_ms": 0.1963,
+  "head_file_kib": 230,
+  "quality_ms_median_including_two_greyscale_resizes": 36.9,
+  "decision_ms_for_300_reference_rows": 1.8817
+ },
+ "data_dir": ".data/reid",
+ "note": "absolute times are inflated by the load on this machine and are not the app's production latency; the app's own p95 comes from scripts/loadtest.ts"
+}

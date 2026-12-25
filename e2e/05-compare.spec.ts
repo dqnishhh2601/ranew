@@ -6,7 +6,7 @@
 // What it does not measure: how long a person takes, whether they notice a wrong field, or which they prefer.
 // No person was timed. The numbers are copied into docs/evidence/model-evaluation.md.
 import type { Locator, Page } from "@playwright/test";
-import { expect, signIn, test } from "./helpers";
+import { expect, homeReady, mainNav, selectCat, signIn, test } from "./helpers";
 
 interface Tally { taps: number; chars: number; draftMs: number }
 
@@ -23,7 +23,7 @@ function counting(page: Page) {
   };
 }
 
-const nav = (page: Page, href: string) => page.locator(`nav a[href="${href}"]:visible`).first();
+const nav = (page: Page, href: string) => mainNav(page).locator(`a[href="${href}"]`);
 const saved = async (page: Page) => { await expect(page).toHaveURL(/\/cats\/[0-9a-f-]{36}\?saved=/, { timeout: 30_000 }); };
 
 interface Task {
@@ -35,12 +35,16 @@ interface Task {
   afterDraft?: (page: Page, c: ReturnType<typeof counting>) => Promise<void>;
 }
 
+// Since the redesign the full log form is reached from the cat's own sheet on the map: choose the cat (its pin, or
+// its area's cluster and then the cat), More, "Log water, grooming or a vet visit". The taps are counted as made.
 const pickCat = async (page: Page, c: ReturnType<typeof counting>, cat: string) => {
-  await c.tap(nav(page, "/cats"));
-  await c.tap(page.locator('main a[href="/cats?pick=log"]'));
-  await expect(page.getByRole("heading", { level: 1, name: "Who did you care for?" })).toBeVisible(); // the picker has rendered; the grid now leads to the log form
-  await c.tap(page.getByTestId("cat-grid").getByRole("link", { name: new RegExp(cat) }).first());
+  await homeReady(page);
+  c.t.taps += await selectCat(page, cat);
+  const sheet = page.getByTestId("cat-sheet");
+  await c.tap(sheet.getByRole("button", { name: "More" }));
+  await c.tap(sheet.getByRole("link", { name: "Log water, grooming or a vet visit" }));
   await expect(page).toHaveURL(/\/cats\/[0-9a-f-]{36}\/log/);
+  await expect(page.getByTestId("save-log")).toBeVisible();
 };
 const button = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
 
@@ -99,7 +103,9 @@ test("the same four tasks by buttons and by smart entry: taps and typed characte
     // ── smart entry, typed ──
     const s = counting(page);
     await s.home();
-    await s.tap(nav(page, "/cats"));
+    // smart entry names the cat in words, so no cat is chosen first: Collection, the directory, "Log by voice or typing"
+    await s.tap(nav(page, "/collection"));
+    await s.tap(page.getByTestId("all-cats-link"));
     await s.tap(page.locator('main a[href="/log"]'));
     await s.type(page.locator("#smart-text"), task.words);
     const asked = Date.now();

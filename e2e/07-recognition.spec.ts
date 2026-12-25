@@ -11,10 +11,10 @@
 // Parts 2 and 3 (same individual in another photo, and knowing when nobody matches) are measured on a separate
 // labelled set by eval/reid, not here: one browser example is a demonstration, never an accuracy figure.
 import { randomUUID } from "node:crypto";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync } from "node:fs";
 import sharp from "sharp";
 import type { Page } from "@playwright/test";
-import { expect, photo, session, test } from "./helpers";
+import { expect, photo, session, test, writeEvidence } from "./helpers";
 
 interface Trace { model: string; dims: number; scope: string; referencesInScope: number; referencesPerCat: number; referencesCompared: number; catsCompared: number; inferenceMs: number; compareMs: number }
 interface Cat { catId: string; name: string }
@@ -32,8 +32,9 @@ async function fresh(rel: string) {
 }
 
 async function ask(page: Page, rel: string, step: string): Promise<Reply> {
-  await page.goto("/identify");
+  await page.goto("/scan");
   await page.getByTestId("identify-file").setInputFiles(await fresh(rel));
+  await expect(page.getByRole("img", { name: "Your photo" })).toBeVisible(); // the person sees their photo before it is sent
   for (let attempt = 1; attempt <= 3; attempt++) {
     const answered = page.waitForResponse((r) => new URL(r.url()).pathname === "/api/identify" && r.request().method() === "POST", { timeout: 240_000 });
     if (attempt === 1) await page.getByTestId("identify-submit").click();
@@ -43,11 +44,28 @@ async function ask(page: Page, rel: string, step: string): Promise<Reply> {
     const reply = (await response.json()) as Reply;
     if (reply.status === "unavailable") continue; // models still loading: the screen offers "Try again", as a person would
     await expect(page.getByTestId("identify-result")).toHaveAttribute("data-status", reply.status);
+    await expect(page.getByTestId("identify-result")).toHaveAttribute("data-scope", "neighbourhood"); // a caretaker's scan is against their own neighbourhood
     steps.push({ step, attempt, status: reply.status, shownAsPossibleMatch: reply.candidates.map((c) => c.name), shownAsSimilarLookingNotAMatch: reply.similar.map((c) => c.name), trace: reply.trace });
     // what the person sees agrees with the reply
-    if (reply.status === "candidates") await expect(page.getByTestId("identify-candidate").first()).toContainText(reply.candidates[0].name);
-    if (reply.status === "no_match") await expect(page.getByRole("heading", { name: "No clear match" })).toBeVisible();
-    if (reply.status === "no_match" && reply.similar.length) await expect(page.getByTestId("identify-similar").getByRole("heading")).toHaveText("Similar-looking cats, not a match");
+    if (reply.status === "candidates") {
+      await expect(page.getByTestId("identify-result").getByRole("heading", { level: 2 }).first()).toHaveText(`Is this ${reply.candidates[0].name}?`);
+      await expect(page.getByTestId("identify-candidate")).toHaveCount(1);
+      await expect(page.getByTestId("compare-reference")).toHaveAccessibleName(`Reference photo of ${reply.candidates[0].name}. Enlarge`);
+      // every suggested cat is offered, in the reply's order, and no more
+      if (reply.candidates.length > 1) expect((await page.getByTestId("scan-candidates").getByTestId("candidate-chip").allInnerTexts()).map((t) => t.trim())).toEqual(reply.candidates.map((c) => c.name));
+      else await expect(page.getByTestId("candidate-chip")).toHaveCount(0);
+      await expect(page.getByTestId("identify-similar")).toHaveCount(0);
+    }
+    if (reply.status === "no_match") {
+      await expect(page.getByRole("heading", { name: "No clear match" })).toBeVisible();
+      await expect(page.getByTestId("identify-candidate")).toHaveCount(0); // nothing is called a match
+    }
+    if (reply.status === "no_match" && reply.similar.length) {
+      await expect(page.getByTestId("identify-similar")).toHaveAccessibleName("Similar-looking cats, not matches");
+      await expect(page.getByTestId("identify-similar-cat")).toContainText("Similar-looking, not a match");
+      await expect(page.getByTestId("identify-similar-cat")).toContainText(reply.similar[0].name); // the nearest is the one in front
+      if (reply.similar.length > 1) expect((await page.getByTestId("identify-similar").getByTestId("candidate-chip").allInnerTexts()).map((t) => t.trim())).toEqual(reply.similar.map((c) => c.name));
+    }
     return reply;
   }
   throw new Error("the image models never became available");
@@ -129,7 +147,7 @@ test("recognition runs for real: the answer follows the approved reference set, 
   expect(place(withdrawn, "Teh")).toBe(0);
 
   mkdirSync("docs/evidence/release", { recursive: true });
-  writeFileSync("docs/evidence/release/recognition-browser-trace.json", JSON.stringify({
+  writeEvidence("docs/evidence/release/recognition-browser-trace.json", JSON.stringify({
     what: "Requests sent by a signed-in caretaker's browser to POST /api/identify on the production build, with the reply's trace. Fictional cats. No vectors, similarities, storage keys or file names are in the reply.",
     browser: test.info().project.name,
     uploads: "each re-encoded in the test (new bytes, no metadata) and sent under a random file name",

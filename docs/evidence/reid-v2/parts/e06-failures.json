@@ -1,0 +1,593 @@
+{
+ "systems": {
+  "baseline": "frozen baseline at shipped thresholds",
+  "finalist_candidate": "head (cross-fitted) + similarity floor at 3 × budget + score/margin gate; decisions are out-of-fold (coefficients from three folds of identities, thresholds from a fourth)"
+ },
+ "totals": {
+  "baseline_shipped": {
+   "known_queries": 148,
+   "lost_at_ranking_not_in_first_three": 17,
+   "in_first_three_but_not_first": 30,
+   "lost_at_gate_in_first_three_but_nothing_or_only_others_shown": 97,
+   "shown_right_cat": 34,
+   "first_and_right": 34,
+   "raw_top1": 101,
+   "raw_top3": 131,
+   "wrong_cats_only_shown": 4
+  },
+  "finalist_candidate_out_of_fold": {
+   "known_queries": 148,
+   "lost_at_ranking_not_in_first_three": 11,
+   "in_first_three_but_not_first": 17,
+   "lost_at_gate_in_first_three_but_nothing_or_only_others_shown": 92,
+   "shown_right_cat": 45,
+   "first_and_right": 45,
+   "raw_top1": 120,
+   "raw_top3": 137,
+   "wrong_cats_only_shown": 1
+  },
+  "unknown": {
+   "queries": 186,
+   "shown_baseline": 14,
+   "shown_finalist_candidate": 11
+  },
+  "highlighted": {
+   "baseline": {
+    "known": 11,
+    "known_correct": 11,
+    "unknown": 3
+   },
+   "finalist_candidate": {
+    "known": 13,
+    "known_correct": 13,
+    "unknown": 4
+   }
+  }
+ },
+ "by_condition": {
+  "all known queries": {
+   "baseline": {
+    "known_queries": 148,
+    "lost_at_ranking_not_in_first_three": 17,
+    "in_first_three_but_not_first": 30,
+    "lost_at_gate_in_first_three_but_nothing_or_only_others_shown": 97,
+    "shown_right_cat": 34,
+    "first_and_right": 34,
+    "raw_top1": 101,
+    "raw_top3": 131,
+    "wrong_cats_only_shown": 4
+   },
+   "finalist_candidate": {
+    "known_queries": 148,
+    "lost_at_ranking_not_in_first_three": 11,
+    "in_first_three_but_not_first": 17,
+    "lost_at_gate_in_first_three_but_nothing_or_only_others_shown": 92,
+    "shown_right_cat": 45,
+    "first_and_right": 45,
+    "raw_top1": 120,
+    "raw_top3": 137,
+    "wrong_cats_only_shown": 1
+   },
+   "unknown_queries": 186,
+   "unknown_shown_baseline": 14,
+   "unknown_shown_finalist_candidate": 11
+  },
+  "detector found no cat (whole frame compared; the app would answer 'no cat found')": {
+   "baseline": {
+    "known_queries": 10,
+    "lost_at_ranking_not_in_first_three": 2,
+    "in_first_three_but_not_first": 1,
+    "lost_at_gate_in_first_three_but_nothing_or_only_others_shown": 6,
+    "shown_right_cat": 2,
+    "first_and_right": 2,
+    "raw_top1": 7,
+    "raw_top3": 8,
+    "wrong_cats_only_shown": 0
+   },
+   "finalist_candidate": {
+    "known_queries": 10,
+    "lost_at_ranking_not_in_first_three": 0,
+    "in_first_three_but_not_first": 3,
+    "lost_at_gate_in_first_three_but_nothing_or_only_others_shown": 6,
+    "shown_right_cat": 4,
+    "first_and_right": 4,
+    "raw_top1": 7,
+    "raw_top3": 10,
+    "wrong_cats_only_shown": 0
+   },
+   "unknown_queries": 3,
+   "unknown_shown_baseline": 0,
+   "unknown_shown_finalist_candidate": 0
+  },
+  "detector found more than one cat (most confident box compared; the app asks the person to crop)": {
+   "baseline": {
+    "known_queries": 3,
+    "lost_at_ranking_not_in_first_three": 0,
+    "in_first_three_but_not_first": 1,
+    "lost_at_gate_in_first_three_but_nothing_or_only_others_shown": 2,
+    "shown_right_cat": 1,
+    "first_and_right": 1,
+    "raw_top1": 2,
+    "raw_top3": 3,
+    "wrong_cats_only_shown": 0
+   },
+   "finalist_candidate": {
+    "known_queries": 3,
+    "lost_at_ranking_not_in_first_three": 0,
+    "in_first_three_but_not_first": 1,
+    "lost_at_gate_in_first_three_but_nothing_or_only_others_shown": 2,
+    "shown_right_cat": 1,
+    "first_and_right": 1,
+    "raw_top1": 2,
+    "raw_top3": 3,
+    "wrong_cats_only_shown": 0
+   },
+   "unknown_queries": 11,
+   "unknown_shown_baseline": 0,
+   "unknown_shown_finalist_candidate": 0
+  },
+  "exactly one cat found": {
+   "baseline": {
+    "known_queries": 135,
+    "lost_at_ranking_not_in_first_three": 15,
+    "in_first_three_but_not_first": 28,
+    "lost_at_gate_in_first_three_but_nothing_or_only_others_shown": 89,
+    "shown_right_cat": 31,
+    "first_and_right": 31,
+    "raw_top1": 92,
+    "raw_top3": 120,
+    "wrong_cats_only_shown": 4
+   },
+   "finalist_candidate": {
+    "known_queries": 135,
+    "lost_at_ranking_not_in_first_three": 11,
+    "in_first_three_but_not_first": 13,
+    "lost_at_gate_in_first_three_but_nothing_or_only_others_shown": 84,
+    "shown_right_cat": 40,
+    "first_and_right": 40,
+    "raw_top1": 111,
+    "raw_top3": 124,
+    "wrong_cats_only_shown": 1
+   },
+   "unknown_queries": 172,
+   "unknown_shown_baseline": 14,
+   "unknown_shown_finalist_candidate": 11
+  },
+  "soft or blurred (relative sharpness below the advice level)": {
+   "baseline": {
+    "known_queries": 1,
+    "lost_at_ranking_not_in_first_three": 1,
+    "in_first_three_but_not_first": 0,
+    "lost_at_gate_in_first_three_but_nothing_or_only_others_shown": 0,
+    "shown_right_cat": 0,
+    "first_and_right": 0,
+    "raw_top1": 0,
+    "raw_top3": 0,
+    "wrong_cats_only_shown": 0
+   },
+   "finalist_candidate": {
+    "known_queries": 1,
+    "lost_at_ranking_not_in_first_three": 1,
+    "in_first_three_but_not_first": 0,
+    "lost_at_gate_in_first_three_but_nothing_or_only_others_shown": 0,
+    "shown_right_cat": 0,
+    "first_and_right": 0,
+    "raw_top1": 0,
+    "raw_top3": 0,
+    "wrong_cats_only_shown": 0
+   },
+   "unknown_queries": 6,
+   "unknown_shown_baseline": 0,
+   "unknown_shown_finalist_candidate": 1
+  },
+  "lowest quarter of relative sharpness": {
+   "baseline": {
+    "known_queries": 37,
+    "lost_at_ranking_not_in_first_three": 3,
+    "in_first_three_but_not_first": 6,
+    "lost_at_gate_in_first_three_but_nothing_or_only_others_shown": 25,
+    "shown_right_cat": 9,
+    "first_and_right": 9,
+    "raw_top1": 28,
+    "raw_top3": 34,
+    "wrong_cats_only_shown": 1
+   },
+   "finalist_candidate": {
+    "known_queries": 37,
+    "lost_at_ranking_not_in_first_three": 4,
+    "in_first_three_but_not_first": 1,
+    "lost_at_gate_in_first_three_but_nothing_or_only_others_shown": 19,
+    "shown_right_cat": 14,
+    "first_and_right": 14,
+    "raw_top1": 32,
+    "raw_top3": 33,
+    "wrong_cats_only_shown": 0
+   },
+   "unknown_queries": 72,
+   "unknown_shown_baseline": 5,
+   "unknown_shown_finalist_candidate": 5
+  },
+  "small subject (crop shorter side below 240 px)": {
+   "baseline": {
+    "known_queries": 2,
+    "lost_at_ranking_not_in_first_three": 0,
+    "in_first_three_but_not_first": 1,
+    "lost_at_gate_in_first_three_but_nothing_or_only_others_shown": 1,
+    "shown_right_cat": 1,
+    "first_and_right": 1,
+    "raw_top1": 1,
+    "raw_top3": 2,
+    "wrong_cats_only_shown": 0
+   },
+   "finalist_candidate": {
+    "known_queries": 2,
+    "lost_at_ranking_not_in_first_three": 0,
+    "in_first_three_but_not_first": 0,
+    "lost_at_gate_in_first_three_but_nothing_or_only_others_shown": 1,
+    "shown_right_cat": 1,
+    "first_and_right": 1,
+    "raw_top1": 2,
+    "raw_top3": 2,
+    "wrong_cats_only_shown": 0
+   },
+   "unknown_queries": 2,
+   "unknown_shown_baseline": 0,
+   "unknown_shown_finalist_candidate": 1
+  },
+  "subject fills under 20% of the frame": {
+   "baseline": {
+    "known_queries": 15,
+    "lost_at_ranking_not_in_first_three": 3,
+    "in_first_three_but_not_first": 2,
+    "lost_at_gate_in_first_three_but_nothing_or_only_others_shown": 10,
+    "shown_right_cat": 2,
+    "first_and_right": 2,
+    "raw_top1": 10,
+    "raw_top3": 12,
+    "wrong_cats_only_shown": 0
+   },
+   "finalist_candidate": {
+    "known_queries": 15,
+    "lost_at_ranking_not_in_first_three": 3,
+    "in_first_three_but_not_first": 0,
+    "lost_at_gate_in_first_three_but_nothing_or_only_others_shown": 8,
+    "shown_right_cat": 4,
+    "first_and_right": 4,
+    "raw_top1": 12,
+    "raw_top3": 12,
+    "wrong_cats_only_shown": 0
+   },
+   "unknown_queries": 8,
+   "unknown_shown_baseline": 1,
+   "unknown_shown_finalist_candidate": 1
+  },
+  "low light (brightest 5% of the frame below 140)": {
+   "baseline": {
+    "known_queries": 3,
+    "lost_at_ranking_not_in_first_three": 0,
+    "in_first_three_but_not_first": 0,
+    "lost_at_gate_in_first_three_but_nothing_or_only_others_shown": 2,
+    "shown_right_cat": 1,
+    "first_and_right": 1,
+    "raw_top1": 3,
+    "raw_top3": 3,
+    "wrong_cats_only_shown": 0
+   },
+   "finalist_candidate": {
+    "known_queries": 3,
+    "lost_at_ranking_not_in_first_three": 0,
+    "in_first_three_but_not_first": 0,
+    "lost_at_gate_in_first_three_but_nothing_or_only_others_shown": 2,
+    "shown_right_cat": 1,
+    "first_and_right": 1,
+    "raw_top1": 3,
+    "raw_top3": 3,
+    "wrong_cats_only_shown": 0
+   },
+   "unknown_queries": 8,
+   "unknown_shown_baseline": 0,
+   "unknown_shown_finalist_candidate": 0
+  },
+  "dark crop (mean brightness below 80: dark coat or shade)": {
+   "baseline": {
+    "known_queries": 13,
+    "lost_at_ranking_not_in_first_three": 1,
+    "in_first_three_but_not_first": 1,
+    "lost_at_gate_in_first_three_but_nothing_or_only_others_shown": 8,
+    "shown_right_cat": 4,
+    "first_and_right": 4,
+    "raw_top1": 11,
+    "raw_top3": 12,
+    "wrong_cats_only_shown": 1
+   },
+   "finalist_candidate": {
+    "known_queries": 13,
+    "lost_at_ranking_not_in_first_three": 0,
+    "in_first_three_but_not_first": 2,
+    "lost_at_gate_in_first_three_but_nothing_or_only_others_shown": 9,
+    "shown_right_cat": 4,
+    "first_and_right": 4,
+    "raw_top1": 11,
+    "raw_top3": 13,
+    "wrong_cats_only_shown": 0
+   },
+   "unknown_queries": 22,
+   "unknown_shown_baseline": 2,
+   "unknown_shown_finalist_candidate": 1
+  },
+  "face visible to the cascade (roughly frontal)": {
+   "baseline": {
+    "known_queries": 76,
+    "lost_at_ranking_not_in_first_three": 11,
+    "in_first_three_but_not_first": 17,
+    "lost_at_gate_in_first_three_but_nothing_or_only_others_shown": 48,
+    "shown_right_cat": 17,
+    "first_and_right": 17,
+    "raw_top1": 48,
+    "raw_top3": 65,
+    "wrong_cats_only_shown": 3
+   },
+   "finalist_candidate": {
+    "known_queries": 76,
+    "lost_at_ranking_not_in_first_three": 7,
+    "in_first_three_but_not_first": 9,
+    "lost_at_gate_in_first_three_but_nothing_or_only_others_shown": 51,
+    "shown_right_cat": 18,
+    "first_and_right": 18,
+    "raw_top1": 60,
+    "raw_top3": 69,
+    "wrong_cats_only_shown": 1
+   },
+   "unknown_queries": 89,
+   "unknown_shown_baseline": 7,
+   "unknown_shown_finalist_candidate": 8
+  },
+  "no face visible (side, back, far)": {
+   "baseline": {
+    "known_queries": 72,
+    "lost_at_ranking_not_in_first_three": 6,
+    "in_first_three_but_not_first": 13,
+    "lost_at_gate_in_first_three_but_nothing_or_only_others_shown": 49,
+    "shown_right_cat": 17,
+    "first_and_right": 17,
+    "raw_top1": 53,
+    "raw_top3": 66,
+    "wrong_cats_only_shown": 1
+   },
+   "finalist_candidate": {
+    "known_queries": 72,
+    "lost_at_ranking_not_in_first_three": 4,
+    "in_first_three_but_not_first": 8,
+    "lost_at_gate_in_first_three_but_nothing_or_only_others_shown": 41,
+    "shown_right_cat": 27,
+    "first_and_right": 27,
+    "raw_top1": 60,
+    "raw_top3": 68,
+    "wrong_cats_only_shown": 0
+   },
+   "unknown_queries": 97,
+   "unknown_shown_baseline": 7,
+   "unknown_shown_finalist_candidate": 3
+  },
+  "face visible in the query but in none of the cat's references": {
+   "baseline": {
+    "known_queries": 17,
+    "lost_at_ranking_not_in_first_three": 5,
+    "in_first_three_but_not_first": 3,
+    "lost_at_gate_in_first_three_but_nothing_or_only_others_shown": 6,
+    "shown_right_cat": 6,
+    "first_and_right": 6,
+    "raw_top1": 9,
+    "raw_top3": 12,
+    "wrong_cats_only_shown": 1
+   },
+   "finalist_candidate": {
+    "known_queries": 17,
+    "lost_at_ranking_not_in_first_three": 4,
+    "in_first_three_but_not_first": 1,
+    "lost_at_gate_in_first_three_but_nothing_or_only_others_shown": 7,
+    "shown_right_cat": 6,
+    "first_and_right": 6,
+    "raw_top1": 12,
+    "raw_top3": 13,
+    "wrong_cats_only_shown": 1
+   },
+   "unknown_queries": 89,
+   "unknown_shown_baseline": 7,
+   "unknown_shown_finalist_candidate": 8
+  },
+  "a look-alike is enrolled (the cat's references are among the 25% closest to another cat's)": {
+   "baseline": {
+    "known_queries": 23,
+    "lost_at_ranking_not_in_first_three": 2,
+    "in_first_three_but_not_first": 4,
+    "lost_at_gate_in_first_three_but_nothing_or_only_others_shown": 12,
+    "shown_right_cat": 9,
+    "first_and_right": 9,
+    "raw_top1": 17,
+    "raw_top3": 21,
+    "wrong_cats_only_shown": 0
+   },
+   "finalist_candidate": {
+    "known_queries": 23,
+    "lost_at_ranking_not_in_first_three": 1,
+    "in_first_three_but_not_first": 2,
+    "lost_at_gate_in_first_three_but_nothing_or_only_others_shown": 17,
+    "shown_right_cat": 5,
+    "first_and_right": 5,
+    "raw_top1": 20,
+    "raw_top3": 22,
+    "wrong_cats_only_shown": 0
+   },
+   "unknown_queries": 0,
+   "unknown_shown_baseline": 0,
+   "unknown_shown_finalist_candidate": 0
+  },
+  "no look-alike enrolled": {
+   "baseline": {
+    "known_queries": 125,
+    "lost_at_ranking_not_in_first_three": 15,
+    "in_first_three_but_not_first": 26,
+    "lost_at_gate_in_first_three_but_nothing_or_only_others_shown": 85,
+    "shown_right_cat": 25,
+    "first_and_right": 25,
+    "raw_top1": 84,
+    "raw_top3": 110,
+    "wrong_cats_only_shown": 4
+   },
+   "finalist_candidate": {
+    "known_queries": 125,
+    "lost_at_ranking_not_in_first_three": 10,
+    "in_first_three_but_not_first": 15,
+    "lost_at_gate_in_first_three_but_nothing_or_only_others_shown": 75,
+    "shown_right_cat": 40,
+    "first_and_right": 40,
+    "raw_top1": 100,
+    "raw_top3": 115,
+    "wrong_cats_only_shown": 1
+   },
+   "unknown_queries": 186,
+   "unknown_shown_baseline": 14,
+   "unknown_shown_finalist_candidate": 11
+  },
+  "the cat has fewer than three references": {
+   "baseline": {
+    "known_queries": 11,
+    "lost_at_ranking_not_in_first_three": 6,
+    "in_first_three_but_not_first": 2,
+    "lost_at_gate_in_first_three_but_nothing_or_only_others_shown": 5,
+    "shown_right_cat": 0,
+    "first_and_right": 0,
+    "raw_top1": 3,
+    "raw_top3": 5,
+    "wrong_cats_only_shown": 0
+   },
+   "finalist_candidate": {
+    "known_queries": 11,
+    "lost_at_ranking_not_in_first_three": 4,
+    "in_first_three_but_not_first": 1,
+    "lost_at_gate_in_first_three_but_nothing_or_only_others_shown": 6,
+    "shown_right_cat": 1,
+    "first_and_right": 1,
+    "raw_top1": 6,
+    "raw_top3": 7,
+    "wrong_cats_only_shown": 0
+   },
+   "unknown_queries": 0,
+   "unknown_shown_baseline": 0,
+   "unknown_shown_finalist_candidate": 0
+  },
+  "no close reference view (best similarity to the cat's own references in the lowest quarter)": {
+   "baseline": {
+    "known_queries": 37,
+    "lost_at_ranking_not_in_first_three": 14,
+    "in_first_three_but_not_first": 11,
+    "lost_at_gate_in_first_three_but_nothing_or_only_others_shown": 23,
+    "shown_right_cat": 0,
+    "first_and_right": 0,
+    "raw_top1": 12,
+    "raw_top3": 23,
+    "wrong_cats_only_shown": 1
+   },
+   "finalist_candidate": {
+    "known_queries": 37,
+    "lost_at_ranking_not_in_first_three": 9,
+    "in_first_three_but_not_first": 8,
+    "lost_at_gate_in_first_three_but_nothing_or_only_others_shown": 27,
+    "shown_right_cat": 1,
+    "first_and_right": 1,
+    "raw_top1": 20,
+    "raw_top3": 28,
+    "wrong_cats_only_shown": 1
+   },
+   "unknown_queries": 0,
+   "unknown_shown_baseline": 0,
+   "unknown_shown_finalist_candidate": 0
+  }
+ },
+ "quality_rule": {
+  "limits": {
+   "minSubjectShortSide": 96,
+   "minRelSharp": 0.012,
+   "minFrameP95": 70,
+   "maxFrameP5": 170,
+   "adviseSubjectShortSide": 240,
+   "adviseRelSharp": 0.03
+  },
+  "by_role": {
+   "reference": {
+    "photographs": 1269,
+    "accepted": 1265,
+    "refused": 4,
+    "refused_by_issue": {
+     "too_blurred": 4,
+     "subject_too_small": 1
+    },
+    "refused_files": [
+     "0110/0110_003.JPG",
+     "0110/0110_006.JPG",
+     "0472/0472_008.JPG",
+     "0482/0482_035.jpg"
+    ],
+    "advice_given": {
+     "hold_steady": 40,
+     "more_light": 44,
+     "move_closer_or_crop": 3
+    },
+    "dark_crops_mean_below_60": 71,
+    "of_those_refused_as_too_dark": 0,
+    "note": "a rule on the crop's mean brightness would have refused every dark crop; the frame-based rule refuses only unlit scenes"
+   },
+   "query": {
+    "photographs": 148,
+    "accepted": 148,
+    "refused": 0,
+    "refused_by_issue": {},
+    "refused_files": [],
+    "advice_given": {
+     "move_closer_or_crop": 2,
+     "more_light": 3,
+     "hold_steady": 1
+    },
+    "dark_crops_mean_below_60": 1,
+    "of_those_refused_as_too_dark": 0,
+    "note": "a rule on the crop's mean brightness would have refused every dark crop; the frame-based rule refuses only unlit scenes"
+   },
+   "unknown_query": {
+    "photographs": 186,
+    "accepted": 184,
+    "refused": 2,
+    "refused_by_issue": {
+     "too_dark": 2
+    },
+    "refused_files": [
+     "0115/0115_008.JPG",
+     "0470/0470_007.JPG"
+    ],
+    "advice_given": {
+     "more_light": 6,
+     "hold_steady": 6,
+     "move_closer_or_crop": 2
+    },
+    "dark_crops_mean_below_60": 9,
+    "of_those_refused_as_too_dark": 2,
+    "note": "a rule on the crop's mean brightness would have refused every dark crop; the frame-based rule refuses only unlit scenes"
+   }
+  },
+  "refused_queries_outcome": {
+   "known_refused": 0,
+   "known_refused_raw_top1_baseline": 0,
+   "unknown_refused": 2,
+   "unknown_refused_that_baseline_showed_a_suggestion": 0
+  },
+  "dark_crops_are_not_worse": {
+   "known_dark": 13,
+   "raw_top1_dark_baseline": 11,
+   "raw_top1_dark_head": 11,
+   "known_not_dark": 135,
+   "raw_top1_not_dark_baseline": 90,
+   "raw_top1_not_dark_head": 109
+  }
+ },
+ "conditions_note": "conditions are measured, not hand-labelled: 'angle' is approximated by whether the frontal cat-face cascade fires, 'same coat' by how close the cat's references are to another enrolled cat's, 'missing view' by the best similarity to the cat's own references; gallery size is in e05"
+}

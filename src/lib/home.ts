@@ -1,4 +1,4 @@
-import type { Together } from "./fieldbook";
+import type { BaseMark, Stage, Together } from "./fieldbook";
 // What the Home screen receives. Deliberately small and safe: broad zone ids and names, times, one reason.
 // No coordinates of any cat, no exact spots, nothing from confidential reports.
 export interface HomeCat {
@@ -25,6 +25,19 @@ export interface HomeCat {
   followUpNote: string | null;
   /** who has said they will look into the open follow-up, in words ("Ben said they'll check"); null when nobody has */
   followUpClaim?: string | null;
+  /** The viewer already has this cat's card (a prior encounter). Never set for a cat the viewer has not met. */
+  met?: boolean;
+}
+
+/** One card in the viewer's own collection, as the map's tray shows it. */
+export interface TrayCard {
+  catId: string;
+  name: string;
+  photoId: string | null;
+  focus: { x: number; y: number } | null;
+  stage: Exclude<Stage, "browse">;
+  base: BaseMark;
+  metOn: string | null;
 }
 
 export interface HomeZone {
@@ -57,4 +70,10 @@ export interface HomeData {
   nowLocal: string;
   /** Fieldbook's shared weekly list; null for guests, when the game is off, or when the member has hidden it. */
   together?: Together | null;
+  /** The collecting game is on for this viewer (off: switched off for the neighbourhood, or hidden by the member). */
+  game: boolean;
+  /** The viewer's own cards, most recently grown first. */
+  collection: TrayCard[];
+  /** Guests with an empty collection only: the fictional sample encounter the map offers. Never a real cat. */
+  invite: { catId: string; name: string; photoId: string | null } | null;
 }

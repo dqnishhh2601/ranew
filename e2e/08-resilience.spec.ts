@@ -1,6 +1,7 @@
 // Things that go wrong outdoors, and the release rules about them: the connection drops while saving, the text is
-// set to twice its size, and a cat has a very long name. Runs last because it adds a cat to the shared demo data.
-import { expect, homeReady, openCat, session, test } from "./helpers";
+// set to twice its size, and a cat has a very long name. Runs late because it adds a cat to the shared demo data.
+// The guest game's own file (10-guest-game.spec.ts) runs after it and uses only a guest's separate sandbox.
+import { expect, homeReady, mainNav, NAV, openCat, selectCat, session, test, waitForApp } from "./helpers";
 
 const noSidewaysScroll = async (page: import("@playwright/test").Page, what: string) => {
   const found = await page.evaluate(() => {
@@ -24,7 +25,7 @@ test("offline: a save that cannot reach the server says so, keeps the choice, an
   const before = await mine.count();
   await page.goto("/");
   await homeReady(page);
-  await page.getByTestId("strip-Pepper").click();
+  await selectCat(page, "Pepper");
   const sheet = page.getByTestId("cat-sheet");
   await sheet.getByRole("button", { name: "Sighting", exact: true }).click();
   await sheet.locator("select").selectOption({ label: "Yishun Park" });
@@ -59,16 +60,20 @@ test("text at twice its size: every Home action is still reachable and nothing s
   await noSidewaysScroll(page, "Home");
   await expect(page.getByTestId("needs-help-filter")).toBeInViewport();
   // all five destinations are still on screen and tappable
-  for (const name of ["Map", "Cats", "Identify", "Photos", "Me"]) {
-    await expect(page.getByRole("navigation", { name: "Main" }).first().getByRole("link", { name }), `${name} in the navigation`).toBeInViewport({ ratio: 0.99 });
+  expect((await mainNav(page).getByRole("link").allInnerTexts()).map((t) => t.trim())).toEqual([...NAV]);
+  for (const name of NAV) {
+    await expect(mainNav(page).getByRole("link", { name, exact: true }), `${name} in the navigation`).toBeInViewport({ ratio: 0.99 });
   }
+  // the map's own shortcuts and Aisha's card tray are still on screen too
+  await expect(page.getByTestId("home-report")).toBeInViewport({ ratio: 0.99 });
+  await expect(page.getByTestId("continue-collection")).toBeInViewport({ ratio: 0.9 });
   // the title wraps rather than sliding under the Map / List switch
   const overlap = await page.evaluate(() => {
     const h = document.querySelector("h1")!.getBoundingClientRect(), g = document.querySelector('[aria-label="Show cats as"]')!.getBoundingClientRect();
     return Math.max(0, Math.min(h.right, g.right) - Math.max(h.left, g.left)) > 1 && Math.max(0, Math.min(h.bottom, g.bottom) - Math.max(h.top, g.top)) > 1;
   });
   expect(overlap, "the title and the Map / List switch overlap").toBe(false);
-  await page.getByTestId("strip-Mochi").click();
+  await selectCat(page, "Mochi"); // through her area's cluster, which must also work at this size
   const sheet = page.getByTestId("cat-sheet");
   for (const name of ["Feed", "Sighting", "Report"]) {
     const b = sheet.getByRole("button", { name, exact: true }).or(sheet.getByRole("link", { name, exact: true }));
@@ -82,11 +87,19 @@ test("text at twice its size: every Home action is still reachable and nothing s
   await confirm.scrollIntoViewIfNeeded();
   await expect(confirm).toBeInViewport({ ratio: 0.9 });
   await page.screenshot({ path: "docs/evidence/release/home/home-390-text-200.png" });
-  for (const [url, what] of [["/cats", "Cats"], ["/identify", "Identify"], ["/report", "Report"], ["/me", "Me"], ["/me/fieldbook", "Fieldbook"]] as const) {
+  for (const [url, what] of [["/cats", "Cats"], ["/scan", "Scan"], ["/collection", "Collection"], ["/community", "Community"], ["/report", "Report"], ["/me", "Profile"]] as const) {
     await page.goto(url);
     await expect(page.locator("h1").first()).toBeVisible();
     await noSidewaysScroll(page, what);
+    for (const name of NAV) await expect(mainNav(page).getByRole("link", { name, exact: true }), `${name} in the navigation on ${what}`).toBeInViewport({ ratio: 0.99 });
   }
+  // a card at twice the text size: the card, its reason and the way back are all reachable
+  await page.goto("/collection");
+  await page.getByTestId("front-card").click();
+  await page.waitForURL(/\/collection\/[0-9a-f-]{36}$/);
+  await expect(page.getByTestId("fieldbook-card").first()).toBeVisible();
+  await expect(page.getByTestId("fieldbook-why")).toBeVisible();
+  await noSidewaysScroll(page, "a card");
   await aisha.context.close();
 });
 
@@ -105,7 +118,7 @@ test("a very long name wraps or shortens on every screen that shows it, at 320px
   await page.goto("/cats");
   await expect(page.getByText(name).first()).toBeVisible();
   await noSidewaysScroll(page, "Cats");
-  // never placed on the map without a dated sighting; present in the strip and the list as "Area unknown"
+  // never placed on the map without a dated sighting; present in the list as "Area unknown"
   await page.goto("/");
   await homeReady(page);
   await expect(page.getByTestId(`marker-${name}`)).toHaveCount(0);
@@ -121,6 +134,32 @@ test("a very long name wraps or shortens on every screen that shows it, at 320px
   await page.screenshot({ path: "docs/evidence/release/home/home-320-long-name.png" });
   await page.goto(`/cats/${id}/log`);
   await noSidewaysScroll(page, "log form");
+  // the new screens that show a cat's name: finding it by hand on Scan and the separate sighting question, then
+  // (her first sighting of it) the reveal, the card, the album and the map's tray
+  await page.goto("/scan");
+  await page.getByTestId("identify-search").fill("Supercali");
+  await expect(page.getByTestId(`manual-${name}`)).toBeVisible();
+  await noSidewaysScroll(page, "Scan, searching by hand");
+  await page.getByTestId(`manual-${name}`).click();
+  await expect(page.getByTestId("scan-sighting").getByTestId("chosen-name")).toContainText("Supercali");
+  await expect(page.getByTestId("confirm-sighting")).toBeInViewport();
+  await noSidewaysScroll(page, "Scan, the sighting step");
+  await page.getByTestId("confirm-sighting").click();
+  await page.waitForURL(new RegExp(`/collection/${id}\\?from=stamp`));
+  await expect(page.getByTestId("reveal-line")).toContainText("Supercali");
+  await noSidewaysScroll(page, "the reveal");
+  await page.goto(`/collection/${id}`);
+  await expect(page.getByTestId("fieldbook-card").first()).toHaveAttribute("data-stage", "met");
+  await noSidewaysScroll(page, "the card");
+  await page.goto(`/collection?card=${id}`);
+  await expect(page.getByTestId("front-card")).toHaveAccessibleName(new RegExp(`^${name}'s card`));
+  await expect(page.getByTestId("view-card").or(page.getByTestId("help-cat")).first()).toBeInViewport();
+  await noSidewaysScroll(page, "the album");
+  await page.screenshot({ path: "docs/evidence/release/home/collection-320-long-name.png" });
+  await page.goto("/");
+  await homeReady(page);
+  await expect(page.getByTestId(`tray-${name}`)).toBeVisible();
+  await noSidewaysScroll(page, "Home with the card in the tray");
   await aisha.context.close();
 });
 
@@ -141,7 +180,8 @@ test("final screens at 320 and 430 in this browser engine @webkit", async ({ bro
     await expect(page.getByTestId("marker-Kopi")).toBeVisible();
     await noSidewaysScroll(page, `Home ${width}`);
     await shot("home");
-    await page.getByTestId("strip-Kopi").click();
+    await expect(mainNav(page).getByRole("link")).toHaveCount(5);
+    await page.getByTestId("marker-Kopi").click();
     const sheet = page.getByTestId("cat-sheet");
     await expect(sheet.getByRole("button", { name: "Feed", exact: true })).toBeInViewport();
     // the chosen portrait stays above the sheet, whole, and nothing (caption, filter, zoom buttons) lies on top of it
@@ -154,14 +194,17 @@ test("final screens at 320 and 430 in this browser engine @webkit", async ({ bro
     })).toBe(true);
     await expect(page.getByTestId("map-caption")).toBeVisible();
     await expect(page.getByTestId("map-attribution")).toBeVisible();
-    await expect(page.getByTestId("needs-help-count")).toBeVisible();
+    // the shortcut row stays where there is room for it; on the shortest phones it steps aside with the header
+    if (height > 660) await expect(page.getByTestId("needs-help-count")).toBeVisible();
+    else await expect(page.getByTestId("needs-help-filter")).toBeHidden();
     await shot("home-selected");
     // on the shortest phones the page header steps aside while a sheet is open; closing the sheet brings it back
     await sheet.getByRole("button", { name: /^Close/ }).click();
+    await expect(page.getByTestId("needs-help-count")).toBeVisible(); // back as soon as the sheet is closed
     await page.getByRole("button", { name: "List", exact: true }).click();
     await expect(page.getByTestId("home-list")).toBeVisible();
     await shot("home-list");
-    for (const [url, name] of [["/cats", "cats"], ["/identify", "identify"], ["/photos", "photos"], ["/me", "me"], ["/me/fieldbook", "fieldbook"], ["/tasks", "requests"], ["/report", "report"]] as const) {
+    for (const [url, name] of [["/collection", "collection"], ["/scan", "scan"], ["/community", "community"], ["/me", "me"], ["/cats", "cats"], ["/photos", "photos"], ["/tasks", "requests"], ["/report", "report"]] as const) {
       await page.goto(url);
       await expect(page.locator("h1").first()).toBeVisible();
       await noSidewaysScroll(page, `${name} ${width}`);
@@ -171,10 +214,31 @@ test("final screens at 320 and 430 in this browser engine @webkit", async ({ bro
   }
   // the entry screen, signed out
   const context = await browser.newContext({ viewport: { width: 320, height: 568 } });
-  const entry = await context.newPage();
+  const entry = waitForApp(await context.newPage());
   await entry.goto("/sign-in");
   await expect(entry.getByRole("heading", { name: "Welcome!" })).toBeVisible();
-  await expect(entry.getByRole("button", { name: "Continue as guest" })).toBeInViewport();
+  await expect(entry.getByTestId("play-as-guest")).toHaveText("Play as guest");
+  await expect(entry.getByTestId("play-as-guest")).toBeInViewport();
+  await expect(entry.getByRole("link", { name: "Log in as caretaker" })).toBeInViewport();
+  await noSidewaysScroll(entry, "entry 320");
   await entry.screenshot({ path: `docs/evidence/release/final/${engine}-320-entry.png` });
+  // the guest's game screens at 320 in this engine: invitation, scripted encounter, the reveal and the album
+  await entry.getByTestId("play-as-guest").click();
+  await entry.waitForURL((u) => u.pathname === "/");
+  await homeReady(entry);
+  await expect(entry.getByTestId("meet-invite")).toBeInViewport();
+  await entry.screenshot({ path: `docs/evidence/release/final/${engine}-320-guest-home.png` });
+  await entry.getByTestId("meet-invite").click();
+  await expect(entry.getByTestId("identify-result")).toHaveAttribute("data-status", "scripted");
+  await noSidewaysScroll(entry, "scripted encounter 320");
+  await entry.getByTestId("identify-yes").click();
+  await entry.getByTestId("confirm-sighting").click();
+  await expect(entry.getByTestId("reveal")).toHaveAttribute("data-stage", "met");
+  await noSidewaysScroll(entry, "reveal 320");
+  await entry.screenshot({ path: `docs/evidence/release/final/${engine}-320-guest-reveal.png` });
+  await entry.goto("/collection");
+  await expect(entry.getByTestId("fieldbook-album").getByTestId("fieldbook-card")).toHaveCount(1);
+  await noSidewaysScroll(entry, "guest album 320");
+  await entry.screenshot({ path: `docs/evidence/release/final/${engine}-320-guest-collection.png` });
   await context.close();
 });

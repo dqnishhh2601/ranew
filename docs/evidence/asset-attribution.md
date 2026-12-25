@@ -76,7 +76,7 @@ Weights are fetched by `npm run models:pull` into `.models/` (git-ignored) and a
 
 | Asset | Source | Licence |
 |---|---|---|
-| Bricolage Grotesque (headings). Body text uses the device's own system font | `@fontsource-variable/bricolage-grotesque` npm package, self-hosted — no request to a font CDN | SIL Open Font License 1.1 |
+| Fredoka (titles, buttons, name plates and tab labels). Body text uses the device's own system font. Fredoka replaced Bricolage Grotesque in the Map & Collect redesign; the old package was removed | `@fontsource-variable/fredoka` npm package, self-hosted — no request to a font CDN | SIL Open Font License 1.1 |
 | Icons, including the cat outline used as the app mark | `lucide-react` | ISC |
 
 ## Test fixtures made for this project

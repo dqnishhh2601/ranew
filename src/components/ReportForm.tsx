@@ -121,7 +121,7 @@ export function ReportForm({ cats, zones, initialCatId, nowLocal, timeZoneLabel,
         <div className="grid grid-cols-2 gap-2">
           {REPORT_TYPES.map((t) => (
             <button key={t} type="button" aria-pressed={type === t} onClick={() => setType(t)}
-              className={cx("min-h-14 rounded-2xl px-3 text-left font-semibold ring-1 ring-inset", type === t ? "bg-cocoa-900 text-cream-50 ring-cocoa-900" : "bg-white ring-cream-300")}>{REPORT_TYPE_LABEL[t]}</button>
+              className={cx("min-h-14 rounded-2xl px-3 text-left font-semibold ring-1 ring-inset", type === t ? "bg-cocoa-900 text-cream-50 ring-cocoa-900" : "bg-surface ring-cream-300")}>{REPORT_TYPE_LABEL[t]}</button>
           ))}
         </div>
         <p className="mt-1.5 text-sm text-cocoa-700">{TYPE_HELP[type]}</p>
@@ -154,8 +154,8 @@ export function ReportForm({ cats, zones, initialCatId, nowLocal, timeZoneLabel,
             <label htmlFor="report-reviewed" className="sr-only">Suggested wording (you can edit it)</label>
             <Textarea id="report-reviewed" value={reviewed} onChange={(e) => setReviewed(e.target.value)} rows={4} maxLength={4000} />
             <div className="grid grid-cols-2 gap-2">
-              <button type="button" aria-pressed={!useHelper} onClick={() => setUseHelper(false)} className={cx("min-h-12 rounded-2xl px-3 font-semibold ring-1 ring-inset", !useHelper ? "bg-cocoa-900 text-cream-50 ring-cocoa-900" : "bg-white ring-cream-300")}>Send my own words</button>
-              <button type="button" aria-pressed={useHelper} onClick={() => setUseHelper(true)} className={cx("min-h-12 rounded-2xl px-3 font-semibold ring-1 ring-inset", useHelper ? "bg-cocoa-900 text-cream-50 ring-cocoa-900" : "bg-white ring-cream-300")}>Send this version</button>
+              <button type="button" aria-pressed={!useHelper} onClick={() => setUseHelper(false)} className={cx("min-h-12 rounded-2xl px-3 font-semibold ring-1 ring-inset", !useHelper ? "bg-cocoa-900 text-cream-50 ring-cocoa-900" : "bg-surface ring-cream-300")}>Send my own words</button>
+              <button type="button" aria-pressed={useHelper} onClick={() => setUseHelper(true)} className={cx("min-h-12 rounded-2xl px-3 font-semibold ring-1 ring-inset", useHelper ? "bg-cocoa-900 text-cream-50 ring-cocoa-900" : "bg-surface ring-cream-300")}>Send this version</button>
             </div>
             <p className="text-sm text-cocoa-700">Either way, moderators can also read your original text.</p>
           </div>
@@ -184,7 +184,7 @@ export function ReportForm({ cats, zones, initialCatId, nowLocal, timeZoneLabel,
         <div className="grid grid-cols-3 gap-2">
           {URGENCIES.map((u) => (
             <button key={u} type="button" aria-pressed={urgency === u} onClick={() => setUrgency(u)}
-              className={cx("min-h-12 rounded-2xl px-2 font-semibold ring-1 ring-inset", urgency === u ? (u === "urgent" ? "bg-alert-700 text-white ring-alert-700" : "bg-cocoa-900 text-cream-50 ring-cocoa-900") : "bg-white ring-cream-300")}>{URGENCY_LABEL[u]}</button>
+              className={cx("min-h-12 rounded-2xl px-2 font-semibold ring-1 ring-inset", urgency === u ? (u === "urgent" ? "bg-alert-700 text-white ring-alert-700" : "bg-cocoa-900 text-cream-50 ring-cocoa-900") : "bg-surface ring-cream-300")}>{URGENCY_LABEL[u]}</button>
           ))}
         </div>
         <p className="mt-1.5 text-sm text-cocoa-700">Moderators are volunteers and may not see this straight away, even when marked urgent.</p>
@@ -202,7 +202,7 @@ export function ReportForm({ cats, zones, initialCatId, nowLocal, timeZoneLabel,
             </div>
           ))}
           {evidence.length < 3 ? (
-            <button type="button" onClick={() => fileInput.current?.click()} disabled={uploading} className="flex size-20 flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-apricot-300 bg-white text-sm font-semibold disabled:opacity-60">
+            <button type="button" onClick={() => fileInput.current?.click()} disabled={uploading} className="flex size-20 flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-apricot-300 bg-surface text-sm font-semibold disabled:opacity-60">
               <Paperclip className="size-5" aria-hidden="true" />{uploading ? "Adding…" : "Add"}
             </button>
           ) : null}

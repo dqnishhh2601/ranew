@@ -1,11 +1,19 @@
 import Link from "next/link";
 import { BadgeCheck, BookOpen, ChevronRight, ClipboardList, FileLock2, Gavel, LogOut, MessageSquareWarning, ShieldQuestion } from "lucide-react";
 import { leaveGuestAction, signOutAction } from "@/app/actions/auth";
-import { Button, Chip, Notice, PageTitle, SectionTitle } from "@/components/ui";
+import { GuestControls } from "@/components/collect/GuestControls";
+import { HideFieldbookButton } from "@/components/fieldbook/FieldbookControls";
+import { storyDayLabel } from "@/lib/guestGame";
+import { withUser } from "@/server/db";
+import { loadAlbum } from "@/server/domain/collection";
+import { fieldbookState } from "@/server/domain/fieldbook";
+import { guestStory } from "@/server/domain/guestGame";
+import { Button, Chip, Notice, SectionTitle } from "@/components/ui";
+import { GameTitle } from "@/components/collect/bits";
 import { features, howRanewHelps } from "@/server/features";
-import { requireMember } from "@/web/session";
+import { requireMember, sessionToken } from "@/web/session";
 
-export const metadata = { title: "Me" };
+export const metadata = { title: "Profile" };
 
 const VERIFICATION_TEXT = {
   unverified: "Not verified",
@@ -19,23 +27,38 @@ export default async function MePage({ searchParams }: { searchParams: Promise<{
   const viewer = await requireMember();
   const m = viewer.membership;
   const sp = await searchParams;
+  const game = await withUser(await sessionToken(), async (tx) => {
+    const album = await loadAlbum(tx, viewer.isGuest);
+    const earned = album.cards.filter((c) => c.stage !== "browse").length;
+    if (viewer.isGuest) return { on: album.active, earned, hidden: false, switchedOff: !album.active, story: album.active ? await guestStory(tx) : null };
+    const state = features().fieldbook ? await fieldbookState(tx) : null;
+    return { on: album.active, earned, hidden: !!state?.hidden, switchedOff: !state?.enabled, story: null };
+  });
+  const until = game.story?.expiresAt ? new Intl.DateTimeFormat("en-SG", { dateStyle: "medium", timeStyle: "short", timeZone: m.timeZone }).format(new Date(game.story.expiresAt)) : null;
   return (
-    <>
-      <PageTitle eyebrow={`${m.neighbourhoodName}${m.isDemo ? " · Demo data" : ""}`} title={viewer.displayName}>
-        {viewer.isGuest ? "Guest demo" : (
-          <span className="mt-1 flex flex-wrap gap-1.5">
-            <Chip className={m.verification === "verified" ? "bg-sage-100 text-ink" : "bg-cream-200 text-ink"}>
-              {m.verification === "verified" ? <BadgeCheck className="size-4" aria-hidden="true" /> : <ShieldQuestion className="size-4" aria-hidden="true" />}
-              {VERIFICATION_TEXT[m.verification]}
-            </Chip>
-            {m.role === "moderator" ? <Chip className="bg-dusk-100 text-ink"><Gavel className="size-4" aria-hidden="true" />Moderator</Chip> : null}
-          </span>
-        )}
-      </PageTitle>
+    <div data-petrol>
+      <GameTitle title="Profile" />
+      <div className="mx-auto max-w-md">
+      <section aria-label="You" className="mb-5 flex items-center gap-3.5 rounded-[1.5rem] bg-ivory p-4 text-petrol-900" data-testid="profile-identity">
+        <span aria-hidden="true" className="flex size-14 shrink-0 items-center justify-center rounded-full bg-petrol-900 font-display text-2xl font-bold text-ivory">{viewer.displayName.trim().charAt(0).toUpperCase() || "R"}</span>
+        <div className="min-w-0">
+          <p className="font-display text-2xl font-bold leading-tight [overflow-wrap:anywhere]" data-testid="profile-name">{viewer.displayName}</p>
+          <p className="text-sm font-semibold text-[#2e4642]">{m.neighbourhoodName}{m.isDemo ? " · Demo data" : ""}</p>
+          {viewer.isGuest ? <p className="mt-1 text-sm font-semibold text-[#2e4642]">Guest · fictional demo</p> : (
+            <span className="mt-1.5 flex flex-wrap gap-1.5">
+              <Chip className="bg-petrol-900 text-ivory">
+                {m.verification === "verified" ? <BadgeCheck className="size-4" aria-hidden="true" /> : <ShieldQuestion className="size-4" aria-hidden="true" />}
+                {VERIFICATION_TEXT[m.verification]}
+              </Chip>
+              {m.role === "moderator" ? <Chip className="bg-petrol-900 text-ivory"><Gavel className="size-4" aria-hidden="true" />Moderator</Chip> : null}
+            </span>
+          )}
+        </div>
+      </section>
       {sp.denied ? <Notice tone="warning" className="mb-4" title="That area is for moderators">You don&apos;t have access to moderation in this neighbourhood.</Notice> : null}
 
       <ul className="divide-y divide-hairline border-y border-hairline">
-        {features().fieldbook && !viewer.isGuest ? <Item href="/me/fieldbook" icon={<BookOpen className="size-5" aria-hidden="true" />} title="Fieldbook" text="Cards for the cats you've met and helped." /> : null}
+        {game.on ? <Item href="/collection" icon={<BookOpen className="size-5" aria-hidden="true" />} title="Collection" text={viewer.isGuest ? "Your private demo cards." : "Cards for the cats you've met and helped."} /> : null}
         {!viewer.isGuest ? <Item href="/tasks" icon={<ClipboardList className="size-5" aria-hidden="true" />} title="Requests" text="Small jobs a moderator has asked neighbours to help with." /> : null}
         {viewer.isGuest ? (
           <Item href="/guest" icon={<ShieldQuestion className="size-5" aria-hidden="true" />} title="What the guest demo can do" text="Explore, try a practice log, and see where a caretaker login is needed." />
@@ -48,6 +71,31 @@ export default async function MePage({ searchParams }: { searchParams: Promise<{
           </>
         )}
       </ul>
+
+      <SectionTitle id="game">{viewer.isGuest ? "Your guest demo" : "Collection game"}</SectionTitle>
+      {viewer.isGuest ? (
+        <div data-testid="profile-guest">
+          <p className="text-ink">
+            <strong className="font-semibold">Everything here is fictional.</strong> The cats, neighbours, requests and reviews are made up, and nothing you do reaches a real neighbourhood.
+          </p>
+          <p className="mt-1 text-muted" data-testid="guest-kept">
+            {game.story ? `${storyDayLabel(game.story.day)}. ${game.earned === 1 ? "1 card" : `${game.earned} cards`} so far. ` : ""}
+            Kept for this browser{until ? ` until ${until}` : " for up to seven days"}, then deleted. No account, no email.
+          </p>
+          {game.on ? <div className="mt-3"><GuestControls cards={game.earned} /></div> : <p className="mt-2 text-muted">The collecting game is switched off on this server. The map and practice logs still work.</p>}
+        </div>
+      ) : game.switchedOff ? (
+        <p className="text-muted" data-testid="profile-game-off">The collection is switched off for {m.neighbourhoodName}. Care logs, requests and reports work exactly as before.</p>
+      ) : (
+        <div data-testid="profile-game">
+          <p className="text-muted">
+            {game.hidden
+              ? "Care-only mode is on: no cards, stamps or reveals anywhere. The map, logs, requests and reports are unchanged, and your cards are kept as you left them."
+              : "Cards are a private keepsake of ordinary care. If you would rather not see them, care-only mode hides every card, stamp and reveal and changes nothing else."}
+          </p>
+          <div className="mt-3"><HideFieldbookButton hidden={game.hidden} /></div>
+        </div>
+      )}
 
       <SectionTitle id="how">How Ranew helps</SectionTitle>
       <dl className="divide-y divide-hairline border-b border-hairline" aria-labelledby="how" data-testid="how-ranew-helps">
@@ -62,9 +110,8 @@ export default async function MePage({ searchParams }: { searchParams: Promise<{
       <SectionTitle>Your account</SectionTitle>
       {viewer.isGuest ? (
         <>
-          <p className="text-muted">You&apos;re looking around as a guest. This demo session and any practice logs end by themselves; nothing here becomes a real record.</p>
-          <form action={leaveGuestAction} className="mt-3"><Button type="submit">Log in as caretaker</Button></form>
-          <form action={signOutAction} className="mt-2"><Button tone="secondary" type="submit"><LogOut className="size-5" aria-hidden="true" />End guest session</Button></form>
+          <p className="text-muted">You&apos;re playing as a guest. To log real care for real cats you need a caretaker account in a neighbourhood. Demo cards and practice logs never move into one.</p>
+          <form action={leaveGuestAction} className="mt-3"><Button type="submit" tone="secondary">Log in as caretaker</Button></form>
         </>
       ) : (
         <>
@@ -74,7 +121,8 @@ export default async function MePage({ searchParams }: { searchParams: Promise<{
           </form>
         </>
       )}
-    </>
+      </div>
+    </div>
   );
 }
 

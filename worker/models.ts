@@ -24,8 +24,17 @@ function shortPath(target: string): string {
 // Runtime never downloads. `npm run models:pull` sets this flag to fetch the weights once.
 env.allowRemoteModels = process.env.RANEW_MODELS_DOWNLOAD === "1";
 
+const DEFAULT_EMBED = "Xenova/dinov2-small";
+/** Tag for stored vectors. The default model keeps the tag its stored vectors already carry. */
+export function embedVersion(model: string | undefined): string {
+  if (!model || model === DEFAULT_EMBED) return "dinov2-small.fp32.cls.catcrop-v3";
+  return `${model.split("/").pop()!.toLowerCase().replace(/[^a-z0-9.-]+/g, "-")}.fp32.cls.catcrop-v3`;
+}
+
 export const MODELS = {
-  embed: { id: process.env.EMBED_MODEL ?? "Xenova/dinov2-small", dtype: "fp32", version: "dinov2-small.fp32.cls.catcrop-v3", licence: "Apache-2.0 (facebook/dinov2-small)" },
+  // The version tag says which vectors are comparable. A different EMBED_MODEL gets a different tag, so its vectors
+  // can never be compared with ones stored under the default model (found by the second recognition audit).
+  embed: { id: process.env.EMBED_MODEL ?? "Xenova/dinov2-small", dtype: "fp32", version: embedVersion(process.env.EMBED_MODEL), licence: "Apache-2.0 (facebook/dinov2-small)" },
   detect: { id: process.env.DETECT_MODEL ?? "Xenova/yolos-tiny", dtype: "fp32", version: "yolos-tiny.fp32", licence: "Apache-2.0 (hustvl/yolos-tiny)" },
   asr: { id: process.env.ASR_MODEL ?? "onnx-community/whisper-base.en", dtype: "q8", version: "whisper-base.en.q8", licence: "Apache-2.0 (openai/whisper-base.en)" },
   llm: { id: process.env.LLM_MODEL ?? "onnx-community/Qwen2.5-0.5B-Instruct", dtype: process.env.LLM_DTYPE ?? "q4", version: `${(process.env.LLM_MODEL ?? "Qwen2.5-0.5B-Instruct").split("/").pop()}.${process.env.LLM_DTYPE ?? "q4"}`, licence: "Apache-2.0 (Qwen/Qwen2.5-0.5B-Instruct)" },

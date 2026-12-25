@@ -1,0 +1,54 @@
+{
+ "generated_at": "2026-12-24T19:19:11.098Z",
+ "photographs_decoded": 1506,
+ "failed_to_decode": [],
+ "photographs_with_exif": 0,
+ "within_holdout": {
+  "exact_copy_groups": [
+   [
+    "0337/0337_002.jpg",
+    "0337/0337_013.jpg"
+   ],
+   [
+    "0465/0465_003.jpg",
+    "0465/0465_004.jpg"
+   ]
+  ],
+  "near_duplicate_pairs": 325,
+  "near_duplicate_pairs_across_identities": [
+   {
+    "a": "0314/0314_002.jpg",
+    "b": "0317/0317_009.jpg",
+    "phash": 2,
+    "dhash": 0,
+    "kind": "near",
+    "sameIdentity": false
+   },
+   {
+    "a": "0314/0314_006.jpg",
+    "b": "0317/0317_015.jpg",
+    "phash": 0,
+    "dhash": 1,
+    "kind": "near",
+    "sameIdentity": false
+   }
+  ],
+  "borderline_pairs": 1350,
+  "borderline_pairs_across_identities": 228
+ },
+ "against_development_pool": {
+  "development_photographs_compared": 2889,
+  "byte_identical": [],
+  "near_duplicate_pairs": [
+   {
+    "holdout": "0337/0337_016.jpg",
+    "development": "0335/0335_002.jpg",
+    "phash": 0,
+    "dhash": 0,
+    "kind": "near"
+   }
+  ],
+  "borderline_pairs": 1175
+ },
+ "thresholds": "near: pHash and dHash both within 8 of 64 bits, or either within 3; borderline: either within 14"
+}

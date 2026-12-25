@@ -57,7 +57,7 @@ export default async function CatsPage({ searchParams }: { searchParams: Promise
               {shown.map((c) => (
                 <li key={c.id}>
                   <Link href={picking ? `/cats/${c.id}/log` : `/cats/${c.id}`}
-                    className="group block h-full overflow-hidden rounded-[var(--radius-card)] border border-hairline bg-white">
+                    className="group block h-full overflow-hidden rounded-[var(--radius-card)] border border-hairline bg-surface">
                     <CatPortrait photoId={c.portraitPhotoId} name={c.name} className="aspect-square w-full" />
                     <div className="p-3">
                       <p className="font-display text-lg font-semibold leading-tight [overflow-wrap:anywhere]">{c.name}</p>
@@ -71,7 +71,7 @@ export default async function CatsPage({ searchParams }: { searchParams: Promise
               ))}
             </ul>
           )}
-          {picking ? <Notice className="mt-5">Not sure which cat it was? <Link href="/identify" className="font-semibold underline">Identify from a photo</Link> instead.</Notice> : null}
+          {picking ? <Notice className="mt-5">Not sure which cat it was? <Link href="/scan" className="font-semibold underline">Identify from a photo</Link> instead.</Notice> : null}
           <LinkButton href="/cats/new" tone="secondary" className="mt-6 w-full"><Plus className="size-5" aria-hidden="true" />Add a cat</LinkButton>
         </>
       )}

@@ -351,7 +351,7 @@ Three releases are kept on disk.
 | PostgreSQL | none (not capped) | — | 512 MiB shared buffers + up to 40 connections; planned at about 1,250 MiB |
 | Caddy | 256 MiB | 192 MiB | estimate |
 | System, SSH, journal | — | — | planned at about 500 MiB |
-| **Steady state, every service at its limit** | | | **about 6.6 GiB: under the 8 GiB target** |
+| **Steady state, every service at its limit** | | | **about 6.5 GiB (6,614 MiB): under the 8 GiB target** |
 | Backup run (nightly) | 512 MiB | — | adds to the above while it runs |
 | A deploy: `npm ci`, `next build` (heap up to 2 GiB), then one test run of each model | not capped | — | adds roughly 2 to 2.5 GiB while the old release keeps serving; **worst case about 9 GiB, above the 8 GiB target** though below the 12 GB installed |
 
@@ -376,8 +376,10 @@ saves with unique request ids, a burst of photo uploads to `/api/identify`, and 
 the same verification request at the same moment. It then looks every acknowledged save up again and
 reports anything lost or duplicated. Defaults: 10 visitors for 10 minutes.
 
-**It has not been run against any server.** Its statistics, schedule and parsing code are unit-tested;
-the conversation with a live app is not.
+**It has been run against a production build on the development laptop only** (x64 Windows, 24 December 2026;
+`docs/evidence/release/infra/loadtest-local-x64/`). It has not been run against an Oracle host or any ARM64
+machine. A second tool, `npm run load`, adds paired guest and caretaker scans and memory sampling; see
+`docs/evidence/v3/free-tier.md`.
 
 The target must have `DEMO_MODE=1`, `DEMO_PERSONA_LOGIN=1` and the seeded demo, because it signs in as
 the fictional test accounts. That setting offers one-tap moderator sign-in to anyone who finds the page,
@@ -449,7 +451,7 @@ by their service units, so they could not even if a dependency tried.
 | Host firewall rules on an Oracle Ubuntu image | **UNVERIFIED** | written from the documented default rule set, not from a real image |
 | Memory budget | **targets only** | section 12 |
 | Load tool: statistics, schedule, parsers | **verified locally** | 37 unit tests |
-| Load tool against a live server, including calling server actions over plain HTTP | **UNVERIFIED** | no server was available; written by reading the installed Next.js source |
+| Load tool against a live server, including calling server actions over plain HTTP | run on the x64 laptop only; **UNVERIFIED** on Oracle | no Oracle host exists |
 | Load tool's memory sampler | **verified on Windows only** (40-second run on the development machine) | the Linux `/proc` and cgroup path is unexecuted |
 | Free site-name options, certificate issuance, HTTPS on a phone, camera permission | **UNVERIFIED** | needs a real host and name |
 | Idle reclamation behaviour and recovery | **UNVERIFIED** | Oracle's page describes the rule, not the aftermath |

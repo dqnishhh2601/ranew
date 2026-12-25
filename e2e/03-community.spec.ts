@@ -1,6 +1,7 @@
 // Gate 3 in a real browser: photo feed, confidential reports, the moderator workflow, verification and merging,
-// each checked from the point of view of the people who must NOT see something as well as those who must.
-import { expect, test, openCat, photo, session, signIn } from "./helpers";
+// and the Community tab that now gathers requests, photos and recent care, each checked from the point of view of
+// the people who must NOT see something as well as those who must.
+import { GAME_ON, expect, guestSession, homeReady, mainNav, test, openCat, photo, selectCat, session, signIn } from "./helpers";
 
 const note = (type: string, description: string) => test.info().annotations.push({ type, description });
 const PLACE = "Ground floor, behind the east stairwell";
@@ -341,12 +342,15 @@ test("a moderator hides a cat from the map: the marker goes, the list says Area 
   await control.locator("#map-reason").fill("Demo: resting after a vet visit");
   await control.getByRole("button", { name: "Hide from the map" }).click();
   await expect(control).toContainText("hidden from the map");
-  // Ben's map follows without a reload; the cat is still in the strip and the list, without an area
+  // Ben's map follows without a reload; the cat is still in the list, without an area, and can be chosen from there
   await expect(ben.page.getByTestId("marker-Ginger")).toHaveCount(0, { timeout: 10_000 });
-  await expect(ben.page.getByTestId("strip-Ginger")).toBeVisible();
+  await expect(ben.page.locator('[data-testid^="cluster-"]').filter({ hasText: "Chong Pang" })).toHaveCount(0); // nor is its area marked by a cluster
   await ben.page.getByRole("button", { name: "List", exact: true }).click();
   await expect(ben.page.getByTestId("home-list").getByTestId("row-Ginger")).toContainText("Area hidden");
   await expect(ben.page.getByTestId("home-list").getByTestId("row-Ginger")).not.toContainText("Chong Pang");
+  await ben.page.getByTestId("home-list").getByTestId("row-Ginger").click();
+  await expect(ben.page.getByTestId("cat-sheet").getByTestId("cat-area")).toHaveText("Area hidden");
+  await expect(ben.page.getByTestId("cat-sheet").getByRole("button", { name: "Feed", exact: true })).toBeVisible(); // care is still possible
   // an ordinary member has no such control
   await ben.page.goto(`/cats/${id}`);
   await expect(ben.page.getByTestId("map-visibility")).toHaveCount(0);
@@ -356,6 +360,70 @@ test("a moderator hides a cat from the map: the marker goes, the list says Area 
   await expect(control).toContainText("appears on the map");
   await ben.page.goto("/");
   await expect(ben.page.getByTestId("marker-Ginger")).toBeVisible();
+  await selectCat(ben.page, "Ginger");
+  await expect(ben.page.getByTestId("cat-sheet").getByTestId("cat-area")).toHaveText("Chong Pang");
   await mei.context.close();
   await ben.context.close();
+});
+
+test("Community tab: the weekly list, requests, photos and recent care for members; review for moderators only; a labelled simulated week for a guest", async ({ browser }) => {
+  const ben = await session(browser, "Ben");
+  await homeReady(ben.page);
+  await mainNav(ben.page).getByRole("link", { name: "Community" }).click(); // one tap from any tab
+  await expect(ben.page).toHaveURL(/\/community$/);
+  await expect(ben.page.getByRole("heading", { level: 1, name: "Community" })).toBeVisible();
+  await expect(ben.page.locator("main")).toContainText("What Yishun is doing together.");
+  // the shared weekly list is a sentence with a real list behind it; no ranking, totals per person or countdown
+  const together = ben.page.getByTestId("yishun-together");
+  if (GAME_ON) {
+    await expect(together.getByRole("heading", { name: "Yishun together" })).toBeVisible();
+    await expect(together.getByTestId("together-line")).toHaveText(/request/);
+  } else await expect(together).toHaveCount(0); // the weekly list belongs to the game; requests themselves do not
+  await expect(ben.page.locator("main")).not.toContainText(/%|leaderboard|rank|streak|points|top helper|hurry/i);
+  await expect(ben.page.getByTestId("guest-together")).toHaveCount(0);
+  await expect(ben.page.getByTestId("community-requests")).toContainText("Requests");
+  await expect(ben.page.getByTestId("community-photos")).toContainText("Shared photos from Yishun");
+  await expect(ben.page.getByTestId("community-review")).toHaveCount(0); // not a moderator
+  // recent care is the shared record: who did what for which cat, each line opening that log
+  const activity = ben.page.getByTestId("community-activity");
+  await expect(activity.getByRole("link").first()).toBeVisible();
+  expect(await activity.getByRole("link").count()).toBeLessThanOrEqual(8);
+  await expect(activity.getByRole("link").first()).toHaveAttribute("href", /^\/logs\/[0-9a-f-]{36}$/);
+  // nothing confidential is in it: the report sent earlier in this file never appears on a shared screen
+  await expect(ben.page.locator("main")).not.toContainText(/stone|possible abuse/i);
+  await ben.page.getByTestId("community-requests").click();
+  await expect(ben.page).toHaveURL(/\/tasks$/);
+  await expect(ben.page.getByRole("heading", { level: 1, name: "Requests" })).toBeVisible();
+  await expect(mainNav(ben.page).getByRole("link", { name: "Community" })).toHaveAttribute("aria-current", "page");
+  await ben.page.goBack();
+  await ben.page.getByTestId("community-photos").click();
+  await expect(ben.page).toHaveURL(/\/photos$/);
+  await expect(ben.page.getByTestId("photo-feed")).toBeVisible();
+  await expect(mainNav(ben.page).getByRole("link", { name: "Community" })).toHaveAttribute("aria-current", "page");
+
+  const mei = await session(browser, "Mei"); // a moderator also sees what is waiting for a second pair of eyes
+  await mei.page.goto("/community");
+  await expect(mei.page.getByTestId("community-review")).toContainText("Answers to review");
+  await mei.page.getByTestId("community-review").click();
+  await expect(mei.page).toHaveURL(/\/tasks\/review$/);
+
+  const omar = await session(browser, "Omar"); // another neighbourhood: none of Yishun's care, cats or names
+  await omar.page.goto("/community");
+  await expect(omar.page.getByRole("heading", { level: 1, name: "Community" })).toBeVisible();
+  await expect(omar.page.locator("main")).not.toContainText(/Yishun|Mochi|Kopi|Oreo|Ginger|Pepper|Kaya|Aisha|Ben\b|Chitra/);
+
+  // a guest: the same screen says plainly that its week is simulated, and offers no request or review tools
+  const g = await guestSession(browser);
+  await g.page.goto("/community");
+  const sim = g.page.getByTestId("guest-together");
+  if (GAME_ON) {
+    await expect(sim).toHaveAttribute("data-done", "2");
+    await expect(sim.getByTestId("fiction-tag")).toHaveText("Simulated week");
+    await expect(sim.getByTestId("together-line")).toHaveText("Simulated week: 2 of 5 demo requests done. 2 by fictional neighbours, none by you yet.");
+  } else await expect(sim).toHaveCount(0);
+  await expect(g.page.getByTestId("yishun-together")).toHaveCount(0);
+  await expect(g.page.getByTestId("community-requests")).toHaveCount(0);
+  await expect(g.page.getByTestId("community-review")).toHaveCount(0);
+  await expect(g.page.getByTestId("community-photos")).toContainText("The demo's shared photo wall");
+  for (const s of [ben, mei, omar, g]) await s.context.close();
 });

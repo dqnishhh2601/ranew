@@ -1,8 +1,9 @@
 // Core flows in a real browser: sign-in, the map-first Home, saving care in two taps from a cat's sheet, a second
 // session updating within five seconds, follow-ups, search and filters, exact-location permissions, and sign-out.
+// Home's bottom panel is the collection tray, so "how many cats need a check" is read from the Needs help shortcut.
 import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { expect, homeReady, test, openCat, session, signIn } from "./helpers";
+import { GAME_ON, NAV, expect, homeReady, mainNav, test, openCat, selectCat, session, signIn } from "./helpers";
 
 
 test("signed-out visitors are sent to sign-in and see no neighbourhood data", async ({ page, request }) => {
@@ -33,8 +34,19 @@ test("a new neighbour signs up, joins with an invite code, and can reset a forgo
   await expect(page.getByRole("alert").filter({ hasText: "That invite code is not valid" })).toBeVisible();
   await page.locator("#code").fill("YISHUN-DEMO");
   await page.getByRole("button", { name: "Join neighbourhood" }).click();
-  await expect(page.getByTestId("needs-help-line")).toBeVisible();
+  await expect(page.getByTestId("needs-help-count")).toHaveText(/^\d+$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Yishun");
+  await expect(mainNav(page).getByRole("link")).toHaveText([...NAV]);
+  // a new member has no cards, and is offered the camera, never a particular cat to go and find
+  if (GAME_ON) {
+    await expect(page.getByTestId("start-collection")).toBeVisible();
+    await expect(page.getByTestId("start-collection")).toHaveAttribute("href", "/scan");
+  } else await expect(page.getByTestId("start-collection")).toHaveCount(0);
+  await expect(page.getByTestId("meet-invite")).toHaveCount(0);
+  await page.goto("/collection");
+  if (GAME_ON) await expect(page.getByTestId("fieldbook-empty")).toContainText("No cards yet");
+  else await expect(page.locator("main")).toContainText("The collection is switched off for Yishun.");
+  await expect(page.getByTestId("fieldbook-card")).toHaveCount(0);
 
   // a new member is not verified: exact spots stay locked
   await openCat(page, "Mochi");
@@ -62,7 +74,8 @@ test("a new neighbour signs up, joins with an invite code, and can reset a forgo
   await page.locator("#email").fill(email);
   await page.locator("#password").fill(second);
   await page.getByRole("button", { name: "Log in", exact: true }).click();
-  await expect(page.getByTestId("needs-help-line")).toBeVisible();
+  await expect(page.getByTestId("needs-help-count")).toBeVisible();
+  await expect(page.getByTestId("home-mode")).toHaveText("Demo data");
 
   // the reset link works once
   await page.goto(`/reset?token=${token}`);
@@ -75,7 +88,9 @@ test("Home shows the seeded picture: who needs a check and why", async ({ page }
   await signIn(page, "Aisha");
   await homeReady(page);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Yishun");
-  await expect(page.getByTestId("needs-help-line")).toHaveText("3 cats need a check");
+  await expect(page.getByTestId("needs-help-count")).toHaveText("3");
+  await expect(page.getByTestId("yishun-map").locator('[data-needs-help="1"]')).toHaveCount(2); // Kopi and Oreo on their own pins
+  await expect(page.getByTestId("cluster-Yishun Park")).toHaveAttribute("data-attention", "1"); // and Mochi inside the cluster
   await page.getByRole("button", { name: "List", exact: true }).click();
   const list = page.getByTestId("home-list");
   await expect(list.getByTestId("row-Kopi")).toContainText("Check requested");
@@ -87,9 +102,9 @@ test("Home shows the seeded picture: who needs a check and why", async ({ page }
 test("Ben logs a feed in two taps from the selected cat and Aisha's open screen updates within five seconds", async ({ browser }) => {
   const aisha = await session(browser, "Aisha");
   const ben = await session(browser, "Ben");
-  await expect(aisha.page.getByTestId("needs-help-line")).toHaveText("3 cats need a check");
+  await expect(aisha.page.getByTestId("needs-help-count")).toHaveText("3");
 
-  await ben.page.getByTestId("strip-Mochi").click(); // choose the cat
+  await selectCat(ben.page, "Mochi"); // choose the cat (Mochi shares Yishun Park with Kaya: the cluster, then her row)
   const sheet = ben.page.getByTestId("cat-sheet");
   await expect(sheet.getByTestId("cat-reason")).toContainText("No feed logged today");
   await sheet.getByRole("button", { name: "Feed", exact: true }).click(); // tap 1
@@ -100,7 +115,8 @@ test("Ben logs a feed in two taps from the selected cat and Aisha's open screen 
   await expect(ben.page.getByTestId("cat-last-fed")).toContainText("Last fed today");
 
   // Aisha did not touch her screen
-  await expect(aisha.page.getByTestId("needs-help-line")).toHaveText("2 cats need a check", { timeout: 5000 });
+  await expect(aisha.page.getByTestId("needs-help-count")).toHaveText("2", { timeout: 5000 });
+  await expect(aisha.page.getByTestId("cluster-Yishun Park")).toHaveAttribute("data-attention", "0");
   await aisha.page.getByRole("button", { name: "List", exact: true }).click();
   await expect(aisha.page.getByTestId("home-list").getByText(/Mochi · Fed \(cat not seen\) · Ben/)).toBeVisible();
   await aisha.context.close();
@@ -137,10 +153,10 @@ test("a follow-up is claimed once and everyone sees who has it", async ({ browse
   const aisha = await session(browser, "Aisha");
   const ben = await session(browser, "Ben");
   // Aisha has Kopi open on the map; nobody has taken the follow-up yet
-  await aisha.page.getByTestId("strip-Kopi").click();
+  await selectCat(aisha.page, "Kopi");
   await expect(aisha.page.getByTestId("cat-follow-up")).toContainText("Nobody has said they'll check yet");
   // Ben goes from the same sheet to the follow-up and takes it
-  await ben.page.getByTestId("strip-Kopi").click();
+  await selectCat(ben.page, "Kopi");
   await ben.page.getByTestId("cat-follow-up").getByRole("link", { name: "Open the follow-up" }).click();
   await ben.page.getByRole("button", { name: "I'll check" }).click();
   await expect(ben.page.getByText("You said you'll check")).toBeVisible();
@@ -237,7 +253,9 @@ test("signing out clears access, including the back button and cached images @we
 
 test("core loop on WebKit: sign in, open a cat, log a sighting @webkit", async ({ page }) => {
   await signIn(page, "Chitra");
-  await expect(page.getByTestId("needs-help-line")).toBeVisible();
+  await homeReady(page);
+  await expect(page.getByTestId("needs-help-count")).toBeVisible();
+  await expect(mainNav(page).getByRole("link")).toHaveText([...NAV]);
   const id = await openCat(page, "Ginger");
   await page.getByTestId("log-care").click();
   await page.getByRole("button", { name: "Seen", exact: true }).click();

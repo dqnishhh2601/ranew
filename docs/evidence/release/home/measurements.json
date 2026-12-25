@@ -1,36 +1,162 @@
 {
   "taps": {
     "guest entry": 1,
-    "identify from a primary tab": 1,
+    "scan from a primary tab": 1,
     "marker to last feeding": 1,
+    "another cat while a sheet is open": 1,
+    "a cat that shares its area: cluster, then the cat": 2,
     "selected cat to saved sighting": 2,
     "selected cat to saved feed": 2,
     "report form from Home": 1,
     "report form about a chosen cat": 2,
     "variation B: steps from the first cat to Pepper": 5,
-    "variation A: taps to reach Pepper from the strip": 1
+    "variation A: taps to reach Pepper from its pin": 1
   },
-  "collapsed (kept variation)": {
+  "collapsed (guest, 390×844)": {
     "viewport": {
-      "width": 412,
-      "height": 839
+      "w": 390,
+      "h": 844
     },
-    "mapHeight": 545,
-    "stripHeight": 91,
-    "sheetHeight": 80
+    "map": {
+      "w": 390,
+      "h": 772
+    },
+    "overlays": 9,
+    "clearOfViewport": 0.674,
+    "clearOfMap": 0.736,
+    "mapWidthOfViewport": 1,
+    "clearWidthAtMiddle": 1,
+    "translucentShadeHeight": 144,
+    "scroll": {
+      "sw": 390,
+      "sh": 844
+    }
   },
-  "selected (kept variation)": {
-    "mapHeight": 340,
-    "sheetHeight": 285
+  "collapsed (guest, 1440×900)": {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "map": {
+      "w": 1336,
+      "h": 900
+    },
+    "overlays": 9,
+    "clearOfViewport": 0.836,
+    "clearOfMap": 0.901,
+    "mapWidthOfViewport": 0.928,
+    "clearWidthAtMiddle": 0.928,
+    "translucentShadeHeight": 144,
+    "scroll": {
+      "sw": 1440,
+      "sh": 900
+    }
   },
+  "selected (guest, 1440×900)": {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "map": {
+      "w": 1336,
+      "h": 900
+    },
+    "overlays": 9,
+    "clearOfViewport": 0.774,
+    "clearOfMap": 0.835,
+    "mapWidthOfViewport": 0.928,
+    "clearWidthAtMiddle": 0.928,
+    "translucentShadeHeight": 144,
+    "scroll": {
+      "sw": 1440,
+      "sh": 900
+    }
+  },
+  "rail links (guest, 1440×900)": [
+    {
+      "name": "Ranew",
+      "w": 48,
+      "h": 48
+    },
+    {
+      "name": "Map",
+      "w": 87,
+      "h": 61
+    },
+    {
+      "name": "Collection",
+      "w": 87,
+      "h": 61
+    },
+    {
+      "name": "Scan",
+      "w": 87,
+      "h": 93
+    },
+    {
+      "name": "Community",
+      "w": 87,
+      "h": 61
+    },
+    {
+      "name": "Profile",
+      "w": 87,
+      "h": 61
+    }
+  ],
+  "rail links (Aisha, 1440×900)": [
+    {
+      "name": "Ranew",
+      "w": 48,
+      "h": 48
+    },
+    {
+      "name": "Map",
+      "w": 87,
+      "h": 61
+    },
+    {
+      "name": "Collection",
+      "w": 87,
+      "h": 61
+    },
+    {
+      "name": "Scan",
+      "w": 87,
+      "h": 93
+    },
+    {
+      "name": "Community",
+      "w": 87,
+      "h": 61
+    },
+    {
+      "name": "Profile",
+      "w": 87,
+      "h": 61
+    }
+  ],
+  "controls under 48px": {},
+  "selected (guest, phone project)": {
+    "mapHeight": 767,
+    "sheetHeight": 286
+  },
+  "pins not tappable in the opening view (320)": [],
+  "pins not tappable in the opening view (360)": [],
+  "pins not tappable in the opening view (390)": [],
+  "pins not tappable in the opening view (430)": [],
+  "pins not tappable in the opening view (landscape)": [],
+  "pins not tappable in the opening view (tablet)": [],
+  "pins not tappable in the opening view (desktop)": [],
+  "pins not tappable in the opening view (desktop-1440)": [],
   "variation B": {
     "collapsed": {
-      "mapHeight": 636,
-      "sheetHeight": 80
+      "mapHeight": 767,
+      "sheetHeight": 81
     },
     "selected": {
-      "mapHeight": 358,
-      "sheetHeight": 357
+      "mapHeight": 767,
+      "sheetHeight": 372
     }
   }
 }

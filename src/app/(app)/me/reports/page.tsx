@@ -21,7 +21,7 @@ export default async function MyReportsPage() {
         <ul className="space-y-3" data-testid="my-reports">
           {reports.map((r) => (
             <li key={r.id}>
-              <Link href={`/me/reports/${r.id}`} className="block rounded-[var(--radius-card)] bg-white p-4 border border-hairline hover:bg-cream-100">
+              <Link href={`/me/reports/${r.id}`} className="block rounded-[var(--radius-card)] bg-surface p-4 border border-hairline hover:bg-cream-100">
                 <span className="flex flex-wrap items-center gap-1.5"><ReportStatusChip status={r.status} /><ReportTypeChip type={r.type} urgency={r.urgency} /></span>
                 <span className="mt-2 block [overflow-wrap:anywhere]">{r.excerpt}{r.excerpt.length >= 140 ? "…" : ""}</span>
                 <span className="mt-1 block text-sm text-cocoa-700">Sent {formatWhen(new Date(r.submittedAt), now, viewer.membership.timeZone)}{r.updates ? ` · ${r.updates} update${r.updates === 1 ? "" : "s"} from moderators` : ""}</span>

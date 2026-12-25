@@ -13,7 +13,7 @@ export function HideFieldbookButton({ hidden }: { hidden: boolean }) {
       {error ? <Notice tone="warning">{error}</Notice> : null}
       <Button type="button" tone={hidden ? "primary" : "secondary"} disabled={busy} onClick={() => void run(() => setFieldbookHiddenAction(!hidden))} data-testid="fieldbook-hide">
         {hidden ? <Eye className="size-5" aria-hidden="true" /> : <EyeOff className="size-5" aria-hidden="true" />}
-        {busy ? "Saving…" : hidden ? "Show Fieldbook again" : "Hide Fieldbook"}
+        {busy ? "Saving…" : hidden ? "Turn the collection back on" : "Switch to care-only mode"}
       </Button>
     </div>
   );

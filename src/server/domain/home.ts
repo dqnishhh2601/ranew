@@ -9,6 +9,7 @@ import type { Tx } from "../db";
 import { listCats, listMapZones, listZones } from "./cats";
 import { features } from "../features";
 import { yishunTogether } from "./fieldbook";
+import { albumOrder, loadAlbum } from "./collection";
 import { openFollowUps } from "./followups";
 import { recentActivity } from "./logs";
 import { withStatus, type CatWithStatus } from "./today";
@@ -65,9 +66,19 @@ export async function loadHome(tx: Tx, now: Date, cfg: StatusConfig, who: { neig
     when: formatSince(new Date(a.occurredAt), now, cfg.timeZone),
     abs: formatWhen(new Date(a.occurredAt), now, cfg.timeZone),
   }));
+  const album = await loadAlbum(tx, who.isGuest);
+  const earned = albumOrder(album.cards.filter((c) => c.stage !== "browse" && c.catState === "active" && !c.mapHidden));
+  const met = new Set(earned.map((c) => c.catId));
+  // A guest with nothing collected yet is offered one fictional sample encounter. Members are never pointed at a cat.
+  const sample = who.isGuest && album.active && !earned.length
+    ? ordered.find((c) => c.name === "Ginger" && c.onMap) ?? ordered.find((c) => c.onMap && !c.status.needsHelp) ?? null
+    : null;
   return {
     neighbourhood: who.neighbourhood, isDemo: who.isDemo, isGuest: who.isGuest,
-    cats: ordered.map((c) => toHomeCat(c, now, cfg, noteFor.get(c.id) ?? null, claimFor.get(c.id) ?? null, drawable)),
+    game: album.active,
+    collection: earned.map((c) => ({ catId: c.catId, name: c.name, photoId: c.portraitPhotoId, focus: c.portraitFocus, stage: c.stage as "met" | "helping" | "friend", base: c.base, metOn: c.metOn })),
+    invite: sample ? { catId: sample.id, name: sample.name, photoId: sample.portraitPhotoId } : null,
+    cats: ordered.map((c) => ({ ...toHomeCat(c, now, cfg, noteFor.get(c.id) ?? null, claimFor.get(c.id) ?? null, drawable), met: met.has(c.id) })),
     zones,
     areas: await listZones(tx),
     needsHelp: cats.filter((c) => c.status.needsHelp).length,

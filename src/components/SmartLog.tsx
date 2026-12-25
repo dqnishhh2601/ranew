@@ -105,7 +105,7 @@ export function SmartLog({ cats, recentByCat, nowLocal, timeZoneLabel }: { cats:
         <div>
           <p className="mb-2 text-sm font-semibold text-cocoa-700">Try an example</p>
           <div className="flex flex-wrap gap-2">
-            {EXAMPLES.map((e) => <button key={e} type="button" onClick={() => { setText(e); setVoice(false); }} className="min-h-12 rounded-2xl bg-white px-3 text-left text-cocoa-900 border border-line hover:bg-cream-100">“{e}”</button>)}
+            {EXAMPLES.map((e) => <button key={e} type="button" onClick={() => { setText(e); setVoice(false); }} className="min-h-12 rounded-2xl bg-surface px-3 text-left text-cocoa-900 border border-line hover:bg-cream-100">“{e}”</button>)}
           </div>
         </div>
         <div className="flex gap-2">
@@ -128,7 +128,7 @@ export function SmartLog({ cats, recentByCat, nowLocal, timeZoneLabel }: { cats:
 
   return (
     <div className="space-y-5">
-      <section aria-labelledby="understood" className="rounded-[var(--radius-card)] bg-white p-4 border border-hairline" data-testid="smart-understood">
+      <section aria-labelledby="understood" className="rounded-[var(--radius-card)] bg-surface p-4 border border-hairline" data-testid="smart-understood">
         <div className="flex items-start justify-between gap-3">
           <h2 id="understood" className="flex items-center gap-2 font-display text-xl font-semibold"><ListChecks className="size-5 text-ember-600" aria-hidden="true" />Draft from your words</h2>
           <button type="button" onClick={reset} className="inline-flex min-h-12 items-center gap-1.5 rounded-2xl px-3 font-semibold text-ember-700 border border-line"><RotateCcw className="size-4" aria-hidden="true" />Start over</button>
@@ -169,7 +169,7 @@ export function SmartLog({ cats, recentByCat, nowLocal, timeZoneLabel }: { cats:
           <div className="grid grid-cols-2 gap-2 min-[430px]:grid-cols-3">
             {ordered.map((c) => (
               <button key={c.id} type="button" onClick={() => setCatId(c.id)}
-                className={cx("flex min-h-16 items-center gap-2 rounded-2xl bg-white p-2 text-left font-semibold ring-1 ring-inset hover:bg-cream-100", mentioned.has(c.id) ? "ring-2 ring-ember-600" : "ring-cream-300")}>
+                className={cx("flex min-h-16 items-center gap-2 rounded-2xl bg-surface p-2 text-left font-semibold ring-1 ring-inset hover:bg-cream-100", mentioned.has(c.id) ? "ring-2 ring-ember-600" : "ring-cream-300")}>
                 <CatPortrait photoId={c.portraitPhotoId} name={c.name} className="size-11 shrink-0 rounded-xl" alt="" />
                 <span className="min-w-0 [overflow-wrap:anywhere]">{c.name}</span>
               </button>

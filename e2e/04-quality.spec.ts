@@ -3,19 +3,37 @@
 // manual checks that were and were not done are listed in docs/evidence/accessibility.md.
 import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
-import { expect, openCat, signIn, test, waitForApp } from "./helpers";
+import { expect, mainNav, NAV, openCat, signIn, test, waitForApp } from "./helpers";
 
 const WIDTHS = [[320, 640], [390, 844], [430, 932], [768, 1024], [1280, 800]] as const;
 const shots = "docs/evidence/screenshots";
 
+/** Every main screen a signed-in member has. The five tabs come first; the screens that kept their old addresses follow. */
 async function pages(page: Page): Promise<[string, string][]> {
   const cat = await openCat(page, "Kopi");
+  const kaya = await openCat(page, "Kaya"); // a cat with open requests, and a seeded card for Aisha
   return [
-    ["home", "/"], ["home-selected", `/?cat=${cat}`], ["home-list", "/?view=list"], ["cats", "/cats"], ["cat-profile", `/cats/${cat}`], ["log-care", `/cats/${cat}/log?action=fed`], ["smart-log", "/log"],
-    ["identify", "/identify"], ["add", "/add"], ["photos", "/photos"], ["share-photo", "/photos/new"], ["report", "/report"],
-    ["me", "/me"], ["my-reports", "/me/reports"], ["verification", "/me/verification"], ["moderation", "/moderation"], ["merge", "/moderation/merge"],
-    ["bio", `/cats/${cat}/bio`], ["new-cat", "/cats/new"], ["cat-edit", `/cats/${cat}/edit`], ["fieldbook", "/me/fieldbook"], ["tasks", "/tasks"],
+    ["home", "/"], ["home-selected", `/?cat=${cat}`], ["home-list", "/?view=list"], ["home-area", "/"],
+    ["collection", "/collection"], ["collection-card", `/collection/${kaya}`], ["scan", "/scan"], ["community", "/community"], ["me", "/me"],
+    ["cats", "/cats"], ["cat-profile", `/cats/${cat}`], ["log-care", `/cats/${cat}/log?action=fed`], ["smart-log", "/log"],
+    ["add", "/add"], ["photos", "/photos"], ["share-photo", "/photos/new"], ["report", "/report"],
+    ["my-reports", "/me/reports"], ["verification", "/me/verification"], ["moderation", "/moderation"], ["merge", "/moderation/merge"],
+    ["bio", `/cats/${cat}/bio`], ["new-cat", "/cats/new"], ["cat-edit", `/cats/${cat}/edit`], ["tasks", "/tasks"], ["tasks-review", "/tasks/review"],
   ];
+}
+
+/** Screens that are a state of a page rather than an address: put the page into that state. */
+async function arrange(page: Page, label: string) {
+  if (label === "home-area") {
+    // an area's list of cats, opened from its cluster
+    await page.locator('[data-testid^="cluster-"]').first().click();
+    await expect(page.getByTestId("zone-sheet")).toBeVisible();
+  }
+  if (label === "scan-sighting") {
+    await page.getByTestId("identify-search").fill("o");
+    await page.getByTestId("manual-results").getByRole("button").first().click();
+    await expect(page.getByTestId("scan-sighting")).toBeVisible();
+  }
 }
 
 async function settle(page: Page) {
@@ -45,21 +63,83 @@ test("no WCAG A/AA violations found by axe on any main screen", async ({ page })
   await page.goto("/sign-up");
   await scan("sign-up");
   scanned += 3;
-  // the guest's screens: Home, the explanation page and the prepared Identify examples
+  // the guest's screens, before anything is collected: Home with the invitation, the explanation page, Scan with its
+  // samples, the empty album, Community with its simulated week, and Profile with the guest controls
   await page.goto("/sign-in");
-  await page.getByRole("button", { name: /Continue as guest/ }).click();
+  await page.getByTestId("play-as-guest").click();
   await page.waitForURL((u) => u.pathname === "/");
-  for (const [label, url] of [["guest-home", "/"], ["guest-explainer", "/guest?for=report"], ["guest-identify", "/identify"], ["guest-me", "/me"]] as const) {
+  for (const [label, url] of [["guest-home", "/"], ["guest-explainer", "/guest?for=report"], ["guest-scan", "/scan"], ["guest-collection-empty", "/collection"], ["guest-community", "/community"], ["guest-me", "/me"]] as const) {
     await page.goto(url);
     await settle(page);
     await scan(label);
     scanned++;
   }
+  // the guest game, screen by screen as it is played: scripted encounter, the separate sighting step, the reveal,
+  // the album with a card, the card, a task, a wrong answer, the simulated review, the grown card, the next-day stop
+  await page.goto("/");
+  await page.getByTestId("meet-invite").click();
+  await expect(page.getByTestId("identify-result")).toHaveAttribute("data-status", "scripted");
+  await scan("guest-scripted-encounter");
+  await page.getByTestId("identify-yes").click();
+  await expect(page.getByTestId("scan-sighting")).toBeVisible();
+  await scan("guest-sighting-step");
+  await page.getByTestId("confirm-sighting").click();
+  await expect(page.getByTestId("reveal")).toHaveAttribute("data-stage", "met");
+  await scan("guest-met-reveal");
+  const guestCard = new URL(page.url()).pathname;
+  await page.goto("/collection");
+  await settle(page);
+  await scan("guest-collection");
+  await page.goto(guestCard);
+  await settle(page);
+  await scan("guest-card");
+  await page.goto(`${guestCard}/help`);
+  await expect(page.getByTestId("guest-task")).toBeVisible();
+  await scan("guest-task");
+  // answer in order until one is accepted; the first refusal is scanned too (its message takes focus)
+  let refused = false;
+  for (const id of ["a", "b", "c"]) {
+    await page.getByTestId(`option-${id}`).check();
+    await page.getByTestId("task-submit").click();
+    await expect(page.getByTestId("sim-review").or(page.locator(`[data-testid="task-feedback"][data-option="${id}"]`))).toBeVisible();
+    if (await page.getByTestId("sim-review").count()) break;
+    if (!refused) { refused = true; await scan("guest-task-wrong-answer"); scanned++; }
+  }
+  await expect(page.getByTestId("sim-review")).toBeVisible();
+  await scan("guest-simulated-review");
+  await page.getByTestId("see-change").click();
+  await expect(page.getByTestId("reveal")).toHaveAttribute("data-stage", "helping");
+  await scan("guest-helping-reveal");
+  await page.goto(`${guestCard}/help`);
+  await expect(page.getByTestId("task-unavailable")).toHaveAttribute("data-reason", "done_today");
+  await scan("guest-task-done-today");
+  await page.goto(guestCard);
+  await settle(page);
+  await expect(page.getByTestId("stage-compare")).toBeVisible();
+  await scan("guest-card-helping");
+  await page.goto("/me");
+  await page.getByTestId("guest-reset").click();
+  await expect(page.getByTestId("reset-confirm")).toBeVisible();
+  await scan("guest-reset-confirm");
+  scanned += 12;
+  await page.context().clearCookies();
+  await signIn(page, "Aisha"); // a caretaker with a card: the album and a card as a member sees them
+  for (const [label, url] of (await pages(page)).filter(([l]) => l.startsWith("collection"))) {
+    await page.goto(url);
+    await settle(page);
+    await scan(`aisha-${label}`);
+    scanned++;
+  }
+  await page.goto("/scan");
+  await arrange(page, "scan-sighting");
+  await scan("scan-sighting-step");
+  scanned++;
   await page.context().clearCookies();
   await signIn(page, "Mei");
   for (const [label, url] of await pages(page)) {
     await page.goto(url);
     await settle(page);
+    await arrange(page, label);
     await scan(label);
     scanned++;
   }
@@ -71,9 +151,14 @@ test("controls are large enough to tap and form text is at least 16px", async ({
   test.setTimeout(300_000);
   await signIn(page, "Mei");
   const problems: string[] = [];
+  // the primary navigation is on every one of these screens: five tabs, each at least 48px both ways
+  const tabs = await mainNav(page).getByRole("link").evaluateAll((els) => els.map((el) => { const r = el.getBoundingClientRect(); return { name: (el.textContent ?? "").trim(), w: r.width, h: r.height }; }));
+  expect(tabs.map((t) => t.name)).toEqual([...NAV]);
+  for (const t of tabs) if (t.w < 48 || t.h < 48) problems.push(`nav: ${t.name} ${Math.round(t.w)}×${Math.round(t.h)}`);
   for (const [label, url] of await pages(page)) {
     await page.goto(url);
     await settle(page);
+    await arrange(page, label);
     const found = await page.evaluate(() => {
       const out: string[] = [];
       const visible = (el: Element) => { const r = el.getBoundingClientRect(); const s = getComputedStyle(el); return r.width > 0 && r.height > 0 && s.visibility !== "hidden" && s.display !== "none"; };
@@ -107,6 +192,10 @@ for (const [w, h] of WIDTHS) {
     for (const [label, url] of await pages(page)) {
       await page.goto(url);
       await settle(page);
+      await arrange(page, label);
+      // the five destinations are on screen at every width (a bar at the bottom, or the rail on wide screens)
+      await expect(mainNav(page)).toHaveCount(1);
+      for (const name of NAV) if (!(await mainNav(page).getByRole("link", { name, exact: true }).isVisible())) problems.push(`${label}: the ${name} tab is not on screen`);
       const m = await page.evaluate(() => {
         const vw = document.documentElement.clientWidth;
         const wide = Array.from(document.querySelectorAll("main *")).filter((el) => {
@@ -118,7 +207,7 @@ for (const [w, h] of WIDTHS) {
       if (m.scroll > m.vw + 1) problems.push(`${label}: page scrolls sideways (${m.scroll} > ${m.vw})`);
       if (m.wide.length) problems.push(`${label}: outside the viewport: ${m.wide.join(", ")}`);
       // the ten main screens at every width; every other screen once, at the common phone width
-      if (w === 390 || ["home", "home-selected", "home-list", "cats", "cat-profile", "log-care", "smart-log", "identify", "photos", "report", "moderation", "me"].includes(label)) {
+      if (w === 390 || ["home", "home-selected", "home-list", "collection", "collection-card", "scan", "community", "cats", "cat-profile", "log-care", "smart-log", "photos", "report", "moderation", "me"].includes(label)) {
         // what a person sees on arrival (a full-page capture would paint the fixed bottom bar across the middle)
         await page.evaluate(() => window.scrollTo(0, 0));
         // a picture taken before the photos on screen have arrived shows blank frames, which says nothing about the page

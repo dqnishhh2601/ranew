@@ -1,6 +1,7 @@
 // One command that runs every release check and says plainly what passed, failed or was not run.
 //
-//   npm run verify              everything (type check, lint, unit, database, assets, build, bundle scan, browser tests)
+//   npm run verify              everything (type check, lint, unit, database, assets, build, bundle scan, browser tests,
+//                               then the browser tests that need the game and guest uploads switched off)
 //   npm run verify -- --no-e2e  the fast half; exits non-zero and says INCOMPLETE, because skipped checks are not passes
 //
 // It writes docs/evidence/release/verify.json: the command, exit status, counts and duration of every step, and the
@@ -33,8 +34,8 @@ function vitestCounts(file: string) {
   };
 }
 
-function playwrightCounts() {
-  const r = JSON.parse(readFileSync(path.join(ROOT, ".data", "e2e-results.json"), "utf8")) as { stats: { expected: number; unexpected: number; skipped: number; flaky: number } };
+function playwrightCounts(file = "e2e-results.json") {
+  const r = JSON.parse(readFileSync(path.join(ROOT, ".data", file), "utf8")) as { stats: { expected: number; unexpected: number; skipped: number; flaky: number } };
   return { passed: r.stats.expected, failed: r.stats.unexpected + r.stats.flaky, skipped: r.stats.skipped };
 }
 
@@ -51,7 +52,9 @@ const STEPS: Step[] = [
   { id: "build", what: "Production build", cmd: [npx, "next", "build"], slow: true },
   { id: "bundle", what: "No secrets or server-only code in what the browser receives", cmd: [npx, "tsx", "scripts/scan-bundle.ts"] },
   { id: "e2e", what: "Browser tests, Chromium then WebKit, against the production build with a freshly seeded database",
-    cmd: [npx, "playwright", "test"], counts: playwrightCounts, slow: true },
+    cmd: [npx, "playwright", "test"], counts: () => playwrightCounts(), slow: true },
+  { id: "e2e-off", what: "Browser tests again with the game switched off (FIELDBOOK=0: entry, Home, core care, community, and the game-off check), then with guest uploads switched off (GUEST_SCAN=0)",
+    cmd: [npx, "tsx", "scripts/e2e-off.ts"], counts: () => { const a = playwrightCounts("e2e-off-results.json"), b = playwrightCounts("e2e-scan-off-results.json"); return { passed: a.passed + b.passed, failed: a.failed + b.failed, skipped: a.skipped + b.skipped }; }, slow: true },
   { id: "checklist", what: "docs/release-checklist.md: every row marked Passed names tests that ran and passed, and its evidence files exist",
     cmd: [npx, "tsx", "scripts/check-checklist.ts"] },
 ];
@@ -67,9 +70,9 @@ let stop = false;
 for (const step of STEPS) {
   const command = step.cmd.map((c) => c.replace(/\.cmd$/, "").replace(tmp, ".data/verify").replaceAll("\\", "/")).join(" ");
   const base: Result = { id: step.id, what: step.what, command, status: "not run", exit: null, seconds: 0 };
-  if ((only && !only.includes(step.id)) || (noE2e && step.id === "e2e")) { results.push({ ...base, note: "left out by a command-line flag" }); continue; }
+  if ((only && !only.includes(step.id)) || (noE2e && (step.id === "e2e" || step.id === "e2e-off"))) { results.push({ ...base, note: "left out by a command-line flag" }); continue; }
   if (step.id === "checklist" && results.some((r) => r.id === "e2e" && r.status === "not run")) { results.push({ ...base, note: "needs the browser test results" }); continue; }
-  if (stop && (step.id === "bundle" || step.id === "e2e")) { results.push({ ...base, note: "an earlier step it depends on failed" }); continue; }
+  if (stop && (step.id === "bundle" || step.id === "e2e" || step.id === "e2e-off")) { results.push({ ...base, note: "an earlier step it depends on failed" }); continue; }
   if (step.id === "reid" && !existsSync(path.join(ROOT, "eval", "reid", "tools", "check-gates.ts"))) { results.push({ ...base, note: "eval/reid/tools/check-gates.ts is missing" }); continue; }
   process.stdout.write(`\n── ${step.id}: ${step.what}\n   ${command}\n`);
   const t0 = Date.now();
@@ -107,7 +110,7 @@ if (!only) writeFileSync(path.join(dir, "verify.json"), JSON.stringify(out, null
 console.log(`\n══ Release verification: ${verdict} (commit ${commit}${dirty ? ", with uncommitted changes" : ""})`);
 for (const r of results) {
   const counts = r.passed !== undefined ? ` ${r.passed} passed, ${r.failed} failed, ${r.skipped} skipped` : "";
-  console.log(`  ${r.status === "passed" ? "PASS " : r.status === "failed" ? "FAIL " : "NOT RUN"} ${r.id.padEnd(7)}${counts}${r.note ? `  (${r.note})` : ""}`);
+  console.log(`  ${r.status === "passed" ? "PASS " : r.status === "failed" ? "FAIL " : "NOT RUN"} ${r.id.padEnd(9)}${counts}${r.note ? `  (${r.note})` : ""}`);
 }
 if (verdict === "INCOMPLETE") console.log("\nSome checks were not run. That is not a pass: run `npm run verify` with no flags.");
 process.exit(verdict === "PASSED" ? 0 : 1);

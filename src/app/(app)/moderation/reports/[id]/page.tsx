@@ -28,7 +28,7 @@ export default async function ModerationReportPage({ params }: { params: Promise
       <PageTitle title="Private report"><span className="flex flex-wrap items-center gap-1.5"><ReportStatusChip status={r.status} /><ReportTypeChip type={r.type} urgency={r.urgency} /></span></PageTitle>
       <Notice tone="info" className="mb-4">Confidential. Don&apos;t copy this into notes, captions or any shared page. Ranew never contacts authorities automatically.</Notice>
 
-      <Card className="bg-white">
+      <Card className="bg-surface">
         <h2 className="font-semibold">What the reporter chose to send</h2>
         <p className="mt-1 whitespace-pre-wrap [overflow-wrap:anywhere]" data-testid="mod-report-text">{r.reviewed}</p>
         {r.descriptionSource !== "original" ? (
@@ -64,7 +64,7 @@ export default async function ModerationReportPage({ params }: { params: Promise
       <SectionTitle>History</SectionTitle>
       <ol className="space-y-2" data-testid="report-history">
         {r.history.map((h, i) => (
-          <li key={i} className="rounded-2xl bg-white p-3 ring-1 ring-cream-200">
+          <li key={i} className="rounded-2xl bg-surface p-3 ring-1 ring-cream-200">
             <p><span className="font-semibold">{h.from ? `${REPORT_STATUS_LABEL[h.from as ReportStatus]} → ` : ""}{REPORT_STATUS_LABEL[h.to as ReportStatus]}</span> <span className="text-cocoa-700">· {h.from ? h.actor : "Reporter"} · {when(h.at)}</span></p>
             <p className="text-cocoa-700 [overflow-wrap:anywhere]">{h.reason}</p>
           </li>

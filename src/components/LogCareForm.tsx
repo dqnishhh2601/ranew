@@ -146,7 +146,7 @@ export function LogCareForm({ cat, timeZoneLabel, nowLocal, recent, initial, can
 
   return (
     <form onSubmit={(e) => { e.preventDefault(); void save(); }} className="space-y-5" aria-label={`Log care for ${cat.name}`}>
-      <div className="flex items-center gap-3 rounded-[var(--radius-card)] bg-white p-3 border border-hairline">
+      <div className="flex items-center gap-3 rounded-[var(--radius-card)] bg-surface p-3 border border-hairline">
         <CatPortrait photoId={cat.portraitPhotoId} name={cat.name} className="size-16 rounded-2xl" />
         <div className="min-w-0">
           <p className="text-sm font-semibold uppercase tracking-wider text-cocoa-500">Logging care for</p>
@@ -163,7 +163,7 @@ export function LogCareForm({ cat, timeZoneLabel, nowLocal, recent, initial, can
             return (
               <button key={t} type="button" aria-pressed={on} onClick={() => toggle(t)}
                 className={cx("relative flex min-h-20 flex-col items-center justify-center gap-1 rounded-2xl text-base font-semibold ring-1 ring-inset transition-colors",
-                  on ? "bg-ember-600 text-white ring-ember-700" : "bg-white text-cocoa-900 ring-cream-300 hover:bg-cream-100")}>
+                  on ? "bg-ember-600 text-white ring-ember-700" : "bg-surface text-cocoa-900 ring-cream-300 hover:bg-cream-100")}>
                 {on ? <Check className="absolute right-2 top-2 size-4" aria-hidden="true" /> : null}
                 <Icon className="size-6" aria-hidden="true" />
                 {EVENT_LABEL[t]}
@@ -178,7 +178,7 @@ export function LogCareForm({ cat, timeZoneLabel, nowLocal, recent, initial, can
           <p className="text-sm font-semibold text-cocoa-900">{suggestedNote ?? "Possibly also:"}</p>
           <div className="mt-2 flex flex-wrap gap-2">
             {suggested.filter((t) => !has(t)).map((t) => (
-              <button key={t} type="button" onClick={() => toggle(t)} className="min-h-12 rounded-full bg-white px-4 font-semibold ring-1 ring-inset ring-apricot-300">Add {EVENT_LABEL[t]}</button>
+              <button key={t} type="button" onClick={() => toggle(t)} className="min-h-12 rounded-full bg-surface px-4 font-semibold ring-1 ring-inset ring-apricot-300">Add {EVENT_LABEL[t]}</button>
             ))}
           </div>
           <p className="mt-1.5 text-sm text-cocoa-700">Not added unless you tap it.</p>
@@ -201,13 +201,13 @@ export function LogCareForm({ cat, timeZoneLabel, nowLocal, recent, initial, can
               return (
                 <button key={`${p.amount}${p.unit}`} type="button" aria-pressed={on}
                   onClick={() => { setCustomAmount(false); if (on) { setAmount(null); setUnit(null); } else { setAmount(p.amount); setUnit(p.unit); } }}
-                  className={cx("min-h-12 rounded-full px-4 font-semibold ring-1 ring-inset", on ? "bg-cocoa-900 text-cream-50 ring-cocoa-900" : "bg-white ring-cream-300")}>
+                  className={cx("min-h-12 rounded-full px-4 font-semibold ring-1 ring-inset", on ? "bg-cocoa-900 text-cream-50 ring-cocoa-900" : "bg-surface ring-cream-300")}>
                   {amountText(p.amount, p.unit)}
                 </button>
               );
             })}
             <button type="button" aria-pressed={customAmount} onClick={() => { setCustomAmount((v) => !v); if (!customAmount) { setAmount(amount ?? 1); setUnit(unit ?? "can"); } }}
-              className={cx("min-h-12 rounded-full px-4 font-semibold ring-1 ring-inset", customAmount ? "bg-cocoa-900 text-cream-50 ring-cocoa-900" : "bg-white ring-cream-300")}>
+              className={cx("min-h-12 rounded-full px-4 font-semibold ring-1 ring-inset", customAmount ? "bg-cocoa-900 text-cream-50 ring-cocoa-900" : "bg-surface ring-cream-300")}>
               Other
             </button>
           </div>
@@ -231,11 +231,11 @@ export function LogCareForm({ cat, timeZoneLabel, nowLocal, recent, initial, can
         <legend className="mb-2 font-semibold">Did you see {cat.name} yourself?</legend>
         <div className="grid grid-cols-2 gap-2">
           <button type="button" aria-pressed={effectiveSeen === true} onClick={() => setSeen(true)}
-            className={cx("flex min-h-14 items-center justify-center gap-2 rounded-2xl px-3 font-semibold ring-1 ring-inset", effectiveSeen === true ? "bg-sage-100 text-sage-700 ring-sage-700" : "bg-white ring-cream-300")}>
+            className={cx("flex min-h-14 items-center justify-center gap-2 rounded-2xl px-3 font-semibold ring-1 ring-inset", effectiveSeen === true ? "bg-sage-100 text-sage-700 ring-sage-700" : "bg-surface ring-cream-300")}>
             <Eye className="size-5" aria-hidden="true" />Yes, I saw {cat.name}
           </button>
           <button type="button" aria-pressed={effectiveSeen === false} disabled={seenLocked} onClick={() => setSeen(false)}
-            className={cx("flex min-h-14 items-center justify-center gap-2 rounded-2xl px-3 font-semibold ring-1 ring-inset disabled:opacity-50", effectiveSeen === false ? "bg-dusk-100 text-dusk-700 ring-dusk-700" : "bg-white ring-cream-300")}>
+            className={cx("flex min-h-14 items-center justify-center gap-2 rounded-2xl px-3 font-semibold ring-1 ring-inset disabled:opacity-50", effectiveSeen === false ? "bg-dusk-100 text-dusk-700 ring-dusk-700" : "bg-surface ring-cream-300")}>
             <EyeOff className="size-5" aria-hidden="true" />No, didn&apos;t see
           </button>
         </div>
@@ -254,7 +254,7 @@ export function LogCareForm({ cat, timeZoneLabel, nowLocal, recent, initial, can
             {futureTime ? <p role="alert" className="mt-1 text-sm font-semibold text-alert-700">The time can&apos;t be in the future.</p> : null}
           </div>
         ) : (
-          <button type="button" onClick={() => setCustomTime(true)} className="flex min-h-12 w-full items-center justify-between rounded-2xl bg-white px-4 border border-line">
+          <button type="button" onClick={() => setCustomTime(true)} className="flex min-h-12 w-full items-center justify-between rounded-2xl bg-surface px-4 border border-line">
             <span className="flex items-center gap-2 font-semibold"><Clock className="size-5 text-cocoa-700" aria-hidden="true" />Just now</span>
             <span className="text-sm font-semibold text-ember-700 underline underline-offset-4">Change time</span>
           </button>
@@ -320,7 +320,7 @@ function DetailPicker({ legend, options, value, onChange }: { legend: string; op
       <div className="flex flex-wrap gap-2">
         {options.map((o) => (
           <button key={o} type="button" aria-pressed={value === o} onClick={() => onChange(value === o ? null : o)}
-            className={cx("min-h-12 rounded-full px-4 font-semibold ring-1 ring-inset", value === o ? "bg-cocoa-900 text-cream-50 ring-cocoa-900" : "bg-white ring-cream-300")}>
+            className={cx("min-h-12 rounded-full px-4 font-semibold ring-1 ring-inset", value === o ? "bg-cocoa-900 text-cream-50 ring-cocoa-900" : "bg-surface ring-cream-300")}>
             {DETAIL_LABEL[o]}
           </button>
         ))}

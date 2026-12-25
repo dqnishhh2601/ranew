@@ -1,0 +1,2287 @@
+{
+ "measuredAt": "2026-12-24T21:54:37.314Z",
+ "base": "localhost:3000",
+ "mode": "next dev (unminified development build)",
+ "role": "demo caretaker Ben unless stated",
+ "a@390x844": {
+  "a_mapShare": {
+   "viewport": "390x844",
+   "mapBox": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 772
+   },
+   "mapBoxShareOfViewport": 91.5,
+   "unobscuredShareOfViewport": 68.3,
+   "unobscuredShareOfMapBox": 74.7,
+   "mapBoxShareOfWidth": 100,
+   "columnsHalfHeightFreeShareOfWidth": 100,
+   "overlays": [
+    {
+     "what": "lab-panel",
+     "x": 12,
+     "y": 674,
+     "w": 366,
+     "h": 86
+    },
+    {
+     "what": "lab-needs",
+     "x": 12,
+     "y": 618,
+     "w": 170,
+     "h": 48
+    },
+    {
+     "what": "",
+     "x": 232,
+     "y": 80,
+     "w": 146,
+     "h": 50
+    },
+    {
+     "what": "Ranew: map of Yishun",
+     "x": 12,
+     "y": 0,
+     "w": 133,
+     "h": 46
+    },
+    {
+     "what": "map-caption",
+     "x": 12,
+     "y": 90,
+     "w": 214,
+     "h": 28
+    },
+    {
+     "what": "text: : map of",
+     "x": 130,
+     "y": 0,
+     "w": 134,
+     "h": 42
+    },
+    {
+     "what": "text: Yishun",
+     "x": 264,
+     "y": 0,
+     "w": 108,
+     "h": 42
+    },
+    {
+     "what": "lab-role",
+     "x": 258,
+     "y": 0,
+     "w": 120,
+     "h": 35
+    },
+    {
+     "what": "text: Your collection",
+     "x": 94,
+     "y": 684,
+     "w": 136,
+     "h": 24
+    },
+    {
+     "what": "",
+     "x": 26,
+     "y": 689,
+     "w": 56,
+     "h": 56
+    },
+    {
+     "what": "Yishun",
+     "x": 12,
+     "y": 54,
+     "w": 94,
+     "h": 28
+    },
+    {
+     "what": "",
+     "x": 318,
+     "y": 693,
+     "w": 48,
+     "h": 48
+    },
+    {
+     "what": "text: Tap a face on the map to vis",
+     "x": 185,
+     "y": 709,
+     "w": 120,
+     "h": 19
+    },
+    {
+     "what": "map-attribution",
+     "x": 12,
+     "y": 592,
+     "w": 112,
+     "h": 20
+    }
+   ],
+   "translucentWashes": []
+  },
+  "bc_controlsOnHome": {
+   "viewport": "390x844",
+   "lowerBandStartsAtY": 338,
+   "controls": [
+    {
+     "label": "Kopi, Yishun Central. Last seen today, 12:06 am (Today 12:06",
+     "href": null,
+     "x": 107,
+     "y": 187,
+     "w": 96,
+     "h": 120,
+     "cy": 247,
+     "lower60": false,
+     "small": false
+    },
+    {
+     "label": "Oreo, Khatib. Last seen 4 days ago (Sun 20 Dec, 11:01 pm). N",
+     "href": null,
+     "x": 78,
+     "y": 362,
+     "w": 96,
+     "h": 120,
+     "cy": 422,
+     "lower60": true,
+     "small": false
+    },
+    {
+     "label": "Ginger, Chong Pang. Last seen today, 3:09 am (Today 3:09 am)",
+     "href": null,
+     "x": 12,
+     "y": 112,
+     "w": 96,
+     "h": 120,
+     "cy": 173,
+     "lower60": false,
+     "small": false
+    },
+    {
+     "label": "2Yishun Park2 cats last seen around Yishun Park. Show them",
+     "href": null,
+     "x": 208,
+     "y": 280,
+     "w": 126,
+     "h": 98,
+     "cy": 330,
+     "lower60": false,
+     "small": false
+    },
+    {
+     "label": "Pepper, Yishun East. Last seen today, 12:13 am (Today 12:13 ",
+     "href": null,
+     "x": 276,
+     "y": 178,
+     "w": 96,
+     "h": 120,
+     "cy": 238,
+     "lower60": false,
+     "small": false
+    },
+    {
+     "label": "Zoom in",
+     "href": null,
+     "x": 233,
+     "y": 81,
+     "w": 48,
+     "h": 48,
+     "cy": 105,
+     "lower60": false,
+     "small": false
+    },
+    {
+     "label": "Zoom out",
+     "href": null,
+     "x": 281,
+     "y": 81,
+     "w": 48,
+     "h": 48,
+     "cy": 105,
+     "lower60": false,
+     "small": false
+    },
+    {
+     "label": "Show all cats on the map",
+     "href": null,
+     "x": 329,
+     "y": 81,
+     "w": 48,
+     "h": 48,
+     "cy": 105,
+     "lower60": false,
+     "small": false
+    },
+    {
+     "label": "Map data \u00a9 OpenStreetMap contributors (opens the licence pag",
+     "href": "https://www.openstreetmap.org/copyright",
+     "x": 12,
+     "y": 592,
+     "w": 112,
+     "h": 20,
+     "cy": 602,
+     "lower60": true,
+     "small": true
+    },
+    {
+     "label": "2 need a check",
+     "href": null,
+     "x": 12,
+     "y": 618,
+     "w": 170,
+     "h": 48,
+     "cy": 642,
+     "lower60": true,
+     "small": false
+    },
+    {
+     "label": "Your collectionGinger is in it. Tap a face on the map to vis",
+     "href": "/lab/a/collection",
+     "x": 12,
+     "y": 674,
+     "w": 366,
+     "h": 86,
+     "cy": 717,
+     "lower60": true,
+     "small": false
+    },
+    {
+     "label": "Map",
+     "href": "/lab/a",
+     "x": 4,
+     "y": 772,
+     "w": 76,
+     "h": 72,
+     "cy": 808,
+     "lower60": true,
+     "small": false
+    },
+    {
+     "label": "Collection",
+     "href": "/lab/a/collection",
+     "x": 80,
+     "y": 772,
+     "w": 76,
+     "h": 72,
+     "cy": 808,
+     "lower60": true,
+     "small": false
+    },
+    {
+     "label": "Scan",
+     "href": "/scan",
+     "x": 157,
+     "y": 772,
+     "w": 76,
+     "h": 72,
+     "cy": 808,
+     "lower60": true,
+     "small": false
+    },
+    {
+     "label": "Community",
+     "href": "/community",
+     "x": 233,
+     "y": 772,
+     "w": 76,
+     "h": 72,
+     "cy": 808,
+     "lower60": true,
+     "small": false
+    },
+    {
+     "label": "Profile",
+     "href": "/me",
+     "x": 310,
+     "y": 772,
+     "w": 76,
+     "h": 72,
+     "cy": 808,
+     "lower60": true,
+     "small": false
+    }
+   ]
+  },
+  "b_reach": {
+   "scan": {
+    "visibleWithoutScrolling": 1,
+    "where": [
+     {
+      "label": "Scan \u2192 /scan",
+      "x": 157,
+      "y": 772,
+      "w": 76,
+      "h": 72
+     }
+    ]
+   },
+   "collection": {
+    "visibleWithoutScrolling": 2,
+    "where": [
+     {
+      "label": "Your collectionGinger is in it. Tap a face on the  \u2192 /lab/a/collection",
+      "x": 12,
+      "y": 674,
+      "w": 366,
+      "h": 86
+     },
+     {
+      "label": "Collection \u2192 /lab/a/collection",
+      "x": 80,
+      "y": 772,
+      "w": 76,
+      "h": 72
+     }
+    ]
+   }
+  },
+  "f_contrast_home": {
+   "lowest": [
+    {
+     "text": "\u00a9 OpenStreetMap [pill over map]",
+     "fg": "#0d2b2b",
+     "bg": "#13160e",
+     "ratio": 1.22,
+     "px": 12,
+     "bold": false,
+     "large": false,
+     "need": 4.5,
+     "pass": false
+    },
+    {
+     "text": "!",
+     "fg": "#ffffff",
+     "bg": "#d92d20",
+     "ratio": 4.83,
+     "px": 14,
+     "bold": true,
+     "large": false,
+     "need": 4.5,
+     "pass": true
+    },
+    {
+     "text": "Map",
+     "fg": "#9a3412",
+     "bg": "#fff8ea",
+     "ratio": 6.91,
+     "px": 13,
+     "bold": true,
+     "large": false,
+     "need": 4.5,
+     "pass": true
+    },
+    {
+     "text": "Ginger is in it. Tap a face on the map t",
+     "fg": "#3f5568",
+     "bg": "#ffffff",
+     "ratio": 7.75,
+     "px": 15,
+     "bold": false,
+     "large": false,
+     "need": 4.5,
+     "pass": true
+    },
+    {
+     "text": "2",
+     "fg": "#fdf6e4",
+     "bg": "#14304a",
+     "ratio": 12.56,
+     "px": 16,
+     "bold": true,
+     "large": false,
+     "need": 4.5,
+     "pass": true
+    },
+    {
+     "text": "Collection",
+     "fg": "#14304a",
+     "bg": "#fff8ea",
+     "ratio": 12.81,
+     "px": 13,
+     "bold": false,
+     "large": false,
+     "need": 4.5,
+     "pass": true
+    }
+   ],
+   "failing": [
+    {
+     "text": "\u00a9 OpenStreetMap [pill over map]",
+     "fg": "#0d2b2b",
+     "bg": "#13160e",
+     "ratio": 1.22,
+     "px": 12,
+     "bold": false,
+     "large": false,
+     "need": 4.5,
+     "pass": false
+    }
+   ],
+   "pairs": 8,
+   "notComputed": [
+    {
+     "text": "Lower Seletar Reservoir",
+     "why": "over the map drawing"
+    }
+   ],
+   "notComputedCount": 1
+  },
+  "f_contrast_cat": {
+   "lowest": [
+    {
+     "text": "Kopi",
+     "fg": "#14304a",
+     "bg": "#f47a1f",
+     "ratio": 4.93,
+     "px": 36,
+     "bold": true,
+     "large": true,
+     "need": 3,
+     "pass": true
+    },
+    {
+     "text": "Feed",
+     "fg": "#ffffff",
+     "bg": "#c2410c",
+     "ratio": 5.18,
+     "px": 19,
+     "bold": true,
+     "large": true,
+     "need": 3,
+     "pass": true
+    },
+    {
+     "text": "Map",
+     "fg": "#9a3412",
+     "bg": "#fff8ea",
+     "ratio": 6.91,
+     "px": 13,
+     "bold": true,
+     "large": false,
+     "need": 4.5,
+     "pass": true
+    },
+    {
+     "text": "A card starts with a sighting of Kopi yo",
+     "fg": "#3f5568",
+     "bg": "#ffffff",
+     "ratio": 7.75,
+     "px": 15,
+     "bold": false,
+     "large": false,
+     "need": 4.5,
+     "pass": true
+    },
+    {
+     "text": "Say hello",
+     "fg": "#14304a",
+     "bg": "#fff3d6",
+     "ratio": 12.27,
+     "px": 24,
+     "bold": true,
+     "large": true,
+     "need": 3,
+     "pass": true
+    },
+    {
+     "text": "Collection",
+     "fg": "#14304a",
+     "bg": "#fff8ea",
+     "ratio": 12.81,
+     "px": 13,
+     "bold": false,
+     "large": false,
+     "need": 4.5,
+     "pass": true
+    }
+   ],
+   "failing": [],
+   "pairs": 7,
+   "notComputed": [],
+   "notComputedCount": 0
+  },
+  "f_contrast_collection": {
+   "lowest": [
+    {
+     "text": "Help Ginger",
+     "fg": "#ffffff",
+     "bg": "#c2410c",
+     "ratio": 5.18,
+     "px": 19,
+     "bold": true,
+     "large": true,
+     "need": 3,
+     "pass": true
+    },
+    {
+     "text": "Met",
+     "fg": "#ffffff",
+     "bg": "#1f7a3d",
+     "ratio": 5.37,
+     "px": 16,
+     "bold": true,
+     "large": false,
+     "need": 4.5,
+     "pass": true
+    },
+    {
+     "text": "Collection",
+     "fg": "#9a3412",
+     "bg": "#fff8ea",
+     "ratio": 6.91,
+     "px": 13,
+     "bold": true,
+     "large": false,
+     "need": 4.5,
+     "pass": true
+    },
+    {
+     "text": "All cats in Yishun",
+     "fg": "#9a3412",
+     "bg": "#ffffff",
+     "ratio": 7.31,
+     "px": 16,
+     "bold": true,
+     "large": false,
+     "need": 4.5,
+     "pass": true
+    },
+    {
+     "text": "Meet a cat and it stands on its own patc",
+     "fg": "#3f5568",
+     "bg": "#ffffff",
+     "ratio": 7.75,
+     "px": 16,
+     "bold": false,
+     "large": false,
+     "need": 4.5,
+     "pass": true
+    },
+    {
+     "text": "Ginger",
+     "fg": "#14304a",
+     "bg": "#fff3d6",
+     "ratio": 12.27,
+     "px": 28,
+     "bold": true,
+     "large": true,
+     "need": 3,
+     "pass": true
+    }
+   ],
+   "failing": [],
+   "pairs": 9,
+   "notComputed": [],
+   "notComputedCount": 0
+  },
+  "e_tapsToLogFeed": {
+   "taps": 4,
+   "pageLoads": 1,
+   "steps": [
+    {
+     "tap": "a cat's pin on the map",
+     "inViewBeforeTap": true
+    },
+    {
+     "tap": "the cat's panel (opens its page)",
+     "inViewBeforeTap": true
+    },
+    {
+     "tap": "Feed",
+     "inViewBeforeTap": true
+    },
+    {
+     "tap": "Confirm fed (not pressed by this script)",
+     "inViewBeforeTap": true
+    }
+   ]
+  },
+  "g_loadCost": {
+   "dir": "a",
+   "viewport": "390x844",
+   "transferredBytes": 1159148,
+   "requests": 31,
+   "byKind": {
+    "script (dev build)": 855859,
+    "styles": 18029,
+    "document": 13979,
+    "photos": 129713,
+    "fonts": 30032,
+    "map data": 110985,
+    "fetch": 551
+   },
+   "domNodes": 995,
+   "svgNodes": 820,
+   "images": 7,
+   "wallMs": 5387
+  }
+ },
+ "b@390x844": {
+  "a_mapShare": {
+   "viewport": "390x844",
+   "mapBox": {
+    "x": 12,
+    "y": 446,
+    "w": 366,
+    "h": 314
+   },
+   "mapBoxShareOfViewport": 35.1,
+   "unobscuredShareOfViewport": 28.7,
+   "unobscuredShareOfMapBox": 81.7,
+   "mapBoxShareOfWidth": 93.8,
+   "columnsHalfHeightFreeShareOfWidth": 0,
+   "overlays": [
+    {
+     "what": "map-caption",
+     "x": 22,
+     "y": 454,
+     "w": 220,
+     "h": 32
+    },
+    {
+     "what": "lab-unfold",
+     "x": 270,
+     "y": 456,
+     "w": 98,
+     "h": 48
+    },
+    {
+     "what": "",
+     "x": 320,
+     "y": 654,
+     "w": 48,
+     "h": 96
+    },
+    {
+     "what": "map-attribution",
+     "x": 22,
+     "y": 732,
+     "w": 108,
+     "h": 20
+    },
+    {
+     "what": "",
+     "x": 328,
+     "y": 608,
+     "w": 36,
+     "h": 36
+    }
+   ],
+   "translucentWashes": [
+    "12x314 at 128,446",
+    "12x314 at 250,446"
+   ]
+  },
+  "bc_controlsOnHome": {
+   "viewport": "390x844",
+   "lowerBandStartsAtY": 338,
+   "controls": [
+    {
+     "label": "Open Ginger's page",
+     "href": "/lab/b/cat/79be7967-1b55-482d-a2a7-2cbc1abaebef",
+     "x": 39,
+     "y": 84,
+     "w": 312,
+     "h": 290,
+     "cy": 229,
+     "lower60": false,
+     "small": false
+    },
+    {
+     "label": "2 need a check",
+     "href": null,
+     "x": 107,
+     "y": 386,
+     "w": 176,
+     "h": 48,
+     "cy": 410,
+     "lower60": true,
+     "small": false
+    },
+    {
+     "label": "Kopi, Yishun Central. Last seen today, 12:06 am (Today 12:06",
+     "href": null,
+     "x": 131,
+     "y": 526,
+     "w": 64,
+     "h": 91,
+     "cy": 571,
+     "lower60": true,
+     "small": false
+    },
+    {
+     "label": "Oreo, Khatib. Last seen 4 days ago (Sun 20 Dec, 11:01 pm). N",
+     "href": null,
+     "x": 112,
+     "y": 635,
+     "w": 64,
+     "h": 91,
+     "cy": 680,
+     "lower60": true,
+     "small": false
+    },
+    {
+     "label": "Ginger, Chong Pang. Last seen today, 3:09 am (Today 3:09 am)",
+     "href": null,
+     "x": 71,
+     "y": 479,
+     "w": 65,
+     "h": 91,
+     "cy": 524,
+     "lower60": true,
+     "small": false
+    },
+    {
+     "label": "2 cats last seen around Yishun Park. Show them",
+     "href": null,
+     "x": 185,
+     "y": 570,
+     "w": 101,
+     "h": 91,
+     "cy": 616,
+     "lower60": true,
+     "small": false
+    },
+    {
+     "label": "Pepper, Yishun East. Last seen today, 12:13 am (Today 12:13 ",
+     "href": null,
+     "x": 236,
+     "y": 520,
+     "w": 65,
+     "h": 91,
+     "cy": 565,
+     "lower60": true,
+     "small": false
+    },
+    {
+     "label": "Zoom in",
+     "href": null,
+     "x": 320,
+     "y": 654,
+     "w": 48,
+     "h": 48,
+     "cy": 678,
+     "lower60": true,
+     "small": false
+    },
+    {
+     "label": "Zoom out",
+     "href": null,
+     "x": 320,
+     "y": 702,
+     "w": 48,
+     "h": 48,
+     "cy": 726,
+     "lower60": true,
+     "small": false
+    },
+    {
+     "label": "Map data \u00a9 OpenStreetMap contributors (opens the licence pag",
+     "href": "https://www.openstreetmap.org/copyright",
+     "x": 22,
+     "y": 732,
+     "w": 108,
+     "h": 20,
+     "cy": 742,
+     "lower60": true,
+     "small": true
+    },
+    {
+     "label": "Unfold",
+     "href": null,
+     "x": 270,
+     "y": 456,
+     "w": 98,
+     "h": 48,
+     "cy": 480,
+     "lower60": true,
+     "small": false
+    },
+    {
+     "label": "Map",
+     "href": "/lab/b",
+     "x": 4,
+     "y": 772,
+     "w": 76,
+     "h": 72,
+     "cy": 808,
+     "lower60": true,
+     "small": false
+    },
+    {
+     "label": "Collection",
+     "href": "/lab/b/collection",
+     "x": 80,
+     "y": 772,
+     "w": 76,
+     "h": 72,
+     "cy": 808,
+     "lower60": true,
+     "small": false
+    },
+    {
+     "label": "Scan",
+     "href": "/scan",
+     "x": 157,
+     "y": 772,
+     "w": 76,
+     "h": 72,
+     "cy": 808,
+     "lower60": true,
+     "small": false
+    },
+    {
+     "label": "Community",
+     "href": "/community",
+     "x": 233,
+     "y": 772,
+     "w": 76,
+     "h": 72,
+     "cy": 808,
+     "lower60": true,
+     "small": false
+    },
+    {
+     "label": "Profile",
+     "href": "/me",
+     "x": 310,
+     "y": 772,
+     "w": 76,
+     "h": 72,
+     "cy": 808,
+     "lower60": true,
+     "small": false
+    }
+   ]
+  },
+  "b_reach": {
+   "scan": {
+    "visibleWithoutScrolling": 1,
+    "where": [
+     {
+      "label": "Scan \u2192 /scan",
+      "x": 157,
+      "y": 772,
+      "w": 76,
+      "h": 72
+     }
+    ]
+   },
+   "collection": {
+    "visibleWithoutScrolling": 1,
+    "where": [
+     {
+      "label": "Collection \u2192 /lab/b/collection",
+      "x": 80,
+      "y": 772,
+      "w": 76,
+      "h": 72
+     }
+    ]
+   }
+  },
+  "f_contrast_home": {
+   "lowest": [
+    {
+     "text": "\u00a9 OpenStreetMap [pill over map]",
+     "fg": "#2b261c",
+     "bg": "#680b10",
+     "ratio": 1.18,
+     "px": 12,
+     "bold": false,
+     "large": false,
+     "need": 4.5,
+     "pass": false
+    },
+    {
+     "text": "Your latest entry \u00b7 Met",
+     "fg": "#5a4d36",
+     "bg": "#fbf6e9",
+     "ratio": 7.63,
+     "px": 15,
+     "bold": false,
+     "large": false,
+     "need": 4.5,
+     "pass": true
+    },
+    {
+     "text": "Map",
+     "fg": "#17382b",
+     "bg": "#f6eedb",
+     "ratio": 11.1,
+     "px": 13,
+     "bold": true,
+     "large": false,
+     "need": 4.5,
+     "pass": true
+    },
+    {
+     "text": "Ginger",
+     "fg": "#17382b",
+     "bg": "#fbf6e9",
+     "ratio": 11.89,
+     "px": 24,
+     "bold": false,
+     "large": true,
+     "need": 3,
+     "pass": true
+    },
+    {
+     "text": "Kopi",
+     "fg": "#17382b",
+     "bg": "#fbf6e9",
+     "ratio": 11.89,
+     "px": 15,
+     "bold": false,
+     "large": false,
+     "need": 4.5,
+     "pass": true
+    },
+    {
+     "text": "2",
+     "fg": "#fbf6e9",
+     "bg": "#17382b",
+     "ratio": 11.89,
+     "px": 14,
+     "bold": true,
+     "large": false,
+     "need": 4.5,
+     "pass": true
+    }
+   ],
+   "failing": [
+    {
+     "text": "\u00a9 OpenStreetMap [pill over map]",
+     "fg": "#2b261c",
+     "bg": "#680b10",
+     "ratio": 1.18,
+     "px": 12,
+     "bold": false,
+     "large": false,
+     "need": 4.5,
+     "pass": false
+    }
+   ],
+   "pairs": 7,
+   "notComputed": [
+    {
+     "text": "Ranew",
+     "why": "over a gradient"
+    },
+    {
+     "text": "Yishun \u00b7 Demo data",
+     "why": "over a gradient"
+    },
+    {
+     "text": "YISHUN",
+     "why": "decorative lettering inside artwork"
+    },
+    {
+     "text": "YISHUN",
+     "why": "decorative lettering inside artwork"
+    },
+    {
+     "text": "25 DEC",
+     "why": "decorative lettering inside artwork"
+    },
+    {
+     "text": "MET",
+     "why": "decorative lettering inside artwork"
+    }
+   ],
+   "notComputedCount": 6
+  },
+  "f_contrast_cat": {
+   "lowest": [
+    {
+     "text": "Kopi",
+     "fg": "#a8281c",
+     "bg": "#fbf6e9",
+     "ratio": 6.52,
+     "px": 44,
+     "bold": false,
+     "large": true,
+     "need": 3,
+     "pass": true
+    },
+    {
+     "text": "Last seen \u00b7 Approximate area",
+     "fg": "#5a4d36",
+     "bg": "#fbf6e9",
+     "ratio": 7.63,
+     "px": 15,
+     "bold": false,
+     "large": false,
+     "need": 4.5,
+     "pass": true
+    },
+    {
+     "text": "Map",
+     "fg": "#17382b",
+     "bg": "#f6eedb",
+     "ratio": 11.1,
+     "px": 13,
+     "bold": true,
+     "large": false,
+     "need": 4.5,
+     "pass": true
+    },
+    {
+     "text": "around Yishun Central",
+     "fg": "#17382b",
+     "bg": "#fbf6e9",
+     "ratio": 11.89,
+     "px": 20,
+     "bold": false,
+     "large": false,
+     "need": 4.5,
+     "pass": true
+    },
+    {
+     "text": "Log a feed",
+     "fg": "#fbf6e9",
+     "bg": "#17382b",
+     "ratio": 11.89,
+     "px": 19,
+     "bold": true,
+     "large": true,
+     "need": 3,
+     "pass": true
+    },
+    {
+     "text": "Log a sighting",
+     "fg": "#17382b",
+     "bg": "#fbf6e9",
+     "ratio": 11.89,
+     "px": 19,
+     "bold": true,
+     "large": true,
+     "need": 3,
+     "pass": true
+    }
+   ],
+   "failing": [],
+   "pairs": 7,
+   "notComputed": [
+    {
+     "text": "Field notes",
+     "why": "over a gradient"
+    },
+    {
+     "text": "Seen",
+     "why": "over a gradient"
+    },
+    {
+     "text": "today, 12:06 am",
+     "why": "over a gradient"
+    },
+    {
+     "text": "Fed",
+     "why": "over a gradient"
+    },
+    {
+     "text": "today, 12:06 am \u00b7 Aisha",
+     "why": "over a gradient"
+    },
+    {
+     "text": "Your entry",
+     "why": "over a gradient"
+    },
+    {
+     "text": "None yet",
+     "why": "over a gradient"
+    },
+    {
+     "text": "An entry starts with a sighting of Kopi ",
+     "why": "over a gradient"
+    },
+    {
+     "text": "Open Kopi 's profile and care history",
+     "why": "over a gradient"
+    }
+   ],
+   "notComputedCount": 9
+  },
+  "f_contrast_collection": {
+   "lowest": [
+    {
+     "text": "Met",
+     "fg": "#5a4d36",
+     "bg": "#fbf6e9",
+     "ratio": 7.63,
+     "px": 15,
+     "bold": false,
+     "large": false,
+     "need": 4.5,
+     "pass": true
+    },
+    {
+     "text": "How an entry earns its stamps",
+     "fg": "#17382b",
+     "bg": "#efe2c2",
+     "ratio": 9.97,
+     "px": 20,
+     "bold": true,
+     "large": true,
+     "need": 3,
+     "pass": true
+    },
+    {
+     "text": "All cats in Yishun",
+     "fg": "#17382b",
+     "bg": "#efe2c2",
+     "ratio": 9.97,
+     "px": 16,
+     "bold": false,
+     "large": false,
+     "need": 4.5,
+     "pass": true
+    },
+    {
+     "text": "Map",
+     "fg": "#17382b",
+     "bg": "#f6eedb",
+     "ratio": 11.1,
+     "px": 13,
+     "bold": false,
+     "large": false,
+     "need": 4.5,
+     "pass": true
+    },
+    {
+     "text": "Ginger",
+     "fg": "#17382b",
+     "bg": "#fbf6e9",
+     "ratio": 11.89,
+     "px": 28,
+     "bold": false,
+     "large": true,
+     "need": 3,
+     "pass": true
+    }
+   ],
+   "failing": [],
+   "pairs": 5,
+   "notComputed": [
+    {
+     "text": "Collection",
+     "why": "over a gradient"
+    },
+    {
+     "text": "Cats you have met in Yishun. Only you se",
+     "why": "over a gradient"
+    },
+    {
+     "text": "YISHUN",
+     "why": "decorative lettering inside artwork"
+    },
+    {
+     "text": "25 DEC",
+     "why": "decorative lettering inside artwork"
+    },
+    {
+     "text": "MET",
+     "why": "decorative lettering inside artwork"
+    },
+    {
+     "text": "Met",
+     "why": "over a gradient"
+    },
+    {
+     "text": "Save a sighting of a cat you saw yoursel",
+     "why": "over a gradient"
+    },
+    {
+     "text": "Helping Hand",
+     "why": "over a gradient"
+    },
+    {
+     "text": "A neighbour confirms help you gave with ",
+     "why": "over a gradient"
+    },
+    {
+     "text": "Neighbourhood Friend",
+     "why": "over a gradient"
+    },
+    {
+     "text": "Confirmed help on three different days. ",
+     "why": "over a gradient"
+    }
+   ],
+   "notComputedCount": 11
+  },
+  "e_tapsToLogFeed": {
+   "taps": 4,
+   "pageLoads": 1,
+   "steps": [
+    {
+     "tap": "a cat's pin on the foldout map",
+     "inViewBeforeTap": true
+    },
+    {
+     "tap": "the cat's print (opens its page)",
+     "inViewBeforeTap": true
+    },
+    {
+     "tap": "Log a feed",
+     "inViewBeforeTap": true
+    },
+    {
+     "tap": "Confirm fed (not pressed by this script)",
+     "inViewBeforeTap": true
+    }
+   ]
+  },
+  "g_loadCost": {
+   "dir": "b",
+   "viewport": "390x844",
+   "transferredBytes": 1135981,
+   "requests": 29,
+   "byKind": {
+    "script (dev build)": 861939,
+    "document": 14724,
+    "styles": 18029,
+    "photos": 129753,
+    "map data": 110985,
+    "fetch": 551
+   },
+   "domNodes": 317,
+   "svgNodes": 143,
+   "images": 6,
+   "wallMs": 4143
+  }
+ },
+ "c@390x844": {
+  "a_mapShare": {
+   "viewport": "390x844",
+   "mapBox": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 772
+   },
+   "mapBoxShareOfViewport": 91.5,
+   "unobscuredShareOfViewport": 60.1,
+   "unobscuredShareOfMapBox": 65.7,
+   "mapBoxShareOfWidth": 100,
+   "columnsHalfHeightFreeShareOfWidth": 88.2,
+   "overlays": [
+    {
+     "what": "sheet",
+     "x": 12,
+     "y": 609,
+     "w": 366,
+     "h": 151
+    },
+    {
+     "what": "needs-help-filter",
+     "x": 12,
+     "y": 553,
+     "w": 176,
+     "h": 48
+    },
+    {
+     "what": "GingerMet",
+     "x": 25,
+     "y": 646,
+     "w": 76,
+     "h": 101
+    },
+    {
+     "what": "Show cats as",
+     "x": 247,
+     "y": 0,
+     "w": 127,
+     "h": 58
+    },
+    {
+     "what": "",
+     "x": 328,
+     "y": 82,
+     "w": 50,
+     "h": 146
+    },
+    {
+     "what": "map-caption",
+     "x": 12,
+     "y": 82,
+     "w": 213,
+     "h": 28
+    },
+    {
+     "what": "",
+     "x": 27,
+     "y": 648,
+     "w": 71,
+     "h": 78
+    },
+    {
+     "what": "home-report",
+     "x": 267,
+     "y": 553,
+     "w": 111,
+     "h": 48
+    },
+    {
+     "what": "text: Yishun",
+     "x": 16,
+     "y": 0,
+     "w": 120,
+     "h": 44
+    },
+    {
+     "what": "text: Continue your collection",
+     "x": 25,
+     "y": 620,
+     "w": 175,
+     "h": 20
+    },
+    {
+     "what": "home-mode",
+     "x": 16,
+     "y": 46,
+     "w": 114,
+     "h": 28
+    },
+    {
+     "what": "text: Help Ginger to grow this car",
+     "x": 201,
+     "y": 686,
+     "w": 157,
+     "h": 19
+    },
+    {
+     "what": "Map",
+     "x": 252,
+     "y": 5,
+     "w": 61,
+     "h": 48
+    },
+    {
+     "what": "map-attribution",
+     "x": 12,
+     "y": 527,
+     "w": 116,
+     "h": 20
+    }
+   ],
+   "translucentWashes": [
+    "390x144 at 0,0"
+   ]
+  },
+  "bc_controlsOnHome": {
+   "viewport": "390x844",
+   "lowerBandStartsAtY": 338,
+   "controls": [
+    {
+     "label": "Map",
+     "href": "/",
+     "x": 4,
+     "y": 772,
+     "w": 76,
+     "h": 72,
+     "cy": 808,
+     "lower60": true,
+     "small": false
+    },
+    {
+     "label": "Collection",
+     "href": "/collection",
+     "x": 80,
+     "y": 772,
+     "w": 76,
+     "h": 72,
+     "cy": 808,
+     "lower60": true,
+     "small": false
+    },
+    {
+     "label": "Scan",
+     "href": "/scan",
+     "x": 157,
+     "y": 772,
+     "w": 76,
+     "h": 72,
+     "cy": 808,
+     "lower60": true,
+     "small": false
+    },
+    {
+     "label": "Community",
+     "href": "/community",
+     "x": 233,
+     "y": 772,
+     "w": 76,
+     "h": 72,
+     "cy": 808,
+     "lower60": true,
+     "small": false
+    },
+    {
+     "label": "Profile",
+     "href": "/me",
+     "x": 310,
+     "y": 772,
+     "w": 76,
+     "h": 72,
+     "cy": 808,
+     "lower60": true,
+     "small": false
+    },
+    {
+     "label": "Kopi, Yishun Central. Last seen today, 12:06 am (Today 12:06",
+     "href": null,
+     "x": 113,
+     "y": 200,
+     "w": 84,
+     "h": 107,
+     "cy": 254,
+     "lower60": false,
+     "small": false
+    },
+    {
+     "label": "Oreo, Khatib. Last seen 4 days ago (Sun 20 Dec, 11:01 pm). N",
+     "href": null,
+     "x": 84,
+     "y": 375,
+     "w": 84,
+     "h": 107,
+     "cy": 429,
+     "lower60": true,
+     "small": false
+    },
+    {
+     "label": "Ginger, Chong Pang. Last seen today, 3:09 am (Today 3:09 am)",
+     "href": null,
+     "x": 18,
+     "y": 126,
+     "w": 84,
+     "h": 107,
+     "cy": 179,
+     "lower60": false,
+     "small": false
+    },
+    {
+     "label": "2Yishun Park2 cats last seen around Yishun Park. Show them",
+     "href": null,
+     "x": 211,
+     "y": 282,
+     "w": 120,
+     "h": 97,
+     "cy": 330,
+     "lower60": false,
+     "small": false
+    },
+    {
+     "label": "Pepper, Yishun East. Last seen today, 12:13 am (Today 12:13 ",
+     "href": null,
+     "x": 281,
+     "y": 191,
+     "w": 87,
+     "h": 107,
+     "cy": 245,
+     "lower60": false,
+     "small": false
+    },
+    {
+     "label": "Zoom in",
+     "href": null,
+     "x": 329,
+     "y": 83,
+     "w": 48,
+     "h": 48,
+     "cy": 107,
+     "lower60": false,
+     "small": false
+    },
+    {
+     "label": "Zoom out",
+     "href": null,
+     "x": 329,
+     "y": 131,
+     "w": 48,
+     "h": 48,
+     "cy": 155,
+     "lower60": false,
+     "small": false
+    },
+    {
+     "label": "Show all cats on the map",
+     "href": null,
+     "x": 329,
+     "y": 179,
+     "w": 48,
+     "h": 48,
+     "cy": 203,
+     "lower60": false,
+     "small": false
+    },
+    {
+     "label": "Map data \u00a9 OpenStreetMap contributors (opens the licence pag",
+     "href": "https://www.openstreetmap.org/copyright",
+     "x": 12,
+     "y": 527,
+     "w": 116,
+     "h": 20,
+     "cy": 537,
+     "lower60": true,
+     "small": true
+    },
+    {
+     "label": "Map",
+     "href": null,
+     "x": 252,
+     "y": 5,
+     "w": 61,
+     "h": 48,
+     "cy": 29,
+     "lower60": false,
+     "small": false
+    },
+    {
+     "label": "List",
+     "href": null,
+     "x": 313,
+     "y": 5,
+     "w": 56,
+     "h": 48,
+     "cy": 29,
+     "lower60": false,
+     "small": false
+    },
+    {
+     "label": "Needs help2",
+     "href": null,
+     "x": 12,
+     "y": 553,
+     "w": 176,
+     "h": 48,
+     "cy": 577,
+     "lower60": true,
+     "small": false
+    },
+    {
+     "label": "Report",
+     "href": "/report",
+     "x": 267,
+     "y": 553,
+     "w": 111,
+     "h": 48,
+     "cy": 577,
+     "lower60": true,
+     "small": false
+    },
+    {
+     "label": "Ginger's card: Met",
+     "href": "/collection/79be7967-1b55-482d-a2a7-2cbc1abaebef",
+     "x": 25,
+     "y": 646,
+     "w": 76,
+     "h": 101,
+     "cy": 696,
+     "lower60": true,
+     "small": false
+    },
+    {
+     "label": "Scan a cat",
+     "href": "/scan",
+     "x": 111,
+     "y": 646,
+     "w": 76,
+     "h": 101,
+     "cy": 696,
+     "lower60": true,
+     "small": false
+    },
+    {
+     "label": "Help Ginger to grow this card",
+     "href": "/collection/79be7967-1b55-482d-a2a7-2cbc1abaebef",
+     "x": 201,
+     "y": 682,
+     "w": 164,
+     "h": 48,
+     "cy": 706,
+     "lower60": true,
+     "small": false
+    }
+   ]
+  },
+  "b_reach": {
+   "scan": {
+    "visibleWithoutScrolling": 2,
+    "where": [
+     {
+      "label": "Scan \u2192 /scan",
+      "x": 157,
+      "y": 772,
+      "w": 76,
+      "h": 72
+     },
+     {
+      "label": "Scan a cat \u2192 /scan",
+      "x": 111,
+      "y": 646,
+      "w": 76,
+      "h": 101
+     }
+    ]
+   },
+   "collection": {
+    "visibleWithoutScrolling": 3,
+    "where": [
+     {
+      "label": "Collection \u2192 /collection",
+      "x": 80,
+      "y": 772,
+      "w": 76,
+      "h": 72
+     },
+     {
+      "label": "Ginger's card: Met \u2192 /collection/<cat>",
+      "x": 25,
+      "y": 646,
+      "w": 76,
+      "h": 101
+     },
+     {
+      "label": "Help Ginger to grow this card \u2192 /collection/<cat>",
+      "x": 201,
+      "y": 682,
+      "w": 164,
+      "h": 48
+     }
+    ]
+   }
+  },
+  "f_contrast_home": {
+   "lowest": [
+    {
+     "text": "!",
+     "fg": "#ffffff",
+     "bg": "#d92d20",
+     "ratio": 4.83,
+     "px": 14,
+     "weight": 700,
+     "bold": true,
+     "large": false,
+     "need": 4.5,
+     "pass": true
+    },
+    {
+     "text": "Map",
+     "fg": "#f47a1f",
+     "bg": "#071d1e",
+     "ratio": 6.36,
+     "px": 13,
+     "weight": 700,
+     "bold": true,
+     "large": false,
+     "need": 4.5,
+     "pass": true
+    },
+    {
+     "text": "Help Ginger to grow this card [pill over map]",
+     "fg": "#e9b44c",
+     "bg": "#163430",
+     "ratio": 7.08,
+     "px": 14,
+     "weight": 600,
+     "bold": false,
+     "large": false,
+     "need": 4.5,
+     "pass": true
+    },
+    {
+     "text": "Demo data [pill over map]",
+     "fg": "#fdf6e4",
+     "bg": "#1e3c35",
+     "ratio": 11.07,
+     "px": 14,
+     "weight": 600,
+     "bold": false,
+     "large": false,
+     "need": 4.5,
+     "pass": true
+    },
+    {
+     "text": "List [pill over map]",
+     "fg": "#fdf6e4",
+     "bg": "#163430",
+     "ratio": 12.42,
+     "px": 16,
+     "weight": 600,
+     "bold": false,
+     "large": false,
+     "need": 4.5,
+     "pass": true
+    },
+    {
+     "text": "\u00a9 OpenStreetMap [pill over map]",
+     "fg": "#0d2b2b",
+     "bg": "#f6f3dc",
+     "ratio": 13.48,
+     "px": 12,
+     "weight": 500,
+     "bold": false,
+     "large": false,
+     "need": 4.5,
+     "pass": true
+    }
+   ],
+   "failing": [],
+   "pairs": 10,
+   "notComputed": [
+    {
+     "text": "Yishun",
+     "why": "over the map drawing"
+    },
+    {
+     "text": "YISHUN",
+     "why": "decorative lettering inside artwork"
+    },
+    {
+     "text": "25 DEC",
+     "why": "decorative lettering inside artwork"
+    },
+    {
+     "text": "MET",
+     "why": "decorative lettering inside artwork"
+    }
+   ],
+   "notComputedCount": 4
+  },
+  "f_contrast_cat": {
+   "lowest": [
+    {
+     "text": "Kopi",
+     "fg": "#ffffff",
+     "bg": "#e8630a",
+     "ratio": 3.38,
+     "px": 16,
+     "weight": 600,
+     "bold": false,
+     "large": false,
+     "need": 4.5,
+     "pass": false
+    },
+    {
+     "text": "!",
+     "fg": "#ffffff",
+     "bg": "#d92d20",
+     "ratio": 4.83,
+     "px": 14,
+     "weight": 700,
+     "bold": true,
+     "large": false,
+     "need": 4.5,
+     "pass": true
+    },
+    {
+     "text": "Map",
+     "fg": "#f47a1f",
+     "bg": "#071d1e",
+     "ratio": 6.36,
+     "px": 13,
+     "weight": 700,
+     "bold": true,
+     "large": false,
+     "need": 4.5,
+     "pass": true
+    },
+    {
+     "text": "Open the follow-up [pill over map]",
+     "fg": "#ffb27a",
+     "bg": "#163430",
+     "ratio": 7.59,
+     "px": 15.2,
+     "weight": 600,
+     "bold": false,
+     "large": false,
+     "need": 4.5,
+     "pass": true
+    },
+    {
+     "text": "Yishun Central [pill over map]",
+     "fg": "#b7cbc0",
+     "bg": "#163430",
+     "ratio": 7.85,
+     "px": 16,
+     "weight": 400,
+     "bold": false,
+     "large": false,
+     "need": 4.5,
+     "pass": true
+    },
+    {
+     "text": "Demo data [pill over map]",
+     "fg": "#fdf6e4",
+     "bg": "#1e3c35",
+     "ratio": 11.07,
+     "px": 14,
+     "weight": 600,
+     "bold": false,
+     "large": false,
+     "need": 4.5,
+     "pass": true
+    }
+   ],
+   "failing": [
+    {
+     "text": "Kopi",
+     "fg": "#ffffff",
+     "bg": "#e8630a",
+     "ratio": 3.38,
+     "px": 16,
+     "weight": 600,
+     "bold": false,
+     "large": false,
+     "need": 4.5,
+     "pass": false
+    }
+   ],
+   "pairs": 13,
+   "notComputed": [
+    {
+     "text": "Yishun",
+     "why": "over the map drawing"
+    }
+   ],
+   "notComputedCount": 1
+  },
+  "f_contrast_collection": {
+   "lowest": [
+    {
+     "text": "Help Ginger",
+     "fg": "#ffffff",
+     "bg": "#e8630a",
+     "ratio": 3.38,
+     "px": 19,
+     "weight": 600,
+     "bold": false,
+     "large": false,
+     "need": 4.5,
+     "pass": false
+    },
+    {
+     "text": "Met [worst gradient or texture stop]",
+     "fg": "#8a6410",
+     "bg": "#fdf6e4",
+     "ratio": 4.98,
+     "px": 14.288,
+     "weight": 600,
+     "bold": false,
+     "large": false,
+     "need": 4.5,
+     "pass": true
+    },
+    {
+     "text": "Collection",
+     "fg": "#f47a1f",
+     "bg": "#071d1e",
+     "ratio": 6.36,
+     "px": 13,
+     "weight": 700,
+     "bold": true,
+     "large": false,
+     "need": 4.5,
+     "pass": true
+    },
+    {
+     "text": "The cats you have met and helped in Yish",
+     "fg": "#b7cbc0",
+     "bg": "#0d2b2b",
+     "ratio": 8.81,
+     "px": 16,
+     "weight": 400,
+     "bold": false,
+     "large": false,
+     "need": 4.5,
+     "pass": true
+    },
+    {
+     "text": "Collection",
+     "fg": "#fdf6e4",
+     "bg": "#0d2b2b",
+     "ratio": 13.94,
+     "px": 28,
+     "weight": 700,
+     "bold": true,
+     "large": true,
+     "need": 3,
+     "pass": true
+    },
+    {
+     "text": "Ginger [worst gradient or texture stop]",
+     "fg": "#0d2b2b",
+     "bg": "#fdf6e4",
+     "ratio": 13.94,
+     "px": 31.92,
+     "weight": 700,
+     "bold": true,
+     "large": true,
+     "need": 3,
+     "pass": true
+    }
+   ],
+   "failing": [
+    {
+     "text": "Help Ginger",
+     "fg": "#ffffff",
+     "bg": "#e8630a",
+     "ratio": 3.38,
+     "px": 19,
+     "weight": 600,
+     "bold": false,
+     "large": false,
+     "need": 4.5,
+     "pass": false
+    }
+   ],
+   "pairs": 9,
+   "notComputed": [
+    {
+     "text": "YISHUN",
+     "why": "decorative lettering inside artwork"
+    },
+    {
+     "text": "25 DEC",
+     "why": "decorative lettering inside artwork"
+    },
+    {
+     "text": "MET",
+     "why": "decorative lettering inside artwork"
+    }
+   ],
+   "notComputedCount": 3
+  },
+  "e_tapsToLogFeed": {
+   "taps": 3,
+   "pageLoads": 0,
+   "steps": [
+    {
+     "tap": "a cat's pin on the map",
+     "inViewBeforeTap": true
+    },
+    {
+     "tap": "Feed",
+     "inViewBeforeTap": true
+    },
+    {
+     "tap": "Confirm fed (not pressed by this script)",
+     "inViewBeforeTap": true
+    }
+   ]
+  },
+  "g_loadCost": {
+   "dir": "c",
+   "viewport": "390x844",
+   "transferredBytes": 1201131,
+   "requests": 30,
+   "byKind": {
+    "styles": 16908,
+    "script (dev build)": 881855,
+    "document": 15022,
+    "fonts": 30032,
+    "photos": 146329,
+    "map data": 110985
+   },
+   "domNodes": 1011,
+   "svgNodes": 848,
+   "images": 7,
+   "wallMs": 3374
+  }
+ },
+ "a@390x844@guest": {
+  "a_mapShare": {
+   "viewport": "390x844",
+   "mapBox": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 772
+   },
+   "mapBoxShareOfViewport": 91.5,
+   "unobscuredShareOfViewport": 65.9,
+   "unobscuredShareOfMapBox": 72,
+   "mapBoxShareOfWidth": 100,
+   "columnsHalfHeightFreeShareOfWidth": 100,
+   "overlays": [
+    {
+     "what": "lab-panel",
+     "x": 12,
+     "y": 650,
+     "w": 366,
+     "h": 110
+    },
+    {
+     "what": "lab-needs",
+     "x": 12,
+     "y": 594,
+     "w": 170,
+     "h": 48
+    },
+    {
+     "what": "",
+     "x": 232,
+     "y": 80,
+     "w": 146,
+     "h": 50
+    },
+    {
+     "what": "",
+     "x": 22,
+     "y": 669,
+     "w": 96,
+     "h": 72
+    },
+    {
+     "what": "lab-role",
+     "x": 185,
+     "y": 0,
+     "w": 193,
+     "h": 35
+    },
+    {
+     "what": "Ranew: map of Yishun",
+     "x": 12,
+     "y": 0,
+     "w": 133,
+     "h": 46
+    },
+    {
+     "what": "map-caption",
+     "x": 12,
+     "y": 90,
+     "w": 214,
+     "h": 28
+    },
+    {
+     "what": "text: : map of",
+     "x": 130,
+     "y": 0,
+     "w": 134,
+     "h": 42
+    },
+    {
+     "what": "text: Yishun",
+     "x": 264,
+     "y": 0,
+     "w": 108,
+     "h": 42
+    },
+    {
+     "what": "text: Guest \u00b7 fictional demo",
+     "x": 219,
+     "y": 7,
+     "w": 147,
+     "h": 19
+    },
+    {
+     "what": "text: A sample first encounter. Fi",
+     "x": 130,
+     "y": 693,
+     "w": 158,
+     "h": 17
+    },
+    {
+     "what": "Yishun",
+     "x": 12,
+     "y": 54,
+     "w": 94,
+     "h": 28
+    },
+    {
+     "what": "text: Ginger",
+     "x": 195,
+     "y": 660,
+     "w": 78,
+     "h": 31
+    },
+    {
+     "what": "",
+     "x": 318,
+     "y": 681,
+     "w": 48,
+     "h": 48
+    }
+   ],
+   "translucentWashes": []
+  }
+ },
+ "b@390x844@guest": {
+  "a_mapShare": {
+   "viewport": "390x844",
+   "mapBox": {
+    "x": 12,
+    "y": 466,
+    "w": 366,
+    "h": 294
+   },
+   "mapBoxShareOfViewport": 32.7,
+   "unobscuredShareOfViewport": 26.4,
+   "unobscuredShareOfMapBox": 80.7,
+   "mapBoxShareOfWidth": 93.8,
+   "columnsHalfHeightFreeShareOfWidth": 0,
+   "overlays": [
+    {
+     "what": "map-caption",
+     "x": 22,
+     "y": 474,
+     "w": 220,
+     "h": 32
+    },
+    {
+     "what": "lab-unfold",
+     "x": 270,
+     "y": 476,
+     "w": 98,
+     "h": 48
+    },
+    {
+     "what": "",
+     "x": 320,
+     "y": 654,
+     "w": 48,
+     "h": 96
+    },
+    {
+     "what": "map-attribution",
+     "x": 22,
+     "y": 732,
+     "w": 108,
+     "h": 20
+    },
+    {
+     "what": "",
+     "x": 328,
+     "y": 608,
+     "w": 36,
+     "h": 36
+    }
+   ],
+   "translucentWashes": [
+    "12x294 at 128,466",
+    "12x294 at 250,466"
+   ]
+  }
+ },
+ "c@390x844@guest": {
+  "a_mapShare": {
+   "viewport": "390x844",
+   "mapBox": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 772
+   },
+   "mapBoxShareOfViewport": 91.5,
+   "unobscuredShareOfViewport": 60.9,
+   "unobscuredShareOfMapBox": 66.5,
+   "mapBoxShareOfWidth": 100,
+   "columnsHalfHeightFreeShareOfWidth": 88.2,
+   "overlays": [
+    {
+     "what": "sheet",
+     "x": 12,
+     "y": 621,
+     "w": 366,
+     "h": 139
+    },
+    {
+     "what": "",
+     "x": 22,
+     "y": 629,
+     "w": 94,
+     "h": 122
+    },
+    {
+     "what": "",
+     "x": 26,
+     "y": 634,
+     "w": 86,
+     "h": 113
+    },
+    {
+     "what": "needs-help-filter",
+     "x": 12,
+     "y": 565,
+     "w": 176,
+     "h": 48
+    },
+    {
+     "what": "Show cats as",
+     "x": 247,
+     "y": 0,
+     "w": 127,
+     "h": 58
+    },
+    {
+     "what": "",
+     "x": 328,
+     "y": 82,
+     "w": 50,
+     "h": 146
+    },
+    {
+     "what": "Say hello",
+     "x": 127,
+     "y": 699,
+     "w": 144,
+     "h": 44
+    },
+    {
+     "what": "map-caption",
+     "x": 12,
+     "y": 82,
+     "w": 213,
+     "h": 28
+    },
+    {
+     "what": "home-report",
+     "x": 267,
+     "y": 565,
+     "w": 111,
+     "h": 48
+    },
+    {
+     "what": "text: Yishun",
+     "x": 16,
+     "y": 0,
+     "w": 120,
+     "h": 44
+    },
+    {
+     "what": "home-mode",
+     "x": 16,
+     "y": 46,
+     "w": 183,
+     "h": 28
+    },
+    {
+     "what": "text: Fictional sample \u00b7 no camera",
+     "x": 127,
+     "y": 639,
+     "w": 215,
+     "h": 17
+    },
+    {
+     "what": "Map",
+     "x": 252,
+     "y": 5,
+     "w": 61,
+     "h": 48
+    },
+    {
+     "what": "text: Ginger",
+     "x": 197,
+     "y": 658,
+     "w": 85,
+     "h": 34
+    }
+   ],
+   "translucentWashes": [
+    "390x144 at 0,0"
+   ]
+  }
+ },
+ "note_c_remeasured": "Direction C was measured again on 25 Dec 2026 after the Home tray was made more compact; A and B are as measured on 24 Dec."
+}

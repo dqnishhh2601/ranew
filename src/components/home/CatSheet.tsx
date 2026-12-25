@@ -13,9 +13,9 @@ import { CatPortrait } from "../CatPortrait";
 import { cx } from "../ui";
 
 // narrow padding on the smallest phones so "Sighting" stays on one line
-const BTN = "inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-2 min-[360px]:px-4 text-base font-semibold disabled:opacity-60";
-const PRIMARY = `${BTN} bg-terracotta text-white hover:bg-terracotta-deep`;
-const SECONDARY = `${BTN} border border-line bg-paper text-ink hover:bg-cream-100`;
+const BTN = "inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-2 min-[360px]:px-4 font-display text-base disabled:opacity-60";
+const PRIMARY = `${BTN} bg-tangerine text-white text-[1.1875rem] font-bold hover:bg-tangerine-deep`;
+const SECONDARY = `${BTN} font-semibold border border-line bg-paper text-ink hover:bg-cream-100`;
 const QUIET = "inline-flex min-h-12 items-center font-semibold text-terracotta underline underline-offset-4";
 
 export interface Saved {
@@ -40,7 +40,7 @@ export function ReasonLine({ cat, detail = false }: { cat: HomeCat; detail?: boo
   );
 }
 
-export function CollapsedSheet({ data, first, onSelect, reportHref }: { data: HomeData; first: HomeCat | null; onSelect: (id: string) => void; reportHref: string }) {
+export function CollapsedSheet({ data, first, onSelect }: { data: HomeData; first: HomeCat | null; onSelect: (id: string) => void }) {
   return (
     <div className="flex items-center gap-2 px-4 py-2">
       <div className="min-w-0 flex-1">
@@ -53,7 +53,6 @@ export function CollapsedSheet({ data, first, onSelect, reportHref }: { data: Ho
           <p className="text-muted">Tap a cat to see when it was last seen and fed.</p>
         )}
       </div>
-      <Link href={reportHref} className={SECONDARY}>Report</Link>
     </div>
   );
 }
@@ -115,7 +114,7 @@ export function SelectedSheet({ cat, data, onClose, onStep, position, onSaved, h
   const areaField = (id: string) => (
     <div>
       <label htmlFor={id} className="block text-sm font-semibold text-ink">Area where you saw {cat.name}</label>
-      <select id={id} value={area} onChange={(e) => setArea(e.target.value)} className="mt-1 block min-h-12 w-full rounded-xl border border-line bg-white px-3 text-base text-ink">
+      <select id={id} value={area} onChange={(e) => setArea(e.target.value)} className="mt-1 block min-h-12 w-full rounded-xl border border-line bg-surface px-3 text-base text-ink">
         <option value="">Not sure (keeps the last area)</option>
         {data.areas.map((z) => <option key={z.id} value={z.id}>{z.name}</option>)}
       </select>
@@ -164,7 +163,7 @@ export function SelectedSheet({ cat, data, onClose, onStep, position, onSaved, h
             <Link href={reportHref} className={SECONDARY}>Report</Link>
           </div>
           <div className="mt-1 flex items-center justify-between">
-            <Link href={`/cats/${cat.id}`} className={QUIET}>Profile</Link>
+            <Link href={`/cats/${cat.id}`} className={`${QUIET} min-w-12`}>Profile</Link>
             {/* the page header (with this label) is hidden on short phones while the sheet is open */}
             {data.isDemo ? <span className="hidden text-sm text-muted short:inline">Demo data</span> : null}
             <button type="button" className={`${QUIET} min-w-12 justify-end`} aria-expanded={mode === "more"} onClick={() => setMode(mode === "more" ? "summary" : "more")}>More</button>
@@ -188,7 +187,7 @@ export function SelectedSheet({ cat, data, onClose, onStep, position, onSaved, h
                   : <>Logs a feed for <span className="font-semibold">{cat.name}</span>, now.</>}
               </p>
               <label className="flex min-h-12 items-center gap-3 text-ink">
-                <input type="checkbox" checked={saw} onChange={(e) => setSaw(e.target.checked)} className="size-6 accent-[#a43f20]" />
+                <input type="checkbox" checked={saw} onChange={(e) => setSaw(e.target.checked)} className="size-6 accent-[#e8630a]" />
                 I saw {cat.name} while I was there
               </label>
               {saw ? areaField("feed-area") : <p className="text-sm text-muted">Food left without seeing the cat doesn&apos;t change &ldquo;Last seen&rdquo; or the map.</p>}
@@ -201,12 +200,12 @@ export function SelectedSheet({ cat, data, onClose, onStep, position, onSaved, h
           )}
           <p className="text-sm text-muted">
             Time: now.{" "}
-            <Link href={data.isGuest ? "/guest?for=log" : `/cats/${cat.id}/log?action=${mode === "feed" ? "fed" : "seen"}`} className="font-semibold text-terracotta underline underline-offset-4">Set a different time or add a note</Link>
+            <Link href={data.isGuest ? "/guest?for=log" : `/cats/${cat.id}/log?action=${mode === "feed" ? "fed" : "seen"}`} className="inline-flex min-h-12 items-center font-semibold text-terracotta underline underline-offset-4">Set a different time or add a note</Link>
           </p>
           {data.isGuest ? <p className="text-sm text-muted">Practice only: a guest log is visible to you alone and is deleted when the demo session ends.</p> : null}
           {error ? <p role="alert" className="flex items-start gap-1.5 font-semibold text-ink"><AlertCircle className="mt-0.5 size-5 shrink-0 text-urgent" aria-hidden="true" />{error}</p> : null}
           {/* where the sheet scrolls (a phone on its side, a short desktop window) the two buttons stay in view */}
-          <div className="sticky bottom-[var(--nav-h)] grid grid-cols-[1fr_2fr] gap-2 bg-paper pb-2 pt-1 wide:bottom-0 lg:bottom-0">
+          <div className="sticky bottom-0 grid grid-cols-[1fr_2fr] gap-2 bg-paper pb-2 pt-1">
             <button type="button" className={SECONDARY} onClick={() => setMode("summary")} disabled={saving}>Back</button>
             <button type="button" className={PRIMARY} onClick={() => save(mode === "feed" ? "fed" : "seen")} disabled={saving} data-testid="quick-save">
               {saving ? "Saving…" : error ? "Try again" : mode === "feed" ? "Confirm fed" : "Save sighting"}

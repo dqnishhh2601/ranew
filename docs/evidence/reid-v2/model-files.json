@@ -1,0 +1,137 @@
+{
+ "Xenova/dinov2-small/onnx/model.onnx": {
+  "bytes": 88459888,
+  "mib": 84.4,
+  "sha256": "83141175ec78b4ff9a2bb58a4c7c264ba0054d1c2e122e5a8114b79a8d4179ea",
+  "origin": "https://huggingface.co/Xenova/dinov2-small/resolve/main/onnx/model.onnx",
+  "upstream": "facebook/dinov2-small",
+  "licence": "Apache-2.0",
+  "licence_source": "https://huggingface.co/facebook/dinov2-small"
+ },
+ "Xenova/dinov2-small/config.json": {
+  "bytes": 899,
+  "mib": 0,
+  "sha256": "471007e1c59df520030a2690998f4e0ba5d810bc4f959d1984f630d198faa07e",
+  "origin": "https://huggingface.co/Xenova/dinov2-small/resolve/main/config.json",
+  "upstream": "facebook/dinov2-small",
+  "licence": "Apache-2.0",
+  "licence_source": "https://huggingface.co/facebook/dinov2-small"
+ },
+ "Xenova/dinov2-small/preprocessor_config.json": {
+  "bytes": 436,
+  "mib": 0,
+  "sha256": "14e780d86fa1861f8751f868d7f45425b5feb55c38ca26f152ca5097ab30f828",
+  "origin": "https://huggingface.co/Xenova/dinov2-small/resolve/main/preprocessor_config.json",
+  "upstream": "facebook/dinov2-small",
+  "licence": "Apache-2.0",
+  "licence_source": "https://huggingface.co/facebook/dinov2-small"
+ },
+ "Xenova/dinov2-small/onnx/model_quantized.onnx": {
+  "bytes": 24451943,
+  "mib": 23.3,
+  "sha256": "3afdc8bc63b50558d6e5770f5b799bb82455c2311183a2de43803f343a29d917",
+  "origin": "https://huggingface.co/Xenova/dinov2-small/resolve/main/onnx/model_quantized.onnx",
+  "upstream": "facebook/dinov2-small",
+  "licence": "Apache-2.0",
+  "licence_source": "https://huggingface.co/facebook/dinov2-small"
+ },
+ "Xenova/dinov2-base/onnx/model.onnx": {
+  "bytes": 346555570,
+  "mib": 330.5,
+  "sha256": "de9c675d214f0171285f90f1d1d7716bce1c5e280e93826d071d57f7b9314d98",
+  "origin": "https://huggingface.co/Xenova/dinov2-base/resolve/main/onnx/model.onnx",
+  "upstream": "facebook/dinov2-base",
+  "licence": "Apache-2.0",
+  "licence_source": "https://huggingface.co/facebook/dinov2-base"
+ },
+ "Xenova/dinov2-base/config.json": {
+  "bytes": 899,
+  "mib": 0,
+  "sha256": "e8561e4241d2f331e086e5dcb179b6993b86e4f815c0a5f709aa4553369e75f4",
+  "origin": "https://huggingface.co/Xenova/dinov2-base/resolve/main/config.json",
+  "upstream": "facebook/dinov2-base",
+  "licence": "Apache-2.0",
+  "licence_source": "https://huggingface.co/facebook/dinov2-base"
+ },
+ "Xenova/dinov2-base/preprocessor_config.json": {
+  "bytes": 436,
+  "mib": 0,
+  "sha256": "14e780d86fa1861f8751f868d7f45425b5feb55c38ca26f152ca5097ab30f828",
+  "origin": "https://huggingface.co/Xenova/dinov2-base/resolve/main/preprocessor_config.json",
+  "upstream": "facebook/dinov2-base",
+  "licence": "Apache-2.0",
+  "licence_source": "https://huggingface.co/facebook/dinov2-base"
+ },
+ "Xenova/dinov2-base/onnx/model_quantized.onnx": {
+  "bytes": 90974542,
+  "mib": 86.8,
+  "sha256": "1a1210212e3d8c2924d2ad985e46207bb407ac9a9763a240cacdeb94cd0bbf9c",
+  "origin": "https://huggingface.co/Xenova/dinov2-base/resolve/main/onnx/model_quantized.onnx",
+  "upstream": "facebook/dinov2-base",
+  "licence": "Apache-2.0",
+  "licence_source": "https://huggingface.co/facebook/dinov2-base"
+ },
+ "onnx-community/dinov2-with-registers-small/onnx/model.onnx": {
+  "bytes": 88522426,
+  "mib": 84.4,
+  "sha256": "815e440d222e60294bb5b165491c4760e7f08dc7ecd2488a5450e93d50887efe",
+  "origin": "https://huggingface.co/onnx-community/dinov2-with-registers-small/resolve/main/onnx/model.onnx",
+  "upstream": "facebook/dinov2-with-registers-small",
+  "licence": "Apache-2.0",
+  "licence_source": "https://huggingface.co/facebook/dinov2-with-registers-small"
+ },
+ "onnx-community/dinov2-with-registers-small/config.json": {
+  "bytes": 1072,
+  "mib": 0,
+  "sha256": "8af2c5c0de9c536e93e11f4c36c5e19ccd4e8bd94f9bc89ae5088b635e801cc9",
+  "origin": "https://huggingface.co/onnx-community/dinov2-with-registers-small/resolve/main/config.json",
+  "upstream": "facebook/dinov2-with-registers-small",
+  "licence": "Apache-2.0",
+  "licence_source": "https://huggingface.co/facebook/dinov2-with-registers-small"
+ },
+ "onnx-community/dinov2-with-registers-small/preprocessor_config.json": {
+  "bytes": 436,
+  "mib": 0,
+  "sha256": "14e780d86fa1861f8751f868d7f45425b5feb55c38ca26f152ca5097ab30f828",
+  "origin": "https://huggingface.co/onnx-community/dinov2-with-registers-small/resolve/main/preprocessor_config.json",
+  "upstream": "facebook/dinov2-with-registers-small",
+  "licence": "Apache-2.0",
+  "licence_source": "https://huggingface.co/facebook/dinov2-with-registers-small"
+ },
+ "Xenova/siglip-base-patch16-224/onnx/vision_model.onnx": {
+  "bytes": 371819850,
+  "mib": 354.6,
+  "sha256": "f89d41bac7f4d4b87e010a467d93f98689d708916ed22f5a07f96fdfa26f475f",
+  "origin": "https://huggingface.co/Xenova/siglip-base-patch16-224/resolve/main/onnx/vision_model.onnx",
+  "upstream": "google/siglip-base-patch16-224",
+  "licence": "Apache-2.0",
+  "licence_source": "https://huggingface.co/google/siglip-base-patch16-224"
+ },
+ "Xenova/siglip-base-patch16-224/config.json": {
+  "bytes": 457,
+  "mib": 0,
+  "sha256": "e6de71291f181b0b81adc93098787bb4597a79dc18f59737feda8f41671fb6a2",
+  "origin": "https://huggingface.co/Xenova/siglip-base-patch16-224/resolve/main/config.json",
+  "upstream": "google/siglip-base-patch16-224",
+  "licence": "Apache-2.0",
+  "licence_source": "https://huggingface.co/google/siglip-base-patch16-224"
+ },
+ "Xenova/siglip-base-patch16-224/preprocessor_config.json": {
+  "bytes": 368,
+  "mib": 0,
+  "sha256": "21ee046a8a52a65e5f9c177bf840bfb39ea66c9c54cf2760630efd58e0a3ec80",
+  "origin": "https://huggingface.co/Xenova/siglip-base-patch16-224/resolve/main/preprocessor_config.json",
+  "upstream": "google/siglip-base-patch16-224",
+  "licence": "Apache-2.0",
+  "licence_source": "https://huggingface.co/google/siglip-base-patch16-224"
+ },
+ "Xenova/siglip-base-patch16-224/onnx/vision_model_quantized.onnx": {
+  "bytes": 99499129,
+  "mib": 94.9,
+  "sha256": "ef14a954f3d57e1806666432bd9785004c1dc27100aa260eee0cb0f10a5de058",
+  "origin": "https://huggingface.co/Xenova/siglip-base-patch16-224/resolve/main/onnx/vision_model_quantized.onnx",
+  "upstream": "google/siglip-base-patch16-224",
+  "licence": "Apache-2.0",
+  "licence_source": "https://huggingface.co/google/siglip-base-patch16-224"
+ }
+}

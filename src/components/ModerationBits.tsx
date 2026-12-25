@@ -98,7 +98,7 @@ export function ReportWorkflow({ id, status, version }: { id: string; status: Re
       <div className="flex flex-wrap gap-2">
         {NEXT[status].map((n) => (
           <button key={n} type="button" aria-pressed={to === n} onClick={() => { setTo(n); setError(null); }}
-            className={cx("min-h-12 rounded-2xl px-4 font-semibold ring-1 ring-inset", to === n ? "bg-cocoa-900 text-cream-50 ring-cocoa-900" : "bg-white ring-cream-300")} data-testid={`to-${n}`}>{NEXT_LABEL[`${status}>${n}`]}</button>
+            className={cx("min-h-12 rounded-2xl px-4 font-semibold ring-1 ring-inset", to === n ? "bg-cocoa-900 text-cream-50 ring-cocoa-900" : "bg-surface ring-cream-300")} data-testid={`to-${n}`}>{NEXT_LABEL[`${status}>${n}`]}</button>
         ))}
       </div>
       {to ? (

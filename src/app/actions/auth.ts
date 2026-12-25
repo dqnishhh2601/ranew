@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { fail, type ActionResult } from "@/lib/errors";
 import { demoSignIn, guestSignIn, requestRecovery, resetPassword, signIn, signOut, signUp } from "@/server/auth";
 import { withUser } from "@/server/db";
-import { clearSessionCookie, sessionToken, setSessionCookie } from "@/web/session";
+import { clearSessionCookie, sessionToken, setSessionCookie, getViewer } from "@/web/session";
 
 export type FormState = { error?: string; notice?: string; values?: Record<string, string> } | null;
 
@@ -41,6 +41,9 @@ export async function demoSignInAction(fd: FormData): Promise<void> {
 
 /** "Continue as guest": one tap, no form. Any earlier session on this device is ended first. */
 export async function guestAction(): Promise<void> {
+  // A returning guest carries on with the same private demo: their cards and story days are still there.
+  const viewer = await getViewer();
+  if (viewer?.isGuest && viewer.membership) redirect("/");
   const old = await sessionToken();
   if (old) await signOut(old);
   let failed = false;

@@ -5,12 +5,13 @@ import { AlertTriangle, CheckCircle2, Info, WifiOff } from "lucide-react";
 
 type Tone = "primary" | "secondary" | "quiet" | "danger";
 const TONE: Record<Tone, string> = {
-  primary: "bg-terracotta text-white hover:bg-terracotta-deep active:bg-terracotta-deep",
-  secondary: "bg-paper text-ink border border-line hover:bg-cream-100 active:bg-cream-200",
-  quiet: "bg-transparent text-terracotta underline underline-offset-4",
-  danger: "bg-paper text-urgent border border-urgent hover:bg-alert-100",
+  // White on tangerine is 3.4:1, which is enough only for large bold type: the primary label is always 19px bold.
+  primary: "bg-tangerine text-white text-[1.1875rem] font-bold shadow-[inset_0_-2px_0_rgb(0_0_0/0.18)] hover:bg-tangerine-deep active:bg-tangerine-deep",
+  secondary: "font-semibold bg-paper text-ink border border-line hover:bg-cream-100 active:bg-cream-200",
+  quiet: "font-semibold bg-transparent text-terracotta underline underline-offset-4",
+  danger: "font-semibold bg-paper text-urgent border border-urgent hover:bg-alert-100",
 };
-const BTN = "inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 text-base font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60 select-none";
+const BTN = "inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-5 font-display text-base tracking-[0.01em] transition-colors disabled:cursor-not-allowed disabled:opacity-60 select-none";
 
 export function cx(...parts: (string | false | null | undefined)[]): string {
   return parts.filter(Boolean).join(" ");
@@ -25,7 +26,7 @@ export function LinkButton({ tone = "primary", className, ...props }: ComponentP
 }
 
 export function Card({ className, children, as: As = "div" }: { className?: string; children: ReactNode; as?: "div" | "section" | "article" | "li" }) {
-  return <As className={cx("rounded-[var(--radius-card)] border border-hairline bg-white p-4", className)}>{children}</As>;
+  return <As className={cx("rounded-[var(--radius-card)] border border-hairline bg-surface p-4", className)}>{children}</As>;
 }
 
 export function SectionTitle({ children, action, id }: { children: ReactNode; action?: ReactNode; id?: string }) {
@@ -82,7 +83,7 @@ export function Field({ label, hint, error, htmlFor, children }: { label: ReactN
 }
 
 export const inputClass =
-  "block min-h-12 w-full rounded-xl border border-line bg-white px-4 py-3 text-base text-ink placeholder:text-muted focus:border-ink";
+  "block min-h-12 w-full rounded-xl border border-line bg-surface px-4 py-3 text-base text-ink placeholder:text-muted focus:border-ink";
 
 export function Input(props: ComponentProps<"input">) {
   return <input {...props} className={cx(inputClass, props.className)} />;

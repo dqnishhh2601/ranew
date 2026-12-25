@@ -34,6 +34,8 @@ export interface IdentifyResponse {
   objects: string[];
   /** What ran, without anything private: no vector, no similarity, no file name, no storage key. */
   trace?: IdentifyTrace;
+  /** Added by the routes for a guest: the photo was compared with the fictional demo gallery only, and not kept. */
+  scope?: "demo";
 }
 export interface IdentifyTrace {
   /** encoder name and version; references made with any other version are never compared */
@@ -72,13 +74,18 @@ async function cropToBox(jpeg: Buffer, box: Box): Promise<Buffer> {
 /**
  * `keep: false` runs the same pipeline without storing the photo anywhere (used for the prepared guest examples):
  * same sanitising, same detector, same encoder, same thresholds, so what a guest sees is a real result.
+ * A guest's photo is never kept, whatever `keep` says: no photo row, no stored object, no embedding. The
+ * re-encoded copies made here are overwritten as soon as the encoder has answered, failed or been cancelled.
+ * `signal`: the caller went away. Checked before the encoder runs and before anything is compared.
  */
-export async function identify(token: string | null, upload: Buffer, pick: Box | null, force = false, opts: { keep?: boolean } = {}): Promise<IdentifyResponse> {
+export async function identify(token: string | null, upload: Buffer, pick: Box | null, force = false, opts: { keep?: boolean; signal?: AbortSignal } = {}): Promise<IdentifyResponse> {
   const base: IdentifyResponse = { status: "unavailable", photoId: null, canSave: false, candidates: [], similar: [], warnings: [], boxes: [], reason: null, objects: [] };
 
+  let ephemeral = opts.keep === false;
   const refCount = await withUser(token, async (tx) => {
-    const me = await tx.one<{ n: string | null }>("select app.nid() as n");
+    const me = await tx.one<{ n: string | null; guest: boolean }>("select app.nid() as n, app.is_guest() as guest");
     if (!me?.n) throw new AppError("auth", "Your session has ended. Sign in again.");
+    if (me.guest) ephemeral = true;
     const ok = await tx.one<{ ok: boolean }>("select api.rate_check('identify', 15, 600) as ok");
     if (!ok?.ok) throw new AppError("rate_limited", "That's a lot of photos in a few minutes. Try again shortly, or browse the Cats list.");
     await tx.exec("select api.track('identify_started')");
@@ -88,11 +95,19 @@ export async function identify(token: string | null, upload: Buffer, pick: Box |
 
   // validate, re-encode and strip metadata before anything else touches the image
   let img = await sanitiseImage(upload, { maxEdge: 1280 });
-  if (pick) img = await sanitiseImage(await cropToBox(img.full, pick), { maxEdge: 1280 });
+  const scratch = [img];
   const warnings: IdentifyResponse["warnings"] = [];
-  if ((await sharpness(img.full)) < BLUR_THRESHOLD) warnings.push("blurry");
-
-  const run = await analyseImage(img.full);
+  let run: Awaited<ReturnType<typeof analyseImage>>;
+  try {
+    if (pick) scratch.push((img = await sanitiseImage(await cropToBox(img.full, pick), { maxEdge: 1280 })));
+    if ((await sharpness(img.full)) < BLUR_THRESHOLD) warnings.push("blurry");
+    opts.signal?.throwIfAborted();
+    run = await analyseImage(img.full);
+  } finally {
+    // nothing below needs the pixels again when the photo is not being kept
+    if (ephemeral) for (const s of scratch) for (const b of [s.full, s.medium, s.thumb]) b.fill(0);
+  }
+  opts.signal?.throwIfAborted();
   if (!run.ok) {
     await withUser(token, (tx) => recordRun(tx, "identify", run));
     return { ...base, status: "unavailable", reason: run.reason, warnings };
@@ -109,7 +124,7 @@ export async function identify(token: string | null, upload: Buffer, pick: Box |
   }
   if (a.cats > 1) warnings.push("picked_most_prominent");
   if (a.people > 0) warnings.push("person");
-  const canSave = a.people === 0 && opts.keep !== false;
+  const canSave = a.people === 0 && !ephemeral;
 
   // Keep a private, temporary copy only when it could be saved later. A photo that may show a person is never stored.
   let photoId: string | null = null;
@@ -135,7 +150,9 @@ export async function identify(token: string | null, upload: Buffer, pick: Box |
 
   return withUser(token, async (tx) => {
     await recordRun(tx, "identify", run);
-    const out: IdentifyResponse = { ...base, photoId, canSave, warnings, objects: a.objects };
+    // With exactly one cat found, say where it was: the screen shows that part of the person's photo beside the
+    // candidates, so they compare what the matcher compared. (With a picked cat the browser already knows the box.)
+    const out: IdentifyResponse = { ...base, photoId, canSave, warnings, objects: a.objects, boxes: a.cats === 1 && !pick ? a.catBoxes.slice(0, 1) : [] };
     const trace: IdentifyTrace = { model: a.embedding.model, dims: a.embedding.vector.length, scope: "own-neighbourhood", referencesInScope: refCount, referencesPerCat: REFERENCES_PER_CAT,
       referencesCompared: 0, catsCompared: 0, inferenceMs: Math.round(run.ms), compareMs: 0 };
     out.trace = trace;

@@ -83,7 +83,7 @@ export function MergeTool({ cats }: { cats: MergeCat[] }) {
         <>
           <div className="grid grid-cols-2 gap-3">
             {[source, target].map((c, i) => (
-              <div key={c.id} className="rounded-[var(--radius-card)] bg-white p-3 text-center ring-1 ring-cream-200">
+              <div key={c.id} className="rounded-[var(--radius-card)] bg-surface p-3 text-center ring-1 ring-cream-200">
                 <CatPortrait photoId={c.portraitPhotoId} name={c.name} className="mx-auto size-24 rounded-2xl" />
                 <p className="mt-2 font-display text-lg font-semibold [overflow-wrap:anywhere]">{c.name}</p>
                 <p className="text-sm text-cocoa-700">{i === 0 ? "Duplicate" : "Keeping"}</p>
@@ -102,7 +102,7 @@ export function MergeTool({ cats }: { cats: MergeCat[] }) {
                       const c = side === "source" ? source : target;
                       return (
                         <button key={side} type="button" aria-pressed={pick === side} onClick={() => { setChoices((x) => ({ ...x, [f.key]: side })); setConfirmed(false); }}
-                          className={cx("min-h-12 rounded-2xl p-2 text-left ring-1 ring-inset [overflow-wrap:anywhere]", pick === side ? "bg-sage-100 ring-2 ring-sage-700" : "bg-white ring-cream-300")}>
+                          className={cx("min-h-12 rounded-2xl p-2 text-left ring-1 ring-inset [overflow-wrap:anywhere]", pick === side ? "bg-sage-100 ring-2 ring-sage-700" : "bg-surface ring-cream-300")}>
                           {f.show(c) ?? <span className="text-cocoa-500">(empty)</span>}
                         </button>
                       );

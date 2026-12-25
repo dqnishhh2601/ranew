@@ -549,3 +549,146 @@ export function formatReport(r: PreflightResult): string {
     : "DECISION: ABORT — do not create, resize or replace anything until every blocker above is cleared.");
   return lines.join("\n");
 }
+
+// ───────────────────────── steady-state allowance (design-time arithmetic) ─────────────────────────
+//
+// A smaller question than the preflight's: "if these instances are provisioned on this daily schedule for a
+// whole month of N days, how much of the working ceiling do they use, and what is left?" No dates, no tenancy
+// readings, no clock. It is the arithmetic behind the ledger in docs/evidence/v3/free-tier.md, and for an
+// instance that exists all month it gives the same totals as evaluatePreflight (tests/unit/free-tier-allowance.test.ts).
+//
+// It checks the three allowances the project's brief fixes: 1,500 OCPU-hours, 9,000 GB-hours and 200 GB of boot +
+// block storage. It does NOT check what the preflight also checks (eligibility, home region, billable
+// resources, stale readings, the 2 OCPU / 12 GB simultaneous capacity of an Always-Free-only tenancy): a pass
+// here is necessary before provisioning, not sufficient. Use evaluatePreflight with real tenancy figures for that.
+
+export interface AlwaysOnInstance {
+  name: string;
+  ocpus: number;
+  memoryGb: number;
+  /** Hours per day the instance EXISTS (0 to 24). A stopped instance still exists; only termination ends the count. Fractions are allowed. */
+  hoursPerDay: number;
+}
+
+export interface AllowancePlan {
+  /** 28, 29, 30 or 31. */
+  daysInMonth: number;
+  /** What this project would run. */
+  instances: AlwaysOnInstance[];
+  /** Ampere A1 instances already in the tenancy. They draw on the same allowances. Leave out or give [] for none. */
+  existing?: AlwaysOnInstance[];
+  /** Boot + block volume GB this project would hold. */
+  blockStorageGb: number;
+  /** Boot + block volume GB already in the tenancy. Defaults to 0. */
+  existingBlockStorageGb?: number;
+}
+
+export type AllowanceLimitName = "A1 OCPU-hours" | "A1 memory GB-hours" | "block storage";
+
+export interface AllowanceLine {
+  limit: number;
+  /** From `instances` / `blockStorageGb`. */
+  planned: number;
+  /** From `existing` / `existingBlockStorageGb`. */
+  existing: number;
+  /** planned + existing. */
+  used: number;
+  /** limit − used. Zero exactly at the cap; negative when over. */
+  headroom: number;
+  /** used ≤ limit. Exactly at the cap is within. */
+  within: boolean;
+}
+
+export interface AllowanceResult {
+  daysInMonth: number;
+  hoursInMonth: number;
+  ocpuHours: AllowanceLine;
+  memoryGbHours: AllowanceLine;
+  blockStorageGb: AllowanceLine;
+  /** Which allowances are exceeded, in the order above. Empty when none. */
+  exceeded: AllowanceLimitName[];
+  /** Inputs that could not be used (a month that is not 28 to 31 days, a negative size, more than 24 hours a day…). */
+  problems: string[];
+  verdict: "WITHIN_ALLOWANCE" | "OVER_ALLOWANCE" | "INVALID_INPUT";
+  /** True only for WITHIN_ALLOWANCE. */
+  ok: boolean;
+  /** One line per exceeded allowance or unusable input, for a terminal or a document. */
+  reasons: string[];
+}
+
+/**
+ * Month totals for a fixed daily schedule. Time is counted in whole milliseconds per instance per month (the
+ * same unit the preflight uses), so 0.1 hours a day for 30 days is exactly 3 hours, "exactly at the cap" passes
+ * and anything above it fails.
+ */
+export function monthlyAllowance(plan: AllowancePlan): AllowanceResult {
+  const problems: string[] = [];
+  const days = plan?.daysInMonth;
+  const daysOk = Number.isInteger(days) && days >= 28 && days <= 31;
+  if (!daysOk) problems.push(`daysInMonth must be 28, 29, 30 or 31 (got ${String(days)}).`);
+  const monthDays = daysOk ? days : 0;
+
+  const add = (list: AlwaysOnInstance[] | undefined, label: "instances" | "existing", required: boolean) => {
+    let ocpuMs = 0, gbMs = 0;
+    if (list === undefined && !required) return { ocpuMs, gbMs };
+    if (!Array.isArray(list)) {
+      problems.push(`${label} must be a list (use [] for none).`);
+      return { ocpuMs, gbMs };
+    }
+    list.forEach((it, i) => {
+      const subject = `${label}[${i}] ${it?.name ?? "(unnamed)"}`;
+      const bad: string[] = [];
+      if (!known(it?.ocpus) || it.ocpus <= 0) bad.push("ocpus must be above 0");
+      if (!known(it?.memoryGb) || it.memoryGb <= 0) bad.push("memoryGb must be above 0");
+      if (!known(it?.hoursPerDay) || it.hoursPerDay < 0 || it.hoursPerDay > 24) bad.push("hoursPerDay must be between 0 and 24");
+      if (bad.length) {
+        problems.push(`${subject}: ${bad.join("; ")}.`);
+        return;
+      }
+      // hours in the month first, rounded to a whole millisecond, then multiplied by the size
+      const monthMs = Math.round(it.hoursPerDay * monthDays * HOUR_MS);
+      ocpuMs += it.ocpus * monthMs;
+      gbMs += it.memoryGb * monthMs;
+    });
+    return { ocpuMs, gbMs };
+  };
+  const planned = add(plan?.instances, "instances", true);
+  const existing = add(plan?.existing, "existing", false);
+
+  const storage = (value: number | undefined, label: string, required: boolean): number => {
+    if (value === undefined && !required) return 0;
+    if (!known(value) || value < 0) {
+      problems.push(`${label} must be 0 or more (got ${String(value)}).`);
+      return 0;
+    }
+    return value;
+  };
+  const plannedGb = storage(plan?.blockStorageGb, "blockStorageGb", true);
+  const existingGb = storage(plan?.existingBlockStorageGb, "existingBlockStorageGb", false);
+
+  const hourLine = (limit: number, plannedMs: number, existingMs: number): AllowanceLine => {
+    const usedMs = plannedMs + existingMs, limitMs = limit * HOUR_MS;
+    return { limit, planned: hoursOf(plannedMs), existing: hoursOf(existingMs), used: hoursOf(usedMs), headroom: hoursOf(limitMs - usedMs), within: usedMs <= limitMs };
+  };
+  const ocpuHours = hourLine(WORKING_CEILING.a1OcpuHours, planned.ocpuMs, existing.ocpuMs);
+  const memoryGbHours = hourLine(WORKING_CEILING.a1MemoryGbHours, planned.gbMs, existing.gbMs);
+  const usedGb = plannedGb + existingGb;
+  const blockStorageGb: AllowanceLine = {
+    limit: WORKING_CEILING.blockStorageGb, planned: plannedGb, existing: existingGb, used: usedGb,
+    headroom: WORKING_CEILING.blockStorageGb - usedGb, within: usedGb <= WORKING_CEILING.blockStorageGb,
+  };
+
+  const lines: [AllowanceLimitName, AllowanceLine, string][] = [
+    ["A1 OCPU-hours", ocpuHours, "OCPU-hours"], ["A1 memory GB-hours", memoryGbHours, "GB-hours"], ["block storage", blockStorageGb, "GB"],
+  ];
+  const exceeded = lines.filter(([, line]) => !line.within).map(([name]) => name);
+  const reasons = [
+    ...problems,
+    ...lines.filter(([, line]) => !line.within).map(([name, line, unit]) => `${name}: ${num(line.used, 3)} ${unit} against an allowance of ${line.limit}; over by ${num(-line.headroom, 3)}.`),
+  ];
+  const verdict = problems.length ? "INVALID_INPUT" : exceeded.length ? "OVER_ALLOWANCE" : "WITHIN_ALLOWANCE";
+  return {
+    daysInMonth: monthDays, hoursInMonth: monthDays * 24, ocpuHours, memoryGbHours, blockStorageGb,
+    exceeded, problems, verdict, ok: verdict === "WITHIN_ALLOWANCE", reasons,
+  };
+}
