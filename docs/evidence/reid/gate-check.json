@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-25T06:51:46.444Z",
+  "checked_at": "2026-12-25T08:28:59.778Z",
   "verdict": "experimental",
   "what_this_check_means": "The record is consistent and the app ships the tested settings and claims no more than was measured. It does not mean the gates were met.",
   "shipped": {

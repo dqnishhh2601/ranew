@@ -1,7 +1,7 @@
 {
-  "startedAt": "2026-12-24T16:44:56.114Z",
-  "minutes": 14.2,
-  "passed": 85,
+  "startedAt": "2026-12-25T08:32:07.947Z",
+  "minutes": 28.4,
+  "passed": 106,
   "failed": 0,
   "passedOnRetry": 0,
   "skipped": 0,
@@ -12,7 +12,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 3.8,
+      "seconds": 4,
       "notes": {}
     },
     {
@@ -21,7 +21,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 2.9,
+      "seconds": 4.4,
       "notes": {}
     },
     {
@@ -30,12 +30,12 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 3.3,
+      "seconds": 4.6,
       "notes": {}
     },
     {
       "file": "00-entry-home.spec.ts",
-      "title": "a marker shows the last feeding in one tap; Back closes the sheet; a reload keeps the selection",
+      "title": "Home on a desktop (1440×900): the map keeps at least 70% of the width beside the rail and the panel",
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
@@ -44,11 +44,47 @@
     },
     {
       "file": "00-entry-home.spec.ts",
+      "title": "the primary navigation and every Home control is at least 48px, for a guest and for a caretaker with a card",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 15.1,
+      "notes": {}
+    },
+    {
+      "file": "00-entry-home.spec.ts",
+      "title": "no location is asked for on Home or Scan, by a guest or a caretaker, and the server forbids the API",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 9.6,
+      "notes": {}
+    },
+    {
+      "file": "00-entry-home.spec.ts",
+      "title": "old addresses still open: Identify lands on Scan, Fieldbook on Collection, a card link on that card",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 24,
+      "notes": {}
+    },
+    {
+      "file": "00-entry-home.spec.ts",
+      "title": "a marker shows the last feeding in one tap; Back closes the sheet; a reload keeps the selection",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 9.8,
+      "notes": {}
+    },
+    {
+      "file": "00-entry-home.spec.ts",
       "title": "a cluster opens a photo list; the Needs help filter and List agree with the map",
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 3,
+      "seconds": 7.7,
       "notes": {}
     },
     {
@@ -57,16 +93,16 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 10.5,
+      "seconds": 17.4,
       "notes": {}
     },
     {
       "file": "00-entry-home.spec.ts",
-      "title": "guest: no uploads, reports, edits or moderation, by page and by direct request",
+      "title": "guest: no uploads to shared storage, reports, edits or moderation, by page and by direct request",
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 8.5,
+      "seconds": 12.2,
       "notes": {}
     },
     {
@@ -75,7 +111,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 6.8,
+      "seconds": 8.6,
       "notes": {}
     },
     {
@@ -84,7 +120,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 3.9,
+      "seconds": 6.1,
       "notes": {}
     },
     {
@@ -93,7 +129,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 3,
+      "seconds": 4.6,
       "notes": {}
     },
     {
@@ -102,7 +138,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 2.7,
+      "seconds": 3.5,
       "notes": {}
     },
     {
@@ -111,7 +147,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 3.2,
+      "seconds": 5.2,
       "notes": {}
     },
     {
@@ -120,7 +156,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 3.6,
+      "seconds": 5.2,
       "notes": {}
     },
     {
@@ -129,7 +165,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 3.3,
+      "seconds": 5.5,
       "notes": {}
     },
     {
@@ -138,7 +174,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 4.3,
+      "seconds": 5.2,
       "notes": {}
     },
     {
@@ -147,7 +183,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 3.6,
+      "seconds": 5.5,
       "notes": {}
     },
     {
@@ -156,7 +192,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 4,
+      "seconds": 6.8,
       "notes": {}
     },
     {
@@ -165,7 +201,16 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 3.8,
+      "seconds": 7.8,
+      "notes": {}
+    },
+    {
+      "file": "00-entry-home.spec.ts",
+      "title": "Home holds at desktop-1440 (1440×900): no overflow, markers on the map, the sheet usable",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 6.9,
       "notes": {}
     },
     {
@@ -174,7 +219,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 5.9,
+      "seconds": 10.6,
       "notes": {}
     },
     {
@@ -192,7 +237,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 7.7,
+      "seconds": 9.8,
       "notes": {}
     },
     {
@@ -201,7 +246,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 3.4,
+      "seconds": 3.7,
       "notes": {}
     },
     {
@@ -210,7 +255,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 7.5,
+      "seconds": 13.1,
       "notes": {}
     },
     {
@@ -219,7 +264,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 6,
+      "seconds": 8.1,
       "notes": {}
     },
     {
@@ -228,7 +273,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 3.9,
+      "seconds": 6.3,
       "notes": {}
     },
     {
@@ -237,7 +282,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 7.1,
+      "seconds": 13.5,
       "notes": {}
     },
     {
@@ -246,7 +291,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 3,
+      "seconds": 6.9,
       "notes": {}
     },
     {
@@ -255,7 +300,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 7.8,
+      "seconds": 17.5,
       "notes": {}
     },
     {
@@ -264,43 +309,43 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
+      "seconds": 7.2,
+      "notes": {}
+    },
+    {
+      "file": "01-core.spec.ts",
+      "title": "a session that ends keeps the draft on screen and asks to sign in again @webkit",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 3,
+      "notes": {}
+    },
+    {
+      "file": "01-core.spec.ts",
+      "title": "a session that ends keeps the draft on screen and asks to sign in again @webkit",
+      "project": "webkit",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 9.4,
+      "notes": {}
+    },
+    {
+      "file": "01-core.spec.ts",
+      "title": "signing out clears access, including the back button and cached images @webkit",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
       "seconds": 4.5,
       "notes": {}
     },
     {
       "file": "01-core.spec.ts",
-      "title": "a session that ends keeps the draft on screen and asks to sign in again @webkit",
-      "project": "chromium",
-      "outcome": "passed",
-      "attempts": 1,
-      "seconds": 2.9,
-      "notes": {}
-    },
-    {
-      "file": "01-core.spec.ts",
-      "title": "a session that ends keeps the draft on screen and asks to sign in again @webkit",
-      "project": "webkit",
-      "outcome": "passed",
-      "attempts": 1,
-      "seconds": 10.2,
-      "notes": {}
-    },
-    {
-      "file": "01-core.spec.ts",
-      "title": "signing out clears access, including the back button and cached images @webkit",
-      "project": "chromium",
-      "outcome": "passed",
-      "attempts": 1,
-      "seconds": 2.4,
-      "notes": {}
-    },
-    {
-      "file": "01-core.spec.ts",
       "title": "signing out clears access, including the back button and cached images @webkit",
       "project": "webkit",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 36.2,
+      "seconds": 7.4,
       "notes": {}
     },
     {
@@ -309,7 +354,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 2.8,
+      "seconds": 4.7,
       "notes": {}
     },
     {
@@ -318,7 +363,7 @@
       "project": "webkit",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 42.3,
+      "seconds": 6.7,
       "notes": {}
     },
     {
@@ -327,7 +372,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 2.2,
+      "seconds": 3.9,
       "notes": {}
     },
     {
@@ -336,7 +381,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 1.4,
+      "seconds": 2.8,
       "notes": {}
     },
     {
@@ -345,7 +390,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 2.1,
+      "seconds": 3.8,
       "notes": {}
     },
     {
@@ -354,7 +399,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 1.4,
+      "seconds": 2.4,
       "notes": {}
     },
     {
@@ -363,7 +408,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 14.1,
+      "seconds": 21.7,
       "notes": {
         "voice-attempts": "1",
         "transcript-shown": "Fed Mochi half again. She is limping.",
@@ -379,7 +424,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 2.4,
+      "seconds": 2.9,
       "notes": {}
     },
     {
@@ -388,7 +433,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 9.5,
+      "seconds": 14.2,
       "notes": {
         "identify-attempts": "1",
         "identify-status": "candidates",
@@ -401,10 +446,11 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 6.5,
+      "seconds": 13.6,
       "notes": {
         "identify-below-floor-status": "no_match",
-        "identify-similar": "Mochi, Oreo, Ginger"
+        "identify-similar": "Mochi, Oreo, Ginger",
+        "scan-sighting-outcome": "sighting saved, card unchanged"
       }
     },
     {
@@ -413,7 +459,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 8.8,
+      "seconds": 16.3,
       "notes": {
         "unenrolled-status": "no_match"
       }
@@ -424,22 +470,31 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 5.6,
+      "seconds": 10.5,
       "notes": {
         "identify-attempts": "1"
       }
     },
     {
       "file": "02-ai.spec.ts",
-      "title": "guest identify: a prepared example runs the real matching, shows what it returns, and offers no upload",
+      "title": "scan without a camera or a usable photo: finding the cat by hand reaches the same sighting step",
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 6.7,
+      "seconds": 3.9,
+      "notes": {}
+    },
+    {
+      "file": "02-ai.spec.ts",
+      "title": "guest identify: a prepared example runs the real matching, shows what it returns, and keeps nothing",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 18.9,
       "notes": {
-        "guest-identify-example-a": "{\"status\":\"no_match\",\"candidates\":[],\"ms\":2254,\"reason\":null}",
+        "guest-identify-example-a": "{\"status\":\"no_match\",\"candidates\":[],\"ms\":5512,\"reason\":null}",
         "guest-identify-example-a-similar": "Mochi, Oreo, Ginger",
-        "guest-identify-example-c": "{\"status\":\"no_match\",\"candidates\":[],\"ms\":2357}"
+        "guest-identify-example-c": "{\"status\":\"no_match\",\"candidates\":[],\"ms\":5879}"
       }
     },
     {
@@ -448,7 +503,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 1.7,
+      "seconds": 3.1,
       "notes": {}
     },
     {
@@ -457,7 +512,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 3.2,
+      "seconds": 5.2,
       "notes": {
         "bio-source": "template: This draft is assembled directly from the approved facts. Edit it freely before you approve it.",
         "bio-draft": "Pepper is a grey cat with white paws. Likes quiet corners. Comes out at dusk."
@@ -469,7 +524,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 12.1,
+      "seconds": 19,
       "notes": {}
     },
     {
@@ -478,7 +533,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 5.4,
+      "seconds": 6.6,
       "notes": {
         "caption-suggestions": "Ideas — tap one to use it, then edit freely | Kaya, spotted today. · standard wording | Hello again, Kaya. · standard wording"
       }
@@ -489,7 +544,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 5.7,
+      "seconds": 8.2,
       "notes": {}
     },
     {
@@ -498,7 +553,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 7.3,
+      "seconds": 17.3,
       "notes": {}
     },
     {
@@ -507,7 +562,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 4.8,
+      "seconds": 7.5,
       "notes": {
         "helper-source": "template",
         "helper-text": "That man hates cats. At about 8pm I saw someone throw a stone at the grey cat near the benches."
@@ -519,7 +574,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 6.7,
+      "seconds": 14,
       "notes": {}
     },
     {
@@ -528,7 +583,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 1.2,
+      "seconds": 3.3,
       "notes": {}
     },
     {
@@ -537,7 +592,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 5.3,
+      "seconds": 10.2,
       "notes": {}
     },
     {
@@ -546,7 +601,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 8.4,
+      "seconds": 12.7,
       "notes": {}
     },
     {
@@ -555,7 +610,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 7.1,
+      "seconds": 7.8,
       "notes": {}
     },
     {
@@ -564,7 +619,16 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 9.8,
+      "seconds": 14.5,
+      "notes": {}
+    },
+    {
+      "file": "03-community.spec.ts",
+      "title": "Community tab: the weekly list, requests, photos and recent care for members; review for moderators only; a labelled simulated week for a guest",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 17.1,
       "notes": {}
     },
     {
@@ -573,9 +637,9 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 46.8,
+      "seconds": 100.5,
       "notes": {
-        "axe-pages-scanned": "29"
+        "axe-pages-scanned": "51"
       }
     },
     {
@@ -584,7 +648,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 10.4,
+      "seconds": 22.9,
       "notes": {}
     },
     {
@@ -593,7 +657,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 11.5,
+      "seconds": 37.6,
       "notes": {}
     },
     {
@@ -602,7 +666,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 12.5,
+      "seconds": 41.9,
       "notes": {}
     },
     {
@@ -611,7 +675,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 14.7,
+      "seconds": 71.9,
       "notes": {}
     },
     {
@@ -620,7 +684,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 12.1,
+      "seconds": 51.6,
       "notes": {}
     },
     {
@@ -629,7 +693,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 12.2,
+      "seconds": 34.3,
       "notes": {}
     },
     {
@@ -638,7 +702,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 2.9,
+      "seconds": 3.4,
       "notes": {}
     },
     {
@@ -647,7 +711,7 @@
       "project": "webkit",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 16.6,
+      "seconds": 4.8,
       "notes": {}
     },
     {
@@ -656,7 +720,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 1.4,
+      "seconds": 1.2,
       "notes": {}
     },
     {
@@ -665,7 +729,7 @@
       "project": "webkit",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 14.2,
+      "seconds": 4.5,
       "notes": {}
     },
     {
@@ -674,9 +738,9 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 20.4,
+      "seconds": 29.2,
       "notes": {
-        "entry-comparison": "[{\"task\":\"feed\",\"words\":\"Fed Kaya half a can\",\"buttons\":{\"taps\":6,\"chars\":0},\"smartTyped\":{\"taps\":6,\"chars\":19,\"draftMs\":140,\"askedWhetherSeen\":true},\"smartVoiceTaps\":7},{\"task\":\"food-left-not-seen\",\"words\":\"Left food for Oreo but didn't see him\",\"buttons\":{\"taps\":6,\"chars\":0},\"smartTyped\":{\"taps\":5,\"chars\":37,\"draftMs\":123,\"askedWhetherSeen\":false},\"smartVoiceTaps\":6},{\"task\":\"feed-with-concern\",\"words\":\"Fed Mochi half a can, she's limping\",\"buttons\":{\"taps\":10,\"chars\":7},\"smartTyped\":{\"taps\":6,\"chars\":35,\"draftMs\":117,\"askedWhetherSeen\":false},\"smartVoiceTaps\":7},{\"task\":\"two-actions\",\"words\":\"Brushed Ginger and gave her water\",\"buttons\":{\"taps\":7,\"chars\":0},\"smartTyped\":{\"taps\":6,\"chars\":33,\"draftMs\":102,\"askedWhetherSeen\":true},\"smartVoiceTaps\":7}]"
+        "entry-comparison": "[{\"task\":\"feed\",\"words\":\"Fed Kaya half a can\",\"buttons\":{\"taps\":7,\"chars\":0},\"smartTyped\":{\"taps\":7,\"chars\":19,\"draftMs\":230,\"askedWhetherSeen\":true},\"smartVoiceTaps\":8},{\"task\":\"food-left-not-seen\",\"words\":\"Left food for Oreo but didn't see him\",\"buttons\":{\"taps\":6,\"chars\":0},\"smartTyped\":{\"taps\":6,\"chars\":37,\"draftMs\":155,\"askedWhetherSeen\":false},\"smartVoiceTaps\":7},{\"task\":\"feed-with-concern\",\"words\":\"Fed Mochi half a can, she's limping\",\"buttons\":{\"taps\":11,\"chars\":7},\"smartTyped\":{\"taps\":7,\"chars\":35,\"draftMs\":179,\"askedWhetherSeen\":false},\"smartVoiceTaps\":8},{\"task\":\"two-actions\",\"words\":\"Brushed Ginger and gave her water\",\"buttons\":{\"taps\":7,\"chars\":0},\"smartTyped\":{\"taps\":7,\"chars\":33,\"draftMs\":134,\"askedWhetherSeen\":true},\"smartVoiceTaps\":8}]"
       }
     },
     {
@@ -685,7 +749,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 3.1,
+      "seconds": 5.9,
       "notes": {
         "together-line": "1 of 4 requests on this week's list is done and checked."
       }
@@ -696,7 +760,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 18,
+      "seconds": 34.9,
       "notes": {
         "kaya-card-base": "introduced"
       }
@@ -707,7 +771,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 3.3,
+      "seconds": 4.8,
       "notes": {}
     },
     {
@@ -716,9 +780,20 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 8.6,
+      "seconds": 15.3,
       "notes": {
         "first-hello-cat": "Ginger"
+      }
+    },
+    {
+      "file": "06-fieldbook.spec.ts",
+      "title": "the map's tray holds the member's own cards, most recent first, and every control in it is at least 48px",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 16.2,
+      "notes": {
+        "tray-cards": "Mochi's card: Met | Pepper's card: Met | Kaya's card: Helping Hand · Introduced"
       }
     },
     {
@@ -727,7 +802,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 10.7,
+      "seconds": 20.3,
       "notes": {}
     },
     {
@@ -736,7 +811,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 3.7,
+      "seconds": 6.8,
       "notes": {}
     },
     {
@@ -745,7 +820,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 1.8,
+      "seconds": 3.8,
       "notes": {}
     },
     {
@@ -754,7 +829,7 @@
       "project": "webkit",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 27.8,
+      "seconds": 7.2,
       "notes": {}
     },
     {
@@ -763,7 +838,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 21.8,
+      "seconds": 46.1,
       "notes": {}
     },
     {
@@ -772,7 +847,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 4.4,
+      "seconds": 8.6,
       "notes": {}
     },
     {
@@ -781,7 +856,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 3.8,
+      "seconds": 15.6,
       "notes": {}
     },
     {
@@ -790,7 +865,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 3.1,
+      "seconds": 15.9,
       "notes": {}
     },
     {
@@ -799,7 +874,7 @@
       "project": "chromium",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 20.2,
+      "seconds": 50.6,
       "notes": {}
     },
     {
@@ -808,7 +883,142 @@
       "project": "webkit",
       "outcome": "passed",
       "attempts": 1,
-      "seconds": 118.4,
+      "seconds": 85.8,
+      "notes": {}
+    },
+    {
+      "file": "10-guest-game.spec.ts",
+      "title": "guest game: from an empty browser, meeting a cat takes a confirmed sighting, and help on three story days completes the card @webkit",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 47,
+      "notes": {
+        "first-cat": "Ginger",
+        "attempts": "1a✗ 1b✓ 2a✗ 2b✓ 3a✗ 3b✓",
+        "member-cards": "Pepper's card: Met"
+      }
+    },
+    {
+      "file": "10-guest-game.spec.ts",
+      "title": "guest game: from an empty browser, meeting a cat takes a confirmed sighting, and help on three story days completes the card @webkit",
+      "project": "webkit",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 69,
+      "notes": {
+        "first-cat": "Ginger",
+        "attempts": "1a✗ 1b✓ 2a✗ 2b✓ 3a✗ 3b✓",
+        "member-cards": "Pepper's card: Met"
+      }
+    },
+    {
+      "file": "10-guest-game.spec.ts",
+      "title": "guest game: choosing a cat and then \"Not now\" leaves the collection empty, in a second fresh guest",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 8.9,
+      "notes": {}
+    },
+    {
+      "file": "10-guest-game.spec.ts",
+      "title": "guest game: a wrong answer earns nothing, says why, cannot be sent twice, and can be retried",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 7.1,
+      "notes": {
+        "option-a": "refused"
+      }
+    },
+    {
+      "file": "10-guest-game.spec.ts",
+      "title": "guest game: the story day cannot be moved on without helping, and help for a second cat follows the same rules",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 15.9,
+      "notes": {
+        "second-cat-same-day": "task offered"
+      }
+    },
+    {
+      "file": "10-guest-game.spec.ts",
+      "title": "guest scan: a prepared sample runs the real matcher, is labelled as demo scope, and never makes a card @webkit",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 10.3,
+      "notes": {
+        "sample-c": "{\"status\":\"no_match\",\"reason\":null,\"candidates\":0,\"similar\":3,\"ms\":3139}"
+      }
+    },
+    {
+      "file": "10-guest-game.spec.ts",
+      "title": "guest scan: a prepared sample runs the real matcher, is labelled as demo scope, and never makes a card @webkit",
+      "project": "webkit",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 14.3,
+      "notes": {
+        "sample-c": "{\"status\":\"no_match\",\"reason\":null,\"candidates\":0,\"similar\":3,\"ms\":3870}"
+      }
+    },
+    {
+      "file": "10-guest-game.spec.ts",
+      "title": "guest scan: a real photo file is compared with the demo gallery only, and nothing is kept",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 14.4,
+      "notes": {
+        "guest-upload": "{\"status\":\"candidates\",\"reason\":null,\"candidates\":[\"Pepper\"],\"similar\":[]}"
+      }
+    },
+    {
+      "file": "10-guest-game.spec.ts",
+      "title": "guest scan without a camera: a refused or missing camera leaves manual search, which reaches the same sighting step @webkit",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 15.6,
+      "notes": {}
+    },
+    {
+      "file": "10-guest-game.spec.ts",
+      "title": "guest scan without a camera: a refused or missing camera leaves manual search, which reaches the same sighting step @webkit",
+      "project": "webkit",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 20.3,
+      "notes": {}
+    },
+    {
+      "file": "10-guest-game.spec.ts",
+      "title": "guest game: starting again asks first and empties the collection; leaving asks first and ends the session @webkit",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 25.2,
+      "notes": {}
+    },
+    {
+      "file": "10-guest-game.spec.ts",
+      "title": "guest game: starting again asks first and empties the collection; leaving asks first and ends the session @webkit",
+      "project": "webkit",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 40.5,
+      "notes": {}
+    },
+    {
+      "file": "10-guest-game.spec.ts",
+      "title": "guest game: the screens hold at 320, 390 and 430 and on a desktop, with reduced motion, and can be played by keyboard",
+      "project": "chromium",
+      "outcome": "passed",
+      "attempts": 1,
+      "seconds": 21.1,
       "notes": {}
     }
   ]

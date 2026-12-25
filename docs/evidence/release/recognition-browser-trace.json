@@ -19,8 +19,8 @@
         "referencesPerCat": 3,
         "referencesCompared": 12,
         "catsCompared": 5,
-        "inferenceMs": 12909,
-        "compareMs": 11
+        "inferenceMs": 3716,
+        "compareMs": 22
       }
     },
     {
@@ -41,8 +41,8 @@
         "referencesPerCat": 3,
         "referencesCompared": 12,
         "catsCompared": 5,
-        "inferenceMs": 2975,
-        "compareMs": 11
+        "inferenceMs": 2082,
+        "compareMs": 21
       }
     },
     {
@@ -63,8 +63,8 @@
         "referencesPerCat": 3,
         "referencesCompared": 12,
         "catsCompared": 5,
-        "inferenceMs": 2890,
-        "compareMs": 6
+        "inferenceMs": 3003,
+        "compareMs": 14
       }
     },
     {
@@ -85,8 +85,8 @@
         "referencesPerCat": 3,
         "referencesCompared": 13,
         "catsCompared": 6,
-        "inferenceMs": 5184,
-        "compareMs": 42
+        "inferenceMs": 2676,
+        "compareMs": 130
       }
     },
     {
@@ -107,8 +107,8 @@
         "referencesPerCat": 3,
         "referencesCompared": 12,
         "catsCompared": 5,
-        "inferenceMs": 3550,
-        "compareMs": 11
+        "inferenceMs": 2551,
+        "compareMs": 18
       }
     }
   ]

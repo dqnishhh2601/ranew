@@ -7,7 +7,7 @@ Everything here was built and run on one development laptop (x64 Windows) with f
 Nothing was deployed, no account was created and nothing was paid for. **Human usability unverified**: no
 person outside the team has used this build, and no usability result is claimed anywhere.
 
-Tested revision: `@@COMMIT@@`. Verification run: `docs/evidence/release/verify.json` (@@VERIFY@@).
+Tested revision: `8d7fb12`. Verification run: `docs/evidence/release/verify.json` (PASSED, 25 December 2026 09:10 UTC, no uncommitted changes: types, lint, 322 unit tests, 189 database tests, photo and map checks, the recognition release check, production build, bundle scan, 106 browser tests in Chromium and WebKit, 53 tests with the game or guest uploads switched off, and the checklist).
 
 ## Commands
 
@@ -31,7 +31,7 @@ Each is one of passed, failed, experimental, blocked or unverified, and each sta
 
 | Outcome | Verdict | What it rests on | What it does not show |
 |---|---|---|---|
-| Redesign (Direction C, "Map & Collect") | **Passed** against its measurable rules; visual quality is a judgement, see the board comparison | Compared with the three boards side by side, changed where it fell short, and compared again (`board-comparison.md`). Map share measured at 60.7% (with the tray) and 61.1% (with the invitation) of a 390×844 screen; browser tests at 320, 360, 390, 430, landscape, tablet and two desktop sizes; 48 px targets, doubled text, a 40-character name, contrast and labels by axe; three directions built and compared | Human usability unverified. The drawn map and cards are flat vector art; the boards are painted scenes |
+| Redesign (Direction C, "Map & Collect") | **Passed** against its measurable rules; visual quality is a judgement, see the board comparison | Compared with the three boards side by side, changed where it fell short, and compared again (`board-comparison.md`). Open map at 390×844: 67.4% for a new guest as recorded by the browser test on the production build (`../release/home/measurements.json`); 60.7% with the tray and 61.1% with the invitation in a one-off measurement of the same kind against the development server (not a committed test); browser tests at 320, 360, 390, 430, landscape, tablet and two desktop sizes; 48 px targets, doubled text, a 40-character name, contrast and labels by axe; three directions built and compared | Human usability unverified. The drawn map and cards are flat vector art; the boards are painted scenes |
 | Guest game | **Passed** | `npm run test:guest`: a fresh browser meets a cat, saves a sighting, does three tasks on three story days and reaches Neighbourhood Friend, with wrong answers earning nothing; isolation, reset, leave and expiry in database tests through the least-privileged role | Whether people find it engaging |
 | Member game (request, claim, answer, reject, approve by a different person, reversal) | **Passed** | Two-session browser test and the database tests of every rule | Use by a real neighbourhood |
 | Live scanner integration | **Passed** for the contract; unchanged model | The person's crop beside up to three candidates, enlargeable references, "None of these", manual search, never auto-confirmed, identity kept separate from saving; a browser sends fresh bytes and the reply follows the reference set | The finalist from the experiments is **not** wired in (see the next two rows) |
@@ -47,8 +47,10 @@ Each is one of passed, failed, experimental, blocked or unverified, and each sta
 | Looking for | Open |
 |---|---|
 | Before screens (commit f999217, before this round) | `before/390x844`, `before/1440x900`, `before/capture.json` |
-| After screens, the whole guest game in order | `after/390x844`, `after/320x568`, `after/430x932`, `after/1440x900` |
-| The running app against the reference boards, state by state | `board-comparison.md` |
+| Before and after, side by side at 390×844 (entry, Home, Scan; card, grown card, Collection) | `before-after-1.png`, `before-after-2.png` |
+| The evolution in one strip: Met, a task, a wrong answer, the simulated review, Helping Hand, Neighbourhood Friend, the three artworks compared | `evolution.png` |
+| After screens, the whole guest game in order, 23 steps at each size | `after/390x844`, `after/320x568`, `after/430x932`, `after/1440x900` |
+| The running app against the reference boards, state by state | `board-comparison.md`; the side-by-side sheets are made by `scripts/evidence/compare-boards.py` into `compare/`, which is not committed because the boards are not part of the repository |
 | Three directions built and compared, with measurements | `directions/comparison.md`, `directions/measurements.json`, `directions/{a,b,c}` |
 | The independent design review and what was changed because of it | `design-review.md` |
 | Recognition: audit, holdout, seven experiments, freeze, result | `../reid-v2/report.md`, `../reid-v2/holdout-metrics.json`, `../reid-v2/frozen-v2.json` |
@@ -76,7 +78,7 @@ Requirement → where it is in the app → code → the check that proves it →
 | Three different navigable compositions, compared, one kept, prototypes removed | `/` (C); A and B archived | `directions/prototype-source.tar.gz` | measured in the browser | `directions/comparison.md` |
 | Entry: "Welcome!", one real portrait, "Play as guest", "Log in as caretaker" | `/sign-in` | `src/app/(auth)/sign-in/page.tsx` | e2e "entry screen: Welcome!, one photo, two ways in" | `after/390x844/01-login.png` |
 | Five destinations: Map, Collection, Scan, Community, Profile; old links still open | all | `src/components/Nav.tsx`, redirects in `src/app/(app)` | e2e "guest entry is one tap and lands on the Yishun map", "old addresses still open" | |
-| Map at least 60% of the phone screen unobscured, at least 70% of desktop width | `/` | `src/components/home/HomeScreen.tsx` | measured: 60.7% (returning), 61.1% (new guest), over 80% of a 1440×900 screen open; e2e "Home at phone size: the map dominates", "Home on a desktop (1440×900)" | `directions/measurements.json` |
+| Map at least 60% of the phone screen unobscured, at least 70% of desktop width | `/` | `src/components/home/HomeScreen.tsx` | measured: 67.4% for a new guest and 83.6% of a 1440×900 screen by the browser test (map 92.8% of the width); 60.7% with the tray by a one-off measurement; e2e "Home at phone size: the map dominates", "Home on a desktop (1440×900)" | `directions/measurements.json` |
 | One guest invitation ("Meet Ginger"), fictional, never a route to a real cat | `/` → `/scan?meet=` | `CollectionTray` in `HomeScreen.tsx` | e2e "guest entry is one tap…", "guest game: from an empty browser…" | `after/390x844/02-home-invite.png` |
 | "Continue your collection" with a real earned card | `/` | same | e2e "the map's tray holds the member's own cards" | `after/390x844/20-home-continue.png` |
 | Photo pins; red rim and warning mark for a care need only; small ink stamp for a cat already met; unmet cats never highlighted | `/` | `src/components/home/YishunMap.tsx` | e2e "a marker shows the last feeding in one tap", "the map's tray holds…" (`data-met`) | |
@@ -139,7 +141,7 @@ full table and how to read it are in `free-tier.md`, section 6. **Never Oracle v
 
 | Requirement | Check | Artifact |
 |---|---|---|
-| Clean install from the lockfile | @@CLEANINSTALL@@ | |
+| Clean install from the lockfile | Commit `8d7fb12` exported with `git archive` into an empty folder (880 files, no `node_modules`): `npm ci` exit 0, `tsc --noEmit` clean, `next build` exit 0, unit tests 322 of 322. The first unit run, made while two other jobs were using the laptop, reported one test file that did not load (288 tests passed; the error was not kept); the same command run twice afterwards, once with the build output moved away, passed 12 files and 322 tests. Database and browser tests were not repeated in the copy: they ran in `npm run verify` on the same commit | |
 | One command for everything | `npm run verify` | `../release/verify.json` |
 | No difficult test removed, no real path replaced by a mock | The browser tests drive the production build with a seeded database and the real local models. Tests changed in this round are listed below | |
 

@@ -22,8 +22,8 @@
       "h": 772
     },
     "overlays": 9,
-    "clearOfViewport": 0.61,
-    "clearOfMap": 0.667,
+    "clearOfViewport": 0.674,
+    "clearOfMap": 0.737,
     "mapWidthOfViewport": 1,
     "clearWidthAtMiddle": 1,
     "translucentShadeHeight": 144,
@@ -42,8 +42,8 @@
       "h": 900
     },
     "overlays": 9,
-    "clearOfViewport": 0.812,
-    "clearOfMap": 0.875,
+    "clearOfViewport": 0.836,
+    "clearOfMap": 0.901,
     "mapWidthOfViewport": 0.928,
     "clearWidthAtMiddle": 0.928,
     "translucentShadeHeight": 144,
@@ -152,7 +152,7 @@
   "variation B": {
     "collapsed": {
       "mapHeight": 767,
-      "sheetHeight": 141
+      "sheetHeight": 81
     },
     "selected": {
       "mapHeight": 767,
