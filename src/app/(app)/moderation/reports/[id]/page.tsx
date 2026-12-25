@@ -2,7 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EyeOff, MapPin } from "lucide-react";
 import { ReportMessage, ReportWorkflow } from "@/components/ModerationBits";
-import { ReportStatusChip, ReportTypeChip } from "@/components/ReportBits";
+import { CheckChip, GuestChip, ReportStatusChip, ReportTypeChip } from "@/components/ReportBits";
+import { ReportCheck } from "@/components/ReportCheck";
 import { Card, Notice, PageTitle, SectionTitle } from "@/components/ui";
 import { formatWhen } from "@/lib/time";
 import { REPORT_STATUS_LABEL, type ReportStatus } from "@/lib/types";
@@ -25,7 +26,7 @@ export default async function ModerationReportPage({ params }: { params: Promise
   return (
     <>
       <p className="mb-2"><Link href="/moderation" className="inline-flex min-h-12 items-center font-semibold text-ember-700 underline">← Moderation</Link></p>
-      <PageTitle title="Private report"><span className="flex flex-wrap items-center gap-1.5"><ReportStatusChip status={r.status} /><ReportTypeChip type={r.type} urgency={r.urgency} /></span></PageTitle>
+      <PageTitle title="Private report"><span className="flex flex-wrap items-center gap-1.5"><ReportStatusChip status={r.status} /><ReportTypeChip type={r.type} urgency={r.urgency} />{r.fromGuest ? <GuestChip /> : null}</span></PageTitle>
       <Notice tone="info" className="mb-4">Confidential. Don&apos;t copy this into notes, captions or any shared page. Ranew never contacts authorities automatically.</Notice>
 
       <Card className="bg-surface">
@@ -58,6 +59,21 @@ export default async function ModerationReportPage({ params }: { params: Promise
         ) : null}
       </Card>
 
+      {r.fromGuest ? (
+        <>
+          <SectionTitle>Caretaker check</SectionTitle>
+          {r.type === "possible_abuse" ? (
+            <p className="text-cocoa-700" data-testid="mod-check-none">From a guest. A &ldquo;possible abuse&rdquo; report is not shown to caretakers: it stays with moderators.</p>
+          ) : (
+            <div data-testid="mod-check">
+              <p className="flex flex-wrap items-center gap-1.5"><CheckChip check={r.check} showName />{r.check.at ? <span className="text-sm text-cocoa-700">{when(r.check.at)}</span> : null}</p>
+              <p className="mt-1 text-sm text-cocoa-700">From a guest, so this neighbourhood&apos;s verified caretakers can read it and take it. The guest is told each step.</p>
+              <ReportCheck id={r.id} check={r.check} closed={r.status === "closed"} canRelease />
+            </div>
+          )}
+        </>
+      ) : null}
+
       <SectionTitle>Next step</SectionTitle>
       <ReportWorkflow id={r.id} status={r.status} version={r.version} />
 
@@ -65,7 +81,7 @@ export default async function ModerationReportPage({ params }: { params: Promise
       <ol className="space-y-2" data-testid="report-history">
         {r.history.map((h, i) => (
           <li key={i} className="rounded-2xl bg-surface p-3 ring-1 ring-cream-200">
-            <p><span className="font-semibold">{h.from ? `${REPORT_STATUS_LABEL[h.from as ReportStatus]} → ` : ""}{REPORT_STATUS_LABEL[h.to as ReportStatus]}</span> <span className="text-cocoa-700">· {h.from ? h.actor : "Reporter"} · {when(h.at)}</span></p>
+            <p><span className="font-semibold">{h.from ? `${REPORT_STATUS_LABEL[h.from as ReportStatus]} → ` : ""}{REPORT_STATUS_LABEL[h.to as ReportStatus]}</span> <span className="text-cocoa-700">· {h.from ? h.actor : r.fromGuest ? "Guest" : "Reporter"} · {when(h.at)}</span></p>
             <p className="text-cocoa-700 [overflow-wrap:anywhere]">{h.reason}</p>
           </li>
         ))}

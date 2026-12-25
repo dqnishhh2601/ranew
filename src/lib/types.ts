@@ -31,6 +31,12 @@ export type Urgency = (typeof URGENCIES)[number];
 export const REPORT_STATUSES = ["new", "reviewing", "referred", "closed"] as const;
 export type ReportStatus = (typeof REPORT_STATUSES)[number];
 export const REPORT_STATUS_LABEL: Record<ReportStatus, string> = { new: "New", reviewing: "Reviewing", referred: "Referred", closed: "Closed" };
+/** What a caretaker found when they went to check on a guest's report. */
+export const CHECK_OUTCOMES = ["seen_ok", "needs_care", "not_found"] as const;
+export type CheckOutcome = (typeof CHECK_OUTCOMES)[number];
+export const CHECK_OUTCOME_LABEL: Record<CheckOutcome, string> = { seen_ok: "Checked: no problem found", needs_care: "Checked: care is needed", not_found: "Looked: cat not found" };
+/** Where a guest's report stands with the caretakers. `byMe` and `byName` are about the caretaker, never the reporter. */
+export interface ReportCheck { state: "open" | "taken" | "done"; byMe: boolean; byName: string | null; outcome: CheckOutcome | null; at: string | null }
 
 export type Sterilised = "yes" | "no" | "unknown";
 

@@ -5,7 +5,6 @@ import { requireMember } from "@/web/session";
 export const metadata = { title: "Guest demo" };
 
 const WHAT: Record<string, string> = {
-  report: "Reporting a concern",
   photo: "Adding photos",
   log: "The full care log",
   cat: "Adding or editing a cat",
@@ -29,11 +28,12 @@ export default async function GuestPage({ searchParams }: { searchParams: Promis
         <li>Explore the map, the cats and their care history</li>
         <li>Save a practice feed or sighting. Only you can see it, and it is deleted when the demo session ends</li>
         <li>Try Identify on prepared example photos</li>
+        <li>Report a concern about a demo cat, in words. The demo&apos;s caretakers can take it, check, and tell you what they found</li>
       </ul>
       <h2 className="mt-5 text-lg font-semibold">Guests can&apos;t</h2>
       <ul className="mt-1 list-disc space-y-1 pl-5">
         <li>Upload photos or evidence</li>
-        <li>Send a real report, or see anyone&apos;s reports</li>
+        <li>Attach a photo or an exact place to a report, or see anyone else&apos;s reports</li>
         <li>Change cats, moderate, or see where a cat sleeps or is fed</li>
       </ul>
       <div className="mt-6 space-y-3">

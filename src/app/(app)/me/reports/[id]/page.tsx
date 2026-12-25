@@ -1,17 +1,17 @@
 import { notFound } from "next/navigation";
-import { ReportStatusChip, ReportTypeChip, STATUS_HELP } from "@/components/ReportBits";
+import { CheckChip, GUEST_STATUS_HELP, ReportStatusChip, ReportTypeChip, STATUS_HELP } from "@/components/ReportBits";
 import { Card, LinkButton, Notice, PageTitle, SectionTitle } from "@/components/ui";
 import { formatWhen } from "@/lib/time";
 import { withUser } from "@/server/db";
 import { getReport } from "@/server/domain/reports";
-import { requireCaretaker, sessionToken } from "@/web/session";
+import { requireMember, sessionToken } from "@/web/session";
 
 export const metadata = { title: "Your report" };
 const UUID = /^[0-9a-f-]{36}$/i;
 
 /** The reporter's private receipt. Moderator notes and status reasons are never loaded here. */
 export default async function MyReportPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ sent?: string }> }) {
-  const viewer = await requireCaretaker("report");
+  const viewer = await requireMember();
   const { id } = await params;
   const sp = await searchParams;
   if (!UUID.test(id)) notFound();
@@ -21,14 +21,14 @@ export default async function MyReportPage({ params, searchParams }: { params: P
   const tz = viewer.membership.timeZone;
   return (
     <>
-      <PageTitle title="Your report"><span className="flex flex-wrap items-center gap-1.5"><ReportStatusChip status={r.status} /><ReportTypeChip type={r.type} urgency={r.urgency} /></span></PageTitle>
+      <PageTitle title="Your report"><span className="flex flex-wrap items-center gap-1.5"><ReportStatusChip status={r.status} /><ReportTypeChip type={r.type} urgency={r.urgency} />{r.fromGuest && r.type !== "possible_abuse" ? <CheckChip check={r.check} /> : null}</span></PageTitle>
       {sp.sent ? (
         <Notice tone="success" className="mb-4" title="Report received">
-          <span data-testid="report-receipt">Reference {r.id.slice(0, 8).toUpperCase()} · sent {formatWhen(new Date(r.submittedAt), now, tz)}. Moderators are volunteers; this page will show any update they send you.</span>
+          <span data-testid="report-receipt">Reference {r.id.slice(0, 8).toUpperCase()} · sent {formatWhen(new Date(r.submittedAt), now, tz)}. {r.fromGuest ? (r.type === "possible_abuse" ? "It went to this neighbourhood's moderators only. " : "It went to this neighbourhood's caretakers and moderators. ") : ""}{r.fromGuest ? "They are volunteers; come back to this page in this browser to see what they tell you." : "Moderators are volunteers; this page will show any update they send you."}</span>
         </Notice>
       ) : null}
       <Card>
-        <p className="font-semibold">{STATUS_HELP[r.status]}</p>
+        <p className="font-semibold" data-testid="report-status-line">{r.fromGuest ? GUEST_STATUS_HELP(r.status, r.check, r.type === "possible_abuse") : STATUS_HELP[r.status]}</p>
         <p className="text-sm text-cocoa-700">Status changed {formatWhen(new Date(r.statusChangedAt), now, tz)}. Ranew does not contact authorities on your behalf.</p>
       </Card>
 
@@ -47,7 +47,7 @@ export default async function MyReportPage({ params, searchParams }: { params: P
           {r.observedAt ? (<><dt className="font-semibold">Observed</dt><dd>{formatWhen(new Date(r.observedAt), now, tz)}</dd></>) : null}
           {r.preciseLocation ? (<><dt className="font-semibold">Exact place</dt><dd className="[overflow-wrap:anywhere]">{r.preciseLocation}</dd></>) : null}
         </dl>
-        {!r.preciseLocation && r.locationHidden ? <p className="mt-2 text-sm text-cocoa-700">If you gave an exact place, it is stored safely and shown only to moderators who are also verified caretakers — so it isn&apos;t repeated on this page.</p> : null}
+        {!r.preciseLocation && r.locationHidden && !r.fromGuest ? <p className="mt-2 text-sm text-cocoa-700">If you gave an exact place, it is stored safely and shown only to moderators who are also verified caretakers — so it isn&apos;t repeated on this page.</p> : null}
         {r.evidence.length ? (
           <div className="mt-3 flex flex-wrap gap-2">
             {/* eslint-disable-next-line @next/next/no-img-element -- private evidence, served by an access-checked route */}
@@ -56,7 +56,7 @@ export default async function MyReportPage({ params, searchParams }: { params: P
         ) : null}
       </Card>
 
-      <SectionTitle>Updates from moderators</SectionTitle>
+      <SectionTitle>{r.fromGuest ? "What the caretakers told you" : "Updates from moderators"}</SectionTitle>
       {r.updates_list.length === 0 ? <p className="text-cocoa-700">No updates yet.</p> : (
         <ul className="space-y-2" data-testid="report-updates">
           {r.updates_list.map((u, i) => <li key={i} className="rounded-2xl bg-surface p-3 ring-1 ring-cream-200"><p className="[overflow-wrap:anywhere]">{u.body}</p><p className="mt-1 text-sm text-cocoa-700">{formatWhen(new Date(u.at), now, tz)}</p></li>)}

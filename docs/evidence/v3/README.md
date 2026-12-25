@@ -170,7 +170,32 @@ The browser tests were moved to the new screens and names. Where an assertion ch
 | Evidence screenshots and files written by the browser tests | A write that fails with a Windows file-lock error is tried again, up to four times | Three tests failed in one run only because another program held the previous screenshot for a moment. Any other failure still fails the test |
 | `eval/reid/tools/check-gates.ts` | Looks for the "Experimental" label on the Scan page (one constant in `src/lib/scanCopy.ts`) instead of the old Identify page | Identify became Scan; the old file is now a redirect |
 
+## After the round: guest reports and the caretaker's answer
+
+Added on 25 December 2026 at the team's request ("guests should also be able to submit reports"). The game brief
+said that private reports never change the map; that still holds. What changed is who may send a report and who
+reads a guest's.
+
+- A guest sends a report in words from Home, a cat's sheet, Community or Profile. No photo, no exact place, no
+  wording help. Contact details, links, coordinates and addresses are refused before sending, with the reason.
+- A guest's report is read by its sender and by the neighbourhood's verified caretakers and moderators. A
+  possible-abuse report is read by its sender and moderators only. An account holder's report is as private as
+  before (reporter and moderators).
+- The caretaker's part: **Community → Neighbours' reports**. Take a report ("I'll check"), go and look, record one
+  of three outcomes. The guest reads each step on their own report page in a fixed sentence and never sees the
+  caretaker's name. Closing a report stays a moderator's decision.
+- A report changes nothing on the map, in the shared revision, in follow-ups or in anyone's collection, and it
+  earns nothing in the game, so that nobody is rewarded for inventing one.
+- Guests exist only in the fictional demo neighbourhood (a database rule from the release round). Reports from
+  visitors to a real neighbourhood are not built: checklist row R-R8.
+
+Screens, from the browser test: [`reports/overview.png`](reports/overview.png) (guest form, receipt, caretaker
+list, answered, the guest's answer). Requirements and tests: section 11 of
+[`../../release-checklist.md`](../../release-checklist.md). Database rules: `db/migrations/0011_guest_reports.sql`.
+
 ## Known gaps
+
+- Guest reports reach only the fictional demo neighbourhood; tying a visitor to a real neighbourhood is undecided.
 
 - Human usability unverified.
 - The map and the cards are hand-authored vector drawings over real Yishun geometry and unaltered photographs.

@@ -243,6 +243,16 @@ export async function seedDemo(database: string, opts: SeedOptions = {}): Promis
     await c.query("update public.report_status_history set at = $2 where report_id = $1", [reportId, ago(4)]);
     await c.query("insert into public.report_locations (report_id, neighbourhood_id, precise_location) values ($1,$2,'Bin area behind the car park ramp, left of the recycling cage')", [reportId, nid]);
 
+    // One fictional report from a visitor with no account, waiting for a caretaker, so the caretakers' list is not
+    // empty in the demo. It has no reporter link: the guest who "sent" it never existed.
+    const guestReportId = (await one(
+      `insert into public.reports (neighbourhood_id, reporter_id, from_guest, cat_id, type, original_observation, reviewed_description,
+                                   zone_id, urgency, observed_at, client_request_id, submitted_at)
+       values ($1, null, true, $2, 'welfare', $3, $3, $4, 'normal', $5, $6, $7) returning id`,
+      [nid, cats.pepper, "The grey cat with white paws was sneezing a lot this afternoon and walked away from its food.", zones.east, ago(3), randomUUID(), ago(2)],
+    )).id as string;
+    await c.query("update public.report_status_history set at = $2 where report_id = $1", [guestReportId, ago(2)]);
+
     // ── photos ──
     // Ginger, Oreo and Kopi use the team's own photographs (one processed master each, see assets/team).
     // The other cats use licensed photo series; their held-out query photos are never seeded, so the

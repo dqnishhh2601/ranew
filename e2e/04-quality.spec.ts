@@ -17,7 +17,7 @@ async function pages(page: Page): Promise<[string, string][]> {
     ["collection", "/collection"], ["collection-card", `/collection/${kaya}`], ["scan", "/scan"], ["community", "/community"], ["me", "/me"],
     ["cats", "/cats"], ["cat-profile", `/cats/${cat}`], ["log-care", `/cats/${cat}/log?action=fed`], ["smart-log", "/log"],
     ["add", "/add"], ["photos", "/photos"], ["share-photo", "/photos/new"], ["report", "/report"],
-    ["my-reports", "/me/reports"], ["verification", "/me/verification"], ["moderation", "/moderation"], ["merge", "/moderation/merge"],
+    ["my-reports", "/me/reports"], ["neighbours-reports", "/reports"], ["verification", "/me/verification"], ["moderation", "/moderation"], ["merge", "/moderation/merge"],
     ["bio", `/cats/${cat}/bio`], ["new-cat", "/cats/new"], ["cat-edit", `/cats/${cat}/edit`], ["tasks", "/tasks"], ["tasks-review", "/tasks/review"],
   ];
 }
@@ -68,7 +68,7 @@ test("no WCAG A/AA violations found by axe on any main screen", async ({ page })
   await page.goto("/sign-in");
   await page.getByTestId("play-as-guest").click();
   await page.waitForURL((u) => u.pathname === "/");
-  for (const [label, url] of [["guest-home", "/"], ["guest-explainer", "/guest?for=report"], ["guest-scan", "/scan"], ["guest-collection-empty", "/collection"], ["guest-community", "/community"], ["guest-me", "/me"]] as const) {
+  for (const [label, url] of [["guest-home", "/"], ["guest-explainer", "/guest?for=photo"], ["guest-report", "/report"], ["guest-my-reports", "/me/reports"], ["guest-scan", "/scan"], ["guest-collection-empty", "/collection"], ["guest-community", "/community"], ["guest-me", "/me"]] as const) {
     await page.goto(url);
     await settle(page);
     await scan(label);

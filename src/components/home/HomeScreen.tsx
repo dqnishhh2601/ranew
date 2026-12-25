@@ -98,7 +98,7 @@ export function HomeScreen({ data, variant }: { data: HomeData; variant: HomeVar
     selectCat(cats[(i + dir + cats.length) % cats.length].id);
   }, [cats, catId, selectCat]);
 
-  const reportHref = data.isGuest ? "/guest?for=report" : "/report";
+  const reportHref = "/report";
   const mapZone = selected?.zoneId ?? openGroup?.zone.id ?? null;
   const index = selected ? cats.findIndex((c) => c.id === selected.id) : -1;
 

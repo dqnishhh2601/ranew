@@ -59,6 +59,12 @@ function humanise(msg: string): string {
   if (msg.startsWith("follow_up_not_resolved")) return "This follow-up is already open.";
   if (msg.startsWith("report_changed")) return "Another moderator updated this report first. Review the latest version and try again.";
   if (msg.startsWith("report_bad_transition")) return "That status change isn't allowed from the current status.";
+  if (msg.startsWith("report_check_taken")) return "Another caretaker has already taken this report.";
+  if (msg.startsWith("report_check_done")) return "A caretaker has already recorded what they found for this report.";
+  if (msg.startsWith("report_check_not_taken")) return "Nobody is holding this report any more.";
+  if (msg.startsWith("report_check_closed")) return "A moderator has closed this report.";
+  if (msg.startsWith("guest_report_limit")) return "You've sent several reports from this browser. If a cat is in immediate danger, contact your local animal welfare service directly.";
+  if (msg.startsWith("guest_report_busy")) return "The demo has received a lot of guest reports today and is not taking more for now.";
   if (msg.startsWith("cat_already_merged")) return "One of these cats was already merged.";
   if (msg.startsWith("cat_changed")) return "One of these cats changed since you opened this page. Review and try again.";
   if (msg.startsWith("merge_test_failure")) return "Merge failed and was rolled back.";

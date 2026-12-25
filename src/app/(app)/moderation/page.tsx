@@ -2,7 +2,7 @@ import Link from "next/link";
 import { GitMerge } from "lucide-react";
 import { CatPortrait } from "@/components/CatPortrait";
 import { HeldPhotoDecision, RevokeVerification, VerificationDecision } from "@/components/ModerationBits";
-import { ReportStatusChip, ReportTypeChip } from "@/components/ReportBits";
+import { CheckChip, GuestChip, ReportStatusChip, ReportTypeChip } from "@/components/ReportBits";
 import { Card, Chip, LinkButton, Notice, PageTitle, SectionTitle } from "@/components/ui";
 import { formatAgo, formatWhen } from "@/lib/time";
 import { withUser } from "@/server/db";
@@ -76,7 +76,7 @@ export default async function ModerationPage({ searchParams }: { searchParams: P
           {shown.map((r) => (
             <li key={r.id}>
               <Link href={`/moderation/reports/${r.id}`} className="block rounded-[var(--radius-card)] bg-surface p-4 border border-hairline hover:bg-cream-100">
-                <span className="flex flex-wrap items-center gap-1.5"><ReportStatusChip status={r.status} /><ReportTypeChip type={r.type} urgency={r.urgency} />{r.mine ? <Chip className="bg-cream-200 text-cocoa-700">You sent this</Chip> : null}</span>
+                <span className="flex flex-wrap items-center gap-1.5"><ReportStatusChip status={r.status} /><ReportTypeChip type={r.type} urgency={r.urgency} />{r.mine ? <Chip className="bg-cream-200 text-cocoa-700">You sent this</Chip> : null}{r.fromGuest ? <><GuestChip />{r.type !== "possible_abuse" ? <CheckChip check={r.check} showName /> : null}</> : null}</span>
                 <span className="mt-2 block [overflow-wrap:anywhere]">{r.excerpt}{r.excerpt.length >= 140 ? "…" : ""}</span>
                 <span className="mt-1 block text-sm text-cocoa-700">{r.catName ? `${r.catName} · ` : ""}Sent {formatWhen(new Date(r.submittedAt), now, m.timeZone)} · <span data-testid="report-age">{formatAgo(new Date(r.submittedAt), now)}</span></span>
               </Link>

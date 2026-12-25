@@ -13,7 +13,7 @@ const under = (p: string, ...roots: string[]) => roots.some((r) => p === r || p.
 const MAP: Item = { href: "/", label: "Map", icon: MapPin, match: (p) => p === "/" || under(p, "/report", "/log", "/logs") };
 const COLLECTION: Item = { href: "/collection", label: "Collection", icon: BookHeart, match: (p) => under(p, "/collection", "/cats", "/me/fieldbook") };
 const SCAN: Item = { href: "/scan", label: "Scan", icon: Camera, match: (p) => under(p, "/scan", "/identify", "/add") };
-const COMMUNITY: Item = { href: "/community", label: "Community", icon: UsersRound, match: (p) => under(p, "/community", "/photos", "/tasks") };
+const COMMUNITY: Item = { href: "/community", label: "Community", icon: UsersRound, match: (p) => under(p, "/community", "/photos", "/tasks", "/reports") };
 const PROFILE: Item = { href: "/me", label: "Profile", icon: UserRound, match: (p) => (under(p, "/me") && !under(p, "/me/fieldbook")) || under(p, "/moderation", "/guest") };
 const ITEMS = [MAP, COLLECTION, SCAN, COMMUNITY, PROFILE];
 

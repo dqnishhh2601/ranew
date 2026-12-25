@@ -61,11 +61,16 @@ export default async function MePage({ searchParams }: { searchParams: Promise<{
         {game.on ? <Item href="/collection" icon={<BookOpen className="size-5" aria-hidden="true" />} title="Collection" text={viewer.isGuest ? "Your private demo cards." : "Cards for the cats you've met and helped."} /> : null}
         {!viewer.isGuest ? <Item href="/tasks" icon={<ClipboardList className="size-5" aria-hidden="true" />} title="Requests" text="Small jobs a moderator has asked neighbours to help with." /> : null}
         {viewer.isGuest ? (
-          <Item href="/guest" icon={<ShieldQuestion className="size-5" aria-hidden="true" />} title="What the guest demo can do" text="Explore, try a practice log, and see where a caretaker login is needed." />
+          <>
+            <Item href="/report" icon={<MessageSquareWarning className="size-5" aria-hidden="true" />} title="Report a concern" text="Tell the caretakers here what you saw. No account needed." />
+            <Item href="/me/reports" icon={<FileLock2 className="size-5" aria-hidden="true" />} title="My reports" text="Reports you've sent from this browser and what the caretakers told you." />
+            <Item href="/guest" icon={<ShieldQuestion className="size-5" aria-hidden="true" />} title="What the guest demo can do" text="Explore, collect, report a concern, and see where a caretaker login is needed." />
+          </>
         ) : (
           <>
             <Item href="/report" icon={<MessageSquareWarning className="size-5" aria-hidden="true" />} title="Report a concern" text="Private. Goes only to this neighbourhood's moderators." />
             <Item href="/me/reports" icon={<FileLock2 className="size-5" aria-hidden="true" />} title="My reports" text="Reports you've sent and any updates from moderators." />
+            {m.verification === "verified" || m.role === "moderator" ? <Item href="/reports" icon={<MessageSquareWarning className="size-5" aria-hidden="true" />} title="Neighbours' reports" text="What visitors without an account have reported. Take one and go and check." /> : null}
             <Item href="/me/verification" icon={<BadgeCheck className="size-5" aria-hidden="true" />} title="Caretaker verification" text="Verified caretakers can see cats' exact spots." />
             {m.role === "moderator" ? <Item href="/moderation" icon={<Gavel className="size-5" aria-hidden="true" />} title="Moderation" text="Private reports, verification requests, held photos and duplicate cats." /> : null}
           </>
@@ -76,7 +81,7 @@ export default async function MePage({ searchParams }: { searchParams: Promise<{
       {viewer.isGuest ? (
         <div data-testid="profile-guest">
           <p className="text-ink">
-            <strong className="font-semibold">Everything here is fictional.</strong> The cats, neighbours, requests and reviews are made up, and nothing you do reaches a real neighbourhood.
+            <strong className="font-semibold">Everything here is fictional.</strong> The cats, neighbours, requests and reviews are made up, and nothing you do reaches a real neighbourhood. A report you send goes to the demo&apos;s caretakers, so you can see how reporting works.
           </p>
           <p className="mt-1 text-muted" data-testid="guest-kept">
             {game.story ? `${storyDayLabel(game.story.day)}. ${game.earned === 1 ? "1 card" : `${game.earned} cards`} so far. ` : ""}

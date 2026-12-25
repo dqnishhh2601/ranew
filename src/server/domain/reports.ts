@@ -2,7 +2,7 @@
 // The reporter and same-neighbourhood moderators see the narrative; only those who are ALSO verified
 // caretakers receive the precise location (for everyone else the query simply returns no row).
 import { AppError } from "@/lib/errors";
-import type { ReportStatus, ReportType, Urgency } from "@/lib/types";
+import type { CheckOutcome, ReportCheck, ReportStatus, ReportType, Urgency } from "@/lib/types";
 import type { Tx } from "../db";
 
 export interface ReportInput {
@@ -44,19 +44,35 @@ export async function submitReport(tx: Tx, r: ReportInput): Promise<{ id: string
 export interface ReportSummary {
   id: string; type: ReportType; urgency: Urgency; status: ReportStatus; submittedAt: string; statusChangedAt: string;
   catName: string | null; zoneName: string | null; excerpt: string; updates: number; mine: boolean; version: number;
+  /** sent by a visitor with no account; the database decides this, not the browser */
+  fromGuest: boolean;
+  /** only ever set on a guest's report: whether a caretaker has taken it and what they found */
+  check: ReportCheck;
 }
 
-type SumRow = { id: string; type: ReportType; urgency: Urgency; status: ReportStatus; submitted_at: Date; status_changed_at: Date; cat_name: string | null; zone_name: string | null; excerpt: string; updates: number; mine: boolean; version: number };
+type SumRow = {
+  id: string; type: ReportType; urgency: Urgency; status: ReportStatus; submitted_at: Date; status_changed_at: Date; cat_name: string | null; zone_name: string | null; excerpt: string; updates: number; mine: boolean; version: number;
+  from_guest: boolean; check_mine: boolean; check_name: string | null; check_taken_at: Date | null; check_outcome: CheckOutcome | null; check_done_at: Date | null;
+};
 const SUMMARY = `
   select r.id, r.type, r.urgency, r.status, r.submitted_at, r.status_changed_at, c.name as cat_name, z.name as zone_name,
-         left(r.reviewed_description, 140) as excerpt, r.version, r.reporter_id = app.uid() as mine,
-         (select count(*) from public.report_updates u where u.report_id = r.id)::int as updates
+         left(r.reviewed_description, 140) as excerpt, r.version, coalesce(r.reporter_id = app.uid(), false) as mine,
+         (select count(*) from public.report_updates u where u.report_id = r.id)::int as updates,
+         r.from_guest, coalesce(r.check_by = app.uid(), false) as check_mine, r.check_taken_at, r.check_outcome, r.check_done_at,
+         -- the caretaker is named to other caretakers and moderators, never to the guest who reported
+         case when r.check_by is not null and not app.is_guest() then coalesce(cp.display_name, 'A caretaker') end as check_name
     from public.reports r
     left join public.cats c on c.id = r.cat_id
-    left join public.zones z on z.id = r.zone_id`;
+    left join public.zones z on z.id = r.zone_id
+    left join public.profiles cp on cp.user_id = r.check_by`;
 const toSummary = (r: SumRow): ReportSummary => ({
   id: r.id, type: r.type, urgency: r.urgency, status: r.status, submittedAt: r.submitted_at.toISOString(), statusChangedAt: r.status_changed_at.toISOString(),
   catName: r.cat_name, zoneName: r.zone_name, excerpt: r.excerpt, updates: r.updates, mine: r.mine, version: r.version,
+  fromGuest: r.from_guest,
+  check: {
+    state: r.check_done_at ? "done" : r.check_taken_at ? "taken" : "open", byMe: r.check_mine, byName: r.check_name,
+    outcome: r.check_outcome, at: (r.check_done_at ?? r.check_taken_at)?.toISOString() ?? null,
+  },
 });
 
 export async function myReports(tx: Tx): Promise<ReportSummary[]> {
@@ -72,6 +88,39 @@ export async function reportQueue(tx: Tx): Promise<ReportSummary[]> {
                array_position(array['urgent','normal','low'], r.urgency), r.submitted_at
       limit 200`,
   )).map(toSummary);
+}
+
+/**
+ * Reports from visitors that this neighbourhood's verified caretakers can answer: every guest report except
+ * "possible abuse", which stays with moderators. Row-level security returns nothing to anyone else, so an
+ * unverified member or a guest gets an empty list rather than an error. Waiting first, urgent first, oldest first.
+ */
+export async function guestReportsToAnswer(tx: Tx): Promise<(ReportSummary & { text: string; observedAt: string | null; catId: string | null })[]> {
+  const rows = await tx.rows<SumRow & { reviewed_description: string; observed_at: Date | null; cat_id: string | null }>(
+    `${SUMMARY.replace("r.version,", "r.version, r.reviewed_description, r.observed_at, r.cat_id,")}
+      where r.from_guest and r.type <> 'possible_abuse' and r.neighbourhood_id = app.nid() and not app.is_guest()
+        and (r.status <> 'closed' or r.status_changed_at > now() - interval '14 days')
+      order by (r.status = 'closed'), (r.check_done_at is not null), (r.check_by is not null),
+               array_position(array['urgent','normal','low'], r.urgency), r.submitted_at
+      limit 100`,
+  );
+  return rows.map((r) => ({ ...toSummary(r), text: r.reviewed_description, observedAt: r.observed_at?.toISOString() ?? null, catId: r.cat_id }));
+}
+
+/** How many guest reports nobody has taken yet. Zero for anyone who may not read them. */
+export async function guestReportsWaiting(tx: Tx): Promise<number> {
+  const r = await tx.one<{ n: number }>(
+    `select count(*)::int as n from public.reports r
+      where r.from_guest and r.type <> 'possible_abuse' and r.neighbourhood_id = app.nid() and not app.is_guest()
+        and r.status <> 'closed' and r.check_by is null and r.check_done_at is null`,
+  );
+  return r?.n ?? 0;
+}
+
+/** A verified caretaker takes a guest's report, gives it back, or records what they found. The database checks everything. */
+export async function checkReport(tx: Tx, id: string, action: "take" | "release" | "done", outcome: CheckOutcome | null): Promise<number> {
+  const r = await tx.one<{ v: number }>("select api.report_check($1, $2, $3) as v", [id, action, outcome]);
+  return r!.v;
 }
 
 export interface ReportDetail extends ReportSummary {

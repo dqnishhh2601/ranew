@@ -1,10 +1,13 @@
 "use client";
-// Report a concern. Confidential: the reporter and this neighbourhood's moderators only. The draft lives in memory.
+// Report a concern. From an account holder it is confidential: the reporter and this neighbourhood's moderators only.
+// A guest sends words only (no photo, no exact place, no wording help) and is told plainly who will read them.
+// The draft lives in memory.
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Lock, Paperclip, PenLine, X } from "lucide-react";
 import { submitReportAction } from "@/app/actions/reports";
+import { unsafeTextReason } from "@/lib/safety";
 import { REPORT_TYPES, REPORT_TYPE_LABEL, URGENCIES, type ReportType, type Urgency } from "@/lib/types";
 import { Button, Field, Input, Notice, Select, Textarea, cx } from "./ui";
 
@@ -16,9 +19,23 @@ const TYPE_HELP: Record<ReportType, string> = {
   hazard: "Something in the area that could hurt cats.",
   other: "Anything else moderators should know privately.",
 };
+const GUEST_TYPE_HELP: Record<ReportType, string> = {
+  welfare: "A cat looks unwell, injured or in need of help. Caretakers will read this.",
+  possible_abuse: "You saw something that may be harm or cruelty. Only moderators read this kind.",
+  hazard: "Something in the area that could hurt cats. Caretakers will read this.",
+  other: "Anything else the caretakers here should know.",
+};
+const GUEST_UNSAFE: Record<string, string> = {
+  coordinates: "This looks like map coordinates. Leave them out and pick a general area below instead.",
+  link: "Links can't be included. Describe what you saw in words.",
+  contact: "This looks like a phone number, email or handle. Leave contact details out: nobody will contact you outside this page.",
+  address: "This looks like an address, block or unit number. Leave it out and pick a general area below instead.",
+};
 
-export function ReportForm({ cats, zones, initialCatId, nowLocal, timeZoneLabel, aiEnabled }: {
+export function ReportForm({ cats, zones, initialCatId, nowLocal, timeZoneLabel, aiEnabled, guest = false }: {
   cats: { id: string; name: string }[]; zones: { id: string; name: string }[]; initialCatId: string | null; nowLocal: string; timeZoneLabel: string; aiEnabled: boolean;
+  /** a visitor with no account: words only, read by the neighbourhood's verified caretakers and moderators */
+  guest?: boolean;
 }) {
   const router = useRouter();
   const [requestId] = useState(() => crypto.randomUUID()); // retries reuse it: one report per form
@@ -86,7 +103,10 @@ export function ReportForm({ cats, zones, initialCatId, nowLocal, timeZoneLabel,
   const helperCurrent = helper && helperFor === original;
   const finalText = useHelper && helperCurrent ? reviewed.trim() : original.trim();
   const source = useHelper && helperCurrent ? (helper!.source === "template" ? "template" : reviewed.trim() === helper!.text ? "helper" : "helper_edited") : "original";
-  const canSend = original.trim().length >= 5 && finalText.length >= 5 && !saving && !uploading && !(observed && observed > nowLocal);
+  // For a guest the database refuses contact details, links, coordinates and addresses; say so before they send.
+  const guestReason = guest ? unsafeTextReason(original) : null;
+  const guestUnsafe = guestReason && guestReason !== "accusation" ? GUEST_UNSAFE[guestReason] : null;
+  const canSend = original.trim().length >= 5 && finalText.length >= 5 && !saving && !uploading && !(observed && observed > nowLocal) && !guestUnsafe;
 
   const send = async () => {
     if (!canSend) return;
@@ -111,10 +131,18 @@ export function ReportForm({ cats, zones, initialCatId, nowLocal, timeZoneLabel,
 
   return (
     <form className="space-y-5" onSubmit={(e) => { e.preventDefault(); void send(); }} aria-label="Report a concern">
-      <Notice tone="info" title="Private">
-        <span className="flex gap-2"><Lock className="mt-0.5 size-4 shrink-0" aria-hidden="true" /><span>Only you and this neighbourhood&apos;s moderators can read this. It never appears in the feed, summaries or any shared page.</span></span>
-        <span className="mt-1 block">If a cat or a person is in immediate danger, contact your local emergency or animal welfare service first. Ranew does not contact authorities for you.</span>
-      </Notice>
+      {guest ? (
+        <Notice tone="info" title="Who reads this">
+          <span className="flex gap-2" data-testid="report-guest-who"><Lock className="mt-0.5 size-4 shrink-0" aria-hidden="true" /><span>This neighbourhood&apos;s verified caretakers and moderators, and you in this browser. Never the map or any shared page. &ldquo;Possible abuse&rdquo; goes to moderators only.</span></span>
+          <span className="mt-1 block">This is the fictional demo: write about the demo cats, and leave out names, phone numbers and addresses.</span>
+          <span className="mt-1 block">In immediate danger, contact your local emergency or animal welfare service. Ranew does not contact authorities.</span>
+        </Notice>
+      ) : (
+        <Notice tone="info" title="Private">
+          <span className="flex gap-2"><Lock className="mt-0.5 size-4 shrink-0" aria-hidden="true" /><span>Only you and this neighbourhood&apos;s moderators can read this. It never appears in the feed, summaries or any shared page.</span></span>
+          <span className="mt-1 block">If a cat or a person is in immediate danger, contact your local emergency or animal welfare service first. Ranew does not contact authorities for you.</span>
+        </Notice>
+      )}
 
       <fieldset>
         <legend className="mb-2 font-semibold">What kind of concern?</legend>
@@ -124,7 +152,7 @@ export function ReportForm({ cats, zones, initialCatId, nowLocal, timeZoneLabel,
               className={cx("min-h-14 rounded-2xl px-3 text-left font-semibold ring-1 ring-inset", type === t ? "bg-cocoa-900 text-cream-50 ring-cocoa-900" : "bg-surface ring-cream-300")}>{REPORT_TYPE_LABEL[t]}</button>
           ))}
         </div>
-        <p className="mt-1.5 text-sm text-cocoa-700">{TYPE_HELP[type]}</p>
+        <p className="mt-1.5 text-sm text-cocoa-700" data-testid="report-type-help">{(guest ? GUEST_TYPE_HELP : TYPE_HELP)[type]}</p>
       </fieldset>
 
       <Field label={<>Which cat? <span className="font-normal text-cocoa-700">— optional</span></>} htmlFor="report-cat">
@@ -134,11 +162,11 @@ export function ReportForm({ cats, zones, initialCatId, nowLocal, timeZoneLabel,
         </Select>
       </Field>
 
-      <Field label="What did you observe?" htmlFor="report-text" hint="What you saw or heard, in your own words. Stick to what you observed yourself.">
-        <Textarea id="report-text" value={original} onChange={(e) => setOriginal(e.target.value)} rows={5} maxLength={4000} required aria-describedby="report-text-hint" />
+      <Field label="What did you observe?" htmlFor="report-text" hint="What you saw or heard, in your own words. Stick to what you observed yourself." error={guestUnsafe ?? undefined}>
+        <Textarea id="report-text" value={original} onChange={(e) => setOriginal(e.target.value)} rows={5} maxLength={guest ? 1000 : 4000} required aria-describedby="report-text-hint" />
       </Field>
 
-      <div className="rounded-2xl bg-cream-100 p-3 border border-line">
+      {guest ? null : <div className="rounded-2xl bg-cream-100 p-3 border border-line">
         <p className="font-semibold">Wording help <span className="font-normal text-cocoa-700">— optional</span></p>
         <p className="text-sm text-cocoa-700">Suggests a calmer, factual version using only your own words. {aiEnabled ? "It runs on this server's own language model — your text isn't sent to any outside service." : "This only removes judgement words; it does not rewrite your sentence."} Your original is always kept.</p>
         <Button type="button" tone="secondary" className="mt-2" onClick={() => void askHelper()} disabled={helping || original.trim().length < 5} data-testid="report-helper">
@@ -160,7 +188,7 @@ export function ReportForm({ cats, zones, initialCatId, nowLocal, timeZoneLabel,
             <p className="text-sm text-cocoa-700">Either way, moderators can also read your original text.</p>
           </div>
         ) : null}
-      </div>
+      </div>}
 
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label={<>When? <span className="font-normal text-cocoa-700">— optional</span></>} htmlFor="report-when" hint={`Leave blank if you're not sure. Neighbourhood time (${timeZoneLabel}).`} error={observed && observed > nowLocal ? "This can't be in the future." : undefined}>
@@ -174,10 +202,10 @@ export function ReportForm({ cats, zones, initialCatId, nowLocal, timeZoneLabel,
         </Field>
       </div>
 
-      <Field label={<>Exact place <span className="font-normal text-cocoa-700">— optional, extra protected</span></>} htmlFor="report-precise"
+      {guest ? null : <Field label={<>Exact place <span className="font-normal text-cocoa-700">— optional, extra protected</span></>} htmlFor="report-precise"
         hint="Stored separately. Only moderators who are also verified caretakers can read it — other moderators see the report without it.">
         <Input id="report-precise" value={precise} onChange={(e) => setPrecise(e.target.value)} maxLength={300} autoComplete="off" aria-describedby="report-precise-hint" />
-      </Field>
+      </Field>}
 
       <fieldset>
         <legend className="mb-2 font-semibold">How urgent is it?</legend>
@@ -187,10 +215,10 @@ export function ReportForm({ cats, zones, initialCatId, nowLocal, timeZoneLabel,
               className={cx("min-h-12 rounded-2xl px-2 font-semibold ring-1 ring-inset", urgency === u ? (u === "urgent" ? "bg-alert-700 text-white ring-alert-700" : "bg-cocoa-900 text-cream-50 ring-cocoa-900") : "bg-surface ring-cream-300")}>{URGENCY_LABEL[u]}</button>
           ))}
         </div>
-        <p className="mt-1.5 text-sm text-cocoa-700">Moderators are volunteers and may not see this straight away, even when marked urgent.</p>
+        <p className="mt-1.5 text-sm text-cocoa-700">{guest ? "Caretakers and moderators are volunteers" : "Moderators are volunteers"} and may not see this straight away, even when marked urgent.</p>
       </fieldset>
 
-      <div>
+      {guest ? <p className="text-sm text-cocoa-700" data-testid="report-guest-limits">Guests send words only: no photo and no exact place. A caretaker login can add both.</p> : <div>
         <p className="mb-2 font-semibold">Photos <span className="font-normal text-cocoa-700">— optional, up to 3, private</span></p>
         <input ref={fileInput} type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" tabIndex={-1} aria-hidden="true" data-testid="evidence-file" onChange={(e) => { void attach(e.target.files?.[0]); e.target.value = ""; }} />
         <div className="flex flex-wrap gap-2">
@@ -208,7 +236,7 @@ export function ReportForm({ cats, zones, initialCatId, nowLocal, timeZoneLabel,
           ) : null}
         </div>
         <p className="mt-1.5 text-sm text-cocoa-700">Location data is removed. Only take photos if it is safe and legal to do so.</p>
-      </div>
+      </div>}
 
       {notice ? <Notice tone="warning">{notice}</Notice> : null}
       {error ? (
@@ -218,10 +246,10 @@ export function ReportForm({ cats, zones, initialCatId, nowLocal, timeZoneLabel,
       ) : null}
 
       <div className="sticky bottom-[var(--nav-h)] z-20 -mx-4 border-t border-line bg-paper px-4 py-3 sm:-mx-6 sm:px-6 lg:bottom-0">
-        <p className="mb-2 text-sm text-cocoa-700" aria-live="polite">{finalText.length >= 5 ? `Sending ${source === "original" ? "your own words" : "the suggested wording (your original is kept too)"} to moderators only.` : "Describe what you observed to continue."}</p>
+        <p className="mb-2 text-sm text-cocoa-700" aria-live="polite">{finalText.length < 5 ? "Describe what you observed to continue." : guest ? (type === "possible_abuse" ? "Sending your words to this neighbourhood's moderators only." : "Sending your words to this neighbourhood's caretakers and moderators.") : `Sending ${source === "original" ? "your own words" : "the suggested wording (your original is kept too)"} to moderators only.`}</p>
         <div className="flex gap-2">
-          <Button type="submit" disabled={!canSend} className="flex-1" data-testid="report-send">{saving ? "Sending…" : error ? "Try again" : "Send private report"}</Button>
-          <Link href="/me" className="inline-flex min-h-12 items-center rounded-2xl px-4 font-semibold text-cocoa-700 border border-line">Cancel</Link>
+          <Button type="submit" disabled={!canSend} className="flex-1" data-testid="report-send">{saving ? "Sending…" : error ? "Try again" : guest ? "Send report" : "Send private report"}</Button>
+          <Link href={guest ? "/" : "/me"} className="inline-flex min-h-12 items-center rounded-2xl px-4 font-semibold text-cocoa-700 border border-line">Cancel</Link>
         </div>
       </div>
     </form>

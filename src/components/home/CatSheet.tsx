@@ -81,7 +81,7 @@ export function SelectedSheet({ cat, data, onClose, onStep, position, onSaved, h
   const panelRef = useRef<HTMLDivElement>(null);
   useEffect(() => { if (mode !== "summary") panelRef.current?.focus(); }, [mode]);
 
-  const reportHref = data.isGuest ? "/guest?for=report" : `/report?cat=${cat.id}`;
+  const reportHref = `/report?cat=${cat.id}`;
   const areaName = cat.zoneName ?? null;
   const defaultFromRecord = !!cat.zoneId && area === cat.zoneId;
 

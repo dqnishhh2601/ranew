@@ -504,9 +504,9 @@ test("guest: a sighting is saved in two taps, stays private to that guest, and s
   await g.context.close();
 });
 
-test("guest: no uploads to shared storage, reports, edits or moderation, by page and by direct request", async ({ browser }) => {
+test("guest: no uploads to shared storage, edits or moderation, by page and by direct request; a report is words only", async ({ browser }) => {
   const g = await guestSession(browser);
-  for (const [url, what] of [["/report", "Reporting a concern"], ["/photos/new", "Adding photos"], ["/cats/new", "Adding or editing a cat"], ["/log", "The full care log"], ["/me/reports", "Reporting a concern"]] as const) {
+  for (const [url, what] of [["/photos/new", "Adding photos"], ["/cats/new", "Adding or editing a cat"], ["/log", "The full care log"]] as const) {
     await g.page.goto(url);
     await expect(g.page).toHaveURL(/\/guest\?for=/);
     await expect(g.page.getByRole("heading", { level: 1 })).toHaveText(`${what} needs a caretaker login`);
@@ -534,16 +534,27 @@ test("guest: no uploads to shared storage, reports, edits or moderation, by page
   } else {
     expect([400, 403, 422, 429, 503], `/api/identify → ${scan.status()}`).toContain(scan.status());
   }
-  // from Home, Report explains instead of opening a real form: from the shortcut row and from a cat's sheet
+  // from Home, Report opens the form for a guest too, from the shortcut row and from a cat's sheet. It says who will
+  // read the report, and it has no photo, no exact place and no wording help (the whole loop: 12-guest-reports).
   await g.page.goto("/");
   await homeReady(g.page);
   await g.page.getByTestId("home-report").click();
-  await expect(g.page).toHaveURL(/\/guest\?for=report/);
-  await g.page.getByRole("link", { name: "Back to the map" }).click();
+  await expect(g.page).toHaveURL(/\/report$/);
+  await expect(g.page.getByTestId("report-guest-who")).toContainText("verified caretakers and moderators");
+  await expect(g.page.getByTestId("report-guest-limits")).toBeVisible();
+  await expect(g.page.getByTestId("evidence-file")).toHaveCount(0);
+  await expect(g.page.locator("#report-precise")).toHaveCount(0);
+  await expect(g.page.getByTestId("report-helper")).toHaveCount(0);
+  await g.page.getByRole("link", { name: "Cancel" }).click();
   await expect(g.page).toHaveURL(/\/$/);
+  await homeReady(g.page);
   await g.page.getByTestId("marker-Kopi").click();
   await g.page.getByTestId("cat-sheet").getByRole("link", { name: "Report", exact: true }).click();
-  await expect(g.page).toHaveURL(/\/guest\?for=report/);
+  await expect(g.page).toHaveURL(/\/report\?cat=/);
+  await expect(g.page.locator("#report-cat")).toHaveValue(/[0-9a-f-]{36}/);
+  // a guest has no way into the caretakers' list or the moderators' queue
+  await g.page.goto("/reports");
+  await expect(g.page).toHaveURL(/\/me\/reports$/);
   await g.context.close();
 });
 

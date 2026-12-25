@@ -1,7 +1,7 @@
 // Community: what the neighbourhood is doing together. The weekly list, requests, shared photos and recent care.
 // No rankings and no per-person totals. A guest sees a simulated week for their own fictional demo, labelled as such.
 import Link from "next/link";
-import { Check, ChevronRight, ClipboardCheck, Images, ListChecks } from "lucide-react";
+import { Check, ChevronRight, ClipboardCheck, Images, ListChecks, MessageSquareWarning } from "lucide-react";
 import { FictionTag, GameTitle } from "@/components/collect/bits";
 import { YishunTogether } from "@/components/fieldbook/YishunTogether";
 import { cx } from "@/components/ui";
@@ -13,6 +13,7 @@ import { gameActive } from "@/server/domain/collection";
 import { listTasks, pendingReviewCount, yishunTogether } from "@/server/domain/fieldbook";
 import { guestStory } from "@/server/domain/guestGame";
 import { recentActivity } from "@/server/domain/logs";
+import { guestReportsWaiting } from "@/server/domain/reports";
 import { requireMember, sessionToken } from "@/web/session";
 
 export const metadata = { title: "Community" };
@@ -34,12 +35,13 @@ export default async function CommunityPage() {
   const guest = viewer.isGuest;
   const place = viewer.membership.neighbourhoodName;
   const isMod = viewer.membership.role === "moderator";
+  const canAnswer = !guest && (isMod || viewer.membership.verification === "verified");
   const now = new Date();
 
   const data = await withUser(await sessionToken(), async (tx) => {
     const game = await gameActive(tx, guest);
     const activity = await recentActivity(tx, now, 8);
-    if (guest) return { game, activity, story: game ? await guestStory(tx) : null, together: null, open: 0, mine: 0, toReview: 0 };
+    if (guest) return { game, activity, story: game ? await guestStory(tx) : null, together: null, open: 0, mine: 0, toReview: 0, guestReports: 0 };
     const tasks = await listTasks(tx);
     return {
       game, activity, story: null,
@@ -47,6 +49,7 @@ export default async function CommunityPage() {
       open: tasks.active.filter((t) => t.status === "open").length,
       mine: tasks.active.filter((t) => t.claimedBy === viewer.userId).length,
       toReview: isMod ? await pendingReviewCount(tx) : 0,
+      guestReports: canAnswer ? await guestReportsWaiting(tx) : 0,
     };
   });
   const sim = data.story ? guestTogether(data.story.credits) : null;
@@ -76,11 +79,15 @@ export default async function CommunityPage() {
 
         <ul className="mt-5 divide-y divide-hairline border-y border-hairline">
           {guest ? (
-            <Row href="/guest" icon={ListChecks} title="About the guest demo" text="What is fictional, what is kept, and for how long" />
+            <>
+              <Row href="/report" icon={MessageSquareWarning} title="Report a concern" testId="community-report" text="Tell the caretakers here what you saw. No account needed" />
+              <Row href="/guest" icon={ListChecks} title="About the guest demo" text="What is fictional, what is kept, and for how long" />
+            </>
           ) : (
             <>
               <Row href="/tasks" icon={ListChecks} title="Requests" testId="community-requests"
                 text={data.open || data.mine ? [data.open ? `${data.open} open` : null, data.mine ? `${data.mine} in your hands` : null].filter(Boolean).join(" · ") : "Nothing is waiting right now"} />
+              {canAnswer ? <Row href="/reports" icon={MessageSquareWarning} title="Neighbours' reports" testId="community-guest-reports" text={data.guestReports ? `${data.guestReports} waiting for a caretaker` : "Nothing is waiting"} /> : null}
               {isMod ? <Row href="/tasks/review" icon={ClipboardCheck} title="Answers to review" testId="community-review" text={data.toReview ? `${data.toReview} waiting for a second pair of eyes` : "Nothing is waiting"} /> : null}
             </>
           )}

@@ -126,13 +126,15 @@ describe("a guest's practice log is private to that guest", () => {
 });
 
 describe("everything else is closed to guests by the database", () => {
-  it("no cats, follow-ups, photos, likes, reports, evidence, profile edits or exact spots", async () => {
+  it("no cats, follow-ups, photos, likes, report places, evidence, profile edits or exact spots", async () => {
     const run = (sql: string, params: unknown[] = []) => withUser(g1, (tx) => tx.exec(sql, params));
     await denied(run("insert into public.cats (neighbourhood_id, name, created_by) values (app.nid(), 'Sneaky', app.uid())"));
     await denied(run("update public.cats set name = 'Renamed' where id = $1", [cats.mochi]));
     await denied(run("insert into public.follow_ups (neighbourhood_id, cat_id, category, created_by) values (app.nid(), $1, 'other', app.uid())", [cats.mochi]));
     await denied(run("insert into public.photos (id, neighbourhood_id, uploader_id, cat_id, object_key, thumb_key, width, height, visibility) values (gen_random_uuid(), app.nid(), app.uid(), $1, 'p/x', 't/x', 10, 10, 'neighbourhood')", [cats.mochi]));
-    await denied(run("insert into public.reports (neighbourhood_id, reporter_id, category, description) values (app.nid(), app.uid(), 'other', 'a real-looking report from a guest')"));
+    // a guest may send a report in words (tests/db/guest-reports.test.ts); its exact place and its photos stay closed
+    await denied(run("insert into public.report_locations (report_id, neighbourhood_id, precise_location) values (gen_random_uuid(), app.nid(), 'behind the bins')"));
+    await denied(run("insert into public.report_evidence (id, neighbourhood_id, uploader_id, object_key, width, height, bytes) values (gen_random_uuid(), app.nid(), app.uid(), 'e/x', 10, 10, 10)"));
     await denied(run("update public.profiles set display_name = 'Not a guest' where user_id = app.uid()"));
     const spots = await withUser(g1, (tx) => tx.rows("select 1 from public.cat_locations"));
     expect(spots).toHaveLength(0);

@@ -13,7 +13,7 @@ import { ROOT } from "./lib/env";
 const cli = path.join(ROOT, "node_modules", "@playwright", "test", "cli.js");
 const PASSES = [
   { name: "game off (FIELDBOOK=0)", env: { FIELDBOOK: "0" }, out: "e2e-off-results.json",
-    files: ["e2e/00-entry-home.spec.ts", "e2e/01-core.spec.ts", "e2e/03-community.spec.ts", "e2e/09-game-off.spec.ts"] },
+    files: ["e2e/00-entry-home.spec.ts", "e2e/01-core.spec.ts", "e2e/03-community.spec.ts", "e2e/09-game-off.spec.ts", "e2e/12-guest-reports.spec.ts"] },
   { name: "guest uploads off (GUEST_SCAN=0)", env: { GUEST_SCAN: "0" }, out: "e2e-scan-off-results.json", files: ["e2e/11-guest-scan-off.spec.ts"] },
 ];
 let failed = 0;
