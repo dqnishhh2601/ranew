@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { guestAction } from "@/app/actions/auth";
 import { SignInForm } from "@/components/AuthForms";
 import { LinkButton, Notice } from "@/components/ui";
-import { demoEnabled } from "@/server/auth";
+import { demoEnabled, personaLoginEnabled } from "@/server/auth";
 import { getViewer } from "@/web/session";
 
 export const metadata = { title: "Welcome" };
@@ -55,6 +55,12 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
               </form>
             ) : null}
             <LinkButton href="/sign-in?login=1" tone={demoEnabled() ? "secondary" : "primary"} className="w-full">Log in as caretaker</LinkButton>
+            {/* Only where the one-tap test accounts are switched on (a demonstration): the way to the caretaker side. */}
+            {personaLoginEnabled() ? (
+              <p className="text-center text-sm">
+                <Link href="/demo-accounts" data-testid="try-caretaker-demo" className="inline-flex min-h-12 items-center font-semibold text-terracotta underline underline-offset-4">Try the caretaker demo</Link>
+              </p>
+            ) : null}
           </>
         )}
       </div>

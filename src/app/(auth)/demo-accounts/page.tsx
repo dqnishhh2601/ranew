@@ -6,7 +6,7 @@ import { DEMO_PERSONAS, personaLoginEnabled } from "@/server/auth";
 export const metadata = { title: "Test accounts" };
 export const dynamic = "force-dynamic";
 
-/** Team testing aid: one-tap sign-in as a fictional persona. Not linked from anywhere; 404 unless DEMO_PERSONA_LOGIN=1. */
+/** One-tap sign-in as a fictional persona. Linked from the welcome screen only when DEMO_PERSONA_LOGIN=1; 404 otherwise. */
 export default function DemoAccountsPage() {
   if (!personaLoginEnabled()) notFound();
   return (
