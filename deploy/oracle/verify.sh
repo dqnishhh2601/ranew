@@ -50,7 +50,7 @@ done
 case "$SITE" in https://*) pass "APP_URL is https ($HOST)" ;; *) fail "APP_URL is not https: $SITE" ;; esac
 [ "$(stat -c '%a %U' "$RANEW_ETC/admin.env")" = "600 root" ] && pass "admin.env is root-only" || fail "admin.env must be mode 600 owned by root"
 if runuser -u "$RANEW_USER" -- test -r "$RANEW_ETC/admin.env"; then fail "the service user can read admin.env"; else pass "the service user cannot read admin.env"; fi
-if [ -n "$(find "$(current_release)" -maxdepth 1 -name '.env*' -size +1k 2>/dev/null)" ]; then fail "the release folder contains a non-placeholder .env file"; else pass "no secrets in the release folder"; fi
+if [ -n "$(find "$(current_release)" -maxdepth 1 -name '.env*' ! -name '.env.example' -size +1k 2>/dev/null)" ]; then fail "the release folder contains a non-placeholder .env file"; else pass "no secrets in the release folder"; fi
 check "worker answers its own health check on loopback" curl -fsS --max-time 5 http://127.0.0.1:8791/health
 check "worker refuses work without the shared secret" sh -c "[ \"\$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 -X POST http://127.0.0.1:8791/analyse)\" = 401 ]"
 check "newest backup is less than 36 hours old" sh -c "[ -n \"\$(find '$RANEW_BACKUPS' -mindepth 1 -maxdepth 1 -type d -name '20*' -mmin -2160 | head -n 1)\" ]"

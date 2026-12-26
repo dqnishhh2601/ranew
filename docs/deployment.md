@@ -1,6 +1,6 @@
 # Deployment, health check and rollback
 
-**Status: not deployed.** No live URL exists and none is claimed. The app was run and tested on one development laptop, in development mode and as a production build (`npm run build` + `npm run start`). The `Dockerfile` in the repository root has **not** been built or run (Docker was not available) and should be treated as a draft.
+**Status: a demo is deployed** at https://ranew-cats.eastasia.cloudapp.azure.com since 26 December 2026, on one Azure for Students server (see `docs/deploy-azure.md`). Nothing has run on Oracle. The rest of this page was written before that deployment: The app was run and tested on one development laptop, in development mode and as a production build (`npm run build` + `npm run start`). The `Dockerfile` in the repository root has **not** been built or run (Docker was not available) and should be treated as a draft.
 
 ## What a hosted deployment needs
 

@@ -207,5 +207,6 @@ list, answered, the guest's answer). Requirements and tests: section 11 of
 - Recognition targets are missed (see the verdicts). The one supported gain, ordering by the head so that the
   right cat is in the first three more often, is not wired in: the database keeps one vector per reference
   photograph, and the head needs its own.
-- Nothing ran on ARM64 or on Oracle. No HTTPS, no live URL.
+- Nothing ran on ARM64 or on Oracle. Since 26 December 2026 a demo runs over HTTPS on an x64 Azure for Students
+  server (https://ranew-cats.eastasia.cloudapp.azure.com; `docs/deploy-azure.md`). No load test was run against it.
 - The team photographs are private demo assets; publication rights must be confirmed before any public release.

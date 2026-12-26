@@ -24,8 +24,8 @@ INCOMPLETE, never as a pass. The result of the last run, with counts and the com
   support relying on it).
 - **Tested commit**: every row was last checked against the commit recorded in `docs/evidence/release/verify.json`
   unless the row says otherwise.
-- Everything here ran on a Windows x64 development laptop with fictional data. Nothing ran on ARM64, on Oracle
-  Cloud, on a real phone, or with real users. Browser results are desktop Chromium and WebKit emulating phones.
+- Everything here ran on a Windows x64 development laptop with fictional data, except row R-O8 (the Azure demo
+  server). Nothing ran on ARM64, on Oracle Cloud, on a real phone, or with real users. Browser results are desktop Chromium and WebKit emulating phones.
 
 ## Status at a glance
 
@@ -42,7 +42,7 @@ mean deployed, and it does not mean tried by real users.
 | Privacy | **Implemented locally** | No coordinate in the map payload, no device location, an account holder's report confined to reporter and moderators, a guest's report to its sender, verified caretakers and moderators (possible-abuse reports to moderators only), metadata stripped from every stored photo, guests confined by the database | R-M2, R-M3, R-M9, R-P4, R-E5, R-A14, R-R2 |
 | Cost eligibility (Oracle Always Free) | **Calculator implemented; tenancy not checked** | The preflight aborts over 1,500 OCPU-hours, 9,000 GB-hours or 200 GB and on anything unknown. It has only seen worked examples, never a real tenancy | R-O1, R-O7; `docs/evidence/release/infra/oracle-limits.md` |
 | ARM64 runtime | **Unverified** | Every native dependency publishes a linux-arm64 build. Nothing was installed or run on ARM64 | R-O3; `docs/evidence/release/infra/arm64-audit.md` |
-| Live HTTPS | **Blocked. Not deployed** | No Oracle account or permission to create resources was available to this build. There is no live URL | R-O6; `docs/deploy-oracle.md` |
+| Live HTTPS | **Demo deployed on Azure, not on Oracle** | https://ranew-cats.eastasia.cloudapp.azure.com on one x64 Azure for Students server since 26 December 2026. Oracle rejected the sign-up card, so the Oracle plan is still not run | R-O8, R-O6; `docs/deploy-azure.md` |
 
 ## Evidence index
 
@@ -59,7 +59,7 @@ mean deployed, and it does not mean tried by real users.
 | Fieldbook rules, tests, pilot plan | `docs/fieldbook.md`, `docs/evidence/release/fieldbook` |
 | Who can read and write what | `docs/evidence/access-matrix.md` |
 | Load test, Oracle limits, ARM64 audit, preflight examples | `docs/evidence/release/infra` |
-| Deployment runbook (not yet executed) | `docs/deploy-oracle.md`, `deploy/oracle` |
+| Deployment runbook (Oracle: not executed; the same scripts ran on Azure) | `docs/deploy-oracle.md`, `docs/deploy-azure.md`, `deploy/oracle` |
 | Photographs, map data, models, fonts and their licences | `docs/evidence/asset-attribution.md` |
 | What is still open | `docs/evidence/unresolved-risks.md` |
 | Human test protocol (not yet run) | `docs/design/human-test-protocol.md` |
@@ -203,6 +203,7 @@ path was last exercised end to end for the previous release, not for this commit
 | R-O5 | Peak memory of app, database, proxy and worker under 8 GiB on the real host; ordinary requests p95 under 500 ms; warm matching under 3 s | — | manual:"not measurable here" | Needs the ARM64 host. On the laptop the sampled processes peaked at about 1.1 GiB together and warm matching missed 3 s at p95 (3.35 s); neither figure stands in for the real host | `docs/deploy-oracle.md` | Blocked |
 | R-O6 | Tenancy preflight with real usage, provisioning, HTTPS, restart and restore on the real instance | — | manual:"not done" | No Oracle account, credentials or permission to create resources were given to this build, and it will not create an account or a chargeable resource by itself | `docs/deploy-oracle.md` | Blocked |
 | R-O7 | No paid dependency and no silent external service | `docs/deploy-oracle.md` | manual:"cost inventory read" | Everything runs on the one host; the name can come from a free dynamic-DNS service or the user's own domain, their choice | `docs/deploy-oracle.md` | Passed |
+| R-O8 | A demo reachable over HTTPS, with private ports closed, services restarting at boot and data surviving a reboot | `deploy/oracle/`, `docs/deploy-azure.md` | manual:"server check run on the host after a reboot; guest entry, a guest report and a sample scan tried in a browser" | https://ranew-cats.eastasia.cloudapp.azure.com on an Azure for Students B2as v2 server (2 vCPU, 8 GiB, x64, East Asia). 29 server checks pass. Not Oracle, not ARM64, no load test, paid from student credit | `docs/evidence/release/infra/azure-verify-2026-12-26.txt` | Passed |
 
 ## 8. Release hygiene
 

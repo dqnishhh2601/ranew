@@ -1,0 +1,54 @@
+Ranew on Azure for Students: server check, 26 December 2026
+Host: Standard_B2as_v2 (2 vCPU, 8 GiB, x64), Ubuntu 24.04, East Asia. Release from commit 58a5e93. Run after a reboot.
+
+PASS  service ranew-web is running
+PASS  service ranew-worker is running
+PASS  service caddy is running
+PASS  PostgreSQL accepts connections on loopback
+PASS  ranew-web starts at boot
+PASS  ranew-worker starts at boot
+PASS  caddy starts at boot
+PASS  ranew-backup.timer starts at boot
+PASS  health endpoint answers ok on loopback
+PASS  public TCP listeners: 22 80 443 
+PASS  port 3000 is loopback-only or closed
+PASS  port 8791 is loopback-only or closed
+PASS  port 5432 is loopback-only or closed
+PASS  COOKIE_SECURE=1
+PASS  APP_URL is https (ranew-cats.eastasia.cloudapp.azure.com)
+PASS  admin.env is root-only
+PASS  the service user cannot read admin.env
+PASS  no secrets in the release folder
+PASS  worker answers its own health check on loopback
+PASS  worker refuses work without the shared secret
+PASS  newest backup is less than 36 hours old
+PASS  https://ranew-cats.eastasia.cloudapp.azure.com/api/health answers 200 with a trusted certificate (asked on this host)
+PASS  HSTS header present
+PASS  API response is not cacheable
+PASS  http:// redirects to https://
+PASS  sign-in page is not publicly cacheable
+SKIP  no cookie is set before signing in; check the Secure attribute by hand after signing in (runbook)
+PASS  hashed asset is cached long-term (/_next/static/chunks/0cz1d0mv5g_q7.js)
+PASS  map file /map/yishun.json answers 200
+SKIP  no .pmtiles archive is deployed, so the byte-range check did not run (the map is a single JSON file)
+
+Not checked by this script; do these by hand (docs/deploy-oracle.md, "Verification"):
+  - from another device: the site opens at its public name (DNS, Oracle security list and host firewall all in place)
+  - on a phone: open the site, sign in, allow the camera on the Identify page, take and upload a photo
+  - after signing in: the session cookie shows Secure and HttpOnly in the browser's developer tools
+  - save a care log, reboot the instance (sudo reboot), and find the log and its photo again afterwards
+  - sudo /opt/ranew/ops/restore.sh --test
+ALL CHECKS PASSED
+
+postgresql@*           active 
+ranew-backup.timer     active 
+health:   {"status":"ok","database":"ok","build":{"commit":"58a5e93","uncommittedChanges":null,"mode":"production","game":"on","guestDemo":true,"recognition":true,"writingHelp":false}}
+ranew-web              memory now 168304640, peak 168304640 (bytes)
+ranew-worker           memory now 570413056, peak 746815488 (bytes)
+caddy                  memory now 49790976, peak 49799168 (bytes)
+                         total        used        free      shared  buff/cache   available
+          Mem:            7932         885        6623          38         704        7046
+          Swap:              0           0           0
+          Filesystem      Size  Used Avail Use% Mounted on
+          /dev/root        61G  4.4G   57G   8% /
+backups:  1 on disk, newest 20261226T085507Z-pre-20261226T085409Z
