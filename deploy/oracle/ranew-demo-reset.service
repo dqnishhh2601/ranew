@@ -1,0 +1,15 @@
+# Optional, for a public demonstration only (DEMO_MODE=1 with DEMO_PERSONA_LOGIN=1): put the fictional demo
+# data back to its starting state, so that whatever visitors did with the one-tap test accounts does not stay.
+# It replaces demo data only, and ends every demo and guest session. Not installed by setup.sh:
+#   sudo install -m 0644 ranew-demo-reset.service ranew-demo-reset.timer /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now ranew-demo-reset.timer
+[Unit]
+Description=Ranew: reload the fictional demo data
+After=postgresql.service ranew-worker.service
+ConditionPathExists=/opt/ranew/ops/ops.sh
+
+[Service]
+Type=oneshot
+ExecStart=/opt/ranew/ops/ops.sh seed-demo
+Nice=10
+TimeoutStartSec=900

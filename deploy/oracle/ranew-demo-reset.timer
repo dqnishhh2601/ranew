@@ -1,0 +1,10 @@
+# Every night at 20:00 UTC, which is 04:00 in Singapore. See ranew-demo-reset.service.
+[Unit]
+Description=Ranew: nightly reload of the fictional demo data
+
+[Timer]
+OnCalendar=*-*-* 20:00:00 UTC
+Persistent=false
+
+[Install]
+WantedBy=timers.target

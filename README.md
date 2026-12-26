@@ -4,7 +4,7 @@
 
 Built for ForgeHacks, December 2026 — AI for Social Good track.
 
-> **Read this first.** All cats, people, logs and reports in the app are fictional demo data. Ranew has no real users. A demo copy with the same fictional data runs at **https://ranew-cats.eastasia.cloudapp.azure.com** (one small Azure for Students server, paid from student credit, so it will not stay up indefinitely); otherwise it runs on your own machine. The AI features are real (they run local open models) but small and slow on a laptop, and their measured accuracy is exploratory. One of them — a language-model check on smart-log drafts — was measured, found to make things worse, and switched off. What was and wasn't tested is listed in [`docs/evidence/`](docs/evidence/), and the open gaps are in [`docs/evidence/unresolved-risks.md`](docs/evidence/unresolved-risks.md).
+> **Read this first.** All cats, people, logs and reports in the app are fictional demo data. Ranew has no real users. A demo copy with the same fictional data runs at **https://ranew-cats.eastasia.cloudapp.azure.com** (the caretaker and moderator side is at `/demo-accounts`; the demo data is put back every night) (one small Azure for Students server, paid from student credit, so it will not stay up indefinitely); otherwise it runs on your own machine. The AI features are real (they run local open models) but small and slow on a laptop, and their measured accuracy is exploratory. One of them — a language-model check on smart-log drafts — was measured, found to make things worse, and switched off. What was and wasn't tested is listed in [`docs/evidence/`](docs/evidence/), and the open gaps are in [`docs/evidence/unresolved-risks.md`](docs/evidence/unresolved-risks.md).
 
 ## What it does
 

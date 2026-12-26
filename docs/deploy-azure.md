@@ -18,7 +18,25 @@ setting (`RANEW_ALLOW_OTHER_HOST=1`) that lets them run on something other than 
 | Address | a standard public IPv4 address with the Azure name `ranew-cats.eastasia.cloudapp.azure.com` |
 | Open ports | 22 (key-only SSH), 80 and 443. Nothing else, checked from outside |
 | Sign-in to the server | user `azureuser`, with an SSH key kept on the team member's own computer, not in this repository |
-| App settings | demo mode on, guest play on, the collection game on, the language model off, one-tap test accounts off |
+| App settings | demo mode on, guest play on, the collection game on, the language model off, **one-tap test accounts on** (see below) |
+
+## The caretaker side is open, and reset every night
+
+At the team's request the one-tap test accounts are switched on (`DEMO_PERSONA_LOGIN=1`), so that a visitor can
+try the caretaker and moderator screens at https://ranew-cats.eastasia.cloudapp.azure.com/demo-accounts. The page is not linked from the app; the address
+has to be given out.
+
+This means anyone with that address can act as any fictional person, moderators included, and can upload a
+photo that other visitors then see. The data is fictional and no real account exists on this server, but what
+visitors add is public until it is removed. Two things limit that:
+
+- `ranew-demo-reset.timer` puts the demo data back every night at 04:00 Singapore time (20:00 UTC). It was run
+  once by hand and reloaded the seed. It also ends every guest and demo session, so anyone using the site at
+  that moment is asked to enter again.
+- `sudo systemctl start ranew-demo-reset.service` does the same at once.
+
+To close the caretaker side again: set `DEMO_PERSONA_LOGIN=0` in `/etc/ranew/ranew.env`, then
+`sudo systemctl restart ranew-web`. Do this once judging is over.
 
 ## What it costs
 
@@ -64,6 +82,6 @@ Not checked:
 - No load test against this server, and no timing of scans on it.
 - Not on a real phone; no camera upload from a phone.
 - Backup restore (`restore.sh --test`) was not run. One backup exists, taken by the deploy.
-- The caretaker and moderator screens cannot be reached by a visitor: the one-tap test accounts are switched off
-  on a public site on purpose, and no real caretaker account was created.
+- On the caretaker side only one thing was tried on the live site: signing in as the fictional caretaker, taking
+  the seeded guest report and giving it back. No real caretaker account was created.
 - This is x64 on Azure. It says nothing about Oracle or ARM64.
